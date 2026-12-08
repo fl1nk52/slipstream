@@ -98,15 +98,39 @@
     if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
     if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
     const acc = accNow || '#2E6CF6';
-    tctx.lineCap = 'round'; tctx.lineJoin = 'round';
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i];
-      const k = 1 - (now - b.t) / LIFE;                 /* 1 = newest */
-      const f = i / (pts.length - 1);                   /* 0 = tail end, 1 = at the dot */
-      tctx.lineWidth = 0.6 + 5.4 * f * k;
-      tctx.strokeStyle = f > 0.75 ? `rgba(255,255,255,${(0.85 * k).toFixed(3)})` : hexA(acc, 0.7 * k * f + 0.05);
-      tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
+    /* one filled, tapered ribbon (no overlapping segment strokes, so no beads) */
+    let P = [];
+    for (const p of pts) { const q = P[P.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 0.8) P.push({ x: p.x, y: p.y, t: p.t }); }
+    P.push({ x: mouse.x, y: mouse.y, t: now });
+    if (P.length < 3) { trailDirty = true; return; }
+    for (let it = 0; it < 2; it++) {                    /* Chaikin smoothing, ends kept */
+      const Q = [P[0]];
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[i], b = P[i + 1];
+        Q.push({ x: a.x * .75 + b.x * .25, y: a.y * .75 + b.y * .25, t: a.t * .75 + b.t * .25 },
+               { x: a.x * .25 + b.x * .75, y: a.y * .25 + b.y * .75, t: a.t * .25 + b.t * .75 });
+      }
+      Q.push(P[P.length - 1]); P = Q;
     }
+    const n = P.length, L = [], R = [];
+    let head = 0;
+    for (let i = 0; i < n; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+      let tx = b.x - a.x, ty = b.y - a.y; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
+      const f = i / (n - 1), k = Math.max(0, 1 - (now - P[i].t) / LIFE);
+      const w = 3 * Math.pow(f, 1.2) * Math.sqrt(k);    /* half width, 0 at the tail */
+      if (i === n - 1) head = w;
+      L.push(P[i].x - ty * w, P[i].y + tx * w); R.push(P[i].x + ty * w, P[i].y - tx * w);
+    }
+    tctx.beginPath(); tctx.moveTo(L[0], L[1]);
+    for (let i = 2; i < L.length; i += 2) tctx.lineTo(L[i], L[i + 1]);
+    const hx = P[n - 1].x, hy = P[n - 1].y;
+    tctx.arc(hx, hy, Math.max(head, 0.01), Math.atan2(L[L.length - 1] - hy, L[L.length - 2] - hx), Math.atan2(R[R.length - 1] - hy, R[R.length - 2] - hx), true);
+    for (let i = R.length - 2; i >= 0; i -= 2) tctx.lineTo(R[i], R[i + 1]);
+    tctx.closePath();
+    const g = tctx.createLinearGradient(P[0].x, P[0].y, hx, hy);
+    g.addColorStop(0, hexA(acc, 0)); g.addColorStop(0.55, hexA(acc, 0.6)); g.addColorStop(1, 'rgba(255,255,255,.9)');
+    tctx.fillStyle = g; tctx.fill();
     /* cut the tail out under the dot: the dot inverts colours, so white under it would show as a black spot */
     tctx.globalCompositeOperation = 'destination-out';
     tctx.beginPath(); tctx.arc(mouse.x, mouse.y, 6.6, 0, Math.PI * 2); tctx.fill();
