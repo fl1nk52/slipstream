@@ -51,31 +51,43 @@
   const cur = $('.cur'), cdot = $('.cur-dot'), streak = $('.cur-streak');
   const useCur = fine && !reduce;
   if (useCur) root.classList.add('has-cur');
+  let lastT = 0, lastEv = 0;
+  function setHover(el) {
+    const h = !!(el && el.closest && el.closest('a,button,[data-pal]'));
+    if (h !== root.classList.contains('cur-hover')) root.classList.toggle('cur-hover', h);
+  }
   addEventListener('pointermove', e => {
+    const dx = e.clientX - mouse.x, dy = e.clientY - mouse.y;
     mouse.x = e.clientX; mouse.y = e.clientY;
     mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
     if (!useCur || e.pointerType !== 'mouse') return;
     cdot.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
-    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.px = mouse.x; mouse.py = mouse.y; }
-    const h = e.target.closest && e.target.closest('a,button,[data-pal]');
-    if (!!h !== root.classList.contains('cur-hover')) root.classList.toggle('cur-hover', !!h);
+    const now = performance.now();
+    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; }
+    else {
+      /* velocity from event time, smoothed so the streak never flickers */
+      const dt = Math.min(0.1, Math.max(0.004, (now - lastT) / 1000));
+      const k = 1 - Math.exp(-dt * 14);
+      mouse.vx += (dx / dt - mouse.vx) * k; mouse.vy += (dy / dt - mouse.vy) * k;
+    }
+    lastT = lastEv = now;
+    setHover(e.target);
   }, { passive: true });
+  addEventListener('scroll', () => { if (useCur && cur.classList.contains('live')) setHover(document.elementFromPoint(mouse.x, mouse.y)); }, { passive: true });
   addEventListener('pointerdown', () => root.classList.add('cur-down'));
   addEventListener('pointerup', () => root.classList.remove('cur-down'));
-  root.addEventListener('mouseleave', () => cur.classList.remove('live'));
-  addEventListener('blur', () => cur.classList.remove('live'));
+  root.addEventListener('mouseleave', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
+  addEventListener('blur', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
   function drawCursor(dt) {
-    if (!cur.classList.contains('live') || dt <= 0) return;
-    const rvx = (mouse.x - mouse.px) / dt, rvy = (mouse.y - mouse.py) / dt;
-    mouse.px = mouse.x; mouse.py = mouse.y;
-    const k = 1 - Math.exp(-dt * 10);
-    mouse.vx += (rvx - mouse.vx) * k; mouse.vy += (rvy - mouse.vy) * k;
-    const sp = Math.hypot(mouse.vx, mouse.vy), len = Math.min(110, sp * 0.06);
-    const o = root.classList.contains('cur-hover') ? 0 : Math.min(1, Math.max(0, (sp - 150) / 700));
+    if (!cur.classList.contains('live')) return;
+    /* no events for a moment means the mouse stopped: let the streak fade */
+    if (performance.now() - lastEv > 30) { const d = Math.exp(-dt * 12); mouse.vx *= d; mouse.vy *= d; }
+    const sp = Math.hypot(mouse.vx, mouse.vy);
+    const o = root.classList.contains('cur-hover') ? 0 : Math.min(1, Math.max(0, (sp - 250) / 900));
     streak.style.setProperty('--so', o.toFixed(3));
     if (o > 0) {
-      const a = Math.atan2(mouse.vy, mouse.vx);
-      streak.style.width = len + 'px';
+      const len = Math.min(90, sp * 0.05), a = Math.atan2(mouse.vy, mouse.vx);
+      streak.style.width = len.toFixed(1) + 'px';
       streak.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0) rotate(${a}rad) translate3d(${-len}px,-3px,0)`;
     }
   }
