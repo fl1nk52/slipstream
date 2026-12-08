@@ -9,6 +9,8 @@
 ![Downloads](https://img.shields.io/github/downloads/fl1nk52/slipstream/total?style=for-the-badge&color=262624)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-%E2%98%95-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)
 
+🌐 **[slipstream-overlay.com](https://slipstream-overlay.com)**
+
 [Русский](#русский) · [English](#english)
 
 <img src="screenshots/overview.gif" width="900" alt="SlipStream"><br><sub>Все оверлеи перекрашиваются одной палитрой в один клик · Every overlay recolours with one click</sub>
