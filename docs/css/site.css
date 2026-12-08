@@ -264,6 +264,7 @@ html.touch .download-alt { margin-top: 0; }
   .btn-xl { font-size: 18px; padding: 18px 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  .marquee-track { animation-duration: 90s; }
+  .hero-glow, .float-a, .float-b { animation: none; }
 }
