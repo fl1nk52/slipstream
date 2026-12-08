@@ -11,7 +11,7 @@
 
 [Русский](#русский) · [English](#english)
 
-<!-- SCREENSHOT: main -->
+<img src="screenshots/overview.jpg" width="900" alt="SlipStream">
 
 </div>
 
@@ -49,7 +49,9 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 **Горячие клавиши:** `Ctrl+Shift+L` закрепить или двигать, `Ctrl+Shift+H` скрыть всё, `Ctrl+Shift+S` настройки.
 
 ### Скриншоты
-<!-- SCREENSHOTS -->
+<p align="center"><b>Таблица</b><br><img src="screenshots/standings.png" width="800"></p>
+<p align="center"><b>Релатив</b><br><img src="screenshots/relative.png" width="550"></p>
+<p align="center"><b>Топливо</b> · <b>Инпуты</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Поддержать
 SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
@@ -92,7 +94,9 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 **Hotkeys:** `Ctrl+Shift+L` lock or move, `Ctrl+Shift+H` hide all, `Ctrl+Shift+S` settings.
 
 ### Screenshots
-<!-- SCREENSHOTS -->
+<p align="center"><b>Standings</b><br><img src="screenshots/standings.png" width="800"></p>
+<p align="center"><b>Relative</b><br><img src="screenshots/relative.png" width="550"></p>
+<p align="center"><b>Fuel</b> · <b>Inputs</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Support
 SlipStream is free. If you like it, you can chip in whatever you want:
