@@ -47,20 +47,47 @@
   /* ---------- cursor ---------- */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2, nx: 0, ny: 0 };
   if (fine && !reduce) root.classList.add('has-cursor');
-  const dot = $('.cursor-dot'), ring = $('.cursor-ring'), cur = $('.cursor');
-  let seen = false;
+  const cur = $('.cursor'), car = $('.cursor-car'), trail = $('.cursor-trail'), tx = trail.getContext('2d');
+  const marks = []; let seen = false, ang = 0, angT = 0;
+  function sizeTrail() { const d = Math.min(2, devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tx.setTransform(d, 0, 0, d, 0, 0); }
+  sizeTrail(); addEventListener('resize', sizeTrail);
   addEventListener('mousemove', e => {
+    const dx = e.clientX - mouse.x, dy = e.clientY - mouse.y;
     mouse.x = e.clientX; mouse.y = e.clientY;
-    if (!seen) { seen = true; mouse.rx = mouse.x; mouse.ry = mouse.y; }
+    if (!seen) { seen = true; } else if (dx * dx + dy * dy > 4) angT = Math.atan2(dy, dx);
     cur.classList.add('live');
     mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
-    const h = e.target.closest && e.target.closest('a,button,.card,[data-pal]');
+    const h = e.target.closest && e.target.closest('a,button,[data-pal]');
     root.classList.toggle('cursor-hover', !!h);
   }, { passive: true });
   addEventListener('mousedown', () => root.classList.add('cursor-down'));
   addEventListener('mouseup', () => root.classList.remove('cursor-down'));
   document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('live'));
   addEventListener('blur', () => cur.classList.remove('live'));
+  /* car follows the pointer exactly (nose = hotspot), turns smoothly, leaves fading tyre marks */
+  function drawCursor(dt) {
+    let d = angT - ang; d = Math.atan2(Math.sin(d), Math.cos(d));
+    ang += d * (1 - Math.exp(-dt * 14));
+    car.style.transform = `translate(${mouse.x}px,${mouse.y}px) rotate(${ang}rad)`;
+    const c = Math.cos(ang), s = Math.sin(ang), hover = root.classList.contains('cursor-hover');
+    const last = marks[marks.length - 1];
+    if (!hover && seen && (!last || Math.hypot(last.x - mouse.x, last.y - mouse.y) > 3))
+      marks.push({ x: mouse.x, y: mouse.y, c, s, t: 1 });
+    tx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const m of marks) m.t -= dt * 1.6;
+    while (marks.length && marks[0].t <= 0) marks.shift();
+    if (marks.length > 1) {
+      tx.lineWidth = 2.5; tx.lineCap = 'round';
+      for (const side of [-6, 6]) for (let i = 1; i < marks.length; i++) {
+        const a = marks[i - 1], b = marks[i];
+        tx.strokeStyle = `rgba(150,180,255,${b.t * 0.22})`;
+        tx.beginPath();
+        tx.moveTo(a.x - a.c * 31 - a.s * side, a.y - a.s * 31 + a.c * side);
+        tx.lineTo(b.x - b.c * 31 - b.s * side, b.y - b.s * 31 + b.c * side);
+        tx.stroke();
+      }
+    }
+  }
 
   /* magnetic buttons + card spotlight */
   if (fine) {
@@ -235,10 +262,7 @@
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     /* cursor */
     if (fine) {
-      const k = 1 - Math.exp(-dt * 18);
-      mouse.rx += (mouse.x - mouse.rx) * k; mouse.ry += (mouse.y - mouse.ry) * k;
-      dot.style.transform = `translate(${mouse.x}px,${mouse.y}px)`;
-      ring.style.transform = `translate(${mouse.rx}px,${mouse.ry}px)`;
+      drawCursor(dt);
     }
     if (heroOn) {
       if (!reduce) drawSpeed(dt);
