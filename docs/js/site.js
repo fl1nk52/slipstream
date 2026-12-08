@@ -107,6 +107,10 @@
       tctx.strokeStyle = f > 0.75 ? `rgba(255,255,255,${(0.85 * k).toFixed(3)})` : hexA(acc, 0.7 * k * f + 0.05);
       tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
     }
+    /* cut the tail out under the dot: the dot inverts colours, so white under it would show as a black spot */
+    tctx.globalCompositeOperation = 'destination-out';
+    tctx.beginPath(); tctx.arc(mouse.x, mouse.y, 6.6, 0, Math.PI * 2); tctx.fill();
+    tctx.globalCompositeOperation = 'source-over';
     trailDirty = true;
   }
   function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; }
