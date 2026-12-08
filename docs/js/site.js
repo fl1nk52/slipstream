@@ -74,10 +74,18 @@
     setHover(e.target);
   }, { passive: true });
   addEventListener('scroll', () => { if (useCur && cur.classList.contains('live')) setHover(document.elementFromPoint(mouse.x, mouse.y)); }, { passive: true });
-  addEventListener('pointerdown', () => root.classList.add('cur-down'));
-  addEventListener('pointerup', () => root.classList.remove('cur-down'));
+  addEventListener('pointerdown', e => {
+    root.classList.add('cur-down');
+    if (!useCur || e.pointerType !== 'mouse') return;
+    const r = document.createElement('div'); r.className = 'cur-ripple';
+    r.style.translate = `${e.clientX}px ${e.clientY}px`;
+    if (e.button === 2) r.style.borderColor = '#fff';
+    cur.appendChild(r); setTimeout(() => r.remove(), 600);
+  });
+  const up = () => root.classList.remove('cur-down');
+  addEventListener('pointerup', up); addEventListener('contextmenu', () => setTimeout(up, 120)); addEventListener('pointercancel', up);
   root.addEventListener('mouseleave', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
-  addEventListener('blur', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
+  addEventListener('blur', () => { up(); cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
   function drawCursor(dt) {
     if (!cur.classList.contains('live')) return;
     /* no events for a moment means the mouse stopped: let the streak fade */
@@ -129,11 +137,11 @@
     cx.clearRect(0, 0, CW, CH);
     const vx = CW * (0.66 + mouse.nx * 0.06), vy = CH * (0.46 + mouse.ny * 0.06), R = Math.hypot(CW, CH) * 0.75;
     for (const L of lines) {
-      L.d += dt * L.s * (0.25 + L.d * 1.6);
+      L.d += dt * L.s * (0.25 + L.d * 1.6) * 0.42;
       if (L.d > 1) { L.d = 0.02 + Math.random() * 0.05; L.a = Math.random() * Math.PI * 2; }
       const d0 = L.d * L.d * R, d1 = d0 + (20 + L.d * 180) * L.s;
       const c = Math.cos(L.a), s = Math.sin(L.a) * 0.62;
-      const al = clamp(L.d * 1.4, 0, 1) * 0.55;
+      const al = clamp(L.d * 1.4, 0, 1) * 0.4;
       cx.strokeStyle = L.hue < 0.18 ? `rgba(255,255,255,${al})` : `rgba(${80 + L.hue * 40 | 0},${130 + L.hue * 40 | 0},255,${al})`;
       cx.lineWidth = L.w * (0.5 + L.d);
       cx.beginPath(); cx.moveTo(vx + c * d0, vy + s * d0); cx.lineTo(vx + c * d1, vy + s * d1); cx.stroke();

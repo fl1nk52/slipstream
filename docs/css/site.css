@@ -25,10 +25,13 @@ html.has-cur .cur { display: contents; }
 .cur > div { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .2s; }
 .cur.live > div { opacity: 1; }
 .cur-dot { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #fff; mix-blend-mode: difference; }
-.cur-dot { scale: .24; transition: scale .35s var(--ease), opacity .2s; }
-html.cur-hover .cur-dot { scale: 1; }
-html.cur-down .cur-dot { scale: .8; }
-html.cur-hover.cur-down .cur-dot { scale: .85; }
+.cur > .cur-dot { scale: .24; transition: scale .45s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+html.cur-hover .cur > .cur-dot { scale: 1; }
+html.cur-down .cur > .cur-dot { scale: .14; transition-duration: .18s; transition-timing-function: var(--ease); }
+html.cur-hover.cur-down .cur > .cur-dot { scale: .78; }
+.cur > .cur-ripple { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0;
+  animation: ripple .55s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes ripple { from { opacity: .9; scale: .3; } to { opacity: 0; scale: 1.6; } }
 .cur-streak { height: 6px; width: 1px; border-radius: 3px; transform-origin: 0 50%;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, transparent) 55%, #fff); filter: blur(.4px); }
 .cur.live .cur-streak { opacity: var(--so, 0); transition: none; }
