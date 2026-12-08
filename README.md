@@ -19,7 +19,7 @@
 
 ## Русский
 
-SlipStream — бесплатный оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
+SlipStream: бесплатный оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
 Все виджеты рисуются напрямую, поэтому нагрузка на компьютер минимальная, а инпуты плавные даже на мониторе 240 Гц.
 
 <p align="center"><img src="screenshots/overview.gif" width="900" alt="SlipStream"><br><sub>Все оверлеи перекрашиваются одной палитрой в один клик</sub></p>
@@ -55,9 +55,9 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 <p align="center"><b>Таблица</b><br><img src="screenshots/standings.gif" width="800"></p>
 <p align="center"><b>Релатив</b><br><img src="screenshots/relative.gif" width="550"></p>
 <p align="center"><b>Топливо</b> · <b>Пит-лимитер</b><br><img src="screenshots/fuel.gif" height="230"> &nbsp; <img src="screenshots/pit.gif" height="140"></p>
-<p align="center"><b>Спотер</b> — полосы слева и справа: справа машина рядом<br><img src="screenshots/spotter.png" height="220"></p>
+<p align="center"><b>Спотер</b>: полосы слева и справа, справа машина рядом<br><img src="screenshots/spotter.png" height="220"></p>
 <p align="center"><b>Инпуты</b><br><img src="screenshots/inputs.gif" height="96"></p>
-<p align="center"><b>Любой оверлей можно растянуть или сжать</b> — потяни за уголок в режиме перемещения (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
+<p align="center"><b>Любой оверлей можно растянуть или сжать</b>: потяни за уголок в режиме перемещения (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
 
 ### Поддержать
 SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
@@ -106,9 +106,9 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 <p align="center"><b>Standings</b><br><img src="screenshots/standings-en.gif" width="800"></p>
 <p align="center"><b>Relative</b><br><img src="screenshots/relative-en.gif" width="550"></p>
 <p align="center"><b>Fuel</b> · <b>Pit limiter</b><br><img src="screenshots/fuel-en.gif" height="230"> &nbsp; <img src="screenshots/pit-en.gif" height="140"></p>
-<p align="center"><b>Spotter</b> — bars on the left and right: a car alongside on the right<br><img src="screenshots/spotter.png" height="220"></p>
+<p align="center"><b>Spotter</b>: bars on the left and right, here a car is alongside on the right<br><img src="screenshots/spotter.png" height="220"></p>
 <p align="center"><b>Inputs</b><br><img src="screenshots/inputs-en.gif" height="96"></p>
-<p align="center"><b>Every overlay can be scaled up or down</b> — drag its corner in move mode (Ctrl+Shift+L)<br><img src="screenshots/resize-en.gif" width="600"></p>
+<p align="center"><b>Every overlay can be scaled up or down</b>: drag its corner in move mode (Ctrl+Shift+L)<br><img src="screenshots/resize-en.gif" width="600"></p>
 
 ### Support
 SlipStream is free. If you like it, you can chip in whatever you want:
