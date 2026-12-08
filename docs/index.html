@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlipStream: оверлей для iRacing | Free iRacing overlay</title>
 <meta name="claude:search" content="Landing page for SlipStream, a free lightweight overlay app for iRacing. Dark navy racing look with speed lines, a custom cursor and a pinned scroll tour that shows the widgets, colour palettes and resizing. Ends with a download button, GitHub link and Ko-fi donation button. Russian and English.">
-<meta name="description" content="SlipStream is a free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs and pit limiter in one small Windows exe. Бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты.">
-<meta name="keywords" content="iRacing overlay, iracing overlay free, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, оверлей iRacing, оверлей для iRacing, SlipStream">
+<meta name="description" content="SlipStream is a free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter and a combined Twitch, YouTube and VK stream chat in one small Windows exe. Бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты.">
+<meta name="keywords" content="iRacing overlay, iracing overlay free, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing stream chat overlay, Twitch YouTube chat overlay, оверлей iRacing, оверлей для iRacing, SlipStream">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://slipstream-overlay.com/">
 <meta property="og:type" content="website">
@@ -51,6 +51,7 @@
   <a class="brand" href="#top"><img src="assets/logo.svg" alt=""><span>SlipStream</span></a>
   <nav class="nav-links">
     <a href="#tour"><span data-ru>Обзор</span><span data-en>Tour</span></a>
+    <a href="#stream"><span data-ru>Стримерам</span><span data-en>Streamers</span></a>
     <a href="#widgets"><span data-ru>Виджеты</span><span data-en>Widgets</span></a>
     <a href="#install"><span data-ru>Установка</span><span data-en>Install</span></a>
     <a href="https://ko-fi.com/fl1nkq" target="_blank" rel="noopener"><span data-ru>Поддержать</span><span data-en>Support</span></a>
@@ -103,8 +104,8 @@
 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b>
-    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b>
+    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>STREAM CHAT</span><b>/</b>
   </div></div>
 
   <!-- PINNED TOUR -->
@@ -142,7 +143,7 @@
             <div class="stats">
               <div><b data-count="1">1</b><span data-ru>exe, без установки</span><span data-en>exe, no installer</span></div>
               <div><b data-count="240">240</b><span data-ru>Гц, плавные инпуты</span><span data-en>Hz smooth inputs</span></div>
-              <div><b data-count="6">6</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
+              <div><b data-count="7">7</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
               <div><b><span data-ru>0 ₽</span><span data-en>$0</span></b><span data-ru>и сам обновляется</span><span data-en>and it updates itself</span></div>
             </div>
             <a class="btn btn-primary btn-lg magnetic step-dl" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
@@ -165,11 +166,44 @@
     </div>
   </section>
 
+
+  <!-- STREAMERS (new in 1.2) -->
+  <section class="section streamers" id="stream">
+    <div class="feature">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Новое в 1.2 · для стримеров</span><span data-en>New in 1.2 · for streamers</span></div>
+        <h2><span data-ru>Twitch, YouTube и VK в одном чате</span><span data-en>Twitch, YouTube and VK in one chat</span></h2>
+        <p class="lead"><span data-ru>Подключи чаты всех трёх площадок, и сообщения идут в один оверлей одновременно. Входить в аккаунты не нужно.</span><span data-en>Connect chats from all three platforms and messages flow into one overlay at the same time. No login needed.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Прозрачность, размер текста и фон</span><span data-en>Opacity, text size and background</span></li>
+          <li><span data-ru>Иконки платформ и цвета ников</span><span data-en>Platform icons and nickname colours</span></li>
+          <li><span data-ru>Смайлы и подсветка донатов</span><span data-en>Emotes and highlighted donations</span></li>
+          <li><span data-ru>Цвета берутся из твоей палитры</span><span data-en>Colours follow your palette</span></li>
+        </ul>
+        <div class="pal-dots" id="palDots" aria-label="palette">
+          <button data-p="iracing" style="--c:#2E6CF6" class="on"></button><button data-p="blue" style="--c:#4D8DF0"></button><button data-p="red" style="--c:#E8333F"></button><button data-p="green" style="--c:#3DDC97"></button><button data-p="brown" style="--c:#D97757"></button>
+          <span><span data-ru>попробуй палитры</span><span data-en>try the palettes</span></span>
+        </div>
+      </div>
+      <div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="chatDemo"></div></div></div>
+    </div>
+
+    <div class="feature feature-rev">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Новое в 1.2 · стрик</span><span data-en>New in 1.2 · streak</span></div>
+        <h2><span data-ru>Сколько дней подряд ты в iRacing</span><span data-en>How many days in a row you race</span></h2>
+        <p class="lead"><span data-ru>На главной странице SlipStream есть стрик: дни подряд, когда ты заходил в iRacing. Чем длиннее серия, тем сильнее разгорается пламя, а мини-календарь показывает весь сезон.</span><span data-en>The SlipStream home page shows your streak: days in a row you've been in iRacing. The longer it gets, the bigger the flame, and a mini calendar shows the whole season.</span></p>
+        <p class="note"><span data-ru>Это чистый визуал: ничего не грузит и не мешает гонке.</span><span data-en>Pure visuals: no load, nothing in the way of your race.</span></p>
+      </div>
+      <div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="streakDemo"></div></div></div>
+    </div>
+  </section>
+
   <!-- WIDGETS -->
   <section class="section" id="widgets">
     <div class="section-head reveal">
       <div class="kicker"><span data-ru>Виджеты</span><span data-en>Widgets</span></div>
-      <h2><span data-ru>Шесть виджетов. Ноль лишнего.</span><span data-en>Six widgets. Zero clutter.</span></h2>
+      <h2><span data-ru>Семь виджетов. Ноль лишнего.</span><span data-en>Seven widgets. Zero clutter.</span></h2>
     </div>
     <div class="cards">
       <div class="card reveal"><div class="card-num">01</div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Позиции, флаги, марки, лицензии, iRating и прогноз после гонки, отставание и интервал, лучший круг. Мультикласс блоками, плавные обгоны.</span><span data-en>Positions, flags, brands, licences, iRating and projected change, gap and interval, best lap. Multiclass blocks, smooth overtakes.</span></p></div>
@@ -178,6 +212,7 @@
       <div class="card reveal"><div class="card-num">04</div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Полосы слева и справа в масштабе машины. Видно, насколько соперник впереди или сзади. Появляется, только когда рядом машина.</span><span data-en>Left and right bars to scale of your car. Shows how far ahead or behind the other car is. Appears only when someone is alongside.</span></p></div>
       <div class="card reveal"><div class="card-num">05</div><h3><span data-ru>Инпуты</span><span data-en>Inputs</span></h3><p><span data-ru>Газ, тормоз и сцепление на графике, ABS и TC, руль, передача, скорость. Плавно даже на 240 Гц.</span><span data-en>Throttle, brake and clutch trace, ABS and TC, wheel, gear, speed. Smooth even at 240 Hz.</span></p></div>
       <div class="card reveal"><div class="card-num">06</div><h3><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span></h3><p><span data-ru>«Лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии.</span><span data-en>"Limiter on" banner, warning without it, speed against the limit and distance to the line.</span></p></div>
+      <div class="card reveal"><div class="card-num">07</div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников, смайлы, донаты подсвечены.</span><span data-en>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours, emotes, highlighted donations.</span></p></div>
     </div>
   </section>
 
@@ -230,5 +265,6 @@
 
 <script src="js/widgets.js"></script>
 <script src="js/site.js"></script>
+<script src="js/streamer.js"></script>
 </body>
 </html>
