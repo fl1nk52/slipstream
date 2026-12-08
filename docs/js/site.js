@@ -23,7 +23,7 @@
   $('#lang').addEventListener('click', () => {
     root.lang = lang() === 'ru' ? 'en' : 'ru';
     try { localStorage.setItem('ss-lang', root.lang); } catch (e) {}
-    buildHero(); buildStage(); lastP = -1;
+    buildHero(); buildStage(); lastP = -1; palKey = '';
   });
 
   /* ---------- release info ---------- */
@@ -44,9 +44,41 @@
     const t = $('#toast'); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 5000);
   }));
 
-  /* ---------- cursor ---------- */
-  const mouse = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2, nx: 0, ny: 0 };
-  addEventListener('mousemove', e => { mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5; }, { passive: true });
+  /* ---------- cursor ----------
+     The dot is moved inside the pointer event itself (no easing, no lag).
+     A streak behind it stretches with smoothed velocity, like a slipstream. */
+  const mouse = { x: -100, y: -100, nx: 0, ny: 0, px: -100, py: -100, vx: 0, vy: 0 };
+  const cur = $('.cur'), cdot = $('.cur-dot'), streak = $('.cur-streak');
+  const useCur = fine && !reduce;
+  if (useCur) root.classList.add('has-cur');
+  addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
+    if (!useCur || e.pointerType !== 'mouse') return;
+    cdot.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
+    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.px = mouse.x; mouse.py = mouse.y; }
+    const h = e.target.closest && e.target.closest('a,button,[data-pal]');
+    if (!!h !== root.classList.contains('cur-hover')) root.classList.toggle('cur-hover', !!h);
+  }, { passive: true });
+  addEventListener('pointerdown', () => root.classList.add('cur-down'));
+  addEventListener('pointerup', () => root.classList.remove('cur-down'));
+  root.addEventListener('mouseleave', () => cur.classList.remove('live'));
+  addEventListener('blur', () => cur.classList.remove('live'));
+  function drawCursor(dt) {
+    if (!cur.classList.contains('live') || dt <= 0) return;
+    const rvx = (mouse.x - mouse.px) / dt, rvy = (mouse.y - mouse.py) / dt;
+    mouse.px = mouse.x; mouse.py = mouse.y;
+    const k = 1 - Math.exp(-dt * 10);
+    mouse.vx += (rvx - mouse.vx) * k; mouse.vy += (rvy - mouse.vy) * k;
+    const sp = Math.hypot(mouse.vx, mouse.vy), len = Math.min(110, sp * 0.06);
+    const o = root.classList.contains('cur-hover') ? 0 : Math.min(1, Math.max(0, (sp - 150) / 700));
+    streak.style.setProperty('--so', o.toFixed(3));
+    if (o > 0) {
+      const a = Math.atan2(mouse.vy, mouse.vx);
+      streak.style.width = len + 'px';
+      streak.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0) rotate(${a}rad) translate3d(${-len}px,-3px,0)`;
+    }
+  }
 
   /* magnetic buttons + card spotlight */
   if (fine) {
@@ -132,6 +164,8 @@
   const tour = $('#tour'), stepsEls = $$('.step'), stepNum = $('#stepNum'), bar = $('#tourBar'), scaleVal = $('#scaleVal'), chips = $$('#chips button');
   const ORDER = [...SSW.ORDER, 'iracing'];
   const PAL0 = 0.21, PAL1 = 0.39;
+  let palKey = '', accNow = '';
+  const setAccent = a => { if (a !== accNow) { accNow = a; root.style.setProperty('--accent', a); } };
   let pTarget = 0, pNow = 0, lastP = -1, curStep = -1, counted = false, screenScale = 1;
   function readScroll() {
     const r = tour.getBoundingClientRect();
@@ -169,8 +203,8 @@
     let i = Math.floor(pp), f = pp - i;
     if (i >= ORDER.length - 1) { i = ORDER.length - 2; f = 1; }
     f = clamp((f - 0.55) / 0.45, 0, 1);           /* hold each palette, then blend */
-    const acc = SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92);
-    root.style.setProperty('--accent', acc);
+    const pk = i + ':' + f.toFixed(3);
+    if (pk !== palKey) { palKey = pk; const acc = SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92); setAccent(acc); }
     const ci = f > 0.5 ? (i + 1) % 5 : i % 5;
     chips.forEach((c, k) => c.classList.toggle('on', k === ci && p > PAL0 - 0.02 && p < PAL1 + 0.03));
 
@@ -219,7 +253,7 @@
   const tilt = $('#tilt');
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    /* cursor */
+    if (useCur) drawCursor(dt);
     if (heroOn) {
       if (!reduce) drawSpeed(dt);
       tilt.style.transform = `rotateY(${-14 + mouse.nx * 10}deg) rotateX(${6 - mouse.ny * 8}deg)`;
@@ -230,7 +264,7 @@
       if (Math.abs(pNow - pTarget) < 0.0002) pNow = pTarget;
       if (pNow !== lastP) { renderTour(pNow); lastP = pNow; }
       if (pNow > 0.6) SSW.animate(stage, now / 1000);
-    } else if (heroOn) root.style.setProperty('--accent', '#2E6CF6');
+    } else if (heroOn) setAccent('#2E6CF6');
     requestAnimationFrame(frame);
   }
 
