@@ -32,9 +32,7 @@ html.cur-hover.cur-down .cur > .cur-dot { scale: .78; }
 .cur > .cur-ripple { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0;
   animation: ripple .55s cubic-bezier(.2, .8, .2, 1) forwards; }
 @keyframes ripple { from { opacity: .9; scale: .3; } to { opacity: 0; scale: 1.6; } }
-.cur-streak { height: 6px; width: 1px; border-radius: 3px; transform-origin: 0 50%;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, transparent) 55%, #fff); filter: blur(.4px); }
-.cur.live .cur-streak { opacity: var(--so, 0); transition: none; }
+.cur > .cur-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 999; pointer-events: none; opacity: 1; transition: none; }
 
 .grain { position: fixed; inset: 0; pointer-events: none; z-index: 900; opacity: .05; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

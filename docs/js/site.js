@@ -46,9 +46,12 @@
 
   /* ---------- cursor ----------
      The dot is moved inside the pointer event itself (no easing, no lag).
-     A streak behind it stretches with smoothed velocity, like a slipstream. */
+     A comet tail behind it follows the real path of the pointer. */
   const mouse = { x: -100, y: -100, nx: 0, ny: 0, px: -100, py: -100, vx: 0, vy: 0 };
-  const cur = $('.cur'), cdot = $('.cur-dot'), streak = $('.cur-streak');
+  const cur = $('.cur'), cdot = $('.cur-dot'), trail = $('.cur-trail'), tctx = trail.getContext('2d');
+  const pts = []; let trailDirty = false;
+  function sizeTrail() { const d = Math.min(2, devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tctx.setTransform(d, 0, 0, d, 0, 0); }
+  sizeTrail(); addEventListener('resize', sizeTrail);
   const useCur = fine && !reduce;
   if (useCur) root.classList.add('has-cur');
   let lastT = 0, lastEv = 0;
@@ -65,12 +68,14 @@
     const now = performance.now();
     if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; }
     else {
-      /* velocity from event time, smoothed so the streak never flickers */
       const dt = Math.min(0.1, Math.max(0.004, (now - lastT) / 1000));
       const k = 1 - Math.exp(-dt * 14);
       mouse.vx += (dx / dt - mouse.vx) * k; mouse.vy += (dy / dt - mouse.vy) * k;
     }
     lastT = lastEv = now;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const c of (evs.length ? evs : [e])) pts.push({ x: c.clientX, y: c.clientY, t: now });
+    if (pts.length > 80) pts.splice(0, pts.length - 80);
     setHover(e.target);
   }, { passive: true });
   addEventListener('scroll', () => { if (useCur && cur.classList.contains('live')) setHover(document.elementFromPoint(mouse.x, mouse.y)); }, { passive: true });
@@ -86,19 +91,25 @@
   addEventListener('pointerup', up); addEventListener('contextmenu', () => setTimeout(up, 120)); addEventListener('pointercancel', up);
   root.addEventListener('mouseleave', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
   addEventListener('blur', () => { up(); cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
-  function drawCursor(dt) {
-    if (!cur.classList.contains('live')) return;
-    /* no events for a moment means the mouse stopped: let the streak fade */
-    if (performance.now() - lastEv > 30) { const d = Math.exp(-dt * 12); mouse.vx *= d; mouse.vy *= d; }
-    const sp = Math.hypot(mouse.vx, mouse.vy);
-    const o = root.classList.contains('cur-hover') ? 0 : Math.min(1, Math.max(0, (sp - 250) / 900));
-    streak.style.setProperty('--so', o.toFixed(3));
-    if (o > 0) {
-      const len = Math.min(90, sp * 0.05), a = Math.atan2(mouse.vy, mouse.vx);
-      streak.style.width = len.toFixed(1) + 'px';
-      streak.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0) rotate(${a}rad) translate3d(${-len}px,-3px,0)`;
+  const LIFE = 220;
+  function drawCursor() {
+    const now = performance.now();
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
+    if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
+    const acc = accNow || '#2E6CF6';
+    tctx.lineCap = 'round'; tctx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const k = 1 - (now - b.t) / LIFE;                 /* 1 = newest */
+      const f = i / (pts.length - 1);                   /* 0 = tail end, 1 = at the dot */
+      tctx.lineWidth = 0.6 + 5.4 * f * k;
+      tctx.strokeStyle = f > 0.75 ? `rgba(255,255,255,${(0.85 * k).toFixed(3)})` : hexA(acc, 0.7 * k * f + 0.05);
+      tctx.beginPath(); tctx.moveTo(a.x, a.y); tctx.lineTo(b.x, b.y); tctx.stroke();
     }
+    trailDirty = true;
   }
+  function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; }
 
   /* magnetic buttons + card spotlight */
   if (fine) {
@@ -273,7 +284,7 @@
   const tilt = $('#tilt');
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (useCur) drawCursor(dt);
+    if (useCur) drawCursor();
     if (heroOn) {
       if (!reduce) drawSpeed(dt);
       tilt.style.transform = `rotateY(${-14 + mouse.nx * 10}deg) rotateX(${6 - mouse.ny * 8}deg)`;
