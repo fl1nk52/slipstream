@@ -3,13 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlipStream — оверлей для iRacing · overlay for iRacing</title>
+<title>SlipStream — оверлей для iRacing | Free iRacing overlay</title>
 <meta name="claude:search" content="Landing page for SlipStream, a free lightweight overlay app for iRacing. Dark navy racing look with speed lines, a custom cursor and a pinned scroll tour that shows the widgets, colour palettes and resizing. Ends with a download button, GitHub link and Ko-fi donation button. Russian and English.">
-<meta name="description" content="SlipStream — бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты, пит-лимитер. Free lightweight overlay for iRacing.">
-<meta property="og:title" content="SlipStream — overlay for iRacing">
-<meta property="og:description" content="Free, lightweight overlay for iRacing. One small exe, one-click colour palettes, smooth at 240 Hz.">
-<meta property="og:image" content="https://raw.githubusercontent.com/fl1nk52/slipstream/main/screenshots/overview.gif">
+<meta name="description" content="SlipStream — free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs and pit limiter in one small Windows exe. Бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты.">
+<meta name="keywords" content="iRacing overlay, iracing overlay free, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, оверлей iRacing, оверлей для iRacing, SlipStream">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://slipstream-overlay.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SlipStream">
+<meta property="og:url" content="https://slipstream-overlay.com/">
+<meta property="og:title" content="SlipStream — free overlay for iRacing">
+<meta property="og:description" content="Standings, relative, fuel, spotter, inputs and pit limiter in one small Windows exe. One-click colour palettes, smooth at 240 Hz.">
+<meta property="og:image" content="https://slipstream-overlay.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slipstream-overlay.com/assets/og.jpg">
 <meta name="theme-color" content="#050A14">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs and pit limiter.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/fl1nk52/slipstream"]}
+</script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +33,11 @@
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
-    var n = (navigator.language || 'en').toLowerCase();
-    document.documentElement.lang = s || (/^(ru|uk|be|kk)/.test(n) ? 'ru' : 'en');
+    /* Russian for Russian and CIS browser languages, English for everyone else */
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    var first = String(langs[0] || 'en').toLowerCase().split('-')[0];
+    var cis = ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg', 'tk', 'az', 'hy', 'ka', 'mo'];
+    document.documentElement.lang = (s === 'ru' || s === 'en') ? s : (cis.indexOf(first) >= 0 ? 'ru' : 'en');
     /* phones and tablets: no exe download, show a quiet "get it on your PC" note instead */
     if (matchMedia('(hover: none), (pointer: coarse)').matches) document.documentElement.classList.add('touch');
   })();
@@ -50,7 +68,7 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-text">
-        <div class="eyebrow reveal"><span class="pulse"></span><span data-ru>Бесплатно · Windows 10 / 11</span><span data-en>Free · Windows 10 / 11</span></div>
+        <div class="eyebrow reveal"><span class="pulse"></span><span data-ru>Оверлей для iRacing · бесплатно · Windows</span><span data-en>iRacing overlay · free · Windows</span></div>
         <h1 class="reveal"><span class="line">Slip<em>Stream</em></span></h1>
         <p class="lead reveal">
           <span data-ru>Лёгкий и красивый оверлей для iRacing. Таблица, релатив, топливо, спотер, инпуты — в одном маленьком exe, без браузера и без нагрузки на систему.</span>
