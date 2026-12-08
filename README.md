@@ -51,7 +51,7 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 ### Скриншоты
 <p align="center"><b>Таблица</b><br><img src="screenshots/standings.png" width="800"></p>
 <p align="center"><b>Релатив</b><br><img src="screenshots/relative.png" width="550"></p>
-<p align="center"><b>Топливо</b> · <b>Инпуты</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
+<p align="center"><b>Топливо</b> · <b>Шины</b> · <b>Инпуты</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/tires.png" height="180"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Поддержать
 SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
@@ -96,7 +96,7 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 ### Screenshots
 <p align="center"><b>Standings</b><br><img src="screenshots/standings.png" width="800"></p>
 <p align="center"><b>Relative</b><br><img src="screenshots/relative.png" width="550"></p>
-<p align="center"><b>Fuel</b> · <b>Inputs</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
+<p align="center"><b>Fuel</b> · <b>Tyres</b> · <b>Inputs</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/tires.png" height="180"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Support
 SlipStream is free. If you like it, you can chip in whatever you want:
