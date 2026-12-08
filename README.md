@@ -51,7 +51,9 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 ### Скриншоты
 <p align="center"><b>Таблица</b><br><img src="screenshots/standings.gif" width="800"></p>
 <p align="center"><b>Релатив</b><br><img src="screenshots/relative.gif" width="550"></p>
-<p align="center"><b>Топливо</b> · <b>Инпуты</b><br><img src="screenshots/fuel.gif" height="200"> &nbsp; <img src="screenshots/inputs.gif" height="90"></p>
+<p align="center"><b>Топливо</b> · <b>Пит-лимитер</b><br><img src="screenshots/fuel.gif" height="230"> &nbsp; <img src="screenshots/pit.gif" height="140"></p>
+<p align="center"><b>Инпуты</b><br><img src="screenshots/inputs.gif" height="96"></p>
+<p align="center"><b>Любой оверлей можно растянуть или сжать</b> — потяни за уголок в режиме перемещения (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
 
 ### Поддержать
 SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
@@ -96,7 +98,9 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 ### Screenshots
 <p align="center"><b>Standings</b><br><img src="screenshots/standings.gif" width="800"></p>
 <p align="center"><b>Relative</b><br><img src="screenshots/relative.gif" width="550"></p>
-<p align="center"><b>Fuel</b> · <b>Inputs</b><br><img src="screenshots/fuel.gif" height="200"> &nbsp; <img src="screenshots/inputs.gif" height="90"></p>
+<p align="center"><b>Fuel</b> · <b>Pit limiter</b><br><img src="screenshots/fuel.gif" height="230"> &nbsp; <img src="screenshots/pit.gif" height="140"></p>
+<p align="center"><b>Inputs</b><br><img src="screenshots/inputs.gif" height="96"></p>
+<p align="center"><b>Every overlay can be scaled up or down</b> — drag its corner in move mode (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
 
 ### Support
 SlipStream is free. If you like it, you can chip in whatever you want:
