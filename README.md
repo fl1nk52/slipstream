@@ -7,6 +7,7 @@
 [![Download](https://img.shields.io/github/v/release/fl1nk52/slipstream?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%2F%20Download&style=for-the-badge&color=D97757)](https://github.com/fl1nk52/slipstream/releases/latest)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-262624?style=for-the-badge)
 ![Downloads](https://img.shields.io/github/downloads/fl1nk52/slipstream/total?style=for-the-badge&color=262624)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-%E2%98%95-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/evanasdaujotas)
 
 [Русский](#русский) · [English](#english)
 
@@ -52,7 +53,10 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 
 ### Поддержать
 SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
-<!-- DONATE -->
+
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/evanasdaujotas)
+
 
 ---
 
@@ -92,7 +96,10 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 
 ### Support
 SlipStream is free. If you like it, you can chip in whatever you want:
-<!-- DONATE -->
+
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/evanasdaujotas)
+
 
 ---
 
