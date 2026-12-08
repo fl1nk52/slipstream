@@ -17,7 +17,7 @@
       ['yt', 'Mila K', '#7BE07B', 'привет из Казани! удачи в гонке'],
       ['vk', 'drift_king', '#FF9A3D', 'держи внутреннюю в первом повороте'],
       ['tw', 'pitwall_pete', '#C6E34B', 'топлива хватит до финиша?'],
-      ['yt', 'Racing Fan', '#FFC24D', 'на кофе для пит-стопа', '$5.00'],
+      ['yt', 'Racing Fan', '#FFC24D', 'шины уже в окне, жми 🏁'],
       ['vk', 'Sergey', '#5CC8FF', 'обгон был чистый 👏'],
       ['tw', 'box_box', '#FF6B9A', 'когда в боксы?'],
       ['yt', 'Anna', '#B68CFF', 'какой у тебя руль?'],
@@ -29,7 +29,7 @@
       ['yt', 'Mila K', '#7BE07B', 'hi from Austin! good luck'],
       ['vk', 'drift_king', '#FF9A3D', 'hold the inside into turn 1'],
       ['tw', 'pitwall_pete', '#C6E34B', 'enough fuel to the finish?'],
-      ['yt', 'Racing Fan', '#FFC24D', 'coffee for the pit stop', '$5.00'],
+      ['yt', 'Racing Fan', '#FFC24D', 'tyres are in the window, push 🏁'],
       ['vk', 'Sergey', '#5CC8FF', 'clean pass 👏'],
       ['tw', 'box_box', '#FF6B9A', 'when are you boxing?'],
       ['yt', 'Anna', '#B68CFF', 'what wheel do you use?'],
@@ -38,7 +38,7 @@
     ],
   };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const msgHtml = m => `<div class="cmsg${m[4] ? ' don' : ''}"><i>${ICON[m[0]]}</i><b style="color:${m[2]}">${esc(m[1])}:</b>${m[4] ? `<em>${m[4]}</em>` : ''}<span>${esc(m[3])}</span></div>`;
+  const msgHtml = m => `<div class="cmsg"><i>${ICON[m[0]]}</i><b style="color:${m[2]}">${esc(m[1])}:</b><span>${esc(m[3])}</span></div>`;
 
   let next = 0;
   function buildChat() {
