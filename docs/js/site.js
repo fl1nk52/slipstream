@@ -138,7 +138,7 @@
   }
 
   /* ---------- tour stage ---------- */
-  const stage = $('#stage'), screen = $('#screen');
+  const stage = $('#stage'), screen = $('#screen'), bgImg = $('.track-bg img');
   const LAYOUT = {
     standings: { x: 24, y: 24, s: 0.95 },
     relative: { x: 1016, y: 603, s: 1, anchor: 'br' },
@@ -218,12 +218,12 @@
     /* camera */
     const camX = kf(p, [[0, 560], [0.16, 800], [0.42, 800], [0.47, 1230], [0.57, 1230], [0.62, 800]]);
     const camY = kf(p, [[0, 260], [0.16, 450], [0.42, 450], [0.47, 690], [0.57, 690], [0.62, 450]]);
-    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.42, 1], [0.47, 1.6], [0.57, 1.6], [0.62, 1], [0.82, 1], [0.95, 0.94]]);
+    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.42, 1], [0.47, 1.6], [0.57, 1.6], [0.62, 1]]);
     const S = screenScale * camZ, W = screen.clientWidth, H = screen.clientHeight;
     let tx = W / 2 - camX * S, ty = H / 2 - camY * S;
     tx = clamp(tx, W - 1600 * S, 0); ty = clamp(ty, H - 900 * S, 0);
     if (S * 1600 < W) tx = (W - 1600 * S) / 2;
-    stage.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
+    stage.style.transform = bgImg.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
 
     /* widget visibility */
     const dimOthers = kf(p, [[0.42, 1], [0.46, 0.22], [0.58, 0.22], [0.62, 1]]);

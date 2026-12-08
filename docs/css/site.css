@@ -152,12 +152,8 @@ h1 em { font-style: italic; background: linear-gradient(100deg, var(--blue2), va
 .monitor { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 140px); border-radius: 16px; padding: 10px; background: linear-gradient(160deg, #1a2333, #0a0e16); border: 1px solid rgba(255,255,255,.06);
   box-shadow: 0 50px 100px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6), 0 0 120px -40px color-mix(in srgb, var(--accent) 60%, transparent); }
 .screen { position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden; background: #0a0d12; }
-.track-bg { position: absolute; inset: -12px; filter: blur(3px) saturate(.8) brightness(.8); }
-.track-bg svg { width: 100%; height: 100%; display: block; }
-.track-bg .trk { transform-origin: 800px 900px; animation: sway 9s ease-in-out infinite alternate; }
-.track-bg .dash { animation: dash .45s linear infinite; }
-@keyframes dash { to { stroke-dashoffset: -70; } }
-@keyframes sway { 0% { transform: skewX(-6deg); } 100% { transform: skewX(6deg); } }
+.track-bg { position: absolute; inset: 0; }
+.track-bg img { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; filter: brightness(.9) saturate(.95); }
 .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.45)); }
 .stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; z-index: 2; }
 .stage .w { position: absolute; transform-origin: 0 0; will-change: transform, opacity; }
