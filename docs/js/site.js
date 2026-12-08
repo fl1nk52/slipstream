@@ -61,7 +61,7 @@
     mouse.x = e.clientX; mouse.y = e.clientY;
     mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
     if (!useCur || e.pointerType !== 'mouse') return;
-    cdot.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
+    cdot.style.translate = `${mouse.x}px ${mouse.y}px`;
     const now = performance.now();
     if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; }
     else {
