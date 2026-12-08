@@ -37,6 +37,7 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 - Единая палитра для всех виджетов, готовые темы и свои цвета.
 - Расстановка мышью: перетаскивание, масштаб за край, прилипание к краям и центру, кнопки выравнивания.
 - Русский и английский интерфейс.
+- **Цвета в один клик:** готовые палитры (iRacing, синяя, красная, зелёная, коричневая, чёрная) перекрашивают все оверлеи сразу. Любой цвет можно настроить и вручную.
 - **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины.
 
 ### Установка
@@ -49,7 +50,7 @@ SlipStream — бесплатный оверлей для iRacing в тёмно�
 
 ### Скриншоты
 <p align="center"><b>Таблица</b><br><img src="screenshots/standings.png" width="800"></p>
-<p align="center"><b>Релатив</b><br><img src="screenshots/relative.png" width="550"></p>
+<p align="center"><b>Релатив</b> · палитры переключаются одним кликом<br><img src="screenshots/palettes.gif" width="550"></p>
 <p align="center"><b>Топливо</b> · <b>Инпуты</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Поддержать
@@ -81,6 +82,7 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 - One palette for all widgets, ready-made themes and custom colours.
 - Mouse layout: drag, resize by the edge, snap to edges and centre, alignment buttons.
 - Russian and English UI.
+- **One-click colours:** ready palettes (iRacing, blue, red, green, brown, black) recolour every overlay at once. Any colour can also be set by hand.
 - **Auto-update:** downloads new versions by itself and installs them when you are out of the car.
 
 ### Install
@@ -93,7 +95,7 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 
 ### Screenshots
 <p align="center"><b>Standings</b><br><img src="screenshots/standings.png" width="800"></p>
-<p align="center"><b>Relative</b><br><img src="screenshots/relative.png" width="550"></p>
+<p align="center"><b>Relative</b> · palettes switch with one click<br><img src="screenshots/palettes.gif" width="550"></p>
 <p align="center"><b>Fuel</b> · <b>Inputs</b><br><img src="screenshots/fuel.png" height="200"> &nbsp; <img src="screenshots/inputs.png" height="90"></p>
 
 ### Support
