@@ -55,7 +55,7 @@
   ];
   function relative(l) {
     let h = `<div class="panel" style="width:560px"><div class="hdr" style="height:28px"><span class="tag">${l.rel}</span><span class="b">${l.left}</span><span class="dim">14:35</span><span class="b">${l.lap}</span><span class="b">${l.air} 24.6°</span><span class="b">${l.track} 33.9°</span><span class="b">${l.hum} 55%</span></div>
-    <div class="hdr dim" style="height:20px;font-size:11px">Circuit de Spa-Francorchamps — Grand Prix</div>`;
+    <div class="hdr dim" style="height:20px;font-size:11px">Circuit de Spa-Francorchamps · Grand Prix</div>`;
     for (const r of REL) {
       const me = r[12], bg = r[11] > 0 ? 'background:var(--ahead)' : r[11] < 0 ? 'background:var(--behind)' : '';
       const d = r[10], dc = d.startsWith('-') ? 'color:#59a8ff' : d ? 'color:var(--neg)' : '';
