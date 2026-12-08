@@ -1,15 +1,99 @@
+<div align="center">
+
 # SlipStream
 
-Lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, tyres and pit limiter helper. Russian and English UI.
+**Лёгкий оверлей для iRacing · Lightweight iRacing overlay**
 
-## Install
-1. Download `SlipStream.exe` from the [latest release](https://github.com/fl1nk52/slipstream/releases/latest).
-2. Put it in its own folder, for example `C:\Games\SlipStream`, and run it from there (not from inside a zip).
-3. The app updates itself: it checks this page on start and every 3 hours, downloads new versions in the background
-   and installs them when you are out of the car.
+[![Download](https://img.shields.io/github/v/release/fl1nk52/slipstream?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%2F%20Download&style=for-the-badge&color=D97757)](https://github.com/fl1nk52/slipstream/releases/latest)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-262624?style=for-the-badge)
+![Downloads](https://img.shields.io/github/downloads/fl1nk52/slipstream/total?style=for-the-badge&color=262624)
 
-## Установка
+[Русский](#русский) · [English](#english)
+
+<!-- SCREENSHOT: main -->
+
+</div>
+
+---
+
+## Русский
+
+SlipStream — бесплатный оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
+Все виджеты рисуются напрямую, поэтому нагрузка на компьютер минимальная, а инпуты плавные даже на мониторе 240 Гц.
+
+### Виджеты
+| | |
+|---|---|
+| **Таблица (Standings)** | Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, стинт, пит, флаги (чёрный, ремонт, предупреждение). Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. |
+| **Релатив** | Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых. Время, круги до конца, погода, трасса. |
+| **Топливо** | Расход за круг, на сколько кругов хватит, сколько нужно до финиша, сколько залить, число пит-стопов, цель экономии. |
+| **Спотер** | Полосы слева и справа в масштабе машины: видно, насколько соперник впереди или сзади. Появляется только когда рядом машина. |
+| **Инпуты** | График газа, тормоза и сцепления, ABS и TC на графике, руль, передача и скорость, подсветка переключений. |
+| **Шины** | Температура каждой шины по трём зонам в реальном времени (оценка по нагрузке, пробуксовке и заносу). |
+| **Пит-лимитер** | Баннер «лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии пит-лейна. |
+
+### Возможности
+- Всё настраивается: колонки, шапки, размеры, прозрачность, шрифт, точность времени, анимации.
+- Единая палитра для всех виджетов, готовые темы и свои цвета.
+- Расстановка мышью: перетаскивание, масштаб за край, прилипание к краям и центру, кнопки выравнивания.
+- Русский и английский интерфейс.
+- **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины.
+
+### Установка
 1. Скачай `SlipStream.exe` из [последнего релиза](https://github.com/fl1nk52/slipstream/releases/latest).
-2. Положи в отдельную папку, например `C:\Games\SlipStream`, и запускай оттуда (не из архива).
-3. Программа обновляется сама: проверяет эту страницу при запуске и раз в 3 часа, скачивает новую версию в фоне
-   и ставит её, когда ты вышел из машины.
+2. Положи его в отдельную папку, например `C:\Games\SlipStream`, и запусти оттуда. Не запускай прямо из архива, иначе автообновление не сможет заменить файл.
+3. Если Windows покажет «Система Windows защитила ваш компьютер», нажми «Подробнее», затем «Выполнить в любом случае».
+4. Расставь оверлеи мышью и нажми `Ctrl+Shift+L`, чтобы закрепить их. В iRacing включи режим окна **Borderless** или **Windowed**.
+
+**Горячие клавиши:** `Ctrl+Shift+L` закрепить или двигать, `Ctrl+Shift+H` скрыть всё, `Ctrl+Shift+S` настройки.
+
+### Скриншоты
+<!-- SCREENSHOTS -->
+
+### Поддержать
+SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
+<!-- DONATE -->
+
+---
+
+## English
+
+SlipStream is a free dark-themed overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
+Widgets are drawn directly, so it barely touches your CPU, and inputs stay smooth even on a 240 Hz monitor.
+
+### Widgets
+| | |
+|---|---|
+| **Standings** | Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, stint, pit, flags (black, meatball, warning). Multiclass blocks, SOF and driver count. Smooth overtake animations. |
+| **Relative** | Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths. Time, laps left, weather, track. |
+| **Fuel** | Usage per lap, laps in tank, fuel to finish, fuel to add, number of stops, fuel-save target. |
+| **Spotter** | Left and right bars to scale of your car: shows how far ahead or behind the other car is. Appears only when a car is alongside. |
+| **Inputs** | Throttle, brake and clutch trace, ABS and TC on the trace, steering wheel, gear and speed, shift glow. |
+| **Tyres** | Live temperature of every tyre in three zones (estimated from load, wheelspin and sliding). |
+| **Pit limiter** | "Limiter on" banner, warning without the limiter, speed against the limit and distance to the pit lane line. |
+
+### Features
+- Everything is configurable: columns, headers, size, opacity, font, time precision, animations.
+- One palette for all widgets, ready-made themes and custom colours.
+- Mouse layout: drag, resize by the edge, snap to edges and centre, alignment buttons.
+- Russian and English UI.
+- **Auto-update:** downloads new versions by itself and installs them when you are out of the car.
+
+### Install
+1. Download `SlipStream.exe` from the [latest release](https://github.com/fl1nk52/slipstream/releases/latest).
+2. Put it in its own folder, e.g. `C:\Games\SlipStream`, and run it from there. Don't run it from inside a zip, or auto-update can't replace the file.
+3. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+4. Place the overlays with the mouse and press `Ctrl+Shift+L` to lock them. Run iRacing in **Borderless** or **Windowed** mode.
+
+**Hotkeys:** `Ctrl+Shift+L` lock or move, `Ctrl+Shift+H` hide all, `Ctrl+Shift+S` settings.
+
+### Screenshots
+<!-- SCREENSHOTS -->
+
+### Support
+SlipStream is free. If you like it, you can chip in whatever you want:
+<!-- DONATE -->
+
+---
+
+<sub>Not affiliated with iRacing.com Motorsport Simulations. Car brand logos are trademarks of their owners.</sub>
