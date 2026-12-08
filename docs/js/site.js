@@ -52,7 +52,7 @@
   const pts = []; let trailDirty = false;
   function sizeTrail() { const d = Math.min(2, devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tctx.setTransform(d, 0, 0, d, 0, 0); }
   sizeTrail(); addEventListener('resize', sizeTrail);
-  const useCur = fine && !reduce;
+  const useCur = fine;
   if (useCur) root.classList.add('has-cur');
   let lastT = 0, lastEv = 0;
   function setHover(el) {
@@ -149,6 +149,9 @@
   }
   for (let i = 0; i < 160; i++) lines.push({ a: Math.random() * Math.PI * 2, d: Math.random(), s: 0.25 + Math.random() * 0.9, w: Math.random() < 0.15 ? 2 : 1, hue: Math.random() });
   function drawSpeed(dt) {
+    /* the page can load inside a frame that has no size yet (embedded previews): re-measure until it has one */
+    if (cv.clientWidth !== CW || cv.clientHeight !== CH) sizeCanvas();
+    if (!CW || !CH) return;
     cx.clearRect(0, 0, CW, CH);
     const vx = CW * (0.66 + mouse.nx * 0.06), vy = CH * (0.46 + mouse.ny * 0.06), R = Math.hypot(CW, CH) * 0.75;
     for (const L of lines) {
@@ -289,8 +292,8 @@
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (useCur) drawCursor();
-    if (heroOn) {
-      if (!reduce) drawSpeed(dt);
+    if (heroOn || scrollY < innerHeight) {
+      drawSpeed(reduce ? dt * 0.35 : dt);
       tilt.style.transform = `rotateY(${-14 + mouse.nx * 10}deg) rotateX(${6 - mouse.ny * 8}deg)`;
       SSW.animate(heroIn, now / 1000);
     }
