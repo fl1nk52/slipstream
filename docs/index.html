@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlipStream: оверлей для iRacing | Free iRacing overlay</title>
 <meta name="claude:search" content="Landing page for SlipStream, a free lightweight overlay app for iRacing. Dark navy racing look with speed lines, a custom cursor and a pinned scroll tour that shows the widgets, colour palettes and resizing. Ends with a download button, GitHub link and Ko-fi donation button. Russian and English.">
-<meta name="description" content="SlipStream is a free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter and a combined Twitch, YouTube and VK stream chat in one small Windows exe. Бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты.">
-<meta name="keywords" content="iRacing overlay, iracing overlay free, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing stream chat overlay, Twitch YouTube chat overlay, оверлей iRacing, оверлей для iRacing, SlipStream">
+<meta name="description" content="SlipStream is a free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, a live Safety Rating calculator, wind and a combined Twitch, YouTube and VK stream chat in one small Windows exe. Бесплатный лёгкий оверлей для iRacing: таблица, релатив, топливо, спотер, инпуты, калькулятор Safety Rating, ветер.">
+<meta name="keywords" content="iRacing overlay, iracing overlay free, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing safety rating calculator, iRacing SR calculator, iRacing wind overlay, калькулятор safety rating iRacing, iRacing stream chat overlay, Twitch YouTube chat overlay, оверлей iRacing, оверлей для iRacing, SlipStream">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://slipstream-overlay.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SlipStream">
 <meta property="og:url" content="https://slipstream-overlay.com/">
 <meta property="og:title" content="SlipStream, a free overlay for iRacing">
-<meta property="og:description" content="Standings, relative, fuel, spotter, inputs and pit limiter in one small Windows exe. One-click colour palettes, smooth at 240 Hz.">
+<meta property="og:description" content="Standings, relative, fuel, spotter, inputs, pit limiter, a live Safety Rating calculator and wind in one small Windows exe. One-click colour palettes, smooth at 240 Hz.">
 <meta property="og:image" content="https://slipstream-overlay.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,13 +23,13 @@
 <meta name="twitter:image" content="https://slipstream-overlay.com/assets/og.jpg">
 <meta name="theme-color" content="#050A14">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs and pit limiter.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/fl1nk52/slipstream"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Free, lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, live Safety Rating calculator, wind and stream chat.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://github.com/fl1nk52/slipstream"]}
 </script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=121">
+<link rel="stylesheet" href="css/site.css?v=122">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -51,6 +51,7 @@
   <a class="brand" href="#top"><img src="assets/logo.svg" alt=""><span>SlipStream</span></a>
   <nav class="nav-links">
     <a href="#tour"><span data-ru>Обзор</span><span data-en>Tour</span></a>
+    <a href="#sr">Safety Rating</a>
     <a href="#stream"><span data-ru>Стримерам</span><span data-en>Streamers</span></a>
     <a href="#widgets"><span data-ru>Виджеты</span><span data-en>Widgets</span></a>
     <a href="#install"><span data-ru>Установка</span><span data-en>Install</span></a>
@@ -104,8 +105,8 @@
 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>STREAM CHAT</span><b>/</b>
-    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+    <span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
   </div></div>
 
   <!-- PINNED TOUR -->
@@ -143,7 +144,7 @@
             <div class="stats">
               <div><b data-count="1">1</b><span data-ru>exe, без установки</span><span data-en>exe, no installer</span></div>
               <div><b data-count="240">240</b><span data-ru>Гц, плавные инпуты</span><span data-en>Hz smooth inputs</span></div>
-              <div><b data-count="7">7</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
+              <div><b data-count="9">9</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
               <div><b><span data-ru>0 ₽</span><span data-en>$0</span></b><span data-ru>и сам обновляется</span><span data-en>and it updates itself</span></div>
             </div>
             <a class="btn btn-primary btn-lg magnetic step-dl" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
@@ -166,6 +167,31 @@
     </div>
   </section>
 
+
+  <!-- SAFETY RATING (killer feature, new in 1.2) -->
+  <section class="section sr-sec" id="sr">
+    <div class="sr-head reveal">
+      <div class="kicker"><span data-ru>Новое в 1.2 · главная фича</span><span data-en>New in 1.2 · the big one</span></div>
+      <h2><span data-ru>Знай свой <span class="nb">Safety Rating</span> ещё до финиша</span><span data-en>Know your <span class="nb">Safety Rating</span> before the finish</span></h2>
+      <p class="lead"><span data-ru>Калькулятор прямо в гонке показывает, какой SR у тебя будет, если сессия закончится сейчас. Считает пройденные повороты, инциденты и сколько ещё можно поймать, не потеряв рейтинг.</span><span data-en>A live calculator shows the SR you'd get if the session ended right now. It counts corners driven, incidents and how many more you can take without losing rating.</span></p>
+    </div>
+    <div class="feature sr-feature">
+      <div class="feature-demo reveal"><div class="demo-fit" data-base="460"><div class="ss" id="srDemo"></div></div></div>
+      <div class="feature-text reveal">
+        <div class="sr-jump">
+          <div class="sr-jump-row"><b>1.89</b><i>+0.12</i><s>2.01</s><em>2.41</em></div>
+          <p><span data-ru>Переход через целое число в iRacing даёт скачок. 1.89 плюс 0.12 за гонку это не 2.01, а 2.41. Калькулятор это учитывает и показывает отдельной строкой.</span><span data-en>Crossing a whole number in iRacing gives a jump. 1.89 plus 0.12 for a race is not 2.01 but 2.41. The calculator knows this and shows it on its own line.</span></p>
+        </div>
+        <ul class="ticks">
+          <li><span data-ru>Повороты: пройдено и всего в сессии</span><span data-en>Corners driven and total in the session</span></li>
+          <li><span data-ru>Поворотов на инцидент и запас инцидентов</span><span data-en>Corners per incident and incidents to spare</span></li>
+          <li><span data-ru>Прогноз на финиш, если больше не ошибаться</span><span data-en>Projection at the finish with no more incidents</span></li>
+          <li><span data-ru>Гонка и квала считаются полностью, warmup наполовину, тайм-триал примерно на треть, практика не считается</span><span data-en>Races and qualifying count fully, warmup half, time trial about a third, practice not at all</span></li>
+        </ul>
+        <p class="note"><span data-ru>iRacing не публикует формулу, поэтому это оценка. Чем выше класс лицензии, тем сильнее бьют инциденты.</span><span data-en>iRacing doesn't publish the formula, so this is an estimate. The higher your licence class, the harder incidents hit.</span></p>
+      </div>
+    </div>
+  </section>
 
   <!-- STREAMERS (new in 1.2) -->
   <section class="section streamers" id="stream">
@@ -203,7 +229,7 @@
   <section class="section" id="widgets">
     <div class="section-head reveal">
       <div class="kicker"><span data-ru>Виджеты</span><span data-en>Widgets</span></div>
-      <h2><span data-ru>Семь виджетов. Ноль лишнего.</span><span data-en>Seven widgets. Zero clutter.</span></h2>
+      <h2><span data-ru>Девять виджетов. Ноль лишнего.</span><span data-en>Nine widgets. Zero clutter.</span></h2>
     </div>
     <div class="cards">
       <div class="card reveal"><div class="card-num">01</div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Позиции, флаги, марки, лицензии, iRating и прогноз после гонки, отставание и интервал, лучший круг. Мультикласс блоками, плавные обгоны.</span><span data-en>Positions, flags, brands, licences, iRating and projected change, gap and interval, best lap. Multiclass blocks, smooth overtakes.</span></p></div>
@@ -212,7 +238,9 @@
       <div class="card reveal"><div class="card-num">04</div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Полосы слева и справа в масштабе машины. Видно, насколько соперник впереди или сзади. Появляется, только когда рядом машина.</span><span data-en>Left and right bars to scale of your car. Shows how far ahead or behind the other car is. Appears only when someone is alongside.</span></p></div>
       <div class="card reveal"><div class="card-num">05</div><h3><span data-ru>Инпуты</span><span data-en>Inputs</span></h3><p><span data-ru>Газ, тормоз и сцепление на графике, ABS и TC, руль, передача, скорость. Плавно даже на 240 Гц.</span><span data-en>Throttle, brake and clutch trace, ABS and TC, wheel, gear, speed. Smooth even at 240 Hz.</span></p></div>
       <div class="card reveal"><div class="card-num">06</div><h3><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span></h3><p><span data-ru>«Лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии.</span><span data-en>"Limiter on" banner, warning without it, speed against the limit and distance to the line.</span></p></div>
-      <div class="card reveal"><div class="card-num">07</div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников и смайлы.</span><span data-en>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours and emotes.</span></p></div>
+      <div class="card card-hot reveal"><div class="card-num">07 <em>NEW</em></div><h3>Safety Rating</h3><p><span data-ru>SR, который ты получишь, если сессия закончится сейчас. Повороты, инциденты, запас и скачок через целое число.</span><span data-en>The SR you'd get if the session ended now. Corners, incidents, how many you can spare and the whole-number jump.</span></p></div>
+      <div class="card reveal"><div class="card-num">08 <em>NEW</em></div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Циферблат с машиной носом вверх: стрелка показывает, откуда дует, и крутится, когда ты поворачиваешь. Скорость в км/ч, м/с или mph.</span><span data-en>A dial with your car nose up: the arrow shows where the wind comes from and turns as you turn. Speed in km/h, m/s or mph.</span></p></div>
+      <div class="card reveal"><div class="card-num">09 <em>NEW</em></div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников и смайлы.</span><span data-en>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours and emotes.</span></p></div>
     </div>
   </section>
 
@@ -263,8 +291,9 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/widgets.js?v=121"></script>
-<script src="js/site.js?v=121"></script>
-<script src="js/streamer.js?v=121"></script>
+<script src="js/widgets.js?v=122"></script>
+<script src="js/site.js?v=122"></script>
+<script src="js/streamer.js?v=122"></script>
+<script src="js/sr.js?v=122"></script>
 </body>
 </html>

@@ -108,7 +108,7 @@
 
   /* fit fixed-size demos into their column */
   function fit() {
-    document.querySelectorAll('.demo-fit').forEach(w => {
+    document.querySelectorAll('.demo-fit:not([data-base])').forEach(w => {
       const el = w.firstElementChild, base = el === chat ? 400 : 640;
       const s = Math.min(1.15, w.clientWidth / base);
       el.style.transform = `scale(${s})`; w.style.height = (el.offsetHeight * s) + 'px';
