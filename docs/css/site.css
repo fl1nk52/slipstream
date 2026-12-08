@@ -22,17 +22,14 @@ html[lang=ru] [data-en], html[lang=en] [data-ru] { display: none !important; }
 @media (pointer: fine) {
   html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
-.cursor { position: fixed; inset: 0 auto auto 0; z-index: 1000; pointer-events: none; display: none; }
+.cursor { position: fixed; inset: 0 auto auto 0; z-index: 1000; pointer-events: none; display: none; opacity: 0; transition: opacity .2s; }
+.cursor.live { opacity: 1; }
 html.has-cursor .cursor { display: block; }
 .cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; border-radius: 50%; will-change: transform; }
 .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; box-shadow: 0 0 10px var(--accent); }
 .cursor-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid color-mix(in srgb, var(--accent) 80%, #fff 20%);
-  transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s, border-color .25s; }
-.cursor-ring::before, .cursor-ring::after { content: ""; position: absolute; background: var(--accent); opacity: .9; }
-.cursor-ring::before { left: 50%; top: -6px; width: 1.5px; height: 5px; margin-left: -.75px; box-shadow: 0 46px 0 var(--accent); }
-.cursor-ring::after { top: 50%; left: -6px; height: 1.5px; width: 5px; margin-top: -.75px; box-shadow: 46px 0 0 var(--accent); }
-html.cursor-hover .cursor-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
-html.cursor-hover .cursor-ring::before, html.cursor-hover .cursor-ring::after { opacity: 0; }
+  transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s, border-color .25s; box-shadow: 0 0 12px -2px color-mix(in srgb, var(--accent) 70%, transparent); }
+html.cursor-hover .cursor-ring { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.85); }
 html.cursor-down .cursor-ring { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 
 .grain { position: fixed; inset: 0; pointer-events: none; z-index: 900; opacity: .05; mix-blend-mode: overlay;

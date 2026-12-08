@@ -47,17 +47,20 @@
   /* ---------- cursor ---------- */
   const mouse = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2, nx: 0, ny: 0 };
   if (fine && !reduce) root.classList.add('has-cursor');
-  const dot = $('.cursor-dot'), ring = $('.cursor-ring');
+  const dot = $('.cursor-dot'), ring = $('.cursor-ring'), cur = $('.cursor');
+  let seen = false;
   addEventListener('mousemove', e => {
     mouse.x = e.clientX; mouse.y = e.clientY;
+    if (!seen) { seen = true; mouse.rx = mouse.x; mouse.ry = mouse.y; }
+    cur.classList.add('live');
     mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
     const h = e.target.closest && e.target.closest('a,button,.card,[data-pal]');
     root.classList.toggle('cursor-hover', !!h);
   }, { passive: true });
   addEventListener('mousedown', () => root.classList.add('cursor-down'));
   addEventListener('mouseup', () => root.classList.remove('cursor-down'));
-  document.addEventListener('mouseleave', () => { dot.style.opacity = ring.style.opacity = 0; });
-  document.addEventListener('mouseenter', () => { dot.style.opacity = ring.style.opacity = 1; });
+  document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('live'));
+  addEventListener('blur', () => cur.classList.remove('live'));
 
   /* magnetic buttons + card spotlight */
   if (fine) {
