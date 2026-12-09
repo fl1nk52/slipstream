@@ -35,7 +35,7 @@
         <div class="sr-cross"></div>
         <div class="sr-bar"><i></i></div>
         <div class="sr-grid">
-          <div><span>${r ? 'Поворотов пройдено' : 'Corners done'}</span><b class="sr-c">0 / ${TOTAL}</b></div>
+          <div><span>${r ? 'Поворотов пройдено' : 'Corners done'}</span><b class="sr-c">0</b></div>
           <div class="sr-incw"><span>${r ? 'Инциденты' : 'Incidents'}</span><b class="sr-i">0x</b><em class="sr-pop"></em></div>
           <div><span>${r ? 'Поворотов на инц.' : 'Corners per inc.'}</span><b class="sr-cpi">0</b></div>
           <div><span>${r ? 'Запас инцидентов' : 'Incidents to spare'}</span><b class="sr-sp">0x</b></div>
@@ -63,7 +63,7 @@
     set('d', q('.sr-d'), sg(d), col(d));
     set('cr', q('.sr-cross'), now.j ? `${sg(now.j)} ${r ? 'за переход через' : 'for crossing'} ${f2(now.line)}` : '', '');
     q('.sr-bar i').style.width = (c / TOTAL * 100).toFixed(2) + '%';
-    set('c', q('.sr-c'), `${ci} / ${TOTAL}`, '');
+    set('c', q('.sr-c'), `${ci}`, '');
     set('i', q('.sr-i'), inc + 'x', '');
     set('cpi', q('.sr-cpi'), inc ? String(Math.round(ci / inc)) : String(ci), '');
     const spare = Math.max(0, Math.floor(TOTAL / TARGET) - inc);

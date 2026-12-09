@@ -219,7 +219,7 @@
         /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
         const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp`;
         const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
-        const img = `<img src="${src}" alt="" decoding="async" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
+        const img = `<img src="${src}" alt="" decoding="async" loading="lazy" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
         d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;
         stage.appendChild(d); els[id] = { el: d, base: o }; continue;
       }
