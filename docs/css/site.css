@@ -497,3 +497,9 @@ html.touch .download-alt { margin-top: 0; }
 .fine a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1240px) { .nav-links { gap: 16px; font-size: 13px; } }
 .setshot { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px -20px rgba(255,255,255,.08); }
+
+/* snowfall + its toggle */
+.snow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; transition: opacity .5s; }
+.snow-btn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); font-size: 14px; line-height: 1; cursor: pointer; transition: color .25s, background .25s, border-color .25s; }
+.snow-btn:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+.snow-btn.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
