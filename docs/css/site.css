@@ -397,8 +397,8 @@ kbd { font-family: var(--body); font-size: 12px; padding: 1px 6px; border-radius
 .ss .inp-g span { font-size: 14.3px; font-weight: 700; } .ss .inp-g small { font-size: 9.1px; color: var(--dim); margin-top: 2px; }
 
 /* capsule spotter */
-.ss .spot { width: 16px; height: 170px; background: var(--alt); border-radius: min(8px, calc(6px * max(.4, var(--cr)) + 3.2px)); position: relative; overflow: hidden; }
-.ss .spot [data-spot] { position: absolute; left: 0; right: 0; height: 56.67px; border-radius: inherit; background: #F0B35A; }
+.ss .spot { background: color-mix(in srgb, var(--alt) 85%, transparent); position: relative; overflow: hidden; }
+.ss .spot [data-spot] { position: absolute; left: 0; right: 0; border-radius: inherit; background: #F0B35A; }
 .ss .spot i { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--text); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
 
 /* ---------- new in 1.2: widgets row + settings window ---------- */
@@ -407,12 +407,14 @@ kbd { font-family: var(--body); font-size: 12px; padding: 1px 6px; border-radius
 .duo-card h3 { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 28px; margin: 22px 0 10px; }
 .duo-card p { color: var(--mute); font-size: 15.5px; }
 .duo-stage { display: grid; place-items: center; position: relative; }
+.duo-stage.scene { background: url(../assets/real/clean.jpg) no-repeat; background-size: 260%; border-radius: 12px; overflow: hidden; }
+.duo-stage.scene::before { display: none; }
 .duo-stage::before { content: ""; position: absolute; inset: 10%; background: radial-gradient(closest-side, rgba(255,255,255,.08), transparent); filter: blur(20px); }
-.spot-demo { display: flex; align-items: center; gap: 26px; position: relative; }
+.spot-demo { display: flex; align-items: center; gap: min(240px, 50%); position: relative; justify-content: center; width: 100%; }
 .spot-demo .car { width: 46px; height: 96px; border-radius: 14px; background: #2A2A2A; border: 2px solid #4A4A4A; position: relative; }
 .spot-demo .car::before, .spot-demo .car::after { content: ""; position: absolute; left: 8px; right: 8px; height: 14px; border-radius: 4px; background: #111; }
 .spot-demo .car::before { top: 20px; } .spot-demo .car::after { bottom: 14px; height: 9px; }
-.spot-demo .ss { transform: scale(1.25); }
+
 #windDemo { position: relative; }
 .ss .wind { width: 240px; }
 .ss .wind-h { justify-content: space-between; height: 44px; padding: 0 16px; border-bottom: 2px solid var(--acc); font-size: 16px; }

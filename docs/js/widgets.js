@@ -129,9 +129,10 @@
     <div style="padding:0 10px 10px"><div class="b" style="font-size:11.5px">${l.toLine}: <span data-pitd>120</span> m</div><div style="height:5px;border-radius:3px;margin-top:5px;background:var(--alt);position:relative"><i data-pitbar style="position:absolute;left:0;top:0;bottom:0;width:40%;border-radius:3px;background:var(--acc)"></i></div></div></div>`;
   }
 
-  function spotter() {
+  function spotter(l, o) {
     /* "Capsule" spotter: block at the real gap, bright ticks for my nose and tail, red above 25% overlap */
-    return `<div class="spot"><div data-spot></div><i style="top:56px"></i><i style="top:112px"></i></div>`;
+    o = o || {}; const w = o.w || 16, h = o.h || 170, sh = o.share || 1 / 3, bh = h * sh;
+    return `<div class="spot" style="width:${w}px;height:${h}px;border-radius:${w / 2}px" data-h="${h}" data-share="${sh}"><div data-spot style="height:${bh}px"></div><i style="top:${h * (1 - sh) / 2}px"></i><i style="top:${h * (1 + sh) / 2}px"></i></div>`;
   }
 
   const W = { relative, standings, fuel, inputs, pit, spotter };
@@ -175,8 +176,9 @@
       root.querySelector('[data-gear]').textContent = sp < 100 ? 2 : sp < 140 ? 3 : sp < 180 ? 4 : sp < 220 ? 5 : 6;
     }
     root.querySelectorAll('[data-spot]').forEach((b, i) => {
+      const bar = b.parentElement, H = +bar.dataset.h || 170, bh = H * (+bar.dataset.share || 1 / 3);
       const off = Math.max(-1, Math.min(1, Math.sin(t * 0.7 + i * 2.1) * 1.3));   /* car lengths, + = ahead */
-      b.style.top = ((170 - 56.67) / 2 - off * 56.67).toFixed(1) + 'px';
+      b.style.top = ((H - bh) / 2 - off * bh).toFixed(1) + 'px';
       b.style.background = Math.abs(off) < 0.75 ? '#F0646A' : '#F0B35A';
     });
     const pd = root.querySelector('[data-pitd]');

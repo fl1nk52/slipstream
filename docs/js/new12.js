@@ -81,7 +81,8 @@
   const mix = (a, b, t) => { const A = hx(a), B = hx(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 
   /* ---------- capsule spotter ---------- */
-  spL.innerHTML = SSW.W.spotter(); spR.innerHTML = SSW.W.spotter();
+  const SPO = { w: 12, h: 290, share: 0.5 };
+  spL.innerHTML = SSW.W.spotter(null, SPO); spR.innerHTML = SSW.W.spotter(null, SPO);
 
   /* ---------- settings window ---------- */
   const SL = {

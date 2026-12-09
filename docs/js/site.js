@@ -195,6 +195,15 @@
   /* the backdrop is a real in-game screenshot with every widget on it; only the relative is a live copy,
      laid exactly over the real one, so it can change palette and size */
   const LAYOUT = {
+    standings: { x: 1.875, y: 1.875, img: 630.625 },
+    sr: { x: 24.375, y: 345.625, img: 231.875 },
+    fuel: { x: 280, y: 711.875, img: 231.875 },
+    inputs: { x: 614.375, y: 522.5, img: 371.25 },
+    wind: { x: 1465.625, y: 103.75, img: 131.875 },
+    chat: { x: 1280, y: 284.375, img: 317.5 },
+    relReal: { x: 1129.375, y: 654.375, img: 468.125, file: 'relative' },
+    spotL: { x: 488.75, y: 296.25, k: 'spotter', o: { w: 9.4, h: 227, share: 0.5 } },
+    spotR: { x: 1102.5, y: 296.25, k: 'spotter', o: { w: 9.4, h: 227, share: 0.5 } },
     relative: { x: 1600 - 496, y: 900 - 259.5, s: 0.946, anchor: 'br' },
   };
   const els = {};
@@ -206,7 +215,8 @@
       const d = document.createElement('div');
       d.className = 'w'; d.style.left = o.x + 'px'; d.style.top = o.y + 'px';
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
-      d.innerHTML = SSW.W[k](l);
+      if (o.img) { d.innerHTML = `<img src="assets/real/${o.file || id}.webp" alt="" style="width:${o.img}px;display:block">`; stage.appendChild(d); els[id] = { el: d, base: o }; continue; }
+      d.innerHTML = SSW.W[k](l, o.o);
       const p = d.firstElementChild;
       if (k !== 'spotter') {
         const br = o.anchor === 'br';
@@ -277,17 +287,20 @@
     stage.style.transform = bgImg.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
 
     /* widget visibility */
-    const dimOthers = 1;
+    const dimOthers = kf(p, [[0.19, 1], [0.23, 0.3], [0.58, 0.3], [0.62, 1]]);
     const edit = kf(p, [[0.425, 0], [0.455, 1], [0.575, 1], [0.6, 0]]);
     const relScale = kf(p, [[0.465, 1], [0.5, 1.32], [0.52, 1.32], [0.55, 1.12], [0.56, 1.12], [0.585, 1]]);
     scaleVal.textContent = Math.round(relScale * 100);
     const appear = (a, b) => kf(p, [[a, 0], [b, 1]]);
-    const vis = { relative: kf(p, [[0.17, 0], [0.2, 1]]) };
+    const vis = {
+      standings: appear(0.0, 0.03), relReal: appear(0.015, 0.045), sr: appear(0.03, 0.06), fuel: appear(0.045, 0.075), inputs: appear(0.06, 0.09),
+      spotL: appear(0.075, 0.1), spotR: appear(0.08, 0.105), wind: appear(0.09, 0.12), chat: appear(0.105, 0.135), relative: kf(p, [[0.17, 0], [0.2, 1]]),
+    };
     for (const [id, e] of Object.entries(els)) {
       const v = vis[id], o = e.base;
-      const s = (id === 'relative' ? relScale : 1) * o.s;
-      e.el.style.opacity = v * (id === 'relative' ? 1 : dimOthers);
-      e.el.style.transform = `scale(${s})`;
+      const s = (id === 'relative' ? relScale : 1) * (o.s || 1);
+      e.el.style.opacity = v * (id === 'relative' || id === 'relReal' ? 1 : dimOthers);
+      e.el.style.transform = `translateY(${id === 'relative' ? 0 : (1 - v) * 24}px) scale(${s})`;
       if (e.ed) { e.ed.style.opacity = edit; e.box.style.opacity = edit; }
       if (e.cur) e.cur.style.transform = `scale(${1 / s})`;
     }
@@ -318,7 +331,7 @@
       pNow += (pTarget - pNow) * (reduce ? 1 : 1 - Math.exp(-dt * 9));
       if (Math.abs(pNow - pTarget) < 0.0002) pNow = pTarget;
       if (pNow !== lastP) { renderTour(pNow); lastP = pNow; }
-      if (pNow > 0.6) SSW.animate(stage, now / 1000);
+      SSW.animate(stage, now / 1000);
     }
     requestAnimationFrame(frame);
   }
