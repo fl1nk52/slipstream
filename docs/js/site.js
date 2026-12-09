@@ -157,9 +157,10 @@
   /* ---------- hero widgets ---------- */
   const heroRel = $('#heroRel'), heroIn = $('#heroInputs'), heroVis = $('#heroVisual');
   function buildHero() {
-    const l = SSW.L[lang()];
-    heroRel.innerHTML = SSW.W.relative(l); heroIn.innerHTML = SSW.W.inputs();
-    SSW.setPalette(heroRel, 'black', null, 0, 0.94); SSW.setPalette(heroIn, 'black', null, 0, 0.94);
+    /* real animations rendered by the app (Black theme) */
+    const sfx = lang() === 'en' ? '-en' : '';
+    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp" alt="" width="500" height="298" decoding="async" style="display:block">`;
+    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
     fitHero();
   }
   function fitHero() {
@@ -201,8 +202,8 @@
   /* the backdrop is a clean in-game screenshot; every widget on it is a real animation from the app,
      only the relative swaps to a live copy for the palette and size steps */
   const LAYOUT = {
-    standings: { x: 2, y: 2, anim: 'standings', w: 569.6 },
-    sr: { x: 24, y: 372, anim: 'safety', w: 234 },
+    standings: { x: 2, y: 2, anim: 'standings', w: 538.3 },
+    sr: { x: 24, y: 378, anim: 'safety', w: 234 },
     fuel: { x: 280, y: 710, anim: 'fuel', w: 229.5 },
     inputs: { x: 614, y: 522, anim: 'inputs', w: 373.7 },
     wind: { x: 1465, y: 104, anim: 'wind', w: 132.6 },
@@ -338,7 +339,6 @@
     if (heroOn || scrollY < innerHeight) {
       drawSpeed(reduce ? dt * 0.35 : dt);
       tilt.style.transform = `rotateY(${-14 + mouse.nx * 10}deg) rotateX(${6 - mouse.ny * 8}deg)`;
-      SSW.animate(heroIn, now / 1000);
     }
     if (tourOn || lastP < 0) {
       pNow += (pTarget - pNow) * (reduce ? 1 : 1 - Math.exp(-dt * 9));
