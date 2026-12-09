@@ -132,6 +132,6 @@
 
   function build() { buildChat(); buildStreak(); fit(); }
   $('#lang').addEventListener('click', () => setTimeout(build, 0));
-  build(); setPal('iracing');
+  build(); setPal('black');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();

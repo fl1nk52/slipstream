@@ -97,7 +97,7 @@
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
     if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
     if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
-    const acc = accNow || '#2E6CF6';
+    const acc = '#8A8A8A';
     /* one filled, tapered ribbon (no overlapping segment strokes, so no beads) */
     let P = [];
     for (const p of pts) { const q = P[P.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 0.8) P.push({ x: p.x, y: p.y, t: p.t }); }
@@ -153,7 +153,7 @@
   function buildHero() {
     const l = SSW.L[lang()];
     heroRel.innerHTML = SSW.W.relative(l); heroIn.innerHTML = SSW.W.inputs();
-    SSW.setPalette(heroRel, 'iracing', null, 0, 0.94); SSW.setPalette(heroIn, 'iracing', null, 0, 0.94);
+    SSW.setPalette(heroRel, 'black', null, 0, 0.94); SSW.setPalette(heroIn, 'black', null, 0, 0.94);
     fitHero();
   }
   function fitHero() {
@@ -184,7 +184,7 @@
       const d0 = L.d * L.d * R, d1 = d0 + (20 + L.d * 180) * L.s;
       const c = Math.cos(L.a), s = Math.sin(L.a) * 0.62;
       const al = clamp(L.d * 1.4, 0, 1) * 0.4;
-      cx.strokeStyle = L.hue < 0.18 ? `rgba(255,255,255,${al})` : `rgba(${80 + L.hue * 40 | 0},${130 + L.hue * 40 | 0},255,${al})`;
+      cx.strokeStyle = L.hue < 0.18 ? `rgba(255,255,255,${al})` : `rgba(${140 + L.hue * 70 | 0},${140 + L.hue * 70 | 0},${140 + L.hue * 70 | 0},${al})`;
       cx.lineWidth = L.w * (0.5 + L.d);
       cx.beginPath(); cx.moveTo(vx + c * d0, vy + s * d0); cx.lineTo(vx + c * d1, vy + s * d1); cx.stroke();
     }
@@ -266,8 +266,8 @@
     if (i >= ORDER.length - 1) { i = ORDER.length - 2; f = 1; }
     f = clamp((f - 0.55) / 0.45, 0, 1);           /* hold each palette, then blend */
     const pk = i + ':' + f.toFixed(3);
-    if (pk !== palKey) { palKey = pk; const acc = SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92); setAccent(acc); }
-    const ci = f > 0.5 ? (i + 1) % 5 : i % 5;
+    if (pk !== palKey) { palKey = pk; SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92); }
+    const ci = f > 0.5 ? (i + 1) % ORDER.length : i % ORDER.length;
     chips.forEach((c, k) => c.classList.toggle('on', k === ci && p > PAL0 - 0.02 && p < PAL1 + 0.03));
 
     /* camera */
@@ -326,7 +326,7 @@
       if (Math.abs(pNow - pTarget) < 0.0002) pNow = pTarget;
       if (pNow !== lastP) { renderTour(pNow); lastP = pNow; }
       if (pNow > 0.6) SSW.animate(stage, now / 1000);
-    } else if (heroOn) setAccent('#2E6CF6');
+    }
     requestAnimationFrame(frame);
   }
 

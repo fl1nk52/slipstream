@@ -19,7 +19,7 @@
 
 ## Русский
 
-SlipStream: бесплатный оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
+SlipStream: оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
 Все виджеты рисуются напрямую, поэтому нагрузка на компьютер минимальная, а инпуты плавные даже на мониторе 240 Гц.
 
 <p align="center"><img src="screenshots/overview.gif" width="900" alt="SlipStream"><br><sub>Все оверлеи перекрашиваются одной палитрой в один клик</sub></p>
@@ -60,7 +60,7 @@ SlipStream: бесплатный оверлей для iRacing в тёмном �
 <p align="center"><b>Любой оверлей можно растянуть или сжать</b>: потяни за уголок в режиме перемещения (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
 
 ### Поддержать
-SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
+Если SlipStream тебе пригодился, можно поддержать разработку:
 
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)
@@ -70,7 +70,7 @@ SlipStream бесплатный. Если он тебе пригодился, м
 
 ## English
 
-SlipStream is a free dark-themed overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
+SlipStream is a dark-themed overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
 Widgets are drawn directly, so it barely touches your CPU, and inputs stay smooth even on a 240 Hz monitor.
 
 <p align="center"><img src="screenshots/overview-en.png" width="900" alt="SlipStream"></p>
@@ -111,7 +111,7 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 <p align="center"><b>Every overlay can be scaled up or down</b>: drag its corner in move mode (Ctrl+Shift+L)<br><img src="screenshots/resize-en.gif" width="600"></p>
 
 ### Support
-SlipStream is free. If you like it, you can chip in whatever you want:
+If you like SlipStream, you can support development:
 
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)

@@ -2,13 +2,14 @@
    Palettes match the presets in the app. */
 (function () {
   const P = {
+    black:   { acc: '#FFFFFF', row: '#000000', alt: '#0D0D0D', head: '#000000', player: '#3A3A3A', ahead: '#7A1A1A', behind: '#1A3A7A', text: '#FFFFFF', dim: '#A0A0A0', pos: '#00E676', neg: '#FF3B30', purple: '#D05CFF', cr: 1 },
     iracing: { acc: '#2E6CF6', row: '#0D1119', alt: '#131824', head: '#070A10', player: '#1E2B40', ahead: '#5A1F27', behind: '#1C2D4F', text: '#FFFFFF', dim: '#8D95A5', pos: '#2FD26B', neg: '#E8333F', purple: '#B44CFF', cr: 0.25 },
     blue:    { acc: '#4D8DF0', row: '#12161D', alt: '#181D26', head: '#0B0E13', player: '#2B4A78', ahead: '#6E2228', behind: '#1F3F6E', text: '#F2F4F8', dim: '#8A93A3', pos: '#35D07F', neg: '#FF5A5F', purple: '#B45CFF', cr: 1 },
     red:     { acc: '#E8333F', row: '#161012', alt: '#1D1518', head: '#0C0809', player: '#3A1E24', ahead: '#5A1F27', behind: '#1C2D4F', text: '#FFFFFF', dim: '#A8969C', pos: '#2FD26B', neg: '#FF5A5F', purple: '#B44CFF', cr: 0.6 },
     green:   { acc: '#3DDC97', row: '#101A16', alt: '#15211C', head: '#0A120F', player: '#1E5A44', ahead: '#6A2626', behind: '#26405E', text: '#EFF7F3', dim: '#8FA69B', pos: '#3DDC97', neg: '#F0646A', purple: '#B57CF2', cr: 1 },
     brown:   { acc: '#D97757', row: '#1C1B19', alt: '#232220', head: '#121211', player: '#5A3426', ahead: '#6A2626', behind: '#26405E', text: '#F5F4EF', dim: '#9C978C', pos: '#5CCB86', neg: '#F0646A', purple: '#B57CF2', cr: 1 },
   };
-  const ORDER = ['iracing', 'blue', 'red', 'green', 'brown'];
+  const ORDER = ['black', 'iracing', 'blue', 'red', 'green', 'brown'];
   const hex = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
   const mix = (a, b, t) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const luma = h => { const c = hex(h); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; };
@@ -126,7 +127,8 @@
   }
 
   function spotter() {
-    return `<div class="spot" style="width:12px;height:170px;background:var(--alt);border-radius:calc(6px*var(--cr));position:relative"><div data-spot style="position:absolute;left:0;right:0;top:40px;height:60px;background:#F0B35A;border-radius:calc(6px*var(--cr))"></div></div>`;
+    /* "Capsule" spotter: block at the real gap, bright ticks for my nose and tail, red above 25% overlap */
+    return `<div class="spot"><div data-spot></div><i style="top:56px"></i><i style="top:112px"></i></div>`;
   }
 
   const W = { relative, standings, fuel, inputs, pit, spotter };
@@ -166,8 +168,11 @@
       root.querySelector('[data-speed]').textContent = sp;
       root.querySelector('[data-gear]').textContent = sp < 100 ? 2 : sp < 140 ? 3 : sp < 180 ? 4 : sp < 220 ? 5 : 6;
     }
-    const spot = root.querySelector('[data-spot]');
-    if (spot) spot.style.top = (55 + Math.sin(t * 0.9) * 50) + 'px';
+    root.querySelectorAll('[data-spot]').forEach((b, i) => {
+      const off = Math.max(-1, Math.min(1, Math.sin(t * 0.7 + i * 2.1) * 1.3));   /* car lengths, + = ahead */
+      b.style.top = ((170 - 56.67) / 2 - off * 56.67).toFixed(1) + 'px';
+      b.style.background = Math.abs(off) < 0.75 ? '#F0646A' : '#F0B35A';
+    });
     const pd = root.querySelector('[data-pitd]');
     if (pd) { const k = (t * 0.12) % 1; pd.textContent = Math.round(200 * (1 - k)); root.querySelector('[data-pitbar]').style.width = (k * 100) + '%'; }
     const fb = root.querySelector('[data-fuelbar]');

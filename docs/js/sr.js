@@ -35,12 +35,12 @@
         <div class="sr-cross"></div>
         <div class="sr-bar"><i></i></div>
         <div class="sr-grid">
-          <div><span>${r ? 'Повороты' : 'Corners'}</span><b class="sr-c">0 / ${TOTAL}</b></div>
+          <div><span>${r ? 'Поворотов пройдено' : 'Corners done'}</span><b class="sr-c">0 / ${TOTAL}</b></div>
           <div class="sr-incw"><span>${r ? 'Инциденты' : 'Incidents'}</span><b class="sr-i">0x</b><em class="sr-pop"></em></div>
           <div><span>${r ? 'Поворотов на инц.' : 'Corners per inc.'}</span><b class="sr-cpi">0</b></div>
-          <div><span>${r ? 'Можно ещё инц.' : 'Incidents to spare'}</span><b class="sr-sp">0x</b></div>
+          <div><span>${r ? 'Запас инцидентов' : 'Incidents to spare'}</span><b class="sr-sp">0x</b></div>
         </div>
-        <div class="sr-fin"><span>${r ? 'На финише без новых инцидентов' : 'At the finish with no more incidents'}</span><div><b class="sr-fv"></b><b class="sr-fd"></b></div></div>
+        <div class="sr-fin"><span>${r ? 'К финишу без новых инцидентов' : 'At the finish with no more incidents'}</span><div><b class="sr-fv"></b><b class="sr-fd"></b></div></div>
       </div></div>`;
     q = sel => el.querySelector(sel);
     last = {};
@@ -80,7 +80,7 @@
 
   /* palette follows the streamer section dots */
   function pal(p) { SSW.setPalette(el, p, null, 0, 0.96); }
-  pal('iracing');
+  pal('black');
   document.querySelectorAll('#palDots button').forEach(b => b.addEventListener('click', () => pal(b.dataset.p)));
 
   function fit() {
