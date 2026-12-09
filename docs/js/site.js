@@ -159,8 +159,8 @@
   function buildHero() {
     /* real animations rendered by the app (Black theme) */
     const sfx = lang() === 'en' ? '-en' : '';
-    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp" alt="" width="500" height="298" decoding="async" style="display:block">`;
-    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
+    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp?v=140" alt="" width="500" height="298" decoding="async" style="display:block">`;
+    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp?v=140" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
     fitHero();
   }
   function fitHero() {
@@ -224,7 +224,7 @@
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
       if (o.anim) {
         /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
-        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp`;
+        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp?v=140`;
         const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
         const img = `<img src="${src}" alt="" decoding="async" loading="lazy" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
         d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;
