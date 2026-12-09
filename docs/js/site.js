@@ -97,7 +97,7 @@
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
     if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
     if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
-    const acc = accNow || '#2E6CF6';
+    const acc = '#8A8A8A';
     /* one filled, tapered ribbon (no overlapping segment strokes, so no beads) */
     let P = [];
     for (const p of pts) { const q = P[P.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 0.8) P.push({ x: p.x, y: p.y, t: p.t }); }
@@ -153,7 +153,7 @@
   function buildHero() {
     const l = SSW.L[lang()];
     heroRel.innerHTML = SSW.W.relative(l); heroIn.innerHTML = SSW.W.inputs();
-    SSW.setPalette(heroRel, 'iracing', null, 0, 0.94); SSW.setPalette(heroIn, 'iracing', null, 0, 0.94);
+    SSW.setPalette(heroRel, 'black', null, 0, 0.94); SSW.setPalette(heroIn, 'black', null, 0, 0.94);
     fitHero();
   }
   function fitHero() {
@@ -184,7 +184,7 @@
       const d0 = L.d * L.d * R, d1 = d0 + (20 + L.d * 180) * L.s;
       const c = Math.cos(L.a), s = Math.sin(L.a) * 0.62;
       const al = clamp(L.d * 1.4, 0, 1) * 0.4;
-      cx.strokeStyle = L.hue < 0.18 ? `rgba(255,255,255,${al})` : `rgba(${80 + L.hue * 40 | 0},${130 + L.hue * 40 | 0},255,${al})`;
+      cx.strokeStyle = L.hue < 0.18 ? `rgba(255,255,255,${al})` : `rgba(${140 + L.hue * 70 | 0},${140 + L.hue * 70 | 0},${140 + L.hue * 70 | 0},${al})`;
       cx.lineWidth = L.w * (0.5 + L.d);
       cx.beginPath(); cx.moveTo(vx + c * d0, vy + s * d0); cx.lineTo(vx + c * d1, vy + s * d1); cx.stroke();
     }
@@ -192,14 +192,19 @@
 
   /* ---------- tour stage ---------- */
   const stage = $('#stage'), screen = $('#screen'), bgImg = $('.track-bg img');
+  /* the backdrop is a clean in-game screenshot; every widget on it is a real animation from the app,
+     only the relative swaps to a live copy for the palette and size steps */
   const LAYOUT = {
-    standings: { x: 24, y: 24, s: 0.95 },
-    relative: { x: 1016, y: 603, s: 1, anchor: 'br' },
-    pit: { x: 1000, y: 40, s: 1 },
-    fuel: { x: 1310, y: 300, s: 1 },
-    inputs: { x: 585, y: 790, s: 1 },
-    spotL: { x: 560, y: 380, s: 1, k: 'spotter' },
-    spotR: { x: 1030, y: 380, s: 1, k: 'spotter' },
+    standings: { x: 2, y: 2, anim: 'standings', w: 569.6 },
+    sr: { x: 24, y: 372, anim: 'safety', w: 234 },
+    fuel: { x: 280, y: 710, anim: 'fuel', w: 229.5 },
+    inputs: { x: 614, y: 522, anim: 'inputs', w: 373.7 },
+    wind: { x: 1465, y: 104, anim: 'wind', w: 132.6 },
+    chat: { x: 1280, y: 284, anim: 'chat', w: 319.2 },
+    relReal: { x: 1142, y: 626, anim: 'relative', w: 456 },
+    spotL: { x: 488.75, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'l' },
+    spotR: { x: 1102.5, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'r' },
+    relative: { x: 1600 - 496, y: 900 - 259.5, s: 0.946, anchor: 'br' },
   };
   const els = {};
   function buildStage() {
@@ -210,7 +215,15 @@
       const d = document.createElement('div');
       d.className = 'w'; d.style.left = o.x + 'px'; d.style.top = o.y + 'px';
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
-      d.innerHTML = SSW.W[k](l);
+      if (o.anim) {
+        /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
+        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp`;
+        const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
+        const img = `<img src="${src}" alt="" decoding="async" loading="lazy" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
+        d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;
+        stage.appendChild(d); els[id] = { el: d, base: o }; continue;
+      }
+      d.innerHTML = SSW.W[k](l, o.o);
       const p = d.firstElementChild;
       if (k !== 'spotter') {
         const br = o.anchor === 'br';
@@ -224,7 +237,7 @@
   }
 
   const tour = $('#tour'), stepsEls = $$('.step'), stepNum = $('#stepNum'), bar = $('#tourBar'), scaleVal = $('#scaleVal'), chips = $$('#chips button');
-  const ORDER = [...SSW.ORDER, 'iracing'];
+  const ORDER = [...SSW.ORDER, 'black'];
   const PAL0 = 0.21, PAL1 = 0.39;
   let palKey = '', accNow = '';
   const setAccent = a => { if (a !== accNow) { accNow = a; root.style.setProperty('--accent', a); } };
@@ -266,14 +279,14 @@
     if (i >= ORDER.length - 1) { i = ORDER.length - 2; f = 1; }
     f = clamp((f - 0.55) / 0.45, 0, 1);           /* hold each palette, then blend */
     const pk = i + ':' + f.toFixed(3);
-    if (pk !== palKey) { palKey = pk; const acc = SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92); setAccent(acc); }
-    const ci = f > 0.5 ? (i + 1) % 5 : i % 5;
+    if (pk !== palKey) { palKey = pk; SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 1); }
+    const ci = (f > 0.5 ? i + 1 : i) % SSW.ORDER.length;
     chips.forEach((c, k) => c.classList.toggle('on', k === ci && p > PAL0 - 0.02 && p < PAL1 + 0.03));
 
     /* camera */
-    const camX = kf(p, [[0, 560], [0.16, 800], [0.42, 800], [0.47, 1230], [0.57, 1230], [0.62, 800]]);
-    const camY = kf(p, [[0, 260], [0.16, 450], [0.42, 450], [0.47, 690], [0.57, 690], [0.62, 450]]);
-    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.42, 1], [0.47, 1.6], [0.57, 1.6], [0.62, 1]]);
+    const camX = kf(p, [[0, 560], [0.16, 800], [0.2, 800], [0.25, 1330], [0.58, 1330], [0.63, 800]]);
+    const camY = kf(p, [[0, 260], [0.16, 450], [0.2, 450], [0.25, 700], [0.58, 700], [0.63, 450]]);
+    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.2, 1], [0.25, 1.5], [0.58, 1.5], [0.63, 1]]);
     const S = screenScale * camZ, W = screen.clientWidth, H = screen.clientHeight;
     let tx = W / 2 - camX * S, ty = H / 2 - camY * S;
     tx = clamp(tx, W - 1600 * S, 0); ty = clamp(ty, H - 900 * S, 0);
@@ -281,20 +294,20 @@
     stage.style.transform = bgImg.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
 
     /* widget visibility */
-    const dimOthers = kf(p, [[0.42, 1], [0.46, 0.22], [0.58, 0.22], [0.62, 1]]);
+    const dimOthers = kf(p, [[0.19, 1], [0.23, 0.3], [0.58, 0.3], [0.62, 1]]);
     const edit = kf(p, [[0.425, 0], [0.455, 1], [0.575, 1], [0.6, 0]]);
-    const relScale = kf(p, [[0.465, 1], [0.5, 1.32], [0.515, 1.32], [0.55, 0.8], [0.56, 0.8], [0.585, 1]]);
+    const relScale = kf(p, [[0.465, 1], [0.5, 1.32], [0.52, 1.32], [0.55, 1.12], [0.56, 1.12], [0.585, 1]]);
     scaleVal.textContent = Math.round(relScale * 100);
     const appear = (a, b) => kf(p, [[a, 0], [b, 1]]);
     const vis = {
-      standings: appear(0.0, 0.05), relative: appear(0.03, 0.09),
-      pit: appear(0.62, 0.66), fuel: appear(0.645, 0.685), inputs: appear(0.665, 0.705), spotL: appear(0.69, 0.73), spotR: appear(0.7, 0.74),
+      standings: appear(0.0, 0.03), relReal: appear(0.015, 0.045), sr: appear(0.03, 0.06), fuel: appear(0.045, 0.075), inputs: appear(0.06, 0.09),
+      spotL: appear(0.075, 0.1), spotR: appear(0.08, 0.105), wind: appear(0.09, 0.12), chat: appear(0.105, 0.135), relative: kf(p, [[0.17, 0], [0.2, 1]]),
     };
     for (const [id, e] of Object.entries(els)) {
       const v = vis[id], o = e.base;
-      const s = (id === 'relative' ? relScale : 1) * o.s * (0.92 + 0.08 * v);
-      e.el.style.opacity = v * (id === 'relative' ? 1 : dimOthers);
-      e.el.style.transform = `translateY(${(1 - v) * 40}px) scale(${s})`;
+      const s = (id === 'relative' ? relScale : 1) * (o.s || 1);
+      e.el.style.opacity = id === 'relReal' ? v * (1 - vis.relative) : v * (id === 'relative' ? 1 : dimOthers);
+      e.el.style.transform = `translateY(${id === 'relative' ? 0 : (1 - v) * 24}px) scale(${s})`;
       if (e.ed) { e.ed.style.opacity = edit; e.box.style.opacity = edit; }
       if (e.cur) e.cur.style.transform = `scale(${1 / s})`;
     }
@@ -325,8 +338,8 @@
       pNow += (pTarget - pNow) * (reduce ? 1 : 1 - Math.exp(-dt * 9));
       if (Math.abs(pNow - pTarget) < 0.0002) pNow = pTarget;
       if (pNow !== lastP) { renderTour(pNow); lastP = pNow; }
-      if (pNow > 0.6) SSW.animate(stage, now / 1000);
-    } else if (heroOn) setAccent('#2E6CF6');
+      SSW.animate(stage, now / 1000);
+    }
     requestAnimationFrame(frame);
   }
 
