@@ -4,9 +4,10 @@
 
 **Лёгкий оверлей для iRacing · Lightweight iRacing overlay**
 
-[![Download](https://img.shields.io/github/v/release/fl1nk52/slipstream?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%2F%20Download&style=for-the-badge&color=D97757)](https://github.com/fl1nk52/slipstream/releases/latest)
-![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-262624?style=for-the-badge)
-![Downloads](https://img.shields.io/github/downloads/fl1nk52/slipstream/total?style=for-the-badge&color=262624)
+[![Download](https://img.shields.io/github/v/release/fl1nk52/slipstream?label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%2F%20Download&style=for-the-badge&color=111111)](https://github.com/fl1nk52/slipstream/releases/latest)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-333333?style=for-the-badge)
+![Downloads](https://img.shields.io/github/downloads/fl1nk52/slipstream/total?style=for-the-badge&color=333333)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/cHj5M7EyY)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-%E2%98%95-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)
 
 🌐 **[slipstream-overlay.com](https://slipstream-overlay.com)**
@@ -19,28 +20,55 @@
 
 ## Русский
 
-SlipStream: бесплатный оверлей для iRacing в тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
+SlipStream: оверлей для iRacing в строгом тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
 Все виджеты рисуются напрямую, поэтому нагрузка на компьютер минимальная, а инпуты плавные даже на мониторе 240 Гц.
 
-<p align="center"><img src="screenshots/overview.gif" width="900" alt="SlipStream"><br><sub>Все оверлеи перекрашиваются одной палитрой в один клик</sub></p>
+<p align="center"><img src="screenshots/ingame.jpg" width="900" alt="SlipStream в игре"><br><sub>Так SlipStream выглядит в игре</sub></p>
 
 ### Виджеты
-| | |
-|---|---|
-| **Таблица (Standings)** | Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, стинт, пит, флаги (чёрный, ремонт, предупреждение). Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. |
-| **Релатив** | Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых. Время, круги до конца, погода, трасса. |
-| **Топливо** | Расход за круг, на сколько кругов хватит, сколько нужно до финиша, сколько залить, число пит-стопов, цель экономии. |
-| **Спотер** | Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади и есть ли он уже «в тебе». Полоса краснеет при сильном перекрытии. Появляется только когда рядом машина. Три стиля на выбор: рамка, контур или две полосы рядом. |
-| **Инпуты** | График газа, тормоза и сцепления, ABS и TC на графике, руль, передача и скорость, подсветка переключений. |
-| **Пит-лимитер** | Баннер «лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии пит-лейна. |
+Каждый виджет ниже снят из самой программы на демо-гонке и показан во всех готовых палитрах.
+
+<h3 align="center">Таблица</h3>
+<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов.</p>
+<p align="center"><img src="screenshots/w/standings.gif" alt="Таблица"></p>
+
+<h3 align="center">Релатив</h3>
+<p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых. В шапке время, круги до конца, погода и трасса.</p>
+<p align="center"><img src="screenshots/w/relative.gif" alt="Релатив"></p>
+
+<h3 align="center">Топливо</h3>
+<p align="center">Расход за круг, на сколько кругов хватит, сколько нужно до финиша, сколько залить, число пит-стопов и цель экономии.</p>
+<p align="center"><img src="screenshots/w/fuel.gif" alt="Топливо"></p>
+
+<h3 align="center">Спотер</h3>
+<p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Четыре стиля: капсула, рамка, контур и две полосы рядом.</p>
+<p align="center"><img src="screenshots/w/spotter.gif" alt="Спотер"></p>
+
+<h3 align="center">Инпуты</h3>
+<p align="center">График газа, тормоза и сцепления, ABS и TC на графике, руль, передача и скорость, подсветка переключений. Рисуется каждый кадр, плавно даже на 240 Гц.</p>
+<p align="center"><img src="screenshots/w/inputs.gif" alt="Инпуты"></p>
+
+<h3 align="center">Пит-лимитер</h3>
+<p align="center">Баннер «лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии пит-лейна.</p>
+<p align="center"><img src="screenshots/w/pit.gif" alt="Пит-лимитер"></p>
+
+<h3 align="center">Калькулятор Safety Rating</h3>
+<p align="center">Какой SR будет, если сессия закончится сейчас, и прогноз к финишу без новых инцидентов. Пройденные повороты, инциденты, поворотов на инцидент и сколько инцидентов ещё можно взять без потери SR. Учитывает бонус +0.40 за переход через целое число, класс лицензии и тип сессии. Формулу iRacing не публикует, поэтому это оценка.</p>
+<p align="center"><img src="screenshots/w/safety.gif" alt="Калькулятор Safety Rating"></p>
+
+<h3 align="center">Ветер</h3>
+<p align="center">Откуда дует ветер относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</p>
+<p align="center"><img src="screenshots/w/wind.gif" alt="Ветер"></p>
+
+<h3 align="center">Чат стрима</h3>
+<p align="center">Twitch, YouTube и VK Video Live в одном чате поверх игры. Вход и ключи не нужны: достаточно имени канала. Эмодзи, донаты подсвечиваются.</p>
+<p align="center"><img src="screenshots/w/chat.gif" alt="Чат стрима"></p>
 
 ### Возможности
 - Всё настраивается: колонки, шапки, размеры, прозрачность, шрифт, точность времени, анимации.
-- Единая палитра для всех виджетов, готовые темы и свои цвета.
+- **Цвета в один клик:** готовые палитры перекрашивают все оверлеи сразу, можно сохранить свои.
 - Расстановка мышью: перетаскивание, масштаб за край, прилипание к краям и центру, кнопки выравнивания.
-- Русский и английский интерфейс.
-- **Спотер:** полосы слева и справа показывают машину рядом.
-- **Цвета в один клик:** готовые палитры (iRacing, синяя, красная, зелёная, коричневая, чёрная) перекрашивают все оверлеи сразу. Любой цвет можно настроить и вручную.
+- Русский и английский интерфейс, переключатель в окне настроек. При первом запуске язык берётся из Windows.
 - **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины.
 
 ### Установка
@@ -51,47 +79,67 @@ SlipStream: бесплатный оверлей для iRacing в тёмном �
 
 **Горячие клавиши:** `Ctrl+Shift+L` закрепить или двигать, `Ctrl+Shift+H` скрыть всё, `Ctrl+Shift+S` настройки.
 
-### Скриншоты
-<p align="center"><b>Таблица</b><br><img src="screenshots/standings.gif" width="800"></p>
-<p align="center"><b>Релатив</b><br><img src="screenshots/relative.gif" width="550"></p>
-<p align="center"><b>Топливо</b> · <b>Пит-лимитер</b><br><img src="screenshots/fuel.gif" height="230"> &nbsp; <img src="screenshots/pit.gif" height="140"></p>
-<p align="center"><b>Спотер</b>: полосы слева и справа, справа машина рядом<br><img src="screenshots/spotter.png" height="220"></p>
-<p align="center"><b>Инпуты</b><br><img src="screenshots/inputs.gif" height="96"></p>
-<p align="center"><b>Любой оверлей можно растянуть или сжать</b>: потяни за уголок в режиме перемещения (Ctrl+Shift+L)<br><img src="screenshots/resize.gif" width="600"></p>
+### Discord
+Баги, идеи и вопросы: **[наш Discord](https://discord.gg/cHj5M7EyY)**.
 
 ### Поддержать
-SlipStream бесплатный. Если он тебе пригодился, можно скинуть сколько не жалко:
-
+Если SlipStream тебе пригодился, можно поддержать автора:
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)
-
 
 ---
 
 ## English
 
-SlipStream is a free dark-themed overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
+SlipStream is a clean dark overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
 Widgets are drawn directly, so it barely touches your CPU, and inputs stay smooth even on a 240 Hz monitor.
 
-<p align="center"><img src="screenshots/overview-en.png" width="900" alt="SlipStream"></p>
+<p align="center"><img src="screenshots/ingame.jpg" width="900" alt="SlipStream in game"><br><sub>SlipStream in game</sub></p>
 
 ### Widgets
-| | |
-|---|---|
-| **Standings** | Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, stint, pit, flags (black, meatball, warning). Multiclass blocks, SOF and driver count. Smooth overtake animations. |
-| **Relative** | Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths. Time, laps left, weather, track. |
-| **Fuel** | Usage per lap, laps in tank, fuel to finish, fuel to add, number of stops, fuel-save target. |
-| **Spotter** | Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is and whether it is already alongside. The bar turns red on a big overlap. Appears only when a car is alongside. Three styles: box, outline or side by side. |
-| **Inputs** | Throttle, brake and clutch trace, ABS and TC on the trace, steering wheel, gear and speed, shift glow. |
-| **Pit limiter** | "Limiter on" banner, warning without the limiter, speed against the limit and distance to the pit lane line. |
+Every widget below is captured from the app itself on the demo race and shown in all the ready-made palettes.
+
+<h3 align="center">Standings</h3>
+<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations.</p>
+<p align="center"><img src="screenshots/w/standings-en.gif" alt="Standings"></p>
+
+<h3 align="center">Relative</h3>
+<p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths. Time, laps left, weather and track in the header.</p>
+<p align="center"><img src="screenshots/w/relative-en.gif" alt="Relative"></p>
+
+<h3 align="center">Fuel</h3>
+<p align="center">Usage per lap, laps in tank, fuel to finish, fuel to add, number of stops and the fuel-save target.</p>
+<p align="center"><img src="screenshots/w/fuel-en.gif" alt="Fuel"></p>
+
+<h3 align="center">Spotter</h3>
+<p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Four styles: capsule, box, outline and side by side.</p>
+<p align="center"><img src="screenshots/w/spotter-en.gif" alt="Spotter"></p>
+
+<h3 align="center">Inputs</h3>
+<p align="center">Throttle, brake and clutch trace, ABS and TC on the trace, steering wheel, gear and speed, shift glow. Drawn every frame, smooth even at 240 Hz.</p>
+<p align="center"><img src="screenshots/w/inputs-en.gif" alt="Inputs"></p>
+
+<h3 align="center">Pit limiter</h3>
+<p align="center">"Limiter on" banner, warning without the limiter, speed against the limit and distance to the pit lane line.</p>
+<p align="center"><img src="screenshots/w/pit-en.gif" alt="Pit limiter"></p>
+
+<h3 align="center">Safety Rating calculator</h3>
+<p align="center">The SR you would have if the session ended now, and the projection at the finish with no more incidents. Corners done, incidents, corners per incident and how many more incidents you can take without losing SR. Accounts for the +0.40 jump when crossing a whole number, your licence class and the session type. iRacing does not publish the formula, so this is an estimate.</p>
+<p align="center"><img src="screenshots/w/safety-en.gif" alt="Safety Rating calculator"></p>
+
+<h3 align="center">Wind</h3>
+<p align="center">Where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</p>
+<p align="center"><img src="screenshots/w/wind-en.gif" alt="Wind"></p>
+
+<h3 align="center">Stream chat</h3>
+<p align="center">Twitch, YouTube and VK Video Live in one chat on top of the game. No login or keys: the channel name is enough. Emotes, highlighted donations.</p>
+<p align="center"><img src="screenshots/w/chat-en.gif" alt="Stream chat"></p>
 
 ### Features
 - Everything is configurable: columns, headers, size, opacity, font, time precision, animations.
-- One palette for all widgets, ready-made themes and custom colours.
+- **One-click colours:** ready palettes recolour every overlay at once, and you can save your own.
 - Mouse layout: drag, resize by the edge, snap to edges and centre, alignment buttons.
-- Russian and English UI.
-- **Spotter:** bars left and right show a car alongside.
-- **One-click colours:** ready palettes (iRacing, blue, red, green, brown, black) recolour every overlay at once. Any colour can also be set by hand.
+- Russian and English UI with a switch in the settings window. On the first start the language follows Windows.
 - **Auto-update:** downloads new versions by itself and installs them when you are out of the car.
 
 ### Install
@@ -102,20 +150,13 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 
 **Hotkeys:** `Ctrl+Shift+L` lock or move, `Ctrl+Shift+H` hide all, `Ctrl+Shift+S` settings.
 
-### Screenshots
-<p align="center"><b>Standings</b><br><img src="screenshots/standings-en.gif" width="800"></p>
-<p align="center"><b>Relative</b><br><img src="screenshots/relative-en.gif" width="550"></p>
-<p align="center"><b>Fuel</b> · <b>Pit limiter</b><br><img src="screenshots/fuel-en.gif" height="230"> &nbsp; <img src="screenshots/pit-en.gif" height="140"></p>
-<p align="center"><b>Spotter</b>: bars on the left and right, here a car is alongside on the right<br><img src="screenshots/spotter.png" height="220"></p>
-<p align="center"><b>Inputs</b><br><img src="screenshots/inputs-en.gif" height="96"></p>
-<p align="center"><b>Every overlay can be scaled up or down</b>: drag its corner in move mode (Ctrl+Shift+L)<br><img src="screenshots/resize-en.gif" width="600"></p>
+### Discord
+Bugs, ideas and questions: **[join our Discord](https://discord.gg/cHj5M7EyY)**.
 
 ### Support
-SlipStream is free. If you like it, you can chip in whatever you want:
-
+If SlipStream is useful to you, you can support the author:
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/fl1nkq)
-
 
 ---
 
