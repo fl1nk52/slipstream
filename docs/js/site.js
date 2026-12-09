@@ -32,6 +32,12 @@
       if (!j || !j.tag_name) return;
       const v = j.tag_name.startsWith('v') ? j.tag_name : 'v' + j.tag_name;
       $$('[data-version]').forEach(e => e.textContent = v);
+      /* exact size of the exe in MB as Windows shows it (1 MB = 1024 x 1024 bytes) */
+      const a = (j.assets || []).find(x => /\.exe$/i.test(x.name));
+      if (a && a.size) {
+        const mb = (a.size / 1048576).toFixed(1);
+        $$('[data-size]').forEach(e => e.textContent = e.hasAttribute('data-dot') ? mb : mb.replace('.', ','));
+      }
     }).catch(() => {});
 
   /* ---------- nav, reveal, toast ---------- */
