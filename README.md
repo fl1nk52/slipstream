@@ -23,7 +23,7 @@
 SlipStream: оверлей для iRacing в строгом тёмном стиле. Один небольшой exe: без браузера, без Electron и без установки .NET.
 Все виджеты рисуются напрямую, поэтому нагрузка на компьютер минимальная, а инпуты плавные даже на мониторе 240 Гц.
 
-<p align="center"><img src="screenshots/ingame.jpg" width="900" alt="SlipStream в игре"><br><sub>Так SlipStream выглядит в игре</sub></p>
+<p align="center"><img src="screenshots/overview.webp" width="900" alt="SlipStream в игре"><br><sub>Так SlipStream выглядит в игре: все виджеты живые, сняты из самой программы</sub></p>
 
 ### Виджеты
 Каждый виджет ниже снят из самой программы на демо-гонке и показан во всех готовых палитрах.
@@ -94,7 +94,7 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 SlipStream is a clean dark overlay for iRacing. One small exe: no browser, no Electron, no .NET install.
 Widgets are drawn directly, so it barely touches your CPU, and inputs stay smooth even on a 240 Hz monitor.
 
-<p align="center"><img src="screenshots/ingame.jpg" width="900" alt="SlipStream in game"><br><sub>SlipStream in game</sub></p>
+<p align="center"><img src="screenshots/overview-en.webp" width="900" alt="SlipStream in game"><br><sub>SlipStream in game: every widget is live, captured from the app itself</sub></p>
 
 ### Widgets
 Every widget below is captured from the app itself on the demo race and shown in all the ready-made palettes.
