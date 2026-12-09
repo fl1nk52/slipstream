@@ -64,6 +64,13 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 <p align="center">Twitch, YouTube и VK Video Live в одном чате поверх игры. Вход и ключи не нужны: достаточно имени канала. Эмодзи, донаты подсвечиваются.</p>
 <p align="center"><img src="screenshots/w/chat.webp" alt="Чат стрима"></p>
 
+### Приложение
+Все настройки в одном окне: виджеты, внешний вид, цвета, ливреи Trading Paints.
+<table>
+<tr><td><img src="screenshots/app/widgets.webp" alt="Виджеты"></td><td><img src="screenshots/app/look.webp" alt="Внешний вид"></td></tr>
+<tr><td><img src="screenshots/app/colors.webp" alt="Цвета"></td><td><img src="screenshots/app/paints.webp" alt="Ливреи"></td></tr>
+</table>
+
 ### Возможности
 - Всё настраивается: колонки, шапки, размеры, прозрачность, шрифт, точность времени, анимации.
 - **Цвета в один клик:** готовые палитры перекрашивают все оверлеи сразу, можно сохранить свои.
@@ -134,6 +141,13 @@ Every widget below is captured from the app itself on the demo race and shown in
 <h3 align="center">Stream chat</h3>
 <p align="center">Twitch, YouTube and VK Video Live in one chat on top of the game. No login or keys: the channel name is enough. Emotes, highlighted donations.</p>
 <p align="center"><img src="screenshots/w/chat-en.webp" alt="Stream chat"></p>
+
+### The app
+All settings in one window: widgets, look, colours, Trading Paints liveries.
+<table>
+<tr><td><img src="screenshots/app/widgets-en.webp" alt="Widgets"></td><td><img src="screenshots/app/look-en.webp" alt="Look"></td></tr>
+<tr><td><img src="screenshots/app/colors-en.webp" alt="Colours"></td><td><img src="screenshots/app/paints-en.webp" alt="Liveries"></td></tr>
+</table>
 
 ### Features
 - Everything is configurable: columns, headers, size, opacity, font, time precision, animations.
