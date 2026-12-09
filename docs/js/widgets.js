@@ -37,37 +37,38 @@
   };
 
   const BASE = 'assets/';
-  const CLS = { LMP2: '#2F6FED', GTE: '#F2C300', GT3: '#E8484E' };
-  const LIC = { A: '#1E60E8', B: '#28C840', C: '#F2D200', D: '#F28A1E', P: '#1b1b1b', R: '#D8232A' };
-  const lic = s => `<span class="lic" style="background:${LIC[s[0]]};color:${s[0] === 'C' ? '#111' : '#fff'}">${s}</span>`;
+  /* class and licence colours as the app draws them (DemoSource / Visuals.LicenseBadge) */
+  const CLS = { LMP2: '#2F80ED', GTE: '#F2C94C', GT3: '#EB5757' };
+  const LIC = { A: '#1957C2', B: '#1E8A3C', C: '#FEEC04', D: '#FC8A27', P: '#1B1B1B', R: '#C2303A' };
+  const lic = s => `<span class="lic" style="background:${LIC[s[0]]};color:${luma(LIC[s[0]]) > 0.6 ? '#111' : '#fff'}">${s}</span>`;
   const flag = iso => `<img class="flag" src="${BASE}flags/${iso}.png" alt="" loading="lazy">`;
   const logo = b => b ? `<img class="logo" src="${BASE}brands/${b}.png" alt="" loading="lazy">` : '';
 
+  /* the relative exactly as in the in-game screenshot (fs 13, 4 ahead, 4 behind) */
   const REL = [
-    [3, 'GTE', 73, 'cz', 'Ollie Horvat', 'porsche', 'A 2.8', '3.8k', 46, 4, '+7.97', 1],
-    [4, 'GTE', 23, 'fi', 'Valtteri Kaya', 'ferrari', 'B 1.9', '1.8k', 74, 4, '+2.85', 0],
-    [5, 'GTE', 85, 'pl', 'Pierre Nowak', 'ford', 'A 4.1', '4.9k', -15, 4, '+1.21', 0],
-    [6, 'GTE', 60, 'dk', 'Kimi Smith', 'porsche', 'P 4.9', '5.2k', -40, 4, '+0.20', 0],
-    [7, 'GTE', 48, 'ua', 'You Driver', 'chevrolet', 'A 1.0', '1.0k', 35, 4, '', 0, true],
-    [8, 'GTE', 35, 'br', 'George Lopez', 'chevrolet', 'B 3.4', '1.5k', 1, 4, '-1.78', 0],
-    [9, 'GTE', 97, 'it', 'Dmitry Costa', 'bmw', 'C 2.1', '5.7k', -109, 4, '-12.58', 0],
-    [10, 'GTE', 72, 'jp', 'Alex Jensen', 'ford', 'D 2.4', '5.9k', -131, 4, '-13.44', 0],
-    [1, 'GT3', 10, 'se', 'Liam Muller', 'mercedes-amg', 'B 4.7', '5.2k', 63, 4, '-29.39', -1],
+    [3, 'GTE', 73, 'cz', 'Ollie Horvat', 'porsche', 'A 2.8', 3840, 46, 4, 8.24],
+    [4, 'GTE', 23, 'fi', 'Valtteri Kaya', 'ferrari', 'B 1.9', 1752, 74, 4, 3.16],
+    [5, 'GTE', 85, 'pl', 'Pierre Nowak', 'ford', 'A 4.1', 4911, -15, 4, 1.33],
+    [6, 'GTE', 60, 'dk', 'Kimi Smith', 'porsche', 'P 4.9', 5209, -40, 4, 0.52],
+    [7, 'GTE', 48, 'ua', 'You Driver', 'chevrolet', 'D 1.8', 1029, 35, 4, null],
+    [8, 'GTE', 35, 'br', 'George Lopez', 'chevrolet', 'B 3.4', 1544, 1, 4, -1.50],
+    [9, 'GTE', 97, 'it', 'Dmitry Costa', 'bmw', 'C 2.1', 5746, -109, 4, -12.66],
+    [10, 'GTE', 72, 'jp', 'Alex Jensen', 'ford', 'D 2.4', 5888, -131, 4, -13.56],
+    [1, 'GT3', 10, 'se', 'Liam Muller', 'mercedes-amg', 'B 4.7', 5219, 63, 4, -29.90],
   ];
   function relative(l) {
-    let h = `<div class="panel" style="width:560px"><div class="hdr" style="height:28px"><span class="tag">${l.rel}</span><span class="b">${l.left}</span><span class="dim">14:35</span><span class="b">${l.lap}</span><span class="b">${l.air} 24.6°</span><span class="b">${l.track} 33.9°</span><span class="b">${l.hum} 55%</span></div>
-    <div class="hdr dim" style="height:20px;font-size:11px">Circuit de Spa-Francorchamps · Grand Prix</div>`;
-    for (const r of REL) {
-      const me = r[12], bg = r[11] > 0 ? 'background:var(--ahead)' : r[11] < 0 ? 'background:var(--behind)' : '';
-      const d = r[10], dc = d.startsWith('-') ? 'color:#59a8ff' : d ? 'color:var(--neg)' : '';
-      h += `<div class="row${me ? ' me' : ''}" style="${me ? '' : bg}"><span class="cls" style="background:${CLS[r[1]]}"></span>
-      <span class="c ctr" style="width:36px"><span class="pos" style="background:${CLS[r[1]]};${r[1] === 'GT3' ? 'color:#fff' : ''}">${r[0]}</span></span>
-      <span class="c dim" style="width:34px">#${r[2]}</span><span class="c" style="width:26px">${flag(r[3])}</span>
-      <span class="c b" style="width:150px">${r[4]}</span><span class="c" style="width:44px">${logo(r[5])}</span>
-      <span class="c ctr" style="width:52px">${lic(r[6])}</span><span class="c r b" style="width:40px">${r[7]}</span>
-      <span class="c r" style="width:44px"><span class="${r[8] >= 0 ? 'up' : 'dn'}">${r[8] >= 0 ? '▲' : '▼'}${Math.abs(r[8])}</span></span>
-      <span class="c r" style="width:30px">${r[9]}</span><span class="c r b" style="width:86px;padding-right:8px;${dc}">${d}</span></div>`;
-    }
+    let h = `<div class="panel rel"><div class="rel-h"><div class="rel-h1"><b>0:34:11</b><b>${l.left}</b><span class="dim">14:35</span><span>${l.lap}</span><span>${l.air} 24.6°</span><span>${l.track} 33.9°</span><span>${l.hum} 55%</span></div><div class="rel-h2 dim">Circuit de Spa-Francorchamps, Grand Prix Pits</div></div>`;
+    REL.forEach((r, i) => {
+      const me = r[10] === null, d = r[10];
+      const dc = me ? '' : Math.abs(d) < 1 ? 'var(--text)' : d > 0 ? '#FF8A80' : '#8FD3FF';
+      const pc = CLS[r[1]];
+      h += `<div class="rr${me ? ' me' : i % 2 ? ' alt' : ''}"><i class="rs" style="background:${pc}"></i>
+      <span class="rp"><span style="background:${pc};color:${luma(pc) > 0.55 ? '#0B0E13' : '#fff'}">${r[0]}</span></span>
+      <span class="rn dim">#${r[2]}</span><span class="rf">${flag(r[3])}</span><span class="rnm">${r[4]}</span>
+      <span class="rb">${logo(r[5])}</span><span class="rl">${lic(r[6])}</span><span class="ri">${r[7]}</span>
+      <span class="rd ${r[8] >= 0 ? 'up' : 'dn'}">${r[8] >= 0 ? '▲' : '▼'}${Math.abs(r[8])}</span><span class="rst">${r[9]}</span>
+      <span class="rg" style="color:${dc}">${me ? '' : (d > 0 ? '+' : '') + d.toFixed(2)}</span></div>`;
+    });
     return h + '</div>';
   }
 
@@ -112,12 +113,14 @@
     <div class="bar"><i data-fuelbar style="width:46%"></i></div><div class="fgrid">${l.fcells.map((c, i) => `<div><div class="fl">${c}</div><div class="fv">${v[i]}</div></div>`).join('')}</div></div>`;
   }
 
+  /* inputs as InputsWidget.cs draws it: fs 13, height 90, trace 300, clutch/brake/throttle bars, wheel, gear + speed */
   function inputs() {
-    return `<div class="panel inputs" style="width:420px;height:72px;display:flex;align-items:center;padding:0 8px;gap:8px">
-    <svg width="252" height="62"><polyline data-thr fill="none" stroke="#2ECC71" stroke-width="2"/><polyline data-brk fill="none" stroke="#E5484D" stroke-width="2"/></svg>
-    <div style="display:flex;gap:4px;align-items:flex-end;height:56px">${['#2ECC71', '#E5484D', '#3D9BE9'].map((c, i) => `<div style="width:9px;height:56px;background:var(--alt);position:relative;border-radius:calc(2px*var(--cr))"><div data-bar="${i}" style="position:absolute;bottom:0;left:0;right:0;height:0;background:${c};border-radius:calc(2px*var(--cr))"></div></div>`).join('')}</div>
-    <svg data-wheel width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--text)" stroke-width="5"/><line x1="7" y1="26" x2="45" y2="26" stroke="var(--text)" stroke-width="5"/><line x1="26" y1="26" x2="26" y2="47" stroke="var(--text)" stroke-width="5"/></svg>
-    <div style="text-align:center;width:44px"><div class="b" data-gear style="font-size:26px;line-height:26px">3</div><div class="b" data-speed style="font-size:12px">126</div><div class="dim" style="font-size:9px">km/h</div></div></div>`;
+    const bars = [['#3D9BE9', 'clu'], ['#E5484D', 'brk'], ['#2ECC71', 'thr']];
+    return `<div class="panel inp">
+    <div class="inp-tr"><i></i><i></i><i></i><svg width="300" height="78" viewBox="0 0 300 78" preserveAspectRatio="none"><polyline data-thr fill="none" stroke="#2ECC71" stroke-width="2"/><polyline data-brk fill="none" stroke="#E5484D" stroke-width="2"/></svg></div>
+    <div class="inp-bars">${bars.map((c, i) => `<div><span data-v="${i}">0</span><b><em data-bar="${i}" style="background:${c[0]}"></em></b></div>`).join('')}</div>
+    <svg class="inp-wh" data-wheel width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="33.15" fill="none" stroke="#E6E9EF" stroke-width="6.24"/><line x1="7.8" y1="39" x2="70.2" y2="39" stroke="#E6E9EF" stroke-width="5.46"/><line x1="39" y1="39" x2="39" y2="70.2" stroke="#E6E9EF" stroke-width="5.46"/><rect x="36.27" y="1.95" width="5.46" height="10.92" rx="1" fill="#E5484D"/></svg>
+    <div class="inp-g"><b data-gear>3</b><span data-speed>126</span><small>km/h</small></div></div>`;
   }
 
   function pit(l) {
@@ -157,12 +160,15 @@
       let a = '', b = '';
       for (let i = 0; i <= 60; i++) {
         const s = lap(t - (60 - i) * 0.07);
-        a += `${i * 4.2},${58 - s.th * 50} `; b += `${i * 4.2},${58 - s.br * 50} `;
+        a += `${i * 5},${76 - s.th * 74} `; b += `${i * 5},${76 - s.br * 74} `;
       }
       thr.setAttribute('points', a); root.querySelector('[data-brk]').setAttribute('points', b);
       const s = lap(t);
       const bars = root.querySelectorAll('[data-bar]');
-      bars[0].style.height = (s.th * 100) + '%'; bars[1].style.height = (s.br * 100) + '%';
+      if (bars.length === 3) {
+        bars[1].style.height = (s.br * 100) + '%'; bars[2].style.height = (s.th * 100) + '%';
+        const v = root.querySelectorAll('[data-v]'); v[1].textContent = Math.round(s.br * 100); v[2].textContent = Math.round(s.th * 100);
+      } else { bars[0].style.height = (s.th * 100) + '%'; bars[1].style.height = (s.br * 100) + '%'; }
       root.querySelector('[data-wheel]').style.transform = `rotate(${s.steer * 90}deg)`;
       const sp = Math.round(s.x < 3.35 ? 150 + s.x * 30 : s.x < 4.8 ? 250 - (s.x - 3.35) * 95 : s.x < 7.4 ? 112 + (s.x - 4.8) * 45 : 229 - (s.x - 7.4) * 30);
       root.querySelector('[data-speed]').textContent = sp;

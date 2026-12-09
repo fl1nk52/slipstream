@@ -149,7 +149,7 @@ h1 em { font-style: italic; background: linear-gradient(100deg, var(--blue2), va
   box-shadow: 0 50px 100px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.6), 0 0 120px -40px color-mix(in srgb, var(--accent) 60%, transparent); }
 .screen { position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden; background: #0a0d12; }
 .track-bg { position: absolute; inset: 0; }
-.track-bg img { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; filter: brightness(.9) saturate(.95); }
+.track-bg img { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; will-change: transform; }
 .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.45)); }
 .stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; z-index: 2; }
 .stage .w { position: absolute; transform-origin: 0 0; will-change: transform, opacity; }
@@ -339,7 +339,7 @@ kbd { font-family: var(--body); font-size: 12px; padding: 1px 6px; border-radius
 .ss .sr-arr { color: var(--dim); font-size: 20px; }
 .ss .sr-to { font-size: 32px; font-weight: 700; min-width: 80px; transition: color .3s; }
 .ss .sr-d { margin-left: auto; font-size: 17px; font-weight: 700; transition: color .3s; }
-.ss .sr-cross { height: 18px; margin-top: 4px; color: var(--acc); font-size: 13px; }
+.ss .sr-cross { height: 18px; margin-top: 4px; color: var(--pos); font-size: 13px; }
 .ss .sr-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); margin: 6px 0 12px; overflow: hidden; }
 .ss .sr-bar i { display: block; height: 100%; background: var(--acc); border-radius: 3px; }
 .ss .sr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
@@ -353,6 +353,48 @@ kbd { font-family: var(--body); font-size: 12px; padding: 1px 6px; border-radius
 .ss .sr-fin div { display: flex; gap: 12px; }
 .ss .sr-fin b { font-size: 19px; font-weight: 700; }
 @media (max-width: 1000px) { .sr-feature { grid-template-columns: 1fr; } }
+
+/* relative: same widths as RelativeWidget.cs at fs 13 (row 24) */
+.ss .rel { width: 496px; border-radius: calc(4px * var(--cr)); }
+.ss .rel-h { background: var(--head); }
+.ss .rel-h1 { display: flex; align-items: center; gap: 12.6px; height: 25px; padding: 0 8px; font-size: 11.7px; white-space: nowrap; }
+.ss .rel-h1 b { font-weight: 700; }
+.ss .rel-h2 { height: 20px; padding: 0 8px; font-size: 10.5px; line-height: 16px; white-space: nowrap; }
+.ss .rr { display: flex; align-items: center; height: 24px; position: relative; background: var(--row); white-space: nowrap; font-size: 13px; }
+.ss .rr.alt { background: var(--alt); }
+.ss .rr.me { background: var(--player); }
+.ss .rr.me::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--acc); }
+.ss .rr > * { flex: none; overflow: hidden; }
+.ss .rs { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.ss .rp { margin-left: 8px; width: 31.2px; }
+.ss .rp span { display: block; width: 25.2px; height: 16.3px; line-height: 16.3px; text-align: center; border-radius: 3px; font-weight: 700; font-size: 11px; opacity: .97; }
+.ss .rn { width: 33.8px; font-size: 11.7px; }
+.ss .rf { width: 24.7px; } .ss .rf .flag { width: 18.5px; height: 12.35px; border-radius: 1px; }
+.ss .rnm { width: 135px; padding-left: 2px; padding-right: 4px; text-overflow: ellipsis; }
+.ss .rr.me .rnm { font-weight: 700; }
+.ss .rb { width: 39px; padding: 0 4px 0 2px; } .ss .rb .logo { width: 33px; height: 20px; }
+.ss .rl { width: 44.2px; padding: 0 4px 0 2px; }
+.ss .rl .lic { display: block; width: 38.2px; height: 16px; line-height: 16px; font-size: 10.5px; border-radius: 3px; padding: 0; }
+.ss .ri { width: 37.7px; text-align: right; padding-right: 4px; font-size: 12px; }
+.ss .rd { width: 35px; padding-left: 4px; font-size: 11px; font-weight: 700; }
+.ss .rst { width: 29.9px; text-align: right; padding-right: 4px; font-size: 11.7px; }
+.ss .rg { margin-left: 17px; width: 54.6px; text-align: right; padding-right: 2px; font-weight: 700; }
+
+/* inputs: InputsWidget.cs geometry at fs 13, height 90 */
+.ss .inp { display: flex; align-items: center; gap: 6px; height: 90px; padding: 6px; width: max-content; border-radius: calc(6px * var(--cr)); }
+.ss .inp-tr { width: 300px; height: 78px; position: relative; background: rgba(0,0,0,.25); border-radius: 3px; overflow: hidden; }
+.ss .inp-tr i { position: absolute; left: 0; right: 0; height: 1px; background: rgba(255,255,255,.13); }
+.ss .inp-tr i:nth-child(1) { top: 25%; } .ss .inp-tr i:nth-child(2) { top: 50%; } .ss .inp-tr i:nth-child(3) { top: 75%; }
+.ss .inp-tr svg { position: absolute; inset: 0; }
+.ss .inp-bars { display: flex; gap: 5px; height: 78px; padding-right: 4px; }
+.ss .inp-bars > div { width: 12.35px; display: flex; flex-direction: column; align-items: center; }
+.ss .inp-bars span { height: 14.3px; font-size: 9.1px; color: var(--dim); line-height: 14.3px; }
+.ss .inp-bars b { flex: 1; width: 100%; background: rgba(0,0,0,.33); border-radius: 2px; position: relative; overflow: hidden; }
+.ss .inp-bars em { position: absolute; left: 0; right: 0; bottom: 0; height: 0; border-radius: 2px; }
+.ss .inp-wh { flex: none; }
+.ss .inp-g { width: 54.6px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.ss .inp-g b { font-size: 43px; font-weight: 700; height: 50px; line-height: 50px; }
+.ss .inp-g span { font-size: 14.3px; font-weight: 700; } .ss .inp-g small { font-size: 9.1px; color: var(--dim); margin-top: 2px; }
 
 /* capsule spotter */
 .ss .spot { width: 16px; height: 170px; background: var(--alt); border-radius: min(8px, calc(6px * max(.4, var(--cr)) + 3.2px)); position: relative; overflow: hidden; }

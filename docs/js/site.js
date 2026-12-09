@@ -192,14 +192,10 @@
 
   /* ---------- tour stage ---------- */
   const stage = $('#stage'), screen = $('#screen'), bgImg = $('.track-bg img');
+  /* the backdrop is a real in-game screenshot with every widget on it; only the relative is a live copy,
+     laid exactly over the real one, so it can change palette and size */
   const LAYOUT = {
-    standings: { x: 24, y: 24, s: 0.95 },
-    relative: { x: 1016, y: 603, s: 1, anchor: 'br' },
-    pit: { x: 1000, y: 40, s: 1 },
-    fuel: { x: 1310, y: 300, s: 1 },
-    inputs: { x: 585, y: 790, s: 1 },
-    spotL: { x: 560, y: 380, s: 1, k: 'spotter' },
-    spotR: { x: 1030, y: 380, s: 1, k: 'spotter' },
+    relative: { x: 1600 - 496, y: 900 - 259.5, s: 0.946, anchor: 'br' },
   };
   const els = {};
   function buildStage() {
@@ -224,7 +220,7 @@
   }
 
   const tour = $('#tour'), stepsEls = $$('.step'), stepNum = $('#stepNum'), bar = $('#tourBar'), scaleVal = $('#scaleVal'), chips = $$('#chips button');
-  const ORDER = [...SSW.ORDER, 'iracing'];
+  const ORDER = [...SSW.ORDER, 'black'];
   const PAL0 = 0.21, PAL1 = 0.39;
   let palKey = '', accNow = '';
   const setAccent = a => { if (a !== accNow) { accNow = a; root.style.setProperty('--accent', a); } };
@@ -266,14 +262,14 @@
     if (i >= ORDER.length - 1) { i = ORDER.length - 2; f = 1; }
     f = clamp((f - 0.55) / 0.45, 0, 1);           /* hold each palette, then blend */
     const pk = i + ':' + f.toFixed(3);
-    if (pk !== palKey) { palKey = pk; SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 0.92); }
-    const ci = f > 0.5 ? (i + 1) % ORDER.length : i % ORDER.length;
+    if (pk !== palKey) { palKey = pk; SSW.setPalette(stage, ORDER[i], ORDER[i + 1], smooth(f), 1); }
+    const ci = (f > 0.5 ? i + 1 : i) % SSW.ORDER.length;
     chips.forEach((c, k) => c.classList.toggle('on', k === ci && p > PAL0 - 0.02 && p < PAL1 + 0.03));
 
     /* camera */
-    const camX = kf(p, [[0, 560], [0.16, 800], [0.42, 800], [0.47, 1230], [0.57, 1230], [0.62, 800]]);
-    const camY = kf(p, [[0, 260], [0.16, 450], [0.42, 450], [0.47, 690], [0.57, 690], [0.62, 450]]);
-    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.42, 1], [0.47, 1.6], [0.57, 1.6], [0.62, 1]]);
+    const camX = kf(p, [[0, 560], [0.16, 800], [0.2, 800], [0.25, 1330], [0.58, 1330], [0.63, 800]]);
+    const camY = kf(p, [[0, 260], [0.16, 450], [0.2, 450], [0.25, 700], [0.58, 700], [0.63, 450]]);
+    const camZ = kf(p, [[0, 1.45], [0.16, 1], [0.2, 1], [0.25, 1.5], [0.58, 1.5], [0.63, 1]]);
     const S = screenScale * camZ, W = screen.clientWidth, H = screen.clientHeight;
     let tx = W / 2 - camX * S, ty = H / 2 - camY * S;
     tx = clamp(tx, W - 1600 * S, 0); ty = clamp(ty, H - 900 * S, 0);
@@ -281,20 +277,17 @@
     stage.style.transform = bgImg.style.transform = `translate(${tx}px,${ty}px) scale(${S})`;
 
     /* widget visibility */
-    const dimOthers = kf(p, [[0.42, 1], [0.46, 0.22], [0.58, 0.22], [0.62, 1]]);
+    const dimOthers = 1;
     const edit = kf(p, [[0.425, 0], [0.455, 1], [0.575, 1], [0.6, 0]]);
-    const relScale = kf(p, [[0.465, 1], [0.5, 1.32], [0.515, 1.32], [0.55, 0.8], [0.56, 0.8], [0.585, 1]]);
+    const relScale = kf(p, [[0.465, 1], [0.5, 1.32], [0.52, 1.32], [0.55, 1.12], [0.56, 1.12], [0.585, 1]]);
     scaleVal.textContent = Math.round(relScale * 100);
     const appear = (a, b) => kf(p, [[a, 0], [b, 1]]);
-    const vis = {
-      standings: appear(0.0, 0.05), relative: appear(0.03, 0.09),
-      pit: appear(0.62, 0.66), fuel: appear(0.645, 0.685), inputs: appear(0.665, 0.705), spotL: appear(0.69, 0.73), spotR: appear(0.7, 0.74),
-    };
+    const vis = { relative: kf(p, [[0.17, 0], [0.2, 1]]) };
     for (const [id, e] of Object.entries(els)) {
       const v = vis[id], o = e.base;
-      const s = (id === 'relative' ? relScale : 1) * o.s * (0.92 + 0.08 * v);
+      const s = (id === 'relative' ? relScale : 1) * o.s;
       e.el.style.opacity = v * (id === 'relative' ? 1 : dimOthers);
-      e.el.style.transform = `translateY(${(1 - v) * 40}px) scale(${s})`;
+      e.el.style.transform = `scale(${s})`;
       if (e.ed) { e.ed.style.opacity = edit; e.box.style.opacity = edit; }
       if (e.cur) e.cur.style.transform = `scale(${1 / s})`;
     }
