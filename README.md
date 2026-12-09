@@ -30,39 +30,39 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 
 <h3 align="center">Таблица</h3>
 <p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов.</p>
-<p align="center"><img src="screenshots/w/standings.gif" alt="Таблица"></p>
+<p align="center"><img src="screenshots/w/standings.webp" alt="Таблица"></p>
 
 <h3 align="center">Релатив</h3>
 <p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых. В шапке время, круги до конца, погода и трасса.</p>
-<p align="center"><img src="screenshots/w/relative.gif" alt="Релатив"></p>
+<p align="center"><img src="screenshots/w/relative.webp" alt="Релатив"></p>
 
 <h3 align="center">Топливо</h3>
 <p align="center">Расход за круг, на сколько кругов хватит, сколько нужно до финиша, сколько залить, число пит-стопов и цель экономии.</p>
-<p align="center"><img src="screenshots/w/fuel.gif" alt="Топливо"></p>
+<p align="center"><img src="screenshots/w/fuel.webp" alt="Топливо"></p>
 
 <h3 align="center">Спотер</h3>
 <p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Четыре стиля: капсула, рамка, контур и две полосы рядом.</p>
-<p align="center"><img src="screenshots/w/spotter.gif" alt="Спотер"></p>
+<p align="center"><img src="screenshots/w/spotter.webp" alt="Спотер"></p>
 
 <h3 align="center">Инпуты</h3>
 <p align="center">График газа, тормоза и сцепления, ABS и TC на графике, руль, передача и скорость, подсветка переключений. Рисуется каждый кадр, плавно даже на 240 Гц.</p>
-<p align="center"><img src="screenshots/w/inputs.gif" alt="Инпуты"></p>
+<p align="center"><img src="screenshots/w/inputs.webp" alt="Инпуты"></p>
 
 <h3 align="center">Пит-лимитер</h3>
 <p align="center">Баннер «лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии пит-лейна.</p>
-<p align="center"><img src="screenshots/w/pit.gif" alt="Пит-лимитер"></p>
+<p align="center"><img src="screenshots/w/pit.webp" alt="Пит-лимитер"></p>
 
 <h3 align="center">Калькулятор Safety Rating</h3>
 <p align="center">Какой SR будет, если сессия закончится сейчас, и прогноз к финишу без новых инцидентов. Пройденные повороты, инциденты, поворотов на инцидент и сколько инцидентов ещё можно взять без потери SR. Учитывает бонус +0.40 за переход через целое число, класс лицензии и тип сессии. Формулу iRacing не публикует, поэтому это оценка.</p>
-<p align="center"><img src="screenshots/w/safety.gif" alt="Калькулятор Safety Rating"></p>
+<p align="center"><img src="screenshots/w/safety.webp" alt="Калькулятор Safety Rating"></p>
 
 <h3 align="center">Ветер</h3>
 <p align="center">Откуда дует ветер относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</p>
-<p align="center"><img src="screenshots/w/wind.gif" alt="Ветер"></p>
+<p align="center"><img src="screenshots/w/wind.webp" alt="Ветер"></p>
 
 <h3 align="center">Чат стрима</h3>
 <p align="center">Twitch, YouTube и VK Video Live в одном чате поверх игры. Вход и ключи не нужны: достаточно имени канала. Эмодзи, донаты подсвечиваются.</p>
-<p align="center"><img src="screenshots/w/chat.gif" alt="Чат стрима"></p>
+<p align="center"><img src="screenshots/w/chat.webp" alt="Чат стрима"></p>
 
 ### Возможности
 - Всё настраивается: колонки, шапки, размеры, прозрачность, шрифт, точность времени, анимации.
@@ -101,39 +101,39 @@ Every widget below is captured from the app itself on the demo race and shown in
 
 <h3 align="center">Standings</h3>
 <p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations.</p>
-<p align="center"><img src="screenshots/w/standings-en.gif" alt="Standings"></p>
+<p align="center"><img src="screenshots/w/standings-en.webp" alt="Standings"></p>
 
 <h3 align="center">Relative</h3>
 <p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths. Time, laps left, weather and track in the header.</p>
-<p align="center"><img src="screenshots/w/relative-en.gif" alt="Relative"></p>
+<p align="center"><img src="screenshots/w/relative-en.webp" alt="Relative"></p>
 
 <h3 align="center">Fuel</h3>
 <p align="center">Usage per lap, laps in tank, fuel to finish, fuel to add, number of stops and the fuel-save target.</p>
-<p align="center"><img src="screenshots/w/fuel-en.gif" alt="Fuel"></p>
+<p align="center"><img src="screenshots/w/fuel-en.webp" alt="Fuel"></p>
 
 <h3 align="center">Spotter</h3>
 <p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Four styles: capsule, box, outline and side by side.</p>
-<p align="center"><img src="screenshots/w/spotter-en.gif" alt="Spotter"></p>
+<p align="center"><img src="screenshots/w/spotter-en.webp" alt="Spotter"></p>
 
 <h3 align="center">Inputs</h3>
 <p align="center">Throttle, brake and clutch trace, ABS and TC on the trace, steering wheel, gear and speed, shift glow. Drawn every frame, smooth even at 240 Hz.</p>
-<p align="center"><img src="screenshots/w/inputs-en.gif" alt="Inputs"></p>
+<p align="center"><img src="screenshots/w/inputs-en.webp" alt="Inputs"></p>
 
 <h3 align="center">Pit limiter</h3>
 <p align="center">"Limiter on" banner, warning without the limiter, speed against the limit and distance to the pit lane line.</p>
-<p align="center"><img src="screenshots/w/pit-en.gif" alt="Pit limiter"></p>
+<p align="center"><img src="screenshots/w/pit-en.webp" alt="Pit limiter"></p>
 
 <h3 align="center">Safety Rating calculator</h3>
 <p align="center">The SR you would have if the session ended now, and the projection at the finish with no more incidents. Corners done, incidents, corners per incident and how many more incidents you can take without losing SR. Accounts for the +0.40 jump when crossing a whole number, your licence class and the session type. iRacing does not publish the formula, so this is an estimate.</p>
-<p align="center"><img src="screenshots/w/safety-en.gif" alt="Safety Rating calculator"></p>
+<p align="center"><img src="screenshots/w/safety-en.webp" alt="Safety Rating calculator"></p>
 
 <h3 align="center">Wind</h3>
 <p align="center">Where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</p>
-<p align="center"><img src="screenshots/w/wind-en.gif" alt="Wind"></p>
+<p align="center"><img src="screenshots/w/wind-en.webp" alt="Wind"></p>
 
 <h3 align="center">Stream chat</h3>
 <p align="center">Twitch, YouTube and VK Video Live in one chat on top of the game. No login or keys: the channel name is enough. Emotes, highlighted donations.</p>
-<p align="center"><img src="screenshots/w/chat-en.gif" alt="Stream chat"></p>
+<p align="center"><img src="screenshots/w/chat-en.webp" alt="Stream chat"></p>
 
 ### Features
 - Everything is configurable: columns, headers, size, opacity, font, time precision, animations.
