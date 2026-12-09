@@ -192,18 +192,18 @@
 
   /* ---------- tour stage ---------- */
   const stage = $('#stage'), screen = $('#screen'), bgImg = $('.track-bg img');
-  /* the backdrop is a real in-game screenshot with every widget on it; only the relative is a live copy,
-     laid exactly over the real one, so it can change palette and size */
+  /* the backdrop is a clean in-game screenshot; every widget on it is a real animation from the app,
+     only the relative swaps to a live copy for the palette and size steps */
   const LAYOUT = {
-    standings: { x: 1.875, y: 1.875, img: 630.625 },
-    sr: { x: 24.375, y: 345.625, img: 231.875 },
-    fuel: { x: 280, y: 711.875, img: 231.875 },
-    inputs: { x: 614.375, y: 522.5, img: 371.25 },
-    wind: { x: 1465.625, y: 103.75, img: 131.875 },
-    chat: { x: 1280, y: 284.375, img: 317.5 },
-    relReal: { x: 1129.375, y: 654.375, img: 468.125, file: 'relative' },
-    spotL: { x: 488.75, y: 296.25, k: 'spotter', o: { w: 9.4, h: 227, share: 0.5 } },
-    spotR: { x: 1102.5, y: 296.25, k: 'spotter', o: { w: 9.4, h: 227, share: 0.5 } },
+    standings: { x: 2, y: 2, anim: 'standings', w: 569.6 },
+    sr: { x: 24, y: 372, anim: 'safety', w: 234 },
+    fuel: { x: 280, y: 710, anim: 'fuel', w: 229.5 },
+    inputs: { x: 614, y: 522, anim: 'inputs', w: 373.7 },
+    wind: { x: 1465, y: 104, anim: 'wind', w: 132.6 },
+    chat: { x: 1280, y: 284, anim: 'chat', w: 319.2 },
+    relReal: { x: 1142, y: 626, anim: 'relative', w: 456 },
+    spotL: { x: 488.75, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'l' },
+    spotR: { x: 1102.5, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'r' },
     relative: { x: 1600 - 496, y: 900 - 259.5, s: 0.946, anchor: 'br' },
   };
   const els = {};
@@ -215,7 +215,14 @@
       const d = document.createElement('div');
       d.className = 'w'; d.style.left = o.x + 'px'; d.style.top = o.y + 'px';
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
-      if (o.img) { d.innerHTML = `<img src="assets/real/${o.file || id}.webp" alt="" style="width:${o.img}px;display:block">`; stage.appendChild(d); els[id] = { el: d, base: o }; continue; }
+      if (o.anim) {
+        /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
+        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp`;
+        const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
+        const img = `<img src="${src}" alt="" decoding="async" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
+        d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;
+        stage.appendChild(d); els[id] = { el: d, base: o }; continue;
+      }
       d.innerHTML = SSW.W[k](l, o.o);
       const p = d.firstElementChild;
       if (k !== 'spotter') {
@@ -299,7 +306,7 @@
     for (const [id, e] of Object.entries(els)) {
       const v = vis[id], o = e.base;
       const s = (id === 'relative' ? relScale : 1) * (o.s || 1);
-      e.el.style.opacity = v * (id === 'relative' || id === 'relReal' ? 1 : dimOthers);
+      e.el.style.opacity = id === 'relReal' ? v * (1 - vis.relative) : v * (id === 'relative' ? 1 : dimOthers);
       e.el.style.transform = `translateY(${id === 'relative' ? 0 : (1 - v) * 24}px) scale(${s})`;
       if (e.ed) { e.ed.style.opacity = edit; e.box.style.opacity = edit; }
       if (e.cur) e.cur.style.transform = `scale(${1 / s})`;
