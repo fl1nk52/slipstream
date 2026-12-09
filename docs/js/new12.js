@@ -5,7 +5,7 @@
   const ru = () => root.lang !== 'en';
   if (!window.SSW) return;
   const wind = $('#windDemo'), spL = $('#spotDemoL'), spR = $('#spotDemoR'), set = $('#setDemo');
-  if (!wind || !set) return;
+  if (!wind) return;
 
   /* ---------- wind (WindWidget.cs) ---------- */
   const WL = {
@@ -143,7 +143,7 @@
   }
 
   /* palette: follow the streamer palette dots */
-  function pal(p) { for (const el of [wind, spL, spR, set]) SSW.setPalette(el, p, null, 0, el === set ? 1 : 0.94); }
+  function pal(p) { for (const el of [wind, spL, spR, set]) if (el) SSW.setPalette(el, p, null, 0, el === set ? 1 : 0.94); }
   pal('black');
   document.querySelectorAll('#palDots button').forEach(b => b.addEventListener('click', () => pal(b.dataset.p)));
 
@@ -151,11 +151,11 @@
     const w = set.parentElement, s = Math.min(1, w.clientWidth / 760);
     set.style.transform = `scale(${s})`; w.style.height = (520 * s) + 'px';
   }
-  addEventListener('resize', fit);
+  if (set) addEventListener('resize', fit);
 
   const vis = { w: false, s: false, st: false };
   const io = new IntersectionObserver(es => es.forEach(e => { vis[e.target === wind ? 'w' : e.target === set ? 'st' : 's'] = e.isIntersecting; kick(); }), { threshold: 0.1 });
-  io.observe(wind); io.observe(spL); io.observe(set);
+  io.observe(wind); io.observe(spL); if (set) io.observe(set);
   let raf = 0, last = 0;
   function kick() { if (!raf && (vis.w || vis.s || vis.st)) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   function loop(now) {
@@ -167,7 +167,7 @@
     if (vis.st) { runScript(t); drawSnow(t, dt); }
     raf = requestAnimationFrame(loop);
   }
-  function build() { buildWind(); buildSet(); lastPhase = -1; lastTxt = lastLab = ''; fit(); }
+  function build() { buildWind(); if (set) { buildSet(); fit(); } lastPhase = -1; lastTxt = lastLab = ''; }
   $('#lang').addEventListener('click', () => setTimeout(build, 0));
   build();
 })();

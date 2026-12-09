@@ -496,3 +496,4 @@ html.touch .download-alt { margin-top: 0; }
 
 .fine a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1240px) { .nav-links { gap: 16px; font-size: 13px; } }
+.setshot { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px -20px rgba(255,255,255,.08); }
