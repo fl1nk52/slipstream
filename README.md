@@ -58,12 +58,15 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 
 <h3 align="center">Push-to-Pass / Overtake</h3>
 <p align="center">Состояние P2P и OTS: доступен, активен, перезарядка, недоступен, своим цветом. Оставшееся время, таймер перезарядки и состояние соперников, если iRacing его отдаёт. Super Formula SF23, IndyCar, свои машины добавляются файлом.</p>
+<p align="center"><img src="screenshots/w/p2p.webp" alt="Push-to-Pass / Overtake"></p>
 
 <h3 align="center">Стоящая машина впереди</h3>
 <p align="center">Предупреждение о машине, которая стоит или еле ползёт на трассе впереди: «4.2s | 180m», цвет по времени до неё. Боксы игнорируются, ложные срабатывания отсеиваются. Значение примерное.</p>
+<p align="center"><img src="screenshots/w/stopped.webp" alt="Стоящая машина"></p>
 
 <h3 align="center">Темп</h3>
 <p align="center">Средний темп за последние 3, 5 или 10 чистых кругов против соседей своего класса. Круги с боксами, вылетами, жёлтыми и первый круг гонки не считаются. Мало данных: N/A.</p>
+<p align="center"><img src="screenshots/w/pace.webp" alt="Темп"></p>
 
 <h3 align="center">Ветер</h3>
 <p align="center">Откуда дует ветер относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</p>
@@ -78,6 +81,7 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 <table>
 <tr><td><img src="screenshots/app/widgets.webp" alt="Виджеты"></td><td><img src="screenshots/app/look.webp" alt="Внешний вид"></td></tr>
 <tr><td><img src="screenshots/app/colors.webp" alt="Цвета"></td><td><img src="screenshots/app/paints.webp" alt="Ливреи"></td></tr>
+<tr><td><img src="screenshots/app/obs.webp" alt="OBS"></td><td><img src="screenshots/app/behaviour.webp" alt="Настройки"></td></tr>
 </table>
 
 ### Возможности
@@ -147,12 +151,15 @@ Every widget below is captured from the app itself on the demo race and shown in
 
 <h3 align="center">Push-to-Pass / Overtake</h3>
 <p align="center">P2P and OTS state: available, active, cooldown, unavailable, each in its own colour. Time left, cooldown timer and rivals' state when iRacing provides it. Super Formula SF23, IndyCar, more cars can be added with a file.</p>
+<p align="center"><img src="screenshots/w/p2p-en.webp" alt="Push-to-Pass / Overtake"></p>
 
 <h3 align="center">Stopped car ahead</h3>
 <p align="center">Warns about a car that is stopped or crawling on track ahead: "4.2s | 180m", coloured by time to reach it. Pit lane is ignored and false alarms are filtered out. The value is approximate.</p>
+<p align="center"><img src="screenshots/w/stopped-en.webp" alt="Stopped car"></p>
 
 <h3 align="center">Pace</h3>
 <p align="center">Average pace over the last 3, 5 or 10 clean laps against cars in your class. Laps with pit stops, offs, cautions and race lap 1 are skipped. Not enough data: N/A.</p>
+<p align="center"><img src="screenshots/w/pace-en.webp" alt="Pace"></p>
 
 <h3 align="center">Wind</h3>
 <p align="center">Where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</p>
@@ -167,6 +174,7 @@ All settings in one window: widgets, look, colours, Trading Paints liveries.
 <table>
 <tr><td><img src="screenshots/app/widgets-en.webp" alt="Widgets"></td><td><img src="screenshots/app/look-en.webp" alt="Look"></td></tr>
 <tr><td><img src="screenshots/app/colors-en.webp" alt="Colours"></td><td><img src="screenshots/app/paints-en.webp" alt="Liveries"></td></tr>
+<tr><td><img src="screenshots/app/obs-en.webp" alt="OBS"></td><td><img src="screenshots/app/behaviour-en.webp" alt="Settings"></td></tr>
 </table>
 
 ### Features
