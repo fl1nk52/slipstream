@@ -159,8 +159,8 @@
   function buildHero() {
     /* real animations rendered by the app (Black theme) */
     const sfx = lang() === 'en' ? '-en' : '';
-    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp?v=141" alt="" width="500" height="298" decoding="async" style="display:block">`;
-    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp?v=141" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
+    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp?v=150" alt="" width="500" height="277" decoding="async" style="display:block">`;
+    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp?v=150" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
     fitHero();
   }
   function fitHero() {
@@ -202,13 +202,13 @@
   /* the backdrop is a clean in-game screenshot; every widget on it is a real animation from the app,
      only the relative swaps to a live copy for the palette and size steps */
   const LAYOUT = {
-    standings: { x: 2, y: 2, anim: 'standings', w: 538.3 },
-    sr: { x: 24, y: 378, anim: 'safety', w: 234 },
+    standings: { x: 2, y: 2, anim: 'standings', w: 539.5 },
+    sr: { x: 24, y: 372, anim: 'safety', w: 234 },
     fuel: { x: 280, y: 710, anim: 'fuel', w: 229.5 },
     inputs: { x: 614, y: 522, anim: 'inputs', w: 373.7 },
     wind: { x: 1465, y: 104, anim: 'wind', w: 132.6 },
     chat: { x: 1280, y: 284, anim: 'chat', w: 319.2 },
-    relReal: { x: 1142, y: 626, anim: 'relative', w: 456 },
+    relReal: { x: 1095, y: 619, anim: 'relative', w: 503 },
     spotL: { x: 488.75, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'l' },
     spotR: { x: 1102.5, y: 296.25, anim: 'spotter', w: 249, h: 227, clip: 12, side: 'r' },
     relative: { x: 1600 - 496, y: 900 - 259.5, s: 0.946, anchor: 'br' },
@@ -224,7 +224,7 @@
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
       if (o.anim) {
         /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
-        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp?v=141`;
+        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp?v=150`;
         const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
         const img = `<img src="${src}" alt="" decoding="async" loading="lazy" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
         d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;

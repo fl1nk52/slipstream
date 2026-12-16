@@ -23,13 +23,13 @@
 <meta name="twitter:image" content="https://slipstream-overlay.com/assets/og.jpg">
 <meta name="theme-color" content="#000000">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, live Safety Rating calculator, wind and stream chat. Built-in Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"sameAs":["https://github.com/fl1nk52/slipstream"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, live Safety Rating calculator, wind, stream chat, push-to-pass, stopped car ahead and pace. Triple screens, OBS browser source and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"sameAs":["https://github.com/fl1nk52/slipstream"]}
 </script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=141">
+<link rel="stylesheet" href="css/site.css?v=150">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -51,6 +51,7 @@
   <a class="brand" href="#top"><img src="assets/logo.svg" alt=""><span>SlipStream</span></a>
   <nav class="nav-links">
     <a href="#tour"><span data-ru>Обзор</span><span data-en>Tour</span></a>
+    <a href="#new15"><span data-ru>Новое</span><span data-en>New</span></a>
     <a href="#paints"><span data-ru>Ливреи</span><span data-en>Liveries</span></a>
     <a href="#sr">Safety Rating</a>
     <a href="#stream"><span data-ru>Стримерам</span><span data-en>Streamers</span></a>
@@ -93,7 +94,7 @@
             Ko-fi
           </a>
         </div>
-        <div class="hero-meta reveal"><span data-version>v1.3.2</span><span class="sep"></span><span data-ru>один .exe, <span data-size>69,2</span> МБ</span><span data-en>single .exe, <span data-size data-dot>69.2</span> MB</span><span class="sep"></span><span data-ru>RU / EN</span><span data-en>RU / EN</span></div>
+        <div class="hero-meta reveal"><span data-version>v1.5.0</span><span class="sep"></span><span data-ru>один .exe, <span data-size>69,6</span> МБ</span><span data-en>single .exe, <span data-size data-dot>69.6</span> MB</span><span class="sep"></span><span data-ru>RU / EN</span><span data-en>RU / EN</span></div>
         <p class="pc-note"><span data-ru>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span><span data-en>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
       </div>
       <div class="hero-visual" id="heroVisual">
@@ -108,8 +109,8 @@
 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
-    <span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+    <span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+    <span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
   </div></div>
 
   <!-- PINNED TOUR -->
@@ -172,11 +173,90 @@
   </section>
 
 
+  <!-- NEW IN 1.5 -->
+  <section class="section" id="new15">
+    <div class="sr-head reveal">
+      <div class="kicker"><span data-ru>Новое в 1.5</span><span data-en>New in 1.5</span></div>
+      <h2><span data-ru>Три монитора, P2P, темп и OBS</span><span data-en>Triple screens, P2P, pace and OBS</span></h2>
+      <p class="lead"><span data-ru>Все новые функции берут данные только из официального iRacing SDK и выключаются там, где iRacing их не даёт.</span><span data-en>Every new feature uses only official iRacing SDK data and switches off where iRacing does not provide it.</span></p>
+    </div>
+    <div class="feature">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Мониторы</span><span data-en>Monitors</span></div>
+        <h2><span data-ru>Три монитора без Surround</span><span data-en>Triple screens without Surround</span></h2>
+        <p class="lead"><span data-ru>У каждого виджета свой монитор: Свободно, Левый, Центр или Правый. Виджет помнит место внутри своего монитора и остаётся там при другом разрешении или после перестановки экранов.</span><span data-en>Every widget can be tied to a monitor: Free, Left, Centre or Right. It remembers its spot inside that monitor and stays there on another resolution or after you rearrange the screens.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Левый монитор с отрицательными координатами работает, виджеты перетаскиваются между экранами</span><span data-en>A left monitor at negative coordinates works, widgets can be dragged between screens</span></li>
+          <li><span data-ru>Размер окна iRacing берётся из rendererDX11Monitor.ini, если он есть</span><span data-en>iRacing's window size is taken from rendererDX11Monitor.ini when it is there</span></li>
+          <li><span data-ru>Один широкий экран (Surround, Eyefinity, 32:9) делится на три части</span><span data-en>One wide display (Surround, Eyefinity, 32:9) is split into three</span></li>
+          <li><span data-ru>Раскладка видна в настройках, в карточке «Мониторы»</span><span data-en>The layout is shown in Settings, in the Monitors card</span></li>
+        </ul>
+      </div>
+      <div class="feature-demo reveal"><div class="mon3" aria-hidden="true"><div class="mon"><b><span data-ru>Левый</span><span data-en>Left</span></b><i class="mw" style="left:10%;top:18%;width:46%;height:30%"></i></div><div class="mon mon-c"><b><span data-ru>Центр</span><span data-en>Centre</span></b><i class="mw" style="left:6%;top:8%;width:40%;height:34%"></i><i class="mw" style="right:6%;bottom:10%;width:42%;height:26%"></i><i class="mw" style="left:30%;bottom:10%;width:30%;height:10%"></i></div><div class="mon"><b><span data-ru>Правый</span><span data-en>Right</span></b><i class="mw" style="right:10%;top:18%;width:44%;height:40%"></i></div></div></div>
+    </div>
+    <div class="feature feature-rev">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Новый виджет</span><span data-en>New widget</span></div>
+        <h2><span data-ru>Push-to-Pass и OTS</span><span data-en>Push-to-Pass and OTS</span></h2>
+        <p class="lead"><span data-ru>Новый виджет для IndyCar (P2P) и Super Formula SF23 (Overtake System): статус, секунды из iRacing, запас и перезарядка.</span><span data-en>A new widget for IndyCar (P2P) and Super Formula SF23 (Overtake System): status, seconds from iRacing, reserve and cooldown.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Доступно, Активно, Перезарядка, Недоступно: зелёный, синий, оранжевый, серый</span><span data-en>Available, Active, Cooldown, Unavailable: green, blue, orange, grey</span></li>
+          <li><span data-ru>Полоска запаса, таймер перезарядки и число включений</span><span data-en>A reserve bar, the cooldown timer and activations used</span></li>
+          <li><span data-ru>То же у соперников рядом, если iRacing это отдаёт</span><span data-en>The same for nearby rivals when iRacing publishes it</span></li>
+          <li><span data-ru>Сам прячется на машинах без системы</span><span data-en>Hides itself on cars without such a system</span></li>
+        </ul>
+      </div>
+      <div class="feature-demo reveal"><div class="real-w"><img class="real-img" data-ru src="assets/anim/p2p.webp?v=150" alt="Виджет Push-to-Pass" width="442" height="384" loading="lazy" decoding="async"><img class="real-img" data-en src="assets/anim/p2p-en.webp?v=150" alt="Push-to-Pass widget" width="442" height="384" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Новый виджет</span><span data-en>New widget</span></div>
+        <h2><span data-ru>Вставшая машина впереди</span><span data-en>Stopped car ahead</span></h2>
+        <p class="lead"><span data-ru>Виджет показывает, через сколько секунд ты доедешь до вставшей или еле ползущей машины, например 4.2s | 180m.</span><span data-en>The widget shows how many seconds until you reach a stopped or crawling car, for example 4.2s | 180m.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Белый больше 10 секунд, жёлтый 5-10, оранжевый 2-5, красный меньше 2</span><span data-en>White over 10 seconds, yellow 5-10, orange 2-5, red under 2</span></li>
+          <li><span data-ru>Не срабатывает на пит-лейн, стартовую решётку, прогревочный круг и повторы</span><span data-en>Never fires for the pit lane, the grid, formation laps or replays</span></li>
+          <li><span data-ru>Значение сглажено, чтобы не прыгало</span><span data-en>The value is smoothed so it does not jump</span></li>
+        </ul>
+        <p class="note"><span data-ru>Это примерное время, а не точное время до столкновения.</span><span data-en>It is an approximate time, not a collision time.</span></p>
+      </div>
+      <div class="feature-demo reveal"><div class="real-w"><img class="real-img" data-ru src="assets/anim/stopped.webp?v=150" alt="Виджет «Вставшая машина впереди»" width="480" height="212" loading="lazy" decoding="async"><img class="real-img" data-en src="assets/anim/stopped-en.webp?v=150" alt="Stopped car ahead widget" width="480" height="212" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="feature feature-rev">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Релатив и таблица</span><span data-en>Relative and standings</span></div>
+        <h2><span data-ru>Темп и твой iRating</span><span data-en>Pace and your iRating</span></h2>
+        <p class="lead"><span data-ru>Колонка «Темп» в релативе и таблице и отдельный компактный виджет: твой средний темп последних чистых кругов против соперников своего класса.</span><span data-en>A Pace column in Relative and Standings plus a compact widget: your average over the last clean laps against rivals in your class.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Плюс зелёным: ты быстрее, минус красным: медленнее</span><span data-en>Plus in green: you are faster, minus in red: slower</span></li>
+          <li><span data-ru>Среднее по 3, 5 или 10 кругам. Боксы, вылеты, первый круг и жёлтые флаги не считаются</span><span data-en>Average of 3, 5 or 10 laps. Pit laps, off-tracks, the first lap and cautions do not count</span></li>
+          <li><span data-ru>Строка «iRating 2540 (+67)» сверху или снизу релатива и таблицы, только в гонке</span><span data-en>An "iRating 2540 (+67)" line at the top or bottom of Relative and Standings, races only</span></li>
+          <li><span data-ru>Изменение iRating у остальных можно спрятать</span><span data-en>Everyone else's iRating change can be hidden</span></li>
+        </ul>
+      </div>
+      <div class="feature-demo reveal"><div class="real-w"><img class="real-img" data-ru src="assets/anim/pace.webp?v=150" alt="Виджет темпа" width="458" height="434" loading="lazy" decoding="async"><img class="real-img" data-en src="assets/anim/pace-en.webp?v=150" alt="Pace widget" width="458" height="434" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-text reveal">
+        <div class="kicker"><span data-ru>Для стримеров</span><span data-en>For streamers</span></div>
+        <h2><span data-ru>Виджеты прямо в OBS</span><span data-en>Widgets straight into OBS</span></h2>
+        <p class="lead"><span data-ru>Каждый виджет доступен по своей ссылке, например http://localhost:8787/w/relative. Добавь её в OBS как Browser Source, и виджет появится на прозрачном фоне.</span><span data-en>Every widget has its own link, for example http://localhost:8787/w/relative. Add it to OBS as a Browser Source and the widget shows on a transparent background.</span></p>
+        <ul class="ticks">
+          <li><span data-ru>Без захвата окна или экрана</span><span data-en>No window or display capture</span></li>
+          <li><span data-ru>Те же настройки и цвета, что в программе</span><span data-en>The same settings and colours as in the app</span></li>
+          <li><span data-ru>Масштаб, прозрачность и частота кадров настраиваются</span><span data-en>Scale, opacity and frame rate are adjustable</span></li>
+          <li><span data-ru>Включается на новой странице «OBS»</span><span data-en>Turn it on in the new OBS page</span></li>
+        </ul>
+      </div>
+      <div class="feature-demo reveal"><img class="setshot" data-ru src="assets/app/settings-obs.webp?v=150" alt="Страница OBS в настройках" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-obs-en.webp?v=150" alt="The OBS page in Settings" width="2528" height="1642" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
   <!-- LIVERIES -->
   <section class="section" id="paints">
     <div class="feature">
       <div class="feature-text reveal">
-        <div class="kicker"><span data-ru>Новое в 1.3 · главное</span><span data-en>New in 1.3 · the big one</span></div>
+        <div class="kicker"><span data-ru>С 1.3 · ливреи</span><span data-en>Since 1.3 · liveries</span></div>
         <h2><span data-ru>Ливреи Trading Paints без отдельной программы</span><span data-en>Trading Paints liveries without another app</span></h2>
         <p class="lead"><span data-ru>Когда ты в сессии, SlipStream скачивает ливреи всех пилотов и обновляет их в iRacing.</span><span data-en>While you are in a session, SlipStream downloads every driver’s paint and refreshes them in iRacing.</span></p>
         <ul class="ticks">
@@ -186,23 +266,23 @@
         </ul>
         <p class="note"><span data-ru>Ливреи видишь только ты, как и в Trading Paints. Свою ливрею загружай на сайт Trading Paints как обычно. Это неофициальная интеграция.</span><span data-en>Only you see the paints, just like with Trading Paints. Upload your own paint on the Trading Paints site as usual. This is an unofficial integration.</span></p>
       </div>
-      <div class="feature-demo reveal"><img class="setshot" data-ru src="assets/app/settings-paints.webp?v=141" alt="Страница ливрей в SlipStream" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-paints-en.webp?v=141" alt="The liveries page in SlipStream" width="2528" height="1642" loading="lazy" decoding="async"></div>
+      <div class="feature-demo reveal"><img class="setshot" data-ru src="assets/app/settings-paints.webp?v=150" alt="Страница ливрей в SlipStream" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-paints-en.webp?v=150" alt="The liveries page in SlipStream" width="2528" height="1642" loading="lazy" decoding="async"></div>
     </div>
   </section>
 
   <!-- SAFETY RATING -->
   <section class="section sr-sec" id="sr">
     <div class="sr-head reveal">
-      <div class="kicker"><span data-ru>С 1.2 · калькулятор</span><span data-en>Since 1.2 · calculator</span></div>
+      <div class="kicker"><span data-ru>Калькулятор</span><span data-en>Calculator</span></div>
       <h2><span data-ru>Знай свой <span class="nb">Safety Rating</span> ещё до финиша</span><span data-en>Know your <span class="nb">Safety Rating</span> before the finish</span></h2>
       <p class="lead"><span data-ru>Калькулятор прямо в гонке показывает, какой SR у тебя будет, если сессия закончится сейчас. Считает пройденные повороты, инциденты и сколько ещё можно поймать, не потеряв рейтинг.</span><span data-en>A live calculator shows the SR you'd get if the session ended right now. It counts corners driven, incidents and how many more you can take without losing rating.</span></p>
     </div>
     <div class="feature sr-feature">
-      <div class="feature-demo reveal"><div class="real-w"><img class="real-img" data-ru src="assets/anim/safety.webp?v=141" alt="Виджет Safety Rating" width="468" height="486" loading="lazy" decoding="async"><img class="real-img" data-en src="assets/anim/safety-en.webp?v=141" alt="Safety Rating widget" width="468" height="486" loading="lazy" decoding="async"></div></div>
+      <div class="feature-demo reveal"><div class="real-w"><img class="real-img" data-ru src="assets/anim/safety.webp?v=150" alt="Виджет Safety Rating" width="468" height="486" loading="lazy" decoding="async"><img class="real-img" data-en src="assets/anim/safety-en.webp?v=150" alt="Safety Rating widget" width="468" height="486" loading="lazy" decoding="async"></div></div>
       <div class="feature-text reveal">
         <div class="sr-jump">
           <div class="sr-jump-row"><b>1.89</b><i>+0.12</i><s>2.01</s><em>2.41</em></div>
-          <p><span data-ru>Переход через целое число в iRacing даёт скачок. 1.89 плюс 0.12 за гонку это не 2.01, а 2.41. Калькулятор это учитывает и показывает отдельной строкой.</span><span data-en>Crossing a whole number in iRacing gives a jump. 1.89 plus 0.12 for a race is not 2.01 but 2.41. The calculator knows this and shows it on its own line.</span></p>
+          <p><span data-ru>Переход через целое число в iRacing даёт скачок на 0.40 в обе стороны. 1.89 плюс 0.12 за гонку это не 2.01, а 2.41. Калькулятор это учитывает и показывает отдельной строкой.</span><span data-en>Crossing a whole number in iRacing jumps by 0.40 either way. 1.89 plus 0.12 for a race is not 2.01 but 2.41. The calculator knows this and shows it on its own line.</span></p>
         </div>
         <ul class="ticks">
           <li><span data-ru>Сколько поворотов уже пройдено</span><span data-en>Corners driven so far</span></li>
@@ -218,26 +298,26 @@
   <!-- NEW IN 1.2: wind, capsule spotter, settings window -->
   <section class="section" id="new">
     <div class="section-head reveal">
-      <div class="kicker"><span data-ru>С 1.2 · виджеты</span><span data-en>Since 1.2 · widgets</span></div>
+      <div class="kicker"><span data-ru>Виджеты</span><span data-en>Widgets</span></div>
       <h2><span data-ru>Ветер и новый спотер</span><span data-en>Wind and a new spotter</span></h2>
     </div>
     <div class="duo">
       <div class="duo-card reveal">
-        <div class="duo-stage scene" style="background-position:88% 18%"><img class="duo-img wind-img" data-ru src="assets/anim/wind.webp?v=141" alt="Виджет ветра" width="312" height="398" loading="lazy" decoding="async"><img class="duo-img wind-img" data-en src="assets/anim/wind-en.webp?v=141" alt="Wind widget" width="312" height="398" loading="lazy" decoding="async"></div>
+        <div class="duo-stage scene" style="background-position:88% 18%"><img class="duo-img wind-img" data-ru src="assets/anim/wind.webp?v=150" alt="Виджет ветра" width="312" height="398" loading="lazy" decoding="async"><img class="duo-img wind-img" data-en src="assets/anim/wind-en.webp?v=150" alt="Wind widget" width="312" height="398" loading="lazy" decoding="async"></div>
         <h3><span data-ru>Ветер</span><span data-en>Wind</span></h3>
         <p><span data-ru>Показывает, откуда дует относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</span><span data-en>Shows where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</span></p>
       </div>
       <div class="duo-card reveal">
-        <div class="duo-stage scene" style="background-position:46% 42%"><img class="duo-img spot-img" data-ru src="assets/anim/spotter.webp?v=141" alt="Спотер" width="664" height="340" loading="lazy" decoding="async"><img class="duo-img spot-img" data-en src="assets/anim/spotter-en.webp?v=141" alt="Spotter" width="664" height="340" loading="lazy" decoding="async"></div>
+        <div class="duo-stage scene" style="background-position:46% 42%"><img class="duo-img spot-img" data-ru src="assets/anim/spotter.webp?v=150" alt="Спотер" width="664" height="340" loading="lazy" decoding="async"><img class="duo-img spot-img" data-en src="assets/anim/spotter-en.webp?v=150" alt="Spotter" width="664" height="340" loading="lazy" decoding="async"></div>
         <h3><span data-ru>Спотер «Капсула»</span><span data-en>"Capsule" spotter</span></h3>
         <p><span data-ru>Блок соперника стоит точно на его отрыве, яркие засечки отмечают нос и хвост твоей машины. Когда машины перекрываются больше чем на четверть, блок краснеет. Размер машины на полосе настраивается.</span><span data-en>The other car's block sits exactly at its gap, bright marks show your car's nose and tail. When the cars overlap by more than a quarter, the block turns red. The car size on the bar is adjustable.</span></p>
       </div>
     </div>
 
     <div class="feature set-feature set-wrap">
-      <div class="feature-demo reveal"><div class="set-tabs" role="tablist"><button data-tab="widgets" class="on"><span data-ru>Виджеты</span><span data-en>Widgets</span></button><button data-tab="paints"><span data-ru>Ливреи</span><span data-en>Liveries</span></button><button data-tab="look"><span data-ru>Внешний вид</span><span data-en>Appearance</span></button><button data-tab="colors"><span data-ru>Цвета</span><span data-en>Colours</span></button><button data-tab="standings"><span data-ru>Таблица</span><span data-en>Standings</span></button></div><div class="set-panes"><div class="set-pane on" data-pane="widgets"><img class="setshot" data-ru src="assets/app/settings-widgets.webp?v=141" alt="Окно настроек: Виджеты" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-widgets-en.webp?v=141" alt="Settings window: Widgets" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="paints"><img class="setshot" data-ru src="assets/app/settings-paints.webp?v=141" alt="Окно настроек: Ливреи" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-paints-en.webp?v=141" alt="Settings window: Liveries" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="look"><img class="setshot" data-ru src="assets/app/settings-look.webp?v=141" alt="Окно настроек: Внешний вид" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-look-en.webp?v=141" alt="Settings window: Appearance" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="colors"><img class="setshot" data-ru src="assets/app/settings-colors.webp?v=141" alt="Окно настроек: Цвета" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-colors-en.webp?v=141" alt="Settings window: Colours" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="standings"><img class="setshot" data-ru src="assets/app/settings-standings.webp?v=141" alt="Окно настроек: Таблица" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-standings-en.webp?v=141" alt="Settings window: Standings" width="2528" height="1642" loading="lazy" decoding="async"></div></div></div>
+      <div class="feature-demo reveal"><div class="set-tabs" role="tablist"><button data-tab="widgets" class="on"><span data-ru>Виджеты</span><span data-en>Widgets</span></button><button data-tab="paints"><span data-ru>Ливреи</span><span data-en>Liveries</span></button><button data-tab="look"><span data-ru>Внешний вид</span><span data-en>Appearance</span></button><button data-tab="colors"><span data-ru>Цвета</span><span data-en>Colours</span></button><button data-tab="standings"><span data-ru>Таблица</span><span data-en>Standings</span></button></div><div class="set-panes"><div class="set-pane on" data-pane="widgets"><img class="setshot" data-ru src="assets/app/settings-widgets.webp?v=150" alt="Окно настроек: Виджеты" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-widgets-en.webp?v=150" alt="Settings window: Widgets" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="paints"><img class="setshot" data-ru src="assets/app/settings-paints.webp?v=150" alt="Окно настроек: Ливреи" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-paints-en.webp?v=150" alt="Settings window: Liveries" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="look"><img class="setshot" data-ru src="assets/app/settings-look.webp?v=150" alt="Окно настроек: Внешний вид" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-look-en.webp?v=150" alt="Settings window: Appearance" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="colors"><img class="setshot" data-ru src="assets/app/settings-colors.webp?v=150" alt="Окно настроек: Цвета" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-colors-en.webp?v=150" alt="Settings window: Colours" width="2528" height="1642" loading="lazy" decoding="async"></div><div class="set-pane" data-pane="standings"><img class="setshot" data-ru src="assets/app/settings-standings.webp?v=150" alt="Окно настроек: Таблица" width="2528" height="1642" loading="lazy" decoding="async"><img class="setshot" data-en src="assets/app/settings-standings-en.webp?v=150" alt="Settings window: Standings" width="2528" height="1642" loading="lazy" decoding="async"></div></div></div>
       <div class="feature-text reveal">
-        <div class="kicker"><span data-ru>Новое в 1.3 · программа</span><span data-en>New in 1.3 · the app</span></div>
+        <div class="kicker"><span data-ru>Программа</span><span data-en>The app</span></div>
         <h2><span data-ru>Новое меню</span><span data-en>A new menu</span></h2>
         <p class="lead"><span data-ru>Слева разделы: виджеты, внешний вид, цвета, ливреи, программа. У каждого виджета своя кнопка «Настроить». Окно увеличивается целиком, если его растянуть.</span><span data-en>Sections on the left: widgets, appearance, colours, liveries, and the program. Every widget has its own "Set up" button. The whole window grows when you make it bigger.</span></p>
         <ul class="ticks">
@@ -290,18 +370,21 @@
   <section class="section" id="widgets">
     <div class="section-head reveal">
       <div class="kicker"><span data-ru>Виджеты</span><span data-en>Widgets</span></div>
-      <h2><span data-ru>Девять виджетов. Ноль лишнего.</span><span data-en>Nine widgets. Zero clutter.</span></h2>
+      <h2><span data-ru>Двенадцать виджетов. Ноль лишнего.</span><span data-en>Twelve widgets. Zero clutter.</span></h2>
     </div>
     <div class="cards">
-      <div class="card reveal"><div class="card-num">01</div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Позиции, флаги, марки, лицензии, iRating и прогноз после гонки, отставание и интервал, лучший круг. Мультикласс блоками, плавные обгоны.</span><span data-en>Positions, flags, brands, licences, iRating and projected change, gap and interval, best lap. Multiclass blocks, smooth overtakes.</span></p></div>
-      <div class="card reveal"><div class="card-num">02</div><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Машины рядом по трассе, цвета классов, круговые подсвечены, дельта до сотых. Время, круги до конца, погода.</span><span data-en>Cars around you, class colours, lapped cars highlighted, delta in hundredths. Time, laps left, weather.</span></p></div>
-      <div class="card reveal"><div class="card-num">03</div><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Расход за круг, на сколько хватит, сколько залить и сколько пит-стопов. Цель экономии.</span><span data-en>Usage per lap, laps in tank, fuel to add and number of stops. Fuel-save target.</span></p></div>
+      <div class="card reveal"><div class="card-num">01</div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Позиции, флаги, марки, лицензии, iRating и прогноз после гонки, отставание и интервал, лучший круг. Мультикласс блоками, плавные обгоны, шины и колонка темпа.</span><span data-en>Positions, flags, brands, licences, iRating and projected change, gap and interval, best lap. Multiclass blocks, smooth overtakes, tyres and a pace column.</span></p></div>
+      <div class="card reveal"><div class="card-num">02</div><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Машины рядом по трассе, цвета классов, круговые подсвечены, дельта до сотых. Время, круги до конца, погода, шины, темп и прогноз твоего iRating.</span><span data-en>Cars around you, class colours, lapped cars highlighted, delta in hundredths. Time, laps left, weather, tyres, pace and your projected iRating.</span></p></div>
+      <div class="card reveal"><div class="card-num">03</div><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Расход за круг, на сколько хватит, сколько залить и сколько пит-стопов. Цель экономии. Литры или галлоны.</span><span data-en>Usage per lap, laps in tank, fuel to add and number of stops. Fuel-save target. Litres or gallons.</span></p></div>
       <div class="card reveal"><div class="card-num">04</div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Полосы слева и справа в масштабе машины. Видно, насколько соперник впереди или сзади. Появляется, только когда рядом машина.</span><span data-en>Left and right bars to scale of your car. Shows how far ahead or behind the other car is. Appears only when someone is alongside.</span></p></div>
-      <div class="card reveal"><div class="card-num">05</div><h3><span data-ru>Инпуты</span><span data-en>Inputs</span></h3><p><span data-ru>Газ, тормоз и сцепление на графике, ABS и TC, руль, передача, скорость. Плавно даже на 240 Гц.</span><span data-en>Throttle, brake and clutch trace, ABS and TC, wheel, gear, speed. Smooth even at 240 Hz.</span></p></div>
+      <div class="card reveal"><div class="card-num">05</div><h3><span data-ru>Инпуты</span><span data-en>Inputs</span></h3><p><span data-ru>Газ, тормоз и сцепление на графике, ABS и TC, руль, передача, скорость. Плавно даже на 240 Гц и работает в повторах.</span><span data-en>Throttle, brake and clutch trace, ABS and TC, wheel, gear, speed. Smooth even at 240 Hz, works in replays too.</span></p></div>
       <div class="card reveal"><div class="card-num">06</div><h3><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span></h3><p><span data-ru>«Лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии.</span><span data-en>"Limiter on" banner, warning without it, speed against the limit and distance to the line.</span></p></div>
-      <div class="card card-hot reveal"><div class="card-num">07 <em>NEW</em></div><h3>Safety Rating</h3><p><span data-ru>SR, который ты получишь, если сессия закончится сейчас. Повороты, инциденты, запас и скачок через целое число.</span><span data-en>The SR you'd get if the session ended now. Corners, incidents, how many you can spare and the whole-number jump.</span></p></div>
-      <div class="card reveal"><div class="card-num">08 <em>NEW</em></div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Циферблат с машиной носом вверх: стрелка показывает, откуда дует, и крутится, когда ты поворачиваешь. Скорость в км/ч, м/с или mph.</span><span data-en>A dial with your car nose up: the arrow shows where the wind comes from and turns as you turn. Speed in km/h, m/s or mph.</span></p></div>
-      <div class="card reveal"><div class="card-num">09 <em>NEW</em></div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников и смайлы.</span><span data-en>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours and emotes.</span></p></div>
+      <div class="card card-hot reveal"><div class="card-num">07</div><h3>Safety Rating</h3><p><span data-ru>SR, который ты получишь, если сессия закончится сейчас. Повороты, инциденты, запас и скачок через целое число.</span><span data-en>The SR you'd get if the session ended now. Corners, incidents, how many you can spare and the whole-number jump.</span></p></div>
+      <div class="card reveal"><div class="card-num">08</div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Циферблат с машиной носом вверх: стрелка показывает, откуда дует, и крутится, когда ты поворачиваешь. Скорость в км/ч, м/с или mph.</span><span data-en>A dial with your car nose up: the arrow shows where the wind comes from and turns as you turn. Speed in km/h, m/s or mph.</span></p></div>
+      <div class="card reveal"><div class="card-num">09</div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников и смайлы.</span><span data-en>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours and emotes.</span></p></div>
+      <div class="card card-hot reveal"><div class="card-num">10 <em>NEW</em></div><h3><span data-ru>Push-to-Pass / OTS</span><span data-en>Push-to-Pass / OTS</span></h3><p><span data-ru>IndyCar и Super Formula SF23: статус, секунды, запас и перезарядка. Прячется на машинах без системы.</span><span data-en>IndyCar and Super Formula SF23: status, seconds, reserve and cooldown. Hides on cars without it.</span></p></div>
+      <div class="card card-hot reveal"><div class="card-num">11 <em>NEW</em></div><h3><span data-ru>Вставшая машина</span><span data-en>Stopped car</span></h3><p><span data-ru>Через сколько секунд ты доедешь до вставшей машины впереди, с цветом по срочности.</span><span data-en>How many seconds until you reach a stopped car ahead, coloured by urgency.</span></p></div>
+      <div class="card card-hot reveal"><div class="card-num">12 <em>NEW</em></div><h3><span data-ru>Темп</span><span data-en>Pace</span></h3><p><span data-ru>Твой средний темп по чистым кругам против соперников своего класса.</span><span data-en>Your average pace over clean laps against rivals in your class.</span></p></div>
     </div>
   </section>
 
@@ -326,7 +409,7 @@
       <p class="lead"><span data-ru>Без регистрации. Новые версии ставятся сами.</span><span data-en>No sign-up. New versions install themselves.</span></p>
       <a class="btn btn-primary btn-xl magnetic" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
         <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><span data-ru>Скачать SlipStream</span><span data-en>Download SlipStream</span><small><span data-version>v1.1.8</span> · Windows 10 / 11</small></span>
+        <span><span data-ru>Скачать SlipStream</span><span data-en>Download SlipStream</span><small><span data-version>v1.5.0</span> · Windows 10 / 11</small></span>
       </a>
       <div class="download-alt">
         <a class="btn btn-ghost magnetic" href="https://github.com/fl1nk52/slipstream" target="_blank" rel="noopener">
@@ -357,10 +440,10 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/widgets.js?v=141"></script>
-<script src="js/site.js?v=141"></script>
-<script src="js/streamer.js?v=141"></script>
-<script src="js/snow.js?v=141"></script>
-<script src="js/v13.js?v=141"></script>
+<script src="js/widgets.js?v=150"></script>
+<script src="js/site.js?v=150"></script>
+<script src="js/streamer.js?v=150"></script>
+<script src="js/snow.js?v=150"></script>
+<script src="js/v13.js?v=150"></script>
 </body>
 </html>
