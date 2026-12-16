@@ -29,11 +29,11 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 Каждый виджет ниже снят из самой программы на демо-гонке и показан во всех готовых палитрах.
 
 <h3 align="center">Таблица</h3>
-<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов.</p>
+<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, темп за последние 3/5/10 чистых кругов, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. Внизу твой прогноз iRating после гонки, например «iRating 2540 (+67)»; дельты соперников можно скрыть.</p>
 <p align="center"><img src="screenshots/w/standings.webp" alt="Таблица"></p>
 
 <h3 align="center">Релатив</h3>
-<p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых. В шапке время, круги до конца, погода и трасса.</p>
+<p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых, сравнение темпа. Строка с твоим прогнозом iRating. В шапке время, круги до конца, погода и трасса.</p>
 <p align="center"><img src="screenshots/w/relative.webp" alt="Релатив"></p>
 
 <h3 align="center">Топливо</h3>
@@ -53,8 +53,20 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 <p align="center"><img src="screenshots/w/pit.webp" alt="Пит-лимитер"></p>
 
 <h3 align="center">Калькулятор Safety Rating</h3>
-<p align="center">Какой SR будет, если сессия закончится сейчас, и прогноз к финишу без новых инцидентов. Пройденные повороты, инциденты, поворотов на инцидент и сколько инцидентов ещё можно взять без потери SR. Учитывает бонус +0.40 за переход через целое число, класс лицензии и тип сессии. Формулу iRacing не публикует, поэтому это оценка.</p>
+<p align="center">Какой SR будет, если сессия закончится сейчас, и прогноз к финишу без новых инцидентов. Пройденные повороты, инциденты, поворотов на инцидент и сколько инцидентов ещё можно взять без потери SR. Учитывает скачок ±0.40 при переходе через целое число вверх и вниз, класс лицензии и тип сессии. Формулу iRacing не публикует, поэтому это оценка.</p>
 <p align="center"><img src="screenshots/w/safety.webp" alt="Калькулятор Safety Rating"></p>
+
+<h3 align="center">Push-to-Pass / Overtake</h3>
+<p align="center">Состояние P2P и OTS: доступен, активен, перезарядка, недоступен, своим цветом. Оставшееся время, таймер перезарядки и состояние соперников, если iRacing его отдаёт. Super Formula SF23, IndyCar, свои машины добавляются файлом.</p>
+<p align="center"><img src="screenshots/w/p2p.webp" alt="Push-to-Pass / Overtake"></p>
+
+<h3 align="center">Стоящая машина впереди</h3>
+<p align="center">Предупреждение о машине, которая стоит или еле ползёт на трассе впереди: «4.2s | 180m», цвет по времени до неё. Боксы игнорируются, ложные срабатывания отсеиваются. Значение примерное.</p>
+<p align="center"><img src="screenshots/w/stopped.webp" alt="Стоящая машина"></p>
+
+<h3 align="center">Темп</h3>
+<p align="center">Средний темп за последние 3, 5 или 10 чистых кругов против соседей своего класса. Круги с боксами, вылетами, жёлтыми и первый круг гонки не считаются. Мало данных: N/A.</p>
+<p align="center"><img src="screenshots/w/pace.webp" alt="Темп"></p>
 
 <h3 align="center">Ветер</h3>
 <p align="center">Откуда дует ветер относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</p>
@@ -69,6 +81,7 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 <table>
 <tr><td><img src="screenshots/app/widgets.webp" alt="Виджеты"></td><td><img src="screenshots/app/look.webp" alt="Внешний вид"></td></tr>
 <tr><td><img src="screenshots/app/colors.webp" alt="Цвета"></td><td><img src="screenshots/app/paints.webp" alt="Ливреи"></td></tr>
+<tr><td><img src="screenshots/app/obs.webp" alt="OBS"></td><td><img src="screenshots/app/behaviour.webp" alt="Настройки"></td></tr>
 </table>
 
 ### Возможности
@@ -76,6 +89,8 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 - **Цвета в один клик:** готовые палитры перекрашивают все оверлеи сразу, можно сохранить свои.
 - Расстановка мышью: перетаскивание, масштаб за край, прилипание к краям и центру, кнопки выравнивания.
 - Русский и английский интерфейс, переключатель в окне настроек. При первом запуске язык берётся из Windows.
+- **Три монитора без NVIDIA Surround:** мониторы находятся сами, каждому виджету можно выбрать левый, центральный или правый экран, позиции сохраняются.
+- **OBS Browser Source:** у каждого виджета свой локальный адрес с прозрачным фоном для стрима, размер и прозрачность настраиваются.
 - **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины.
 
 ### Установка
@@ -107,11 +122,11 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 Every widget below is captured from the app itself on the demo race and shown in all the ready-made palettes.
 
 <h3 align="center">Standings</h3>
-<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations.</p>
+<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, pace over the last 3/5/10 clean laps, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations. Your projected iRating after the race in the footer, like "iRating 2540 (+67)"; other drivers' deltas can be hidden.</p>
 <p align="center"><img src="screenshots/w/standings-en.webp" alt="Standings"></p>
 
 <h3 align="center">Relative</h3>
-<p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths. Time, laps left, weather and track in the header.</p>
+<p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths, pace comparison. A line with your projected iRating. Time, laps left, weather and track in the header.</p>
 <p align="center"><img src="screenshots/w/relative-en.webp" alt="Relative"></p>
 
 <h3 align="center">Fuel</h3>
@@ -131,8 +146,20 @@ Every widget below is captured from the app itself on the demo race and shown in
 <p align="center"><img src="screenshots/w/pit-en.webp" alt="Pit limiter"></p>
 
 <h3 align="center">Safety Rating calculator</h3>
-<p align="center">The SR you would have if the session ended now, and the projection at the finish with no more incidents. Corners done, incidents, corners per incident and how many more incidents you can take without losing SR. Accounts for the +0.40 jump when crossing a whole number, your licence class and the session type. iRacing does not publish the formula, so this is an estimate.</p>
+<p align="center">The SR you would have if the session ended now, and the projection at the finish with no more incidents. Corners done, incidents, corners per incident and how many more incidents you can take without losing SR. Accounts for the 0.40 jump when crossing a whole number up or down, your licence class and the session type. iRacing does not publish the formula, so this is an estimate.</p>
 <p align="center"><img src="screenshots/w/safety-en.webp" alt="Safety Rating calculator"></p>
+
+<h3 align="center">Push-to-Pass / Overtake</h3>
+<p align="center">P2P and OTS state: available, active, cooldown, unavailable, each in its own colour. Time left, cooldown timer and rivals' state when iRacing provides it. Super Formula SF23, IndyCar, more cars can be added with a file.</p>
+<p align="center"><img src="screenshots/w/p2p-en.webp" alt="Push-to-Pass / Overtake"></p>
+
+<h3 align="center">Stopped car ahead</h3>
+<p align="center">Warns about a car that is stopped or crawling on track ahead: "4.2s | 180m", coloured by time to reach it. Pit lane is ignored and false alarms are filtered out. The value is approximate.</p>
+<p align="center"><img src="screenshots/w/stopped-en.webp" alt="Stopped car"></p>
+
+<h3 align="center">Pace</h3>
+<p align="center">Average pace over the last 3, 5 or 10 clean laps against cars in your class. Laps with pit stops, offs, cautions and race lap 1 are skipped. Not enough data: N/A.</p>
+<p align="center"><img src="screenshots/w/pace-en.webp" alt="Pace"></p>
 
 <h3 align="center">Wind</h3>
 <p align="center">Where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</p>
@@ -147,6 +174,7 @@ All settings in one window: widgets, look, colours, Trading Paints liveries.
 <table>
 <tr><td><img src="screenshots/app/widgets-en.webp" alt="Widgets"></td><td><img src="screenshots/app/look-en.webp" alt="Look"></td></tr>
 <tr><td><img src="screenshots/app/colors-en.webp" alt="Colours"></td><td><img src="screenshots/app/paints-en.webp" alt="Liveries"></td></tr>
+<tr><td><img src="screenshots/app/obs-en.webp" alt="OBS"></td><td><img src="screenshots/app/behaviour-en.webp" alt="Settings"></td></tr>
 </table>
 
 ### Features
@@ -154,6 +182,8 @@ All settings in one window: widgets, look, colours, Trading Paints liveries.
 - **One-click colours:** ready palettes recolour every overlay at once, and you can save your own.
 - Mouse layout: drag, resize by the edge, snap to edges and centre, alignment buttons.
 - Russian and English UI with a switch in the settings window. On the first start the language follows Windows.
+- **Three monitors without NVIDIA Surround:** monitors are found automatically, each widget can go on the left, centre or right screen, positions are saved.
+- **OBS Browser Source:** every widget has its own local address with a transparent background for streaming, with adjustable size and opacity.
 - **Auto-update:** downloads new versions by itself and installs them when you are out of the car.
 
 ### Install
