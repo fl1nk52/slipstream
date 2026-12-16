@@ -520,3 +520,13 @@ html.touch .download-alt { margin-top: 0; }
 .set-panes { display: grid; }
 .set-pane { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .set-pane.on { opacity: 1; visibility: visible; }
+
+/* ---------- 1.5: three monitors diagram ---------- */
+.mon3 { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 10px; align-items: end; padding: clamp(10px, 3vw, 26px); }
+.mon { position: relative; aspect-ratio: 16 / 10; border: 1px solid rgba(255,255,255,.28); border-radius: 8px; background: linear-gradient(180deg, #151515, #0B0B0B); }
+.mon:first-child { transform: perspective(600px) rotateY(18deg); transform-origin: right center; }
+.mon:last-child { transform: perspective(600px) rotateY(-18deg); transform-origin: left center; }
+.mon b { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.mon-c b { color: var(--text); }
+.mw { position: absolute; border-radius: 3px; background: rgba(255,255,255,.14); box-shadow: inset 0 2px 0 rgba(255,255,255,.7); }
+.mon3 { margin-bottom: 26px; }
