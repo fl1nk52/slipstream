@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=202">
+<link rel="stylesheet" href="css/v2.css?v=205">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -65,6 +65,7 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><img src="assets/real/clean.jpg?v=202" alt=""></div>
     <canvas id="speed" aria-hidden="true"></canvas>
     <div class="hero-in wrap">
       <p class="ver hi"><span data-version>v1.5.6</span> <i></i> <span data-ru>оверлей для iRacing · Windows</span><span data-en>iRacing overlay · Windows</span></p>
@@ -84,9 +85,9 @@
   <!-- STORY: pinned cockpit, widgets appear one by one while you scroll -->
   <section class="story" id="tour">
     <div class="story-pin">
-      <div class="wrap story-in">
+      <div class="cam">
         <div class="screen" id="screen">
-          <img class="bg" src="assets/real/clean.jpg?v=202" alt="" width="1600" height="900" fetchpriority="high">
+          <img class="bg" src="assets/real/clean.jpg?v=202" alt="" width="1600" height="900"><i class="shade"></i>
           <img class="w" data-step="1" data-anim="relative" style="left:68.4%;top:68.8%;width:31.4%" alt="" src="assets/anim/relative.webp?v=202">
           <img class="w" data-step="2" data-anim="standings" style="left:.1%;top:.2%;width:33.7%" alt="" src="assets/anim/standings.webp?v=202">
           <img class="w" data-step="3" data-anim="fuel" style="left:17.5%;top:78.9%;width:14.3%" alt="" src="assets/anim/fuel.webp?v=202">
@@ -95,6 +96,7 @@
           <img class="w" data-step="6" data-anim="wind" style="left:91.6%;top:11.6%;width:8.3%" alt="" src="assets/anim/wind.webp?v=202">
           <img class="w" data-step="6" data-anim="chat" style="left:80%;top:31.6%;width:20%" alt="" src="assets/anim/chat.webp?v=202">
         </div>
+      </div>
         <div class="story-cap" id="storyCap">
           <div class="cap-step on" data-step="0"><b>00</b><h3><span data-ru>Это iRacing. Пока без оверлея.</span><span data-en>This is iRacing. No overlay yet.</span></h3><p><span data-ru>Крути вниз, и SlipStream по одному добавит виджеты.</span><span data-en>Scroll and SlipStream adds the widgets one by one.</span></p></div>
           <div class="cap-step" data-step="1"><b>01</b><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Кто рядом с тобой по трассе и на сколько. Цвет показывает, на каком круге соперник.</span><span data-en>Who is near you on track and by how much. Colour shows which lap they are on.</span></p></div>
@@ -106,7 +108,6 @@
           <div class="cap-step" data-step="7"><b>07</b><h3><span data-ru>Всё вместе</span><span data-en>All together</span></h3><p><span data-ru>Каждый виджет включается отдельно и ставится куда удобно. Всё это один небольшой .exe.</span><span data-en>Each widget turns on separately and goes where you want it. All of it is one small .exe.</span></p></div>
           <div class="story-bar"><i id="storyBar"></i></div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -207,7 +208,7 @@
       </div>
       <div class="frame frame-scene" id="spotView">
         <img class="v-cap" data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy">
-        <img class="v-radar" src="assets/styles/radar.webp?v=202" alt="" loading="lazy">
+        <canvas class="v-radar" id="radar" width="360" height="400" aria-label="Radar"></canvas>
       </div>
     </div>
   </section>
@@ -337,6 +338,19 @@
     </div>
   </section>
 
+  <!-- TRY IT -->
+  <section class="try-ask" id="try">
+    <div class="wrap">
+      <p class="kick"><span data-ru>Не обязательно верить на слово</span><span data-en>No need to take our word for it</span></p>
+      <h2><span data-ru>Попробуешь SlipStream<br>прямо здесь?</span><span data-en>Want to try SlipStream<br>right here?</span></h2>
+      <p class="lead"><span data-ru>Откроется кабина iRacing с виджетами и окно настроек. Прячь и показывай оверлеи, двигай их мышкой, ходи по разделам.</span><span data-en>An iRacing cockpit with widgets and the settings window opens. Hide and show the overlays, drag them around, browse the sections.</span></p>
+      <div class="cta">
+        <button class="btn btn-w btn-xl" id="tryYes"><span data-ru>Да, открыть</span><span data-en>Yes, open it</span></button>
+        <button class="btn btn-g btn-xl" id="tryNo"><span data-ru>Нет, к скачиванию</span><span data-en>No, take me to download</span></button>
+      </div>
+    </div>
+  </section>
+
   <!-- INSTALL + DOWNLOAD -->
   <section class="band dl" id="download">
     <div class="wrap">
@@ -368,9 +382,52 @@
   <div class="links"><a href="https://github.com/fl1nk52/slipstream" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/cHj5M7EyY" target="_blank" rel="noopener">Discord</a><a href="https://ko-fi.com/fl1nkq" target="_blank" rel="noopener">Ko-fi</a></div>
 </footer>
 
+<div class="demo" id="demo" hidden>
+  <div class="d-screen" id="dScreen">
+    <img class="bg" src="assets/real/clean.jpg?v=202" alt="" width="1600" height="900">
+    <img class="dw" data-w="relative" data-anim="relative" style="left:66.2%;top:66.5%;width:31.4%" alt="" src="assets/anim/relative.webp?v=202">
+    <img class="dw" data-w="standings" data-anim="standings" style="left:1%;top:2%;width:33.7%" alt="" src="assets/anim/standings.webp?v=202">
+    <img class="dw" data-w="fuel" data-anim="fuel" style="left:17.5%;top:76%;width:14.3%" alt="" src="assets/anim/fuel.webp?v=202">
+    <img class="dw" data-w="inputs" data-anim="inputs" style="left:38.4%;top:58%;width:23.4%" alt="" src="assets/anim/inputs.webp?v=202">
+    <img class="dw" data-w="safety" data-anim="safety" style="left:1.5%;top:42%;width:14.6%" alt="" src="assets/anim/safety.webp?v=202">
+    <img class="dw" data-w="wind" data-anim="wind" style="left:90.6%;top:3%;width:8.3%" alt="" src="assets/anim/wind.webp?v=202">
+    <img class="dw" data-w="spotter" data-anim="spotter" style="left:38%;top:30%;width:24%" alt="" src="assets/anim/spotter.webp?v=202">
+  </div>
+  <div class="d-win" id="dWin">
+    <div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button id="dClose" aria-label="Close">×</button></span></div>
+    <div class="d-body">
+      <img id="dPage" data-app="widgets" src="assets/app/settings-widgets.webp?v=202" alt="" width="2528" height="1642">
+      <button class="hs" data-go="widgets" style="top:7.9%"></button>
+      <button class="hs" data-go="look" style="top:12.4%"></button>
+      <button class="hs" data-go="colors" style="top:16.9%"></button>
+      <button class="hs" data-go="paints" style="top:25.6%"></button>
+      <button class="hs" data-go="obs" style="top:30%"></button>
+      <button class="hs" data-go="none" style="top:38.8%"></button>
+      <button class="hs" data-go="behaviour" style="top:43.4%"></button>
+      <button class="hs" data-go="none" style="top:47.8%"></button>
+      <button class="hs" data-go="none" style="top:52.2%"></button>
+      <button class="hs hs-btn" id="dMove" style="top:59%"><span><span data-ru>Закрепить оверлеи</span><span data-en>Lock overlays</span></span></button>
+      <button class="hs hs-btn" id="dHide" style="top:64.5%"><span><span data-ru>Показать оверлеи</span><span data-en>Show overlays</span></span></button>
+      <div class="pg-widgets" id="dToggles">
+        <button class="tg" data-t="standings" style="top:46.5%"></button>
+        <button class="tg" data-t="relative" style="top:54%"></button>
+        <button class="tg" data-t="fuel" style="top:61.4%"></button>
+        <button class="tg" data-t="pit" style="top:68.7%"></button>
+        <button class="tg" data-t="spotter" style="top:76.1%"></button>
+        <button class="tg" data-t="inputs" style="top:83.5%"></button>
+        <button class="tg" data-t="safety" style="top:91%"></button>
+        <button class="cfg" data-go="standings" style="top:46.5%"></button>
+      </div>
+      <p class="d-note" id="dNote"></p>
+    </div>
+  </div>
+  <button class="d-open" id="dOpen" hidden><span data-ru>Открыть настройки</span><span data-en>Open settings</span></button>
+  <div class="d-exit"><button id="dExit"><span data-ru>Выйти из демо</span><span data-en>Exit demo</span></button><p><span data-ru>или листай вниз</span><span data-en>or keep scrolling down</span> <i id="dExitBar"></i></p></div>
+</div>
+
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=202"></script>
+<script src="js/v2.js?v=205"></script>
 <script src="js/snow.js?v=202"></script>
 </body>
 </html>

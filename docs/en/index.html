@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=202" rel="stylesheet"/>
+<link href="../css/v2.css?v=205" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'en';
@@ -63,6 +63,7 @@
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+<div aria-hidden="true" class="hero-bg"><img alt="" height="1152" src="../assets/real/clean.jpg?v=202" width="2048"/></div>
 <canvas aria-hidden="true" id="speed"></canvas>
 <div class="hero-in wrap">
 <p class="ver hi"><span data-version="">v1.5.6</span> <i></i> <span>iRacing overlay · Windows</span></p>
@@ -81,9 +82,9 @@
 <!-- STORY: pinned cockpit, widgets appear one by one while you scroll -->
 <section class="story" id="tour">
 <div class="story-pin">
-<div class="wrap story-in">
+<div class="cam">
 <div class="screen" id="screen">
-<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=202" width="1600"/>
+<img alt="" class="bg" height="900" src="../assets/real/clean.jpg?v=202" width="1600"/><i class="shade"></i>
 <img alt="" class="w" data-anim="relative" data-step="1" height="546" src="../assets/anim/relative-en.webp?v=202" style="left:68.4%;top:68.8%;width:31.4%" width="958"/>
 <img alt="" class="w" data-anim="standings" data-step="2" height="1100" src="../assets/anim/standings-en.webp?v=202" style="left:.1%;top:.2%;width:33.7%" width="1586"/>
 <img alt="" class="w" data-anim="fuel" data-step="3" height="438" src="../assets/anim/fuel-en.webp?v=202" style="left:17.5%;top:78.9%;width:14.3%" width="540"/>
@@ -91,6 +92,7 @@
 <img alt="" class="w" data-anim="safety" data-step="5" height="516" src="../assets/anim/safety-en.webp?v=202" style="left:1.5%;top:41.3%;width:14.6%" width="468"/>
 <img alt="" class="w" data-anim="wind" data-step="6" height="398" src="../assets/anim/wind-en.webp?v=202" style="left:91.6%;top:11.6%;width:8.3%" width="312"/>
 <img alt="" class="w" data-anim="chat" data-step="6" height="600" src="../assets/anim/chat-en.webp?v=202" style="left:80%;top:31.6%;width:20%" width="760"/>
+</div>
 </div>
 <div class="story-cap" id="storyCap">
 <div class="cap-step on" data-step="0"><b>00</b><h3><span>This is iRacing. No overlay yet.</span></h3><p><span>Scroll and SlipStream adds the widgets one by one.</span></p></div>
@@ -102,7 +104,6 @@
 <div class="cap-step" data-step="6"><b>06</b><h3><span>Wind and stream chat</span></h3><p><span>Where the wind comes from, and Twitch, YouTube and VK messages in one window.</span></p></div>
 <div class="cap-step" data-step="7"><b>07</b><h3><span>All together</span></h3><p><span>Each widget turns on separately and goes where you want it. All of it is one small .exe.</span></p></div>
 <div class="story-bar"><i id="storyBar"></i></div>
-</div>
 </div>
 </div>
 </section>
@@ -198,7 +199,7 @@
 </div>
 <div class="frame frame-scene" id="spotView">
 <img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/>
-<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=202" width="1078"/>
+<canvas aria-label="Radar" class="v-radar" height="400" id="radar" width="360"></canvas>
 </div>
 </div>
 </section>
@@ -317,6 +318,18 @@
 </ol>
 </div>
 </section>
+<!-- TRY IT -->
+<section class="try-ask" id="try">
+<div class="wrap">
+<p class="kick"><span>No need to take our word for it</span></p>
+<h2><span>Want to try SlipStream<br/>right here?</span></h2>
+<p class="lead"><span>An iRacing cockpit with widgets and the settings window opens. Hide and show the overlays, drag them around, browse the sections.</span></p>
+<div class="cta">
+<button class="btn btn-w btn-xl" id="tryYes"><span>Yes, open it</span></button>
+<button class="btn btn-g btn-xl" id="tryNo"><span>No, take me to download</span></button>
+</div>
+</div>
+</section>
 <!-- INSTALL + DOWNLOAD -->
 <section class="band dl" id="download">
 <div class="wrap">
@@ -346,8 +359,50 @@
 <p><span>Unofficial project. Not affiliated with iRacing.com Motorsport Simulations. iRacing is a trademark of its owner.</span></p>
 <div class="links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
 </footer>
+<div class="demo" hidden="" id="demo">
+<div class="d-screen" id="dScreen">
+<img alt="" class="bg" height="900" src="../assets/real/clean.jpg?v=202" width="1600"/>
+<img alt="" class="dw" data-anim="relative" data-w="relative" height="546" src="../assets/anim/relative-en.webp?v=202" style="left:66.2%;top:66.5%;width:31.4%" width="958"/>
+<img alt="" class="dw" data-anim="standings" data-w="standings" height="1100" src="../assets/anim/standings-en.webp?v=202" style="left:1%;top:2%;width:33.7%" width="1586"/>
+<img alt="" class="dw" data-anim="fuel" data-w="fuel" height="438" src="../assets/anim/fuel-en.webp?v=202" style="left:17.5%;top:76%;width:14.3%" width="540"/>
+<img alt="" class="dw" data-anim="inputs" data-w="inputs" height="210" src="../assets/anim/inputs-en.webp?v=202" style="left:38.4%;top:58%;width:23.4%" width="1136"/>
+<img alt="" class="dw" data-anim="safety" data-w="safety" height="516" src="../assets/anim/safety-en.webp?v=202" style="left:1.5%;top:42%;width:14.6%" width="468"/>
+<img alt="" class="dw" data-anim="wind" data-w="wind" height="398" src="../assets/anim/wind-en.webp?v=202" style="left:90.6%;top:3%;width:8.3%" width="312"/>
+<img alt="" class="dw" data-anim="spotter" data-w="spotter" height="340" src="../assets/anim/spotter-en.webp?v=202" style="left:38%;top:30%;width:24%" width="664"/>
+</div>
+<div class="d-win" id="dWin">
+<div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button aria-label="Close" id="dClose">×</button></span></div>
+<div class="d-body">
+<img alt="" data-app="widgets" height="1642" id="dPage" src="../assets/app/settings-widgets-en.webp?v=202" width="2528"/>
+<button class="hs" data-go="widgets" style="top:7.9%"></button>
+<button class="hs" data-go="look" style="top:12.4%"></button>
+<button class="hs" data-go="colors" style="top:16.9%"></button>
+<button class="hs" data-go="paints" style="top:25.6%"></button>
+<button class="hs" data-go="obs" style="top:30%"></button>
+<button class="hs" data-go="none" style="top:38.8%"></button>
+<button class="hs" data-go="behaviour" style="top:43.4%"></button>
+<button class="hs" data-go="none" style="top:47.8%"></button>
+<button class="hs" data-go="none" style="top:52.2%"></button>
+<button class="hs hs-btn" id="dMove" style="top:59%"><span><span>Lock overlays</span></span></button>
+<button class="hs hs-btn" id="dHide" style="top:64.5%"><span><span>Show overlays</span></span></button>
+<div class="pg-widgets" id="dToggles">
+<button class="tg" data-t="standings" style="top:46.5%"></button>
+<button class="tg" data-t="relative" style="top:54%"></button>
+<button class="tg" data-t="fuel" style="top:61.4%"></button>
+<button class="tg" data-t="pit" style="top:68.7%"></button>
+<button class="tg" data-t="spotter" style="top:76.1%"></button>
+<button class="tg" data-t="inputs" style="top:83.5%"></button>
+<button class="tg" data-t="safety" style="top:91%"></button>
+<button class="cfg" data-go="standings" style="top:46.5%"></button>
+</div>
+<p class="d-note" id="dNote"></p>
+</div>
+</div>
+<button class="d-open" hidden="" id="dOpen"><span>Open settings</span></button>
+<div class="d-exit"><button id="dExit"><span>Exit demo</span></button><p><span>or keep scrolling down</span> <i id="dExitBar"></i></p></div>
+</div>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
-<script src="../js/v2.js?v=202"></script>
+<script src="../js/v2.js?v=205"></script>
 <script src="../js/snow.js?v=202"></script>
 </body>
 </html>

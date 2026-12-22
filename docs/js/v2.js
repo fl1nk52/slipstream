@@ -85,22 +85,97 @@
   $$('.hi').forEach((e, i) => setTimeout(() => e.classList.add('in'), 120 + i * 140));
   $$('.bento .tile').forEach((e, i) => e.style.transitionDelay = (i % 4) * 80 + 'ms');
   $$('.tl li, .steps li').forEach((e, i) => e.style.transitionDelay = (i % 4) * 90 + 'ms');
-  /* story: the cockpit straightens up, pins, and widgets arrive one by one while you scroll */
-  const screen = $('#screen'), story = $('#tour'), ws = $$('#screen .w'), caps = $$('#storyCap .cap-step'), bar = $('#storyBar');
+  /* story: the cockpit pins, the camera flies to each widget while you scroll */
+  const screen = $('#screen'), story = $('#tour'), pin = $('.story-pin'), ws = $$('#screen .w'), caps = $$('#storyCap .cap-step'), bar = $('#storyBar');
+  const STEPS = 8;
   let lastStep = -1;
+  function focus(step) {
+    const group = ws.filter(w => +w.dataset.step === step);
+    screen.classList.toggle('zoom', group.length > 0);
+    if (!group.length) { screen.style.setProperty('--z', 1); screen.style.setProperty('--x', '0px'); screen.style.setProperty('--y', '0px'); return; }
+    const SW = screen.offsetWidth, SH = screen.offsetHeight, PW = pin.clientWidth, PH = pin.clientHeight;
+    let l = 1e9, t = 1e9, r = -1e9, b = -1e9;
+    /* from the inline % position and the file's own aspect, so it works before the image has loaded */
+    group.forEach(w => {
+      const L = parseFloat(w.style.left) / 100 * SW, T = parseFloat(w.style.top) / 100 * SH, Wd = parseFloat(w.style.width) / 100 * SW;
+      const Hd = Wd * (+w.getAttribute('height') || 1) / (+w.getAttribute('width') || 1);
+      l = Math.min(l, L); t = Math.min(t, T); r = Math.max(r, L + Wd); b = Math.max(b, T + Hd);
+    });
+    const wide = PW > 820, onLeft = (l + r) / 2 < SW / 2;
+    $('#storyCap').classList.toggle('right', wide && onLeft);   /* the caption goes to the other side */
+    const room = wide ? PW * .5 : PW * .9;
+    const z = Math.max(1, Math.min(2.2, room / (r - l), (wide ? PH * .8 : PH * .5) / (b - t)));
+    const tx = wide ? (onLeft ? PW * .3 : PW * .7) : PW * .5, ty = wide ? PH * .5 : PH * .33;   /* where the widget should end up in the view */
+    let x = tx - PW / 2 - ((l + r) / 2 - SW / 2) * z;
+    let y = ty - PH / 2 - ((t + b) / 2 - SH / 2) * z;
+    const mx = Math.max(0, (SW * z - PW) / 2), my = Math.max(0, (SH * z - PH) / 2);
+    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    screen.style.setProperty('--z', z.toFixed(3)); screen.style.setProperty('--x', x.toFixed(1) + 'px'); screen.style.setProperty('--y', y.toFixed(1) + 'px');
+  }
   function storyTick() {
     const r = story.getBoundingClientRect(), pinTop = 61;
-    const t = Math.max(0, Math.min(1, (r.top - pinTop) / (innerHeight * .7)));
-    screen.style.setProperty('--t', reduce ? 0 : t.toFixed(3));
     const p = Math.max(0, Math.min(.9999, (pinTop - r.top) / (r.height - (innerHeight - pinTop))));
     bar.style.width = (p * 100).toFixed(1) + '%';
-    const step = Math.floor(p * 8);
+    const step = Math.floor(p * STEPS);
     if (step === lastStep) return; lastStep = step;
-    ws.forEach(w => { const s = +w.dataset.step; w.classList.toggle('show', s <= step); w.classList.toggle('cur', s === step); });
-    screen.classList.toggle('all', step >= 7);
+    ws.forEach(w => { const s = +w.dataset.step; w.classList.toggle('show', s <= step); w.classList.toggle('now', s === step); });
     caps.forEach(c => c.classList.toggle('on', +c.dataset.step === step));
+    focus(step);
   }
-  addEventListener('scroll', storyTick, { passive: true }); addEventListener('resize', storyTick); storyTick();
+  addEventListener('scroll', storyTick, { passive: true });
+  addEventListener('resize', () => { lastStep = -1; storyTick(); });
+  ws.forEach(w => w.addEventListener('load', () => { if (+w.dataset.step === lastStep) focus(lastStep); }));
+  storyTick();
+
+  /* radar spotter: the app's DrawRadar ported 1:1 (same geometry and colours), driven by a 12 s demo loop */
+  const rc = $('#radar');
+  if (rc) {
+    const g = rc.getContext('2d'), H = 400, W = 360, cx = W / 2, cy = H / 2;
+    const carH = H * .25, carW = H * .125, lane = H * .21, cr = carW * .22, carLen = 4.6;
+    const CAR = '#F0B35A', DANGER = '#F0646A';
+    /* offsets in metres along the track (+ = ahead) for each car over time */
+    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
+    const ease = k => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+    function scene(t) {
+      const L = [], R = [], Q = [];
+      /* a car comes up on the right, sits alongside, then drops back */
+      if (t > 1 && t < 9) R.push(t < 3 ? lerp(-9, -2, ease((t - 1) / 2)) : t < 6 ? lerp(-2, 1.2, ease((t - 3) / 3)) : lerp(1.2, -9, ease((t - 6) / 3)));
+      /* a car on the left for a while */
+      if (t > 4 && t < 11) L.push(t < 6 ? lerp(8, 0.6, ease((t - 4) / 2)) : t < 9 ? lerp(0.6, -.8, ease((t - 6) / 3)) : lerp(-.8, 9, ease((t - 9) / 2)));
+      /* queue ahead and behind while someone is alongside */
+      if ((t > 2 && t < 10)) { Q.push(lerp(9.5, 7.5, ease((t - 2) / 4))); }
+      if (t > 5 && t < 10) Q.push(lerp(-12, -7, ease((t - 5) / 3)));
+      return { L, R, Q };
+    }
+    function rr(x, y, w, h, r, fill) { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); }
+    function car(x, off, fill) {
+      const l = x - carW / 2, t = cy - carH / 2 - off / carLen * carH;
+      g.beginPath(); g.roundRect(l - 1, t - 1, carW + 2, carH + 2, cr); g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 2; g.stroke();
+      rr(l, t, carW, carH, cr, fill);
+    }
+    let t0 = performance.now(), radarVis = false;
+    new IntersectionObserver(es => radarVis = es[0].isIntersecting).observe(rc);
+    (function draw(now) {
+      requestAnimationFrame(draw);
+      if (!radarVis || document.hidden) return;
+      const t = ((now - t0) / 1000) % 12, s = scene(t);
+      g.clearRect(0, 0, W, H);
+      g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip();
+      g.fillStyle = 'rgba(255,255,255,.16)';
+      for (const y of [cy - carH / 2, cy + carH / 2]) g.fillRect(H * .08, Math.round(y), W - H * .16, 2);
+      const barW = Math.max(3, H * .03) * 2, barH = H * .62;
+      [[s.L, -1], [s.R, 1]].forEach(([cars, side]) => {
+        let closest = 0;
+        cars.forEach(o => { const v = Math.max(-carLen, Math.min(carLen, o)); const ov = 1 - Math.abs(v) / carLen; closest = Math.max(closest, ov); car(cx + side * lane, v, ov > .25 ? DANGER : CAR); });
+        const fill = cars.length ? (closest > .25 ? DANGER : CAR) : 'rgba(255,255,255,.12)';
+        const bx = side < 0 ? H * .04 : W - H * .04 - barW;
+        rr(bx, cy - barH / 2, barW, barH, barW / 2, fill);
+      });
+      if (s.L.length || s.R.length) s.Q.forEach(o => car(cx, o, 'rgba(255,255,255,.45)'));
+      car(cx, 0, '#fff');
+      g.restore();
+    })(t0);
+  }
 
   /* switching pictures must be instant: load every variant up front */
   addEventListener('load', () => setTimeout(() => {
@@ -179,6 +254,81 @@
   /* spotter flips between capsule and radar */
   auto('#spotView', 3500, () => nextChip('#spotChips'));
   $('#spotChips').addEventListener('pointerdown', () => { const v = $('#spotView'); v.dispatchEvent(new PointerEvent('pointerdown')); });
+
+  /* ---------- try it: a full-screen demo with the real settings window ---------- */
+  const demo = $('#demo');
+  if (demo) {
+    const page = $('#dPage'), body = $('.d-body', demo), win = $('#dWin'), note = $('#dNote');
+    body.classList.add('p-widgets');
+    let noteT;
+    function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); }
+    function close(toDownload) {
+      demo.hidden = true; root.classList.remove('demo-on');
+      if (toDownload) $('#download').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    }
+    $('#tryYes').addEventListener('click', open);
+    $('#tryNo').addEventListener('click', () => $('#download').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+    $('#dExit').addEventListener('click', () => close(true));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) close(false); });
+
+    /* leaving takes a few determined scrolls, so nobody drops out by accident */
+    let exitAcc = 0, exitT;
+    const setExit = () => $('#dExitBar').parentElement.style.setProperty('--e', Math.min(100, exitAcc / 14) + '%');
+    function push(dy) {
+      if (dy <= 0) return;
+      exitAcc += dy; setExit(); clearTimeout(exitT);
+      exitT = setTimeout(() => { exitAcc = 0; setExit(); }, 1500);
+      if (exitAcc > 1400) close(true);
+    }
+    demo.addEventListener('wheel', e => { e.preventDefault(); push(e.deltaY); }, { passive: false });
+    let ty0 = null;
+    demo.addEventListener('touchstart', e => ty0 = e.touches[0].clientY, { passive: true });
+    demo.addEventListener('touchmove', e => { if (ty0 == null) return; const y = e.touches[0].clientY; push((ty0 - y) * 2); ty0 = y; }, { passive: true });
+
+    /* sidebar: switch between the real settings pages */
+    const pages = { widgets: 1, look: 1, colors: 1, paints: 1, obs: 1, behaviour: 1, standings: 1 };
+    $$('[data-go]', demo).forEach(b => b.addEventListener('click', () => {
+      const p = b.dataset.go;
+      if (!pages[p]) { say('Этот раздел есть в программе', 'This section is in the app'); return; }
+      page.dataset.app = p; page.src = B + 'assets/app/settings-' + p + sfx() + '.webp' + V;
+      body.classList.toggle('p-widgets', p === 'widgets');
+    }));
+    /* the two real buttons at the bottom of the sidebar */
+    $('#dHide').addEventListener('click', () => demo.classList.toggle('hidden-ov'));
+    $('#dMove').addEventListener('click', () => {
+      const on = demo.classList.toggle('move');
+      if (on) { demo.classList.remove('hidden-ov'); say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); }
+    });
+    /* widget switches on the Widgets page */
+    $$('.tg', demo).forEach(t => t.addEventListener('click', () => {
+      const off = t.classList.toggle('off');
+      const w = $('.dw[data-w="' + t.dataset.t + '"]', demo); if (w) w.classList.toggle('off', off);
+    }));
+    /* the window: close to "tray", drag by its title bar */
+    $('#dClose').addEventListener('click', () => { win.classList.add('closed'); $('#dOpen').hidden = false; });
+    $('#dOpen').addEventListener('click', () => { win.classList.remove('closed'); $('#dOpen').hidden = true; });
+    function drag(handle, el, onMove) {
+      handle.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        if (onMove === null) return;
+        e.preventDefault(); handle.setPointerCapture(e.pointerId);
+        const sx = e.clientX, sy = e.clientY, start = onMove.start();
+        const mv = ev => onMove.move(start, ev.clientX - sx, ev.clientY - sy);
+        const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); };
+        handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up);
+      });
+    }
+    drag($('#dBar'), win, {
+      start: () => { const r = win.getBoundingClientRect(); win.style.right = 'auto'; win.style.bottom = 'auto'; return r; },
+      move: (r, dx, dy) => { win.style.left = Math.max(-r.width + 80, Math.min(innerWidth - 80, r.left + dx)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 40, r.top + dy)) + 'px'; }
+    });
+    const scr = $('#dScreen');
+    $$('.dw', demo).forEach(w => drag(w, w, {
+      start: () => ({ l: parseFloat(w.style.left), t: parseFloat(w.style.top), W: scr.offsetWidth, H: scr.offsetHeight }),
+      move: (s, dx, dy) => { if (!demo.classList.contains('move')) return; w.style.left = (s.l + dx / s.W * 100) + '%'; w.style.top = (s.t + dy / s.H * 100) + '%'; }
+    }));
+  }
 
   /* ---------- cursor ----------
      The dot is moved inside the pointer event itself (no easing, no lag).
