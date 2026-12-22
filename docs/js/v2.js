@@ -290,7 +290,7 @@
     const win = $('#dWin'), note = $('#dNote');
     let noteT;
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
-    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); startApp(); setTimeout(() => say('Включай виджеты переключателями', 'Turn widgets on with the switches'), 700); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); startApp(); setTimeout(() => say('Включай виджеты переключателями', 'Turn widgets on with the switches'), 700); }
     function close(toDownload) {
       if (demo.classList.contains('out')) return;
       /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */
@@ -303,20 +303,7 @@
     $('#dExit').addEventListener('click', () => close(true));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) close(false); });
 
-    /* leaving takes a few determined scrolls, so nobody drops out by accident */
-    let exitAcc = 0, exitT;
-    const setExit = () => $('#dExitBar').parentElement.style.setProperty('--e', Math.min(100, exitAcc / 14) + '%');
-    function push(dy) {
-      if (dy <= 0) return;
-      exitAcc += dy; setExit(); clearTimeout(exitT);
-      exitT = setTimeout(() => { exitAcc = 0; setExit(); }, 1500);
-      if (exitAcc > 1400) close(true);
-    }
-    demo.addEventListener('wheel', e => { e.preventDefault(); push(e.deltaY); }, { passive: false });
-    let ty0 = null;
-    demo.addEventListener('touchstart', e => ty0 = e.touches[0].clientY, { passive: true });
-    demo.addEventListener('touchmove', e => { if (ty0 == null) return; const y = e.touches[0].clientY; push((ty0 - y) * 2); ty0 = y; }, { passive: true });
-
+    /* scrolling stays inside the app window; the demo is left only with the Exit button or Esc */
     /* the settings window itself: the app rebuilt in HTML (js/app.js), every widget starts switched off */
     function showW(k, on) {
       const w = $('.dw[data-w="' + k + '"]', demo); if (!w) { if (on) say('Этот виджет появится в игре', 'This widget shows up in the game'); return; }
