@@ -1,0 +1,179 @@
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const B = window.SS_BASE || '';
+  const V = '?v=200';
+  const lang = () => root.lang === 'en' ? 'en' : 'ru';
+  const sfx = () => lang() === 'en' ? '-en' : '';
+
+  /* real app renders have RU and EN versions */
+  function langImgs() {
+    $$('img[data-anim]').forEach(i => i.src = `${B}assets/anim/${i.dataset.anim}${sfx()}.webp${V}`);
+    $$('img[data-app]').forEach(i => i.src = `${B}assets/app/settings-${i.dataset.app}${sfx()}.webp${V}`);
+  }
+  if (!window.SS_PAGE && lang() === 'en') langImgs();
+
+  /* ---------- language ---------- */
+  $('#lang').addEventListener('click', () => {
+    const to = lang() === 'ru' ? 'en' : 'ru';
+    try { localStorage.setItem('ss-lang', to); } catch (er) {}
+    if (window.SS_PAGE) { location.href = '../' + to + '/' + location.hash; return; }
+    root.lang = to; langImgs();
+  });
+
+  /* ---------- release info ---------- */
+  fetch('https://api.github.com/repos/fl1nk52/slipstream/releases?per_page=100')
+    .then(r => r.ok ? r.json() : null).then(list => {
+      if (!Array.isArray(list) || !list.length) return;
+      const rel = list.filter(x => !x.draft && !x.prerelease);
+      $$('[data-count]').forEach(e => e.textContent = rel.length);
+      const j = rel[0];
+      const v = j.tag_name.startsWith('v') ? j.tag_name : 'v' + j.tag_name;
+      $$('[data-version]').forEach(e => e.textContent = v);
+      const a = (j.assets || []).find(x => /\.exe$/i.test(x.name));
+      if (a && a.size) {
+        const mb = (a.size / 1048576).toFixed(1);
+        $$('[data-size]').forEach(e => e.textContent = lang() === 'en' ? mb : mb.replace('.', ','));
+      }
+    }).catch(() => {});
+
+  /* ---------- reveal, toast ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('.tile, .row, .lab, .card, .tl li, .steps li, .head, .mon-row').forEach(e => { e.classList.add('rv'); io.observe(e); });
+  let toastT;
+  $$('[data-dl]').forEach(a => a.addEventListener('click', () => {
+    const t = $('#toast'); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 5000);
+  }));
+
+  /* ---------- chips ---------- */
+  function chips(sel, fn) {
+    const box = $(sel); if (!box) return;
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', box).forEach(x => x.classList.toggle('on', x === b));
+      fn(b.dataset);
+    });
+  }
+  /* style compare: Classic on the left, the chosen style on the right */
+  const cmp = $('#cmpStyle'), range = $('input', cmp);
+  let sty = '1', wid = 'standings';
+  const names = { 1: ['Карточки', 'Cards'], 2: ['Эфир', 'Broadcast'], 3: ['Линии', 'Lines'] };
+  function setStyle() {
+    $('.a', cmp).src = `${B}assets/styles/${wid}-0.webp${V}`;
+    $('.b', cmp).src = `${B}assets/styles/${wid}-${sty}.webp${V}`;
+    $('#cmpName').textContent = names[sty][lang() === 'en' ? 1 : 0];
+  }
+  chips('#styleChips', d => { sty = d.s; setStyle(); });
+  chips('#styleWidget', d => { wid = d.w; setStyle(); });
+  range.addEventListener('input', () => cmp.style.setProperty('--p', range.value + '%'));
+  /* palette and font */
+  const pal = $('#palImg');
+  let pIdx = '2', font = '';
+  function setPal() { pal.src = font ? `${B}assets/styles/font-${font}.webp${V}` : `${B}assets/styles/pal-${pIdx}.webp${V}`; }
+  chips('#palChips', d => { pIdx = d.p; font = ''; $$('#fontChips button').forEach((x, i) => x.classList.toggle('on', i === 0)); setPal(); });
+  chips('#fontChips', d => { font = d.f; pIdx = '2'; $$('#palChips button').forEach(x => x.classList.toggle('on', x.dataset.p === '2')); setPal(); });
+  /* spotter */
+  chips('#spotChips', d => $('#spotView').classList.toggle('radar', d.v === 'radar'));
+  /* settings tabs */
+  chips('#appTabs', d => { const i = $('#appImg'); i.dataset.app = d.t; i.src = `${B}assets/app/settings-${d.t}${sfx()}.webp${V}`; });
+
+  /* ---------- cursor ----------
+     The dot is moved inside the pointer event itself (no easing, no lag).
+     A comet tail behind it follows the real path of the pointer. */
+  const mouse = { x: -100, y: -100, nx: 0, ny: 0, px: -100, py: -100, vx: 0, vy: 0 };
+  const cur = $('.cur'), cdot = $('.cur-dot'), trail = $('.cur-trail'), tctx = trail.getContext('2d');
+  const pts = []; let trailDirty = false;
+  function sizeTrail() { const d = Math.min(2, devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tctx.setTransform(d, 0, 0, d, 0, 0); }
+  sizeTrail(); addEventListener('resize', sizeTrail);
+  const useCur = fine;
+  if (useCur) root.classList.add('has-cur');
+  let lastT = 0, lastEv = 0;
+  function setHover(el) {
+    const h = !!(el && el.closest && el.closest('a,button,[data-pal]'));
+    if (h !== root.classList.contains('cur-hover')) root.classList.toggle('cur-hover', h);
+  }
+  addEventListener('pointermove', e => {
+    const dx = e.clientX - mouse.x, dy = e.clientY - mouse.y;
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    mouse.nx = e.clientX / innerWidth - 0.5; mouse.ny = e.clientY / innerHeight - 0.5;
+    if (!useCur || e.pointerType !== 'mouse') return;
+    cdot.style.translate = `${mouse.x}px ${mouse.y}px`;
+    const now = performance.now();
+    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; }
+    else {
+      const dt = Math.min(0.1, Math.max(0.004, (now - lastT) / 1000));
+      const k = 1 - Math.exp(-dt * 14);
+      mouse.vx += (dx / dt - mouse.vx) * k; mouse.vy += (dy / dt - mouse.vy) * k;
+    }
+    lastT = lastEv = now;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const c of (evs.length ? evs : [e])) pts.push({ x: c.clientX, y: c.clientY, t: now });
+    if (pts.length > 80) pts.splice(0, pts.length - 80);
+    setHover(e.target);
+  }, { passive: true });
+  addEventListener('scroll', () => { if (useCur && cur.classList.contains('live')) setHover(document.elementFromPoint(mouse.x, mouse.y)); }, { passive: true });
+  addEventListener('pointerdown', e => {
+    root.classList.add('cur-down');
+    if (!useCur || e.pointerType !== 'mouse') return;
+    const r = document.createElement('div'); r.className = 'cur-ripple';
+    r.style.translate = `${e.clientX}px ${e.clientY}px`;
+    if (e.button === 2) r.style.borderColor = '#fff';
+    cur.appendChild(r); setTimeout(() => r.remove(), 600);
+  });
+  const up = () => root.classList.remove('cur-down');
+  addEventListener('pointerup', up); addEventListener('contextmenu', () => setTimeout(up, 120)); addEventListener('pointercancel', up);
+  root.addEventListener('mouseleave', () => { cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
+  addEventListener('blur', () => { up(); cur.classList.remove('live'); mouse.vx = mouse.vy = 0; });
+  const LIFE = 220;
+  function drawCursor() {
+    const now = performance.now();
+    while (pts.length && now - pts[0].t > LIFE) pts.shift();
+    if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
+    if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
+    const acc = '#8A8A8A';
+    /* one filled, tapered ribbon (no overlapping segment strokes, so no beads) */
+    let P = [];
+    for (const p of pts) { const q = P[P.length - 1]; if (!q || Math.hypot(p.x - q.x, p.y - q.y) > 0.8) P.push({ x: p.x, y: p.y, t: p.t }); }
+    P.push({ x: mouse.x, y: mouse.y, t: now });
+    if (P.length < 3) { trailDirty = true; return; }
+    for (let it = 0; it < 2; it++) {                    /* Chaikin smoothing, ends kept */
+      const Q = [P[0]];
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[i], b = P[i + 1];
+        Q.push({ x: a.x * .75 + b.x * .25, y: a.y * .75 + b.y * .25, t: a.t * .75 + b.t * .25 },
+               { x: a.x * .25 + b.x * .75, y: a.y * .25 + b.y * .75, t: a.t * .25 + b.t * .75 });
+      }
+      Q.push(P[P.length - 1]); P = Q;
+    }
+    const n = P.length, L = [], R = [];
+    let head = 0;
+    for (let i = 0; i < n; i++) {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+      let tx = b.x - a.x, ty = b.y - a.y; const d = Math.hypot(tx, ty) || 1; tx /= d; ty /= d;
+      const f = i / (n - 1), k = Math.max(0, 1 - (now - P[i].t) / LIFE);
+      const w = 3 * Math.pow(f, 1.2) * Math.sqrt(k);    /* half width, 0 at the tail */
+      if (i === n - 1) head = w;
+      L.push(P[i].x - ty * w, P[i].y + tx * w); R.push(P[i].x + ty * w, P[i].y - tx * w);
+    }
+    tctx.beginPath(); tctx.moveTo(L[0], L[1]);
+    for (let i = 2; i < L.length; i += 2) tctx.lineTo(L[i], L[i + 1]);
+    const hx = P[n - 1].x, hy = P[n - 1].y;
+    tctx.arc(hx, hy, Math.max(head, 0.01), Math.atan2(L[L.length - 1] - hy, L[L.length - 2] - hx), Math.atan2(R[R.length - 1] - hy, R[R.length - 2] - hx), true);
+    for (let i = R.length - 2; i >= 0; i -= 2) tctx.lineTo(R[i], R[i + 1]);
+    tctx.closePath();
+    const g = tctx.createLinearGradient(P[0].x, P[0].y, hx, hy);
+    g.addColorStop(0, hexA(acc, 0)); g.addColorStop(0.55, hexA(acc, 0.6)); g.addColorStop(1, 'rgba(255,255,255,.9)');
+    tctx.fillStyle = g; tctx.fill();
+    /* cut the tail out under the dot: the dot inverts colours, so white under it would show as a black spot */
+    tctx.globalCompositeOperation = 'destination-out';
+    tctx.beginPath(); tctx.arc(mouse.x, mouse.y, 6.6, 0, Math.PI * 2); tctx.fill();
+    tctx.globalCompositeOperation = 'source-over';
+    trailDirty = true;
+  }
+  function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; }
+
+  function loop() { drawCursor(); requestAnimationFrame(loop); }
+  if (useCur) requestAnimationFrame(loop);
+})();

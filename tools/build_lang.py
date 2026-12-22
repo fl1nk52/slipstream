@@ -57,6 +57,16 @@ def build(lang):
     meta('property', 'og:locale:alternate', m['alt_locale'])
     meta('property', 'og:url', f'{URL}{lang}/')
     soup.find('link', rel='canonical')['href'] = f'{URL}{lang}/'
+    # width/height from the real files so the layout does not jump while images load
+    from PIL import Image
+    for im in soup.find_all('img'):
+        src = im.get('src', '').split('?')[0]
+        if lang == 'en' and (src.startswith('assets/anim/') or src.startswith('assets/app/')) and not src.endswith('-en.webp'):
+            im['src'] = im['src'].replace('.webp', '-en.webp', 1); src = im['src'].split('?')[0]
+        f = DOCS / src
+        if src and 'width' not in im.attrs and f.is_file():
+            w, h = Image.open(f).size
+            im['width'], im['height'] = str(w), str(h)
     out = str(soup)
     # one fixed language: drop the auto-pick, keep the touch check
     out = re.sub(r"var s = null;.*?document\.documentElement\.lang = [^;]*;",

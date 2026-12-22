@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>SlipStream: iRacing overlay. Relative, fuel calculator, spotter, Safety Rating calculator</title>
-<meta content="Landing page for SlipStream, a lightweight overlay app for iRacing. Strict black, grey and white racing look with speed lines, a custom cursor and a pinned scroll tour that shows the widgets, colour palettes and resizing. Ends with a download button, GitHub link and Ko-fi donation button. Russian and English." name="claude:search"/>
+<meta content="Landing page for SlipStream, a Windows overlay app for iRacing. Black, grey and white racing look: a real cockpit screenshot with live widgets, a style lab with a before and after slider for table styles, palettes and fonts, feature cards, a settings tour, a release timeline and a download band." name="claude:search"/>
 <meta content="SlipStream is a lightweight iRacing overlay for Windows: standings, relative, fuel calculator, spotter, inputs, pit limiter, live Safety Rating calculator, wind, Push-to-Pass, pace and a Twitch, YouTube and VK stream chat in one small exe." name="description"/>
-<meta content="iRacing overlay, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing safety rating calculator, iRacing SR calculator, iRacing wind overlay, калькулятор safety rating iRacing, iRacing stream chat overlay, Twitch YouTube chat overlay, оверлей iRacing, оверлей для iRacing, SlipStream" name="keywords"/>
+<meta content="iRacing overlay, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing radar, iRacing safety rating calculator, iRacing SR calculator, iRacing wind overlay, iRacing push to pass, Trading Paints, iRacing OBS overlay, оверлей iRacing, оверлей для iRacing, релатив iRacing, калькулятор safety rating iRacing, калькулятор топлива iRacing, спотер iRacing, SlipStream" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://slipstream-overlay.com/en/" rel="canonical"/>
 <meta content="website" property="og:type"/>
@@ -24,7 +24,7 @@
 <meta content="https://slipstream-overlay.com/assets/og.jpg" name="twitter:image"/>
 <meta content="#000000" name="theme-color"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, live Safety Rating calculator, wind, stream chat, push-to-pass, stopped car ahead and pace. Triple screens, OBS browser source and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"sameAs":["https://github.com/fl1nk52/slipstream"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Lightweight overlay for iRacing: standings and relative in four styles, fuel calculator, capsule and radar spotter, inputs with rev lights, pit limiter, live Safety Rating calculator, wind, Push-to-Pass, stopped car warning, pace, stream chat, OBS sources and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["ru","en"]}
 </script>
 <link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
 <link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/ru/">
@@ -33,399 +33,305 @@
 <script>window.SS_BASE="../";window.SS_PAGE=true;</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=152" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/v2.css?v=200" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'en';
-    /* phones and tablets: no exe download, show a quiet "get it on your PC" note instead */
     if (matchMedia('(hover: none), (pointer: coarse)').matches) document.documentElement.classList.add('touch');
   })();
 </script>
 </head>
 <body>
 <div aria-hidden="true" class="cur"><canvas class="cur-trail"></canvas><div class="cur-dot"></div></div>
-<div aria-hidden="true" class="grain"></div>
 <header class="nav">
-<a class="brand" href="#top"><img alt="" src="../assets/logo.svg"/><span>SlipStream</span></a>
+<a class="brand" href="#top"><img alt="" height="28" src="../assets/logo.svg" width="28"/><span>SlipStream</span></a>
 <nav class="nav-links">
-<a href="#tour"><span>Tour</span></a>
-<a href="#new15"><span>New</span></a>
-<a href="#paints"><span>Liveries</span></a>
-<a href="#sr">Safety Rating</a>
-<a href="#stream"><span>Streamers</span></a>
 <a href="#widgets"><span>Widgets</span></a>
-<a href="#install"><span>Install</span></a>
-<a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a>
-<a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank"><span>Support</span></a>
+<a href="#styles"><span>Styles</span></a>
+<a href="#race"><span>On track</span></a>
+<a href="#stream"><span>Streamers</span></a>
+<a href="#app"><span>The app</span></a>
+<a href="#log"><span>Updates</span></a>
 </nav>
 <div class="nav-right">
-<button aria-label="Snow" class="snow-btn" id="snowBtn" title="Снег / Snow">❄</button>
-<button aria-label="Language" class="lang" id="lang"><b data-l="ru">RU</b><i></i><b data-l="en">EN</b></button>
-<a class="btn btn-sm btn-primary" href="#download"><span>Download</span></a>
+<button aria-label="Snow" class="icon-btn" id="snowBtn" title="Снег / Snow">❄</button>
+<button aria-label="Language" class="lang" id="lang"><b data-l="ru">RU</b><b data-l="en">EN</b></button>
+<a class="btn btn-sm btn-w" href="#download"><span>Download</span></a>
 </div>
 </header>
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-<canvas aria-hidden="true" id="speed"></canvas>
-<div aria-hidden="true" class="hero-glow"></div>
-<div class="hero-inner">
-<div class="hero-text">
-<div class="eyebrow reveal"><span class="pulse"></span><span>iRacing overlay · Windows</span></div>
-<h1 class="reveal"><span class="line">Slip<em>Stream</em></span></h1>
-<p class="lead reveal">
-
-<span>A light, good-looking overlay for iRacing. Standings, relative, fuel, spotter, inputs and Trading Paints liveries in one exe. No browser, no load on your PC.</span>
-</p>
-<div class="hero-cta reveal">
-<a class="btn btn-primary btn-lg magnetic" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
-<span>Download</span>
-</a>
-<a class="btn btn-ghost btn-lg magnetic" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" fill="currentColor"></path></svg>
-            GitHub
-          </a>
-<a class="btn btn-kofi btn-lg touch-only" href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm14 1.5h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17v-2ZM10 9.2c-.9-1-2.6-.6-2.6.9 0 1.4 2.6 3 2.6 3s2.6-1.6 2.6-3c0-1.5-1.7-1.9-2.6-.9Z" fill="currentColor"></path></svg>
-            Ko-fi
-          </a>
+<div class="wrap hero-top">
+<div>
+<p class="ver"><span data-version="">v1.5.6</span> <i></i> <span>Windows 10 and 11</span></p>
+<h1><span>The iRacing overlay<br/>that stays out of your way</span></h1>
 </div>
-<div class="hero-meta reveal"><span data-version="">v1.5.0</span><span class="sep"></span><span>single .exe, <span data-dot="" data-size="">69.6</span> MB</span><span class="sep"></span><span>RU / EN</span></div>
+<div class="hero-side">
+<p class="lead"><span>Standings, relative, fuel, spotter, inputs, a Safety Rating calculator and seven more widgets in one small .exe. No browser, smooth up to 240 Hz.</span></p>
+<div class="cta">
+<a class="btn btn-w btn-lg" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+<span>Download</span> <small><span data-size="">69,6</span><span> MB</span></small>
+</a>
+<a class="btn btn-g btn-lg" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a>
+</div>
 <p class="pc-note"><span>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
 </div>
-<div class="hero-visual" id="heroVisual">
-<div class="tilt" id="tilt">
-<div class="ss float-a" id="heroRel"></div>
-<div class="ss float-b" id="heroInputs"></div>
 </div>
-</div>
-</div>
-<a class="scroll-hint" href="#tour"><span>Scroll</span><i></i></a>
-</section>
-<!-- MARQUEE -->
-<div aria-hidden="true" class="marquee"><div class="marquee-track">
-<span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
-<span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
-</div></div>
-<!-- PINNED TOUR -->
-<section class="tour" id="tour">
-<div class="tour-pin">
-<div class="tour-text">
-<div class="tour-count"><span id="stepNum">01</span><i></i><span>05</span></div>
-<div class="steps">
-<article class="step" data-step="0">
-<h2><span>This is how it looks in game</span></h2>
-<p><span>Standings and relative you can read in a glance: classes, licences, iRating, gaps in hundredths and car brand logos. Nothing extra on screen.</span></p>
-</article>
-<article class="step" data-step="1">
-<h2><span>One click, new colours</span></h2>
-<p><span>Ready-made palettes recolour every widget at once. Or tune every colour yourself and save your own.</span></p>
-<div class="chips" id="chips">
-<button data-pal="black"><i style="--c:#FFFFFF;--b:#000000"></i><span>Black</span></button>
-<button data-pal="iracing"><i style="--c:#2E6CF6;--b:#0D1119"></i>iRacing</button>
-<button data-pal="blue"><i style="--c:#4D8DF0;--b:#12161D"></i><span>Blue</span></button>
-<button data-pal="red"><i style="--c:#E8333F;--b:#161012"></i><span>Red</span></button>
-<button data-pal="green"><i style="--c:#3DDC97;--b:#101A16"></i><span>Green</span></button>
-<button data-pal="brown"><i style="--c:#D97757;--b:#1C1B19"></i><span>Warm</span></button>
-</div>
-</article>
-<article class="step" data-step="2">
-<h2><span>Any size you like</span></h2>
-<p><span>Press Ctrl+Shift+L, drag a corner and the widget grows or shrinks. Snapping to edges and centre, one-click alignment.</span></p>
-<div class="scale-read"><span id="scaleVal">100</span>%</div>
-</article>
-<article class="step" data-step="3">
-<h2><span>Everything you need in a race</span></h2>
-<p><span>Fuel to the finish, a spotter to scale of your car, throttle and brake trace, a pit limiter with distance to the line.</span></p>
-</article>
-<article class="step" data-step="4">
-<h2><span>Light as a slipstream</span></h2>
-<div class="stats">
-<div><b data-count="1">1</b><span>exe, no installer</span></div>
-<div><b data-count="240">240</b><span>Hz smooth inputs</span></div>
-<div><b data-count="9">9</b><span>widgets</span></div>
-<div><b data-count="2">2</b><span>languages, RU and EN</span></div>
-</div>
-<a class="btn btn-primary btn-lg magnetic step-dl" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
-<span>Download SlipStream</span>
-</a>
-<p class="pc-note step-note"><span>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
-</article>
-</div>
-<div class="tour-progress"><i id="tourBar"></i></div>
-</div>
-<div class="tour-screen">
-<div class="monitor">
+<div class="wrap">
 <div class="screen" id="screen">
-<div aria-hidden="true" class="track-bg"><img alt="" src="../assets/real/clean.jpg"/></div>
-<div class="stage ss" id="stage"></div>
+<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=200" width="1600"/>
+<img alt="" class="w" data-anim="standings" height="1100" src="../assets/anim/standings-en.webp?v=200" style="left:.1%;top:.2%;width:33.7%" width="1586"/>
+<img alt="" class="w" data-anim="safety" height="516" src="../assets/anim/safety-en.webp?v=200" style="left:1.5%;top:41.3%;width:14.6%" width="468"/>
+<img alt="" class="w" data-anim="fuel" height="438" src="../assets/anim/fuel-en.webp?v=200" style="left:17.5%;top:78.9%;width:14.3%" width="540"/>
+<img alt="" class="w" data-anim="inputs" height="210" src="../assets/anim/inputs-en.webp?v=200" style="left:38.4%;top:58%;width:23.4%" width="1136"/>
+<img alt="" class="w" data-anim="wind" height="398" src="../assets/anim/wind-en.webp?v=200" style="left:91.6%;top:11.6%;width:8.3%" width="312"/>
+<img alt="" class="w" data-anim="chat" height="600" src="../assets/anim/chat-en.webp?v=200" style="left:80%;top:31.6%;width:20%" width="760"/>
+<img alt="" class="w" data-anim="relative" height="546" src="../assets/anim/relative-en.webp?v=200" style="left:68.4%;top:68.8%;width:31.4%" width="958"/>
 </div>
+<p class="cap"><span>A real iRacing frame. Every widget on it is recorded from the app itself, not a mock-up.</span></p>
 </div>
-</div>
-</div>
-</section>
-<!-- NEW IN 1.5 -->
-<section class="section" id="new15">
-<div class="sr-head reveal">
-<div class="kicker"><span>New in 1.5</span></div>
-<h2><span>Triple screens, P2P, pace and OBS</span></h2>
-<p class="lead"><span>Every new feature uses only official iRacing SDK data and switches off where iRacing does not provide it.</span></p>
-</div>
-<div class="feature">
-<div class="feature-text reveal">
-<div class="kicker"><span>Monitors</span></div>
-<h2><span>Triple screens without Surround</span></h2>
-<p class="lead"><span>Every widget can be tied to a monitor: Free, Left, Centre or Right. It remembers its spot inside that monitor and stays there on another resolution or after you rearrange the screens.</span></p>
-<ul class="ticks">
-<li><span>A left monitor at negative coordinates works, widgets can be dragged between screens</span></li>
-<li><span>iRacing's window size is taken from rendererDX11Monitor.ini when it is there</span></li>
-<li><span>One wide display (Surround, Eyefinity, 32:9) is split into three</span></li>
-<li><span>The layout is shown in Settings, in the Monitors card</span></li>
-</ul>
-</div>
-<div class="feature-demo reveal"><div aria-hidden="true" class="mon3"><div class="mon"><b><span>Left</span></b><i class="mw" style="left:10%;top:18%;width:46%;height:30%"></i></div><div class="mon mon-c"><b><span>Centre</span></b><i class="mw" style="left:6%;top:8%;width:40%;height:34%"></i><i class="mw" style="right:6%;bottom:10%;width:42%;height:26%"></i><i class="mw" style="left:30%;bottom:10%;width:30%;height:10%"></i></div><div class="mon"><b><span>Right</span></b><i class="mw" style="right:10%;top:18%;width:44%;height:40%"></i></div></div></div>
-</div>
-<div class="feature feature-rev">
-<div class="feature-text reveal">
-<div class="kicker"><span>New widget</span></div>
-<h2><span>Push-to-Pass and OTS</span></h2>
-<p class="lead"><span>A new widget for IndyCar (P2P) and Super Formula SF23 (Overtake System): status, seconds from iRacing, reserve and cooldown.</span></p>
-<ul class="ticks">
-<li><span>Available, Active, Cooldown, Unavailable: green, blue, orange, grey</span></li>
-<li><span>A reserve bar, the cooldown timer and activations used</span></li>
-<li><span>The same for nearby rivals when iRacing publishes it</span></li>
-<li><span>Hides itself on cars without such a system</span></li>
-</ul>
-</div>
-<div class="feature-demo reveal"><div class="real-w"><img alt="Push-to-Pass widget" class="real-img" decoding="async" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=151" width="442"/></div></div>
-</div>
-<div class="feature">
-<div class="feature-text reveal">
-<div class="kicker"><span>New widget</span></div>
-<h2><span>Stopped car ahead</span></h2>
-<p class="lead"><span>The widget shows how many seconds until you reach a stopped or crawling car, for example 4.2s | 180m.</span></p>
-<ul class="ticks">
-<li><span>White over 10 seconds, yellow 5-10, orange 2-5, red under 2</span></li>
-<li><span>Never fires for the pit lane, the grid, formation laps or replays</span></li>
-<li><span>The value is smoothed so it does not jump</span></li>
-</ul>
-<p class="note"><span>It is an approximate time, not a collision time.</span></p>
-</div>
-<div class="feature-demo reveal"><div class="real-w"><img alt="Stopped car ahead widget" class="real-img" decoding="async" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=151" width="480"/></div></div>
-</div>
-<div class="feature feature-rev">
-<div class="feature-text reveal">
-<div class="kicker"><span>Relative and standings</span></div>
-<h2><span>Pace and your iRating</span></h2>
-<p class="lead"><span>A Pace column in Relative and Standings plus a compact widget: your average over the last clean laps against rivals in your class.</span></p>
-<ul class="ticks">
-<li><span>Plus in green: you are faster, minus in red: slower</span></li>
-<li><span>Average of 3, 5 or 10 laps. Pit laps, off-tracks, the first lap and cautions do not count</span></li>
-<li><span>An "iRating 2540 (+67)" line at the top or bottom of Relative and Standings, races only</span></li>
-<li><span>Everyone else's iRating change can be hidden</span></li>
-</ul>
-</div>
-<div class="feature-demo reveal"><div class="real-w"><img alt="Pace widget" class="real-img" decoding="async" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=151" width="458"/></div></div>
-</div>
-<div class="feature">
-<div class="feature-text reveal">
-<div class="kicker"><span>For streamers</span></div>
-<h2><span>Widgets straight into OBS</span></h2>
-<p class="lead"><span>Every widget has its own link, for example http://localhost:8787/w/relative. Add it to OBS as a Browser Source and the widget shows on a transparent background.</span></p>
-<ul class="ticks">
-<li><span>No window or display capture</span></li>
-<li><span>The same settings and colours as in the app</span></li>
-<li><span>Scale, opacity and frame rate are adjustable</span></li>
-<li><span>Turn it on in the new OBS page</span></li>
-</ul>
-</div>
-<div class="feature-demo reveal"><img alt="The OBS page in Settings" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-obs-en.webp?v=151" width="2528"/></div>
-</div>
-</section>
-<!-- LIVERIES -->
-<section class="section" id="paints">
-<div class="feature">
-<div class="feature-text reveal">
-<div class="kicker"><span>Since 1.3 · liveries</span></div>
-<h2><span>Trading Paints liveries without another app</span></h2>
-<p class="lead"><span>While you are in a session, SlipStream downloads every driver’s paint and refreshes them in iRacing.</span></p>
-<ul class="ticks">
-<li><span>Helmets and suits if you want them</span></li>
-<li><span>Old paints are removed, your own files are never touched</span></li>
-<li><span>A list of paints on your PC: yours, this session or all, search by car or driver</span></li>
-</ul>
-<p class="note"><span>Only you see the paints, just like with Trading Paints. Upload your own paint on the Trading Paints site as usual. This is an unofficial integration.</span></p>
-</div>
-<div class="feature-demo reveal"><img alt="The liveries page in SlipStream" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-paints-en.webp?v=151" width="2528"/></div>
-</div>
-</section>
-<!-- SAFETY RATING -->
-<section class="section sr-sec" id="sr">
-<div class="sr-head reveal">
-<div class="kicker"><span>Calculator</span></div>
-<h2><span>Know your <span class="nb">Safety Rating</span> before the finish</span></h2>
-<p class="lead"><span>A live calculator shows the SR you'd get if the session ended right now. It counts corners driven, incidents and how many more you can take without losing rating.</span></p>
-</div>
-<div class="feature sr-feature">
-<div class="feature-demo reveal"><div class="real-w"><img alt="Safety Rating widget" class="real-img" decoding="async" height="486" loading="lazy" src="../assets/anim/safety-en.webp?v=151" width="468"/></div></div>
-<div class="feature-text reveal">
-<div class="sr-jump">
-<div class="sr-jump-row"><b>1.89</b><i>+0.12</i><s>2.01</s><em>2.41</em></div>
-<p><span>Crossing a whole number in iRacing jumps by 0.40 either way. 1.89 plus 0.12 for a race is not 2.01 but 2.41. The calculator knows this and shows it on its own line.</span></p>
-</div>
-<ul class="ticks">
-<li><span>Corners driven so far</span></li>
-<li><span>Corners per incident and incidents to spare</span></li>
-<li><span>Projection at the finish with no more incidents</span></li>
-<li><span>Races and qualifying count fully, warmup half, time trials 0.35, practice and hosted sessions not at all</span></li>
-</ul>
-<p class="note"><span>iRacing doesn't publish the formula, so this is an estimate. The higher your licence class, the harder incidents hit.</span></p>
-</div>
-</div>
-</section>
-<!-- NEW IN 1.2: wind, capsule spotter, settings window -->
-<section class="section" id="new">
-<div class="section-head reveal">
-<div class="kicker"><span>Widgets</span></div>
-<h2><span>Wind and a new spotter</span></h2>
-</div>
-<div class="duo">
-<div class="duo-card reveal">
-<div class="duo-stage scene" style="background-position:88% 18%"><img alt="Wind widget" class="duo-img wind-img" decoding="async" height="398" loading="lazy" src="../assets/anim/wind-en.webp?v=151" width="312"/></div>
-<h3><span>Wind</span></h3>
-<p><span>Shows where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</span></p>
-</div>
-<div class="duo-card reveal">
-<div class="duo-stage scene" style="background-position:46% 42%"><img alt="Spotter" class="duo-img spot-img" decoding="async" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=151" width="664"/></div>
-<h3><span>"Capsule" spotter</span></h3>
-<p><span>The other car's block sits exactly at its gap, bright marks show your car's nose and tail. When the cars overlap by more than a quarter, the block turns red. The car size on the bar is adjustable.</span></p>
-</div>
-</div>
-<div class="feature set-feature set-wrap">
-<div class="feature-demo reveal"><div class="set-tabs" role="tablist"><button class="on" data-tab="widgets"><span>Widgets</span></button><button data-tab="paints"><span>Liveries</span></button><button data-tab="look"><span>Appearance</span></button><button data-tab="colors"><span>Colours</span></button><button data-tab="standings"><span>Standings</span></button></div><div class="set-panes"><div class="set-pane on" data-pane="widgets"><img alt="Settings window: Widgets" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="paints"><img alt="Settings window: Liveries" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-paints-en.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="look"><img alt="Settings window: Appearance" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-look-en.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="colors"><img alt="Settings window: Colours" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-colors-en.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="standings"><img alt="Settings window: Standings" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-standings-en.webp?v=151" width="2528"/></div></div></div>
-<div class="feature-text reveal">
-<div class="kicker"><span>The app</span></div>
-<h2><span>A new menu</span></h2>
-<p class="lead"><span>Sections on the left: widgets, appearance, colours, liveries, and the program. Every widget has its own "Set up" button. The whole window grows when you make it bigger.</span></p>
-<ul class="ticks">
-<li><span>The "Hide overlays" button hides every widget at once and brings them back</span></li>
-<li><span>Settings window colours apart from the overlays: same as the overlays or a palette of its own</span></li>
-<li><span>Sharper car brand logos, the Mercedes star and the McLaren speedmark</span></li>
-<li><span>Russian or English with one click. On the first start the language follows Windows</span></li>
-<li><span>Hotkeys can be rebound. If a combination is taken, you will be told</span></li>
-<li><span>The X asks: minimize to tray or quit. You can remember the choice</span></li>
-<li><span>Snow in the settings window turns on and off with one button</span></li>
-<li><span>iRating format (1.8k, 1800, 1k) and licence format, the neutral flag shown as neutral, Russia or Belarus</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- STREAMERS (new in 1.2) -->
-<section class="section streamers" id="stream">
-<div class="feature">
-<div class="feature-text reveal">
-<div class="kicker"><span>New in 1.2 · for streamers</span></div>
-<h2><span>Twitch, YouTube and VK in one chat</span></h2>
-<p class="lead"><span>Connect chats from all three platforms and messages flow into one overlay at the same time. No login needed.</span></p>
-<ul class="ticks">
-<li><span>Opacity, text size and background</span></li>
-<li><span>Platform icons and nickname colours</span></li>
-<li><span>Emotes right in the messages</span></li>
-<li><span>Colours follow your palette</span></li>
-</ul>
-<div aria-label="palette" class="pal-dots" id="palDots">
-<button class="on" data-p="black" style="--c:#FFFFFF"></button><button data-p="iracing" style="--c:#2E6CF6"></button><button data-p="blue" style="--c:#4D8DF0"></button><button data-p="red" style="--c:#E8333F"></button><button data-p="green" style="--c:#3DDC97"></button><button data-p="brown" style="--c:#D97757"></button>
-<span><span>try the palettes</span></span>
-</div>
-</div>
-<div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="chatDemo"></div></div></div>
-</div>
-<div class="feature feature-rev">
-<div class="feature-text reveal">
-<div class="kicker"><span>New in 1.2 · streak</span></div>
-<h2><span>How many days in a row you race</span></h2>
-<p class="lead"><span>The SlipStream home page shows your streak: days in a row you've been in iRacing. The longer it gets, the bigger the flame, and a mini calendar shows the whole season.</span></p>
-<p class="note"><span>Pure visuals: no load, nothing in the way of your race.</span></p>
-</div>
-<div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="streakDemo"></div></div></div>
+<div class="wrap stats">
+<div><b>12</b><span>widgets</span></div>
+<div><b>4</b><span>table styles</span></div>
+<div><b>6</b><span>one-click palettes</span></div>
+<div><b data-count="">30</b><span>releases since 8 December</span></div>
 </div>
 </section>
 <!-- WIDGETS -->
-<section class="section" id="widgets">
-<div class="section-head reveal">
-<div class="kicker"><span>Widgets</span></div>
-<h2><span>Twelve widgets. Zero clutter.</span></h2>
+<section class="band" id="widgets">
+<div class="wrap">
+<div class="head">
+<h2><span>Twelve widgets</span></h2>
+<p><span>Each one turns on separately, scales from a corner and remembers its place, even on triple screens.</span></p>
 </div>
-<div class="cards">
-<div class="card reveal"><div class="card-num">01</div><h3><span>Standings</span></h3><p><span>Positions, flags, brands, licences, iRating and projected change, gap and interval, best lap. Multiclass blocks, smooth overtakes, tyres and a pace column.</span></p></div>
-<div class="card reveal"><div class="card-num">02</div><h3><span>Relative</span></h3><p><span>Cars around you, class colours, lapped cars highlighted, delta in hundredths. Time, laps left, weather, tyres, pace and your projected iRating.</span></p></div>
-<div class="card reveal"><div class="card-num">03</div><h3><span>Fuel</span></h3><p><span>Usage per lap, laps in tank, fuel to add and number of stops. Fuel-save target. Litres or gallons.</span></p></div>
-<div class="card reveal"><div class="card-num">04</div><h3><span>Spotter</span></h3><p><span>Left and right bars to scale of your car. Shows how far ahead or behind the other car is. Appears only when someone is alongside.</span></p></div>
-<div class="card reveal"><div class="card-num">05</div><h3><span>Inputs</span></h3><p><span>Throttle, brake and clutch trace, ABS and TC, wheel, gear, speed. Smooth even at 240 Hz, works in replays too.</span></p></div>
-<div class="card reveal"><div class="card-num">06</div><h3><span>Pit limiter</span></h3><p><span>"Limiter on" banner, warning without it, speed against the limit and distance to the line.</span></p></div>
-<div class="card card-hot reveal"><div class="card-num">07</div><h3>Safety Rating</h3><p><span>The SR you'd get if the session ended now. Corners, incidents, how many you can spare and the whole-number jump.</span></p></div>
-<div class="card reveal"><div class="card-num">08</div><h3><span>Wind</span></h3><p><span>A dial with your car nose up: the arrow shows where the wind comes from and turns as you turn. Speed in km/h, m/s or mph.</span></p></div>
-<div class="card reveal"><div class="card-num">09</div><h3><span>Stream chat</span></h3><p><span>Twitch, YouTube and VK Video Live in one window at once. Platform icons, nickname colours and emotes.</span></p></div>
-<div class="card card-hot reveal"><div class="card-num">10 <em>NEW</em></div><h3><span>Push-to-Pass / OTS</span></h3><p><span>IndyCar and Super Formula SF23: status, seconds, reserve and cooldown. Hides on cars without it.</span></p></div>
-<div class="card card-hot reveal"><div class="card-num">11 <em>NEW</em></div><h3><span>Stopped car</span></h3><p><span>How many seconds until you reach a stopped car ahead, coloured by urgency.</span></p></div>
-<div class="card card-hot reveal"><div class="card-num">12 <em>NEW</em></div><h3><span>Pace</span></h3><p><span>Your average pace over clean laps against rivals in your class.</span></p></div>
+<div class="bento">
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings-en.webp?v=200" width="1586"/></div><h3><span>Standings</span></h3><p><span>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative-en.webp?v=200" width="958"/></div><h3><span>Relative</span></h3><p><span>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel-en.webp?v=200" width="540"/></div><h3><span>Fuel</span></h3><p><span>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=200" width="664"/></div><h3><span>Spotter</span></h3><p><span>A to-scale capsule or the new radar with the cars around you.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=200" width="468"/></div><h3>Safety Rating</h3><p><span>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind-en.webp?v=200" width="312"/></div><h3><span>Wind</span></h3><p><span>Where the wind blows from relative to your nose.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=200" width="1136"/></div><h3><span>Inputs and rev lights</span></h3><p><span>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=200" width="442"/></div><h3>Push-to-Pass / OTS</h3><p><span>IndyCar and Super Formula: status, seconds, reserve and cooldown.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=200" width="480"/></div><h3><span>Stopped car</span></h3><p><span>Seconds until you reach a stopped or crawling car.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=200" width="458"/></div><h3><span>Pace</span></h3><p><span>Your average over clean laps against your class.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pit" height="224" loading="lazy" src="../assets/anim/pit-en.webp?v=200" width="420"/></div><h3><span>Pit limiter</span></h3><p><span>Limiter state, speed against the limit and distance to the line.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=200" width="760"/></div><h3><span>Stream chat</span></h3><p><span>Twitch, YouTube and VK in one window, no login needed.</span></p></article>
+</div>
 </div>
 </section>
-<!-- INSTALL -->
-<section class="section" id="install">
-<div class="section-head reveal">
-<div class="kicker"><span>Install</span></div>
-<h2><span>On track in a minute</span></h2>
+<!-- STYLE LAB -->
+<section class="band band-alt" id="styles">
+<div class="wrap lab">
+<div class="lab-text">
+<p class="kick"><span>New in 1.5.6</span></p>
+<h2><span>Four styles for standings and relative</span></h2>
+<p><span>Classic, Cards, Broadcast and Lines. One family, different character. Pick a style for standings and for relative separately, colours always come from your palette.</span></p>
+<p class="hint"><span>Drag the handle across the picture: Classic on the left, the chosen style on the right.</span></p>
+<div class="chips" id="styleChips" role="tablist">
+<button class="on" data-s="1"><span>Cards</span></button>
+<button data-s="2"><span>Broadcast</span></button>
+<button data-s="3"><span>Lines</span></button>
 </div>
-<ol class="install">
-<li class="reveal"><b>1</b><div><h3><span>Download</span></h3><p><span>Put SlipStream.exe in its own folder, e.g. C:\Games\SlipStream.</span></p></div></li>
-<li class="reveal"><b>2</b><div><h3><span>Run it</span></h3><p><span>If Windows shows SmartScreen, click "More info" → "Run anyway".</span></p></div></li>
-<li class="reveal"><b>3</b><div><h3><span>Place</span></h3><p><span>Arrange the widgets with the mouse and lock them: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>. iRacing in Borderless or Windowed.</span></p></div></li>
+<div class="chips chips-sm" id="styleWidget">
+<button class="on" data-w="standings"><span>Standings</span></button>
+<button data-w="relative"><span>Relative</span></button>
+</div>
+</div>
+<div class="cmp" id="cmpStyle" style="--p:50%">
+<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=200" width="1190"/>
+<img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=200" width="1190"/>
+<span class="tag tag-l"><span>Classic</span></span><span class="tag tag-r" id="cmpName"><span>Cards</span></span>
+<input aria-label="Compare" max="100" min="0" type="range" value="50"/>
+<i class="handle"></i>
+</div>
+</div>
+<div class="wrap lab lab-rev">
+<div class="lab-text">
+<h2><span>Palette and font in one click</span></h2>
+<p><span>Six ready palettes plus your own. The settings window recolours along with the overlays. Black is the default.</span></p>
+<div class="chips sw" id="palChips">
+<button class="on" data-p="2" style="--c:#f2f2f2"><span>Black</span></button>
+<button data-p="4" style="--c:#2E6CF6">iRacing</button>
+<button data-p="1" style="--c:#4D8DF0"><span>Blue</span></button>
+<button data-p="5" style="--c:#E8333F"><span>Red</span></button>
+<button data-p="3" style="--c:#3DDC97"><span>Green</span></button>
+<button data-p="0" style="--c:#D97757"><span>Warm</span></button>
+</div>
+<div class="chips chips-sm" id="fontChips">
+<button class="on" data-f="">Bahnschrift</button>
+<button data-f="Roboto">Roboto</button>
+<button data-f="Segoe_UI">Segoe UI</button>
+<button data-f="Arial">Arial</button>
+<button data-f="Consolas">Consolas</button>
+</div>
+</div>
+<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=200" width="1190"/></div>
+</div>
+<div class="wrap lab">
+<div class="lab-text">
+<h2><span>Spotter: capsule or radar</span></h2>
+<p><span>The capsule shows your neighbour to scale, notches mark your nose and tail. The radar draws the cars around you and lights the side bar when someone is alongside. The radar has a transparent background.</span></p>
+<div class="chips" id="spotChips">
+<button class="on" data-v="cap"><span>Capsule</span></button>
+<button data-v="radar"><span>Radar</span></button>
+</div>
+</div>
+<div class="frame frame-scene" id="spotView">
+<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=200" width="664"/>
+<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=200" width="1078"/>
+</div>
+</div>
+</section>
+<!-- ON TRACK -->
+<section class="band" id="race">
+<div class="wrap">
+<div class="head">
+<h2><span>Helps during the race itself</span></h2>
+<p><span>Everything comes from the official iRacing SDK only. Where iRacing gives no data, the feature simply switches off.</span></p>
+</div>
+<div class="row">
+<div class="pic-box"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=200" width="468"/></div>
+<div>
+<h3><span>Know your Safety Rating before the finish</span></h3>
+<p><span>The calculator counts corners and incidents and shows the SR you would get if the session ended now, and how many more incidents you can afford.</span></p>
+<div class="jump"><b>1.89</b><i>+0.12</i><s>2.01</s><em>2.41</em></div>
+<p class="small"><span>Crossing a whole number jumps by 0.40 either way, and the calculator knows it. iRacing does not publish the formula, so this is an estimate.</span></p>
+</div>
+</div>
+<div class="row row-rev">
+<div class="pic-box"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=200" width="480"/></div>
+<div>
+<h3><span>A stopped car round the corner</span></h3>
+<p><span>After a car hits the wall the warning shows in about half a second. It also catches cars limping along the wall: slower than half their class's normal speed at that spot.</span></p>
+<p class="small"><span>White over 10 seconds, yellow 5-10, orange 2-5, red under 2. Pit lane, grid and replays never count.</span></p>
+</div>
+</div>
+<div class="row">
+<div class="pic-box"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=200" width="458"/></div>
+<div>
+<h3><span>Pace and projected iRating</span></h3>
+<p><span>Your average over 3, 5 or 10 clean laps against your class: pit laps, off-tracks, lap one and cautions are left out. The "iRating 1029 (+55)" line shows what you would get right now.</span></p>
+</div>
+</div>
+<div class="row row-rev">
+<div class="pic-box"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=200" width="442"/></div>
+<div>
+<h3>Push-to-Pass <span>and</span> OTS</h3>
+<p><span>For IndyCar and Super Formula SF23: available, active, cooldown. A reserve bar and a timer, and the same for rivals nearby. On cars without it the widget hides itself.</span></p>
+</div>
+</div>
+<div class="row">
+<div class="pic-box"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=200" width="1136"/></div>
+<div>
+<h3><span>Your own pedals in replays</span></h3>
+<p><span>While you drive, SlipStream records pedals, wheel, gear, rpm and brake bias. In the replay the inputs play second by second, with pause and rewind. The last 6 events are kept.</span></p>
+</div>
+</div>
+<div class="mon-row">
+<div>
+<h3><span>Triple screens without Surround</span></h3>
+<p><span>Every widget belongs to a screen: left, centre or right. It keeps its spot inside that screen after a resolution change. One wide 32:9 display is split into three.</span></p>
+</div>
+<div aria-hidden="true" class="mon3"><div class="mon"><b><span>Left</span></b><i style="left:10%;top:18%;width:46%;height:30%"></i></div><div class="mon mon-c"><b><span>Centre</span></b><i style="left:6%;top:8%;width:40%;height:34%"></i><i style="right:6%;bottom:10%;width:36%;height:26%"></i></div><div class="mon"><b><span>Right</span></b><i style="right:10%;top:20%;width:42%;height:36%"></i></div></div>
+</div>
+</div>
+</section>
+<!-- STREAMERS + LIVERIES -->
+<section class="band band-alt" id="stream">
+<div class="wrap duo">
+<article class="card">
+<div class="card-pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=200" width="760"/></div>
+<h3><span>One chat for three platforms</span></h3>
+<p><span>Twitch, YouTube and VK Video Live in one overlay at once. Platform icons, nickname colours and emotes.</span></p>
+</article>
+<article class="card">
+<div class="card-pic shot"><img alt="" data-app="obs" height="1642" loading="lazy" src="../assets/app/settings-obs-en.webp?v=200" width="2528"/></div>
+<h3><span>Widgets straight into OBS</span></h3>
+<p><span>Each widget has its own link, for example localhost:8787/w/relative. Add it as a Browser Source and the widget appears on a transparent background, no window capture.</span></p>
+</article>
+</div>
+<div class="wrap row paints" id="paints">
+<div class="pic-box shot"><img alt="" data-app="paints" height="1642" loading="lazy" src="../assets/app/settings-paints-en.webp?v=200" width="2528"/></div>
+<div>
+<h3><span>Trading Paints liveries without another app</span></h3>
+<p><span>While you are in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. The "Update my paints" button fetches your own paints for every car again. Helmets and suits if you want them.</span></p>
+<p class="small"><span>Only you see the paints, as with Trading Paints. This is an unofficial integration.</span></p>
+</div>
+</div>
+</section>
+<!-- THE APP -->
+<section class="band" id="app">
+<div class="wrap">
+<div class="head">
+<h2><span>Settings you will not get lost in</span></h2>
+<p><span>Sections on the left, a live widget preview right in settings, columns and header items reorder by drag. Russian or English with one click.</span></p>
+</div>
+<div class="chips tabs" id="appTabs" role="tablist">
+<button class="on" data-t="widgets"><span>Widgets</span></button>
+<button data-t="standings"><span>Standings</span></button>
+<button data-t="look"><span>Appearance</span></button>
+<button data-t="colors"><span>Colours</span></button>
+<button data-t="paints"><span>Liveries</span></button>
+<button data-t="obs">OBS</button>
+<button data-t="behaviour"><span>Behaviour</span></button>
+</div>
+<div class="app-shot"><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=200" width="2528"/></div>
+</div>
+</section>
+<!-- CHANGELOG -->
+<section class="band band-alt" id="log">
+<div class="wrap">
+<div class="head">
+<h2><span><b data-count="">30</b> releases in two weeks</span></h2>
+<p><span>New versions install themselves on start. Bugs and ideas from Discord go into the next release.</span></p>
+</div>
+<ol class="tl">
+<li><time>8.12</time><b>1.0</b><p><span>First release: standings, relative, fuel, spotter, inputs, pit limiter. Auto-update.</span></p></li>
+<li><time>9.12</time><b>1.2</b><p><span>Safety Rating calculator, wind, stream chat, a new settings menu, the black palette.</span></p></li>
+<li><time>10.12</time><b>1.3</b><p><span>Trading Paints liveries, litres or gallons, start with Windows.</span></p></li>
+<li><time>11.12</time><b>1.4</b><p><span>Tyre compound in the standings, inputs in replays.</span></p></li>
+<li><time>16.12</time><b>1.5</b><p><span>Triple screens, Push-to-Pass, stopped car, pace, projected iRating, OBS.</span></p></li>
+<li><time>18.12</time><b>1.5.3</b><p><span>Rev lights, brake bias, drag-and-drop columns, live preview.</span></p></li>
+<li><time>21.12</time><b>1.5.5</b><p><span>Your real inputs in replays.</span></p></li>
+<li class="now"><time>22.12</time><b>1.5.6</b><p><span>Four table styles, radar spotter, "Update my paints", sharper SR for C licence.</span></p></li>
 </ol>
+</div>
 </section>
-<!-- DOWNLOAD -->
-<section class="download" id="download">
-<div aria-hidden="true" class="finish"></div>
-<div class="download-inner reveal">
-<h2><span>Lights out.</span></h2>
-<p class="lead"><span>No sign-up. New versions install themselves.</span></p>
-<a class="btn btn-primary btn-xl magnetic" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
+<!-- INSTALL + DOWNLOAD -->
+<section class="band dl" id="download">
+<div class="wrap">
+<h2><span>On track in a minute</span></h2>
+<ol class="steps" id="install">
+<li><b>1</b><h3><span>Download</span></h3><p><span>Put SlipStream.exe in its own folder, e.g. C:\Games\SlipStream.</span></p></li>
+<li><b>2</b><h3><span>Run it</span></h3><p><span>If Windows shows SmartScreen, click "More info", then "Run anyway".</span></p></li>
+<li><b>3</b><h3><span>Place</span></h3><p><span>Arrange the widgets and lock them: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>. iRacing in Borderless or Windowed.</span></p></li>
+</ol>
+<div class="dl-box">
+<a class="btn btn-w btn-xl" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
 <svg height="24" viewbox="0 0 24 24" width="24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
-<span><span>Download SlipStream</span><small><span data-version="">v1.5.0</span> · Windows 10 / 11</small></span>
+<span><span>Download SlipStream</span><small><span data-version="">v1.5.6</span> · Windows 10 / 11</small></span>
 </a>
-<div class="download-alt">
-<a class="btn btn-ghost magnetic" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">
-<svg height="18" viewbox="0 0 24 24" width="18"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" fill="currentColor"></path></svg>
-<span>All releases on GitHub</span>
-</a>
-<a class="btn btn-ghost magnetic" href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M19.6 5.3A17.6 17.6 0 0 0 15.3 4l-.5 1.1a16.3 16.3 0 0 0-5.6 0L8.7 4a17.5 17.5 0 0 0-4.3 1.3C1.7 9.4 1 13.3 1.3 17.2a17.7 17.7 0 0 0 5.4 2.7l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.6 12.6 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17.6 17.6 0 0 0 5.4-2.7c.4-4.5-.7-8.4-3.1-11.9ZM8.5 14.8c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z" fill="currentColor"></path></svg>
-<span>Discord: bugs and ideas</span>
-</a>
-<a class="btn btn-kofi magnetic" href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">
-<svg height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm14 1.5h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17v-2ZM10 9.2c-.9-1-2.6-.6-2.6.9 0 1.4 2.6 3 2.6 3s2.6-1.6 2.6-3c0-1.5-1.7-1.9-2.6-.9Z" fill="currentColor"></path></svg>
-<span>Buy me a coffee on Ko-fi</span>
-</a>
+<div class="alt">
+<a class="btn btn-g" href="https://github.com/fl1nk52/slipstream/releases" rel="noopener" target="_blank"><span>All releases on GitHub</span></a>
+<a class="btn btn-g" href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank"><span>Discord: bugs and ideas</span></a>
+<a class="btn btn-g" href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank"><span>Support on Ko-fi</span></a>
 </div>
 <p class="pc-note"><span>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
-<p class="fine"><span>Found a bug or have an idea? Tell us on our <a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a>.</span></p>
-<p class="fine"><span>If SlipStream helps you, you can support development on Ko-fi.</span></p>
+</div>
 </div>
 </section>
 </main>
-<footer class="footer">
-<div><img alt="" src="../assets/logo.svg"/> SlipStream</div>
+<footer class="footer wrap">
+<div class="brand"><img alt="" height="22" src="../assets/logo.svg" width="22"/> SlipStream</div>
 <p><span>Unofficial project. Not affiliated with iRacing.com Motorsport Simulations. iRacing is a trademark of its owner.</span></p>
-<div class="footer-links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
+<div class="links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
 </footer>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
-<script src="../js/widgets.js?v=152"></script>
-<script src="../js/site.js?v=152"></script>
-<script src="../js/streamer.js?v=152"></script>
-<script src="../js/snow.js?v=152"></script>
-<script src="../js/v13.js?v=152"></script>
+<script src="../js/v2.js?v=200"></script>
+<script src="../js/snow.js?v=200"></script>
 </body>
 </html>
