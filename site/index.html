@@ -28,9 +28,9 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=210">
-<link rel="stylesheet" href="css/app.css?v=208">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=220">
+<link rel="stylesheet" href="css/app.css?v=220">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -388,13 +388,18 @@
 
 <div class="demo" id="demo" hidden>
   <div class="d-screen" id="dScreen">
-    <img class="dw off" data-w="standings" data-anim="standings" data-src="assets/anim/standings" style="left:1%;top:2%" alt="">
-    <img class="dw off" data-w="relative" data-anim="relative" data-src="assets/anim/relative" style="left:1%;top:62%" alt="">
-    <img class="dw off" data-w="safety" data-anim="safety" data-src="assets/anim/safety" style="left:28%;top:50%" alt="">
-    <img class="dw off" data-w="fuel" data-anim="fuel" data-src="assets/anim/fuel" style="left:28%;top:74%" alt="">
-    <img class="dw off" data-w="spotter" data-anim="spotter" data-src="assets/anim/spotter" style="left:3%;top:49%" alt="">
-    <img class="dw off" data-w="inputs" data-anim="inputs" data-src="assets/anim/inputs" style="left:1%;top:88%" alt="">
-    <img class="dw off" data-w="pit" data-anim="pit" data-src="assets/anim/pit" style="left:44%;top:87%" alt="">
+    <canvas class="dw off" data-w="standings" style="left:1%;top:2%"></canvas>
+    <canvas class="dw off" data-w="relative" style="left:1%;top:62%"></canvas>
+    <canvas class="dw off" data-w="inputs" style="left:1%;top:88%"></canvas>
+    <canvas class="dw off" data-w="fuel" style="left:27%;top:66%"></canvas>
+    <canvas class="dw off" data-w="pit" style="left:27%;top:89%"></canvas>
+    <canvas class="dw off" data-w="spotter" style="left:27%;top:40%"></canvas>
+    <canvas class="dw off" data-w="safety" style="left:27%;top:2%"></canvas>
+    <canvas class="dw off" data-w="wind" style="left:27%;top:2%"></canvas>
+    <canvas class="dw off" data-w="pace" style="left:27%;top:2%"></canvas>
+    <canvas class="dw off" data-w="p2p" style="left:27%;top:2%"></canvas>
+    <canvas class="dw off" data-w="stopped" style="left:27%;top:2%"></canvas>
+    <canvas class="dw off" data-w="chat" style="left:27%;top:2%"></canvas>
   </div>
   <div class="d-win" id="dWin">
     <div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button id="dClose" aria-label="Close">×</button></span></div>
@@ -408,8 +413,9 @@
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
 <script src="js/app-data.js?v=208"></script>
-<script src="js/app.js?v=208"></script>
-<script src="js/v2.js?v=211"></script>
+<script src="js/wlive.js?v=220"></script>
+<script src="js/app.js?v=220"></script>
+<script src="js/v2.js?v=220"></script>
 <script src="js/snow.js?v=202"></script>
 </body>
 </html>

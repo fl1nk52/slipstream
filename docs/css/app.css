@@ -138,3 +138,10 @@
   opacity: 0; transition: opacity .2s, translate .2s; pointer-events: none; z-index: 5; white-space: nowrap; }
 .sa-toast.show { opacity: 1; translate: -50% 0; }
 .sa-flakes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+/* live widget previews (WidgetPreview / TachPreview in the app) */
+.sa-prev.sa-live { display: block; position: relative; background: var(--nav); padding: 10px; }
+.sa-prev.sa-live canvas { display: block; margin: 0 auto; }
+.sa-prev.sa-live.cut::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 26px; background: linear-gradient(to bottom, transparent, var(--nav)); pointer-events: none; }
+.sa-prev.sa-tach { padding: 0; }
+.sa-chip:not(.on) { text-decoration: line-through; }
+.ssapp.sa-dragging, .ssapp.sa-dragging * { cursor: grabbing !important; user-select: none; }

@@ -140,6 +140,12 @@
       tb.onchange = () => apply(tb.value); pick.onclick = () => inp.click(); inp.oninput = () => apply(get().slice(0, 3) + inp.value.slice(1));
       sync(); w.append(s, tb, pick, inp); return w;
     }
+    /* WidgetPreview: the real widget drawn live (js/wlive.js), scaled to fit, cut with a fade below maxH */
+    function livePrev(key, maxH) {
+      const f = E('div', 'sa-prev sa-live'), cv = E('canvas'); f.appendChild(cv);
+      if (window.SSW && SSW.has(key)) SSW.preview(cv, key, maxH); return f;
+    }
+    function tachPrev() { const f = E('div', 'sa-prev sa-live sa-tach'), cv = E('canvas'); f.appendChild(cv); if (window.SSW) SSW.tach(cv); return f; }
     function preview(src, h) { const f = E('div', 'sa-prev'); const i = E('img'); i.src = src; i.alt = ''; if (h) f.style.maxHeight = h + 'px'; f.appendChild(i); return { el: f, img: i }; }
     const anim = k => B + 'assets/anim/' + k + (ru() ? '' : '-en') + '.webp' + V;
     function Order(items, keyName, w) {
@@ -155,21 +161,32 @@
           chips.appendChild(c);
         });
       }
+      /* drag = move the chip to the reading-order slot under the pointer (like OrderChips in the app);
+         the listeners sit on the window: moving the chip in the DOM would drop a pointer capture */
       function startDrag(e, c, prop) {
+        if (e.button !== 0) return;
+        e.preventDefault();
         const x0 = e.clientX, y0 = e.clientY; let moved = false;
-        c.setPointerCapture(e.pointerId);
+        const save = () => { w[keyName] = [...chips.children].map(n => n.dataset.k).join(','); changed(); };
         const mv = ev => {
           if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return;
-          moved = true; c.classList.add('drag');
-          const over = document.elementsFromPoint(ev.clientX, ev.clientY).find(n => n.classList && n.classList.contains('sa-chip') && n !== c && n.parentNode === chips);
-          if (over) { const r = over.getBoundingClientRect(); chips.insertBefore(c, ev.clientX > r.left + r.width / 2 ? over.nextSibling : over); }
+          if (!moved) { moved = true; c.classList.add('drag'); root.classList.add('sa-dragging'); }
+          let ref = null;
+          for (const n of chips.children) {
+            if (n === c) continue;
+            const r = n.getBoundingClientRect();
+            if (ev.clientY < r.top) { ref = n; break; }
+            if (ev.clientY <= r.bottom && ev.clientX < r.left + r.width / 2) { ref = n; break; }
+          }
+          if (ref !== c.nextSibling) { chips.insertBefore(c, ref); save(); }
         };
         const up = () => {
-          c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.classList.remove('drag');
-          if (moved) { w[keyName] = [...chips.children].map(n => n.dataset.k).join(','); changed(); }
+          removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+          c.classList.remove('drag'); root.classList.remove('sa-dragging');
+          if (moved) save();
           else if (prop) { w[prop] = !w[prop]; c.classList.toggle('on', w[prop]); changed(); }
         };
-        c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up);
+        addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
       }
       build();
       const bottom = E('div', 'sa-ordb'); bottom.append(note(L(keyName === 'HdrOrder' ? 'ord.hdr' : 'ord.cols')), Btn(L('ord.reset'), () => { w[keyName] = ''; build(); changed(); }));
@@ -215,9 +232,8 @@
     const cl = (v, a, b) => Math.max(a, Math.min(b, v));
     function TableStyle(w, set) {
       const g = group(L('ts.title'));
-      const pv = preview(B + 'assets/styles/' + set + '-' + cl(w.Style, 0, 3) + '.webp' + V, 260);
-      g.appendChild(Segment([L('ts.0'), L('ts.1'), L('ts.2'), L('ts.3')], cl(w.Style, 0, 3), i => { w.Style = i; pv.img.src = B + 'assets/styles/' + set + '-' + i + '.webp' + V; }));
-      g.appendChild(pv.el);
+      g.appendChild(Segment([L('ts.0'), L('ts.1'), L('ts.2'), L('ts.3')], cl(w.Style, 0, 3), i => { w.Style = i; }));
+      g.appendChild(livePrev(set, 230));
     }
     function Rating(s) {
       const rf = group(L('lk.rating')), nf = ['', 'ru', 'by'];
@@ -355,7 +371,7 @@
         r.appendChild(Row(L('c.namewidth'), Number_(() => s.NameWidth, v => s.NameWidth = v, 60, 400, 10)));
         Rating(s);
         const c = group(L('c.columns'));
-        c.appendChild(preview(anim('standings'), 260).el);
+        c.appendChild(livePrev('standings', 230));
         c.appendChild(Order([['Pos', 'col.pos', 'ColPos'], ['Gained', 'col.gained', 'ColGained'], ['Number', 'col.number', 'ColNumber'], ['Country', 'col.country', 'ColCountry'], ['Name', 'col.name', 'ColName'],
           ['Brand', 'col.brand', 'ColBrand'], ['License', 'col.license', 'ColLicense'], ['IRating', 'col.irating', 'ColIRating'], ['IrDelta', 'col.irdelta', 'ColIrDelta'], ['Gap', 'col.gap', 'ColGap'],
           ['Interval', 'col.interval', 'ColInterval'], ['Pace', 'col.pace', 'ColPace'], ['ToMe', 'col.tome', 'ColToMe'], ['Best', 'col.best', 'ColBest'], ['Last', 'col.last', 'ColLast'], ['Laps', 'col.laps', 'ColLaps'],
@@ -371,6 +387,7 @@
         a.appendChild(Row(L('c.refresh'), Segment(RN(), ri(s.TimeRefresh), i => s.TimeRefresh = RS[i])));
         const h = group(L('c.header'));
         h.appendChild(Check(L('c.showheader'), () => s.ShowHeader, v => s.ShowHeader = v));
+        h.appendChild(livePrev(cur, 120));
         h.appendChild(Order([['Session', 'h.session', 'HdrSession'], ['Time', 'h.time', 'HdrTime'], ['LapsLeft', 'h.lapsleft', 'HdrLapsLeft'], ['TimeOfDay', 'h.tod', 'HdrTimeOfDay'], ['Temp', 'h.temp', 'HdrTemp'],
           ['Humidity', 'h.humidity', 'HdrHumidity'], ['BrakeBias', 'h.bb', 'HdrBrakeBias'], ['Sof', 'h.sof', 'HdrSof'], ['Drivers', 'h.drivers', 'HdrDrivers'], ['Rubber', 'h.rubber', 'HdrRubber'], ['Track', 'h.track', 'HdrTrack']], 'HdrOrder', s));
       },
@@ -384,7 +401,7 @@
         r.appendChild(Row(L('c.namewidth'), Number_(() => s.NameWidth, v => s.NameWidth = v, 60, 400, 10)));
         Rating(s);
         const c = group(L('c.columns'));
-        c.appendChild(preview(anim('relative'), 260).el);
+        c.appendChild(livePrev('relative', 230));
         c.appendChild(Order([['Pos', 'col.pos', 'ColPos'], ['Number', 'col.number', 'ColNumber'], ['Country', 'col.country', 'ColCountry'], ['Name', 'col.name'], ['Brand', 'col.brand', 'ColBrand'],
           ['License', 'col.license', 'ColLicense'], ['IRating', 'col.irating', 'ColIRating'], ['IrDelta', 'col.irdelta', 'ColIrDelta'], ['Stint', 'col.stint', 'ColStint'], ['Tyre', 'col.tyre', 'ColTyre'],
           ['Flags', 'col.flags', 'ColFlags'], ['Pace', 'col.pace', 'ColPace'], ['Delta', 'col.delta']], 'ColOrder', s));
@@ -397,6 +414,7 @@
         a.appendChild(Row(L('c.refresh'), Segment(RN(), ri(s.TimeRefresh), i => s.TimeRefresh = RS[i])));
         const h = group(L('c.header'));
         h.appendChild(Check(L('c.showheader'), () => s.ShowHeader, v => s.ShowHeader = v));
+        h.appendChild(livePrev(cur, 120));
         h.appendChild(Order([['Time', 'h.time', 'HdrTimeRemain'], ['LapsLeft', 'h.lapsleft', 'HdrLapsLeft'], ['TimeOfDay', 'h.tod', 'HdrTimeOfDay'], ['Laps', 'h.laps', 'HdrLaps'], ['AirTemp', 'h.airtemp', 'HdrAirTemp'],
           ['TrackTemp', 'h.tracktemp', 'HdrTrackTemp'], ['Humidity', 'h.humidity', 'HdrHumidity'], ['BrakeBias', 'h.bb', 'HdrBrakeBias'], ['Rubber', 'h.rubber', 'HdrRubber']], 'HdrOrder', s));
         h.appendChild(Check(L('h.trackrow'), () => s.HdrTrack, v => s.HdrTrack = v, L('h.trackrowd')));
@@ -450,7 +468,7 @@
         g.appendChild(Row(L('i.labels'), Segment([L('i.top'), L('i.bottom')], s.BarLabelsTop ? 0 : 1, i => s.BarLabelsTop = i === 0)));
         g.appendChild(Check(L('i.fps'), () => s.ShowFps, v => s.ShowFps = v));
         const tg = group(L('i.tachgroup'));
-        tg.appendChild(preview(anim('inputs'), 120).el);
+        tg.appendChild(tachPrev());
         tg.appendChild(Check(L('i.tachcustom'), () => s.TachCustom, v => s.TachCustom = v, L('i.tachcustomd')));
         [['low', 'TachLowColor'], ['green', 'TachGreenColor'], ['amber', 'TachAmberColor'], ['red', 'TachRedColor'], ['blink', 'TachBlinkColor'], ['off', 'TachOffColor']]
           .forEach(([k, p]) => tg.appendChild(Row(L('i.tl.' + k), ColorCtl(() => s[p], v => s[p] = v))));

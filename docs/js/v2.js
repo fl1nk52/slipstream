@@ -304,15 +304,48 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) close(false); });
 
     /* scrolling stays inside the app window; the demo is left only with the Exit button or Esc */
-    /* the settings window itself: the app rebuilt in HTML (js/app.js), every widget starts switched off */
-    function showW(k, on) {
-      const w = $('.dw[data-w="' + k + '"]', demo); if (!w) { if (on) say('Этот виджет появится в игре', 'This widget shows up in the game'); return; }
-      if (on && !w.getAttribute('src')) w.src = B + 'assets/anim/' + w.dataset.anim + sfx() + '.webp' + V;
-      w.classList.toggle('off', !on);
+    /* the settings window: the app rebuilt in HTML (js/app.js); the widgets: the app's own drawing code on canvas (js/wlive.js) */
+    const scr = $('#dScreen');
+    const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+    const hit = (a, b, m) => a.l < b.r + m && a.r > b.l - m && a.t < b.b + m && a.b > b.t - m;
+    /* a widget switched on goes to its own spot, or to the first free spot left of the window, so it never hides under it */
+    function place(w) {
+      if (w.dataset.moved || w.classList.contains('off')) return;
+      const S = scr.getBoundingClientRect(), ww = w.offsetWidth, wh = w.offsetHeight;
+      if (!ww) return;
+      const busy = $$('.dw', demo).filter(o => o !== w && !o.classList.contains('off') && o.offsetWidth).map(box);
+      const hard = [box($('.d-exit button', demo))];
+      if (!win.classList.contains('closed')) hard.push(box(win));
+      const at = (x, y) => ({ l: S.left + x, t: S.top + y, r: S.left + x + ww, b: S.top + y + wh });
+      const inside = a => a.r <= S.right - 4 && a.b <= S.bottom - 4 && !hard.some(o => hit(a, o, 8));
+      const over = a => busy.reduce((n, o) => n + Math.max(0, Math.min(a.r, o.r + 8) - Math.max(a.l, o.l - 8)) * Math.max(0, Math.min(a.b, o.b + 8) - Math.max(a.t, o.t - 8)), 0);
+      const set = (x, y) => { w.style.left = (x / S.width * 100) + '%'; w.style.top = (y / S.height * 100) + '%'; };
+      const dx = parseFloat(w.dataset.l) / 100 * S.width, dy = parseFloat(w.dataset.t) / 100 * S.height;
+      if (inside(at(dx, dy)) && !over(at(dx, dy))) return set(dx, dy);
+      /* the first free spot, column by column; with a full screen the spot that covers the least of the others */
+      let best = null, bestN = Infinity;
+      const sx = S.width * 0.01, sy = S.height * 0.02;
+      for (let x = sx; x + ww < S.width; x += sx) for (let y = sy; y + wh < S.height; y += sy) {
+        const a = at(x, y); if (!inside(a)) continue;
+        const n = over(a); if (!n) return set(x, y);
+        if (n < bestN) { bestN = n; best = [x, y]; }
+      }
+      best ? set(best[0], best[1]) : set(dx, dy);
     }
-    const fit = w => { if (w.naturalWidth) w.style.width = (w.naturalWidth / 2 * Math.min(1, innerWidth / 2100)).toFixed(1) + 'px'; };
-    $$('.dw', demo).forEach(w => w.addEventListener('load', () => fit(w)));
-    addEventListener('resize', () => $$('.dw', demo).forEach(fit));
+    function showW(k, on) {
+      const w = $('.dw[data-w="' + k + '"]', demo); if (!w) return;
+      if (on && !w.dataset.live && window.SSW) { SSW.overlay(w, k); w.dataset.live = '1'; }
+      w.classList.toggle('off', !on);
+      if (on) requestAnimationFrame(() => requestAnimationFrame(() => place(w)));
+    }
+    function align(k, how) {
+      const w = $('.dw[data-w="' + k + '"]', demo); if (!w || w.classList.contains('off')) return;
+      const S = scr.getBoundingClientRect(), r = w.getBoundingClientRect(); let x = r.left - S.left, y = r.top - S.top;
+      if (how === 'al.left') x = 0; if (how === 'al.hcenter') x = (S.width - r.width) / 2; if (how === 'al.right') x = S.width - r.width;
+      if (how === 'al.top') y = 0; if (how === 'al.vcenter') y = (S.height - r.height) / 2; if (how === 'al.bottom') y = S.height - r.height;
+      w.style.left = (x / S.width * 100) + '%'; w.style.top = (y / S.height * 100) + '%'; w.dataset.moved = '1'; remember(w);
+    }
+    function remember(w) { const S = window.SSApp && window.SSApp.S, s = S && S[w.dataset.w]; if (s) { s.X = Math.round(parseFloat(w.style.left) * 19.2); s.Y = Math.round(parseFloat(w.style.top) * 10.8); } }
     let app = null;
     function startApp() {
       if (app || !window.SSApp) return;
@@ -321,10 +354,10 @@
       S.Locked = true; S.Language = lang();
       app = window.SSApp.mount($('#dApp'), {
         widget: showW,
+        align,
         lock: moving => { demo.classList.toggle('move', moving); if (moving) say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); },
         hide: h => demo.classList.toggle('hidden-ov', h),
-        reset: k => { const w = $('.dw[data-w="' + k + '"]', demo); if (w) { w.style.left = w.dataset.l; w.style.top = w.dataset.t; } },
-        spotter: radar => say(radar ? 'В игре спотер станет радаром' : 'В игре спотер станет капсулой', radar ? 'In the game the spotter becomes the radar' : 'In the game the spotter becomes the capsule'),
+        reset: k => { const w = $('.dw[data-w="' + k + '"]', demo); if (w) { w.style.left = w.dataset.l; w.style.top = w.dataset.t; delete w.dataset.moved; remember(w); } },
       });
     }
     $$('.dw', demo).forEach(w => { w.dataset.l = w.style.left; w.dataset.t = w.style.top; });
@@ -346,10 +379,9 @@
       start: () => { const r = win.getBoundingClientRect(); win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.translate = 'none'; return r; },
       move: (r, dx, dy) => { win.style.left = Math.max(-r.width + 80, Math.min(innerWidth - 80, r.left + dx)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 40, r.top + dy)) + 'px'; }
     });
-    const scr = $('#dScreen');
     $$('.dw', demo).forEach(w => drag(w, w, {
       start: () => ({ l: parseFloat(w.style.left), t: parseFloat(w.style.top), W: scr.offsetWidth, H: scr.offsetHeight }),
-      move: (s, dx, dy) => { if (!demo.classList.contains('move')) return; w.style.left = (s.l + dx / s.W * 100) + '%'; w.style.top = (s.t + dy / s.H * 100) + '%'; }
+      move: (s, dx, dy) => { if (!demo.classList.contains('move')) return; w.style.left = (s.l + dx / s.W * 100) + '%'; w.style.top = (s.t + dy / s.H * 100) + '%'; w.dataset.moved = '1'; remember(w); }
     }));
   }
 

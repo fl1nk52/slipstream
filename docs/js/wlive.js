@@ -1,0 +1,1530 @@
+/* SlipStream widgets drawn live in the browser.
+   A port of the app's own drawing code (UI/StandingsWidget.cs, RelativeWidget.cs, the other widgets, TableSkin.cs,
+   Painter.cs, Visuals.cs, Anim.cs) onto <canvas>, fed by a port of its demo race (Sdk/DemoSource.cs) and a
+   compact Core/RaceModel.cs. Every setting of the web settings window (js/app.js) is read on every frame,
+   so a switch, a column, a colour or the font changes the widget at once, the same way it does in the app.
+   SSW.overlay(canvas, key), SSW.preview(canvas, key, maxH), SSW.tach(canvas). */
+(function () {
+  'use strict';
+  const D = window.SS_APP;
+  if (!D) return;
+  const SS = () => window.SSApp && window.SSApp.S;
+  const base = () => window.SS_BASE || '';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const L = k => { const v = D.loc[k]; if (!v) return k; const s = SS(); return (s && s.Language === 'en' ? v[1] : v[0]) || v[0]; };
+  const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]);
+
+  /* ---------- colours (Br) ---------- */
+  const hex = s => { if (typeof s === 'number') return s; let h = String(s == null ? '' : s).trim().replace('#', ''); if (h.length === 6) h = 'FF' + h; const v = parseInt(h, 16); return isNaN(v) ? 0xFFFFFFFF : v; };
+  const ch = (c, s) => (c >>> s) & 255;
+  const argb = (a, r, g, b) => (a & 255) * 16777216 + ((r & 255) << 16) + ((g & 255) << 8) + (b & 255);
+  const mix = (a, b, t) => { a = hex(a); b = hex(b); const m = s => Math.round(ch(a, s) * (1 - t) + ch(b, s) * t); return argb(m(24), m(16), m(8), m(0)); };
+  const luma = c => { c = hex(c); return (0.299 * ch(c, 16) + 0.587 * ch(c, 8) + 0.114 * ch(c, 0)) / 255; };
+  const CC = new Map();
+  function css(c, op = 1) {
+    c = hex(c); const k = c * 1000 + Math.round(op * 999);
+    let v = CC.get(k);
+    if (!v) { const a = clamp(Math.floor(ch(c, 24) * op), 0, 255) / 255; v = `rgba(${ch(c, 16)},${ch(c, 8)},${ch(c, 0)},${+a.toFixed(3)})`; if (CC.size > 4000) CC.clear(); CC.set(k, v); }
+    return v;
+  }
+  const WHITE = 0xFFFFFFFF, BLACK = 0xFF000000;
+
+  /* ---------- Painter ---------- */
+  const mc = document.createElement('canvas').getContext('2d');
+  const FAM = {
+    'Bahnschrift': '"Bahnschrift","Barlow Semi Condensed","Segoe UI",sans-serif', 'Segoe UI': '"Segoe UI","Noto Sans",Arial,sans-serif',
+    'Roboto': 'Roboto,"Segoe UI",sans-serif', 'Arial': 'Arial,Helvetica,sans-serif', 'Consolas': 'Consolas,"Courier New",monospace',
+  };
+  const AL = 0, AC = 1, AR = 2;
+  const P = { c: null, dry: true, fam: FAM.Bahnschrift, cs: 1, px: 1 };
+  const WC = new Map(), MC = new Map(), NC = new Map();
+  const font = (size, bold) => (bold ? '600 ' : '400 ') + (Math.round(size * 20) / 20) + 'px ' + P.fam;
+  function tw(s, size, bold) {
+    const f = font(size, bold), k = f + '\u0001' + s;
+    let w = WC.get(k);
+    if (w === undefined) { mc.font = f; w = mc.measureText(s).width; if (WC.size > 8000) WC.clear(); WC.set(k, w); }
+    return w;
+  }
+  function vm(bold) {
+    const k = P.fam + bold;
+    let m = MC.get(k);
+    if (!m) {
+      mc.font = (bold ? '600 ' : '400 ') + '100px ' + P.fam;
+      const t = mc.measureText('Hg');
+      const a = t.fontBoundingBoxAscent || t.actualBoundingBoxAscent * 1.15, d = t.fontBoundingBoxDescent || t.actualBoundingBoxDescent * 1.4;
+      m = { a: a / 100, d: d / 100 }; MC.set(k, m);
+    }
+    return m;
+  }
+  if (document.fonts) {
+    document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { WC.clear(); MC.clear(); NC.clear(); });
+    ['400 13px "Barlow Semi Condensed"', '600 13px "Barlow Semi Condensed"', '400 13px Roboto', '600 13px Roboto'].forEach(f => document.fonts.load(f).catch(() => { }));
+  }
+  function numeric(s) {
+    if (!s || s.length > 24) return false;
+    let dig = false, letters = 0;
+    for (const c of s) {
+      if (c >= '0' && c <= '9') dig = true;
+      else if (c === '−' || c === '°' || c === '×') continue;
+      else if (c.charCodeAt(0) > 127) return false;
+      else if (/[A-Za-z]/.test(c) && ++letters > 3) return false;
+    }
+    return dig;
+  }
+  function numL(s, size, bold) {
+    const k = font(size, bold) + '\u0002' + s;
+    let l = NC.get(k);
+    if (l) return l;
+    let dw = 0; for (let i = 0; i < 10; i++) dw = Math.max(dw, tw(String(i), size, bold));
+    const parts = []; let x = 0, i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c >= '0' && c <= '9') { parts.push([c, x + (dw - tw(c, size, bold)) / 2]); x += dw; i++; continue; }
+      let j = i; while (j < s.length && !(s[j] >= '0' && s[j] <= '9')) j++;
+      const run = s.slice(i, j); parts.push([run, x]); x += tw(run, size, bold); i = j;
+    }
+    l = { parts, w: x }; if (NC.size > 4000) NC.clear(); NC.set(k, l); return l;
+  }
+  P.width = (s, size, bold = false) => !s ? 0 : numeric(s) ? numL(s, size, bold).w : tw(s, size, bold);
+  const snap = v => Math.round(v * P.px) / P.px;
+  P.text = (s, x, y, w, h, size, col, al = AL, bold = false, clip = false) => {
+    if (!s || P.dry) return;
+    const c = P.c, m = vm(bold);
+    c.font = font(size, bold); c.fillStyle = col;
+    const by = snap(y + (h - (m.a + m.d) * size) / 2 + m.a * size);
+    if (numeric(s)) {
+      const nl = numL(s, size, bold);
+      if (!clip || nl.w <= w + 0.5) {
+        const nx = snap(al === AL ? x : al === AR ? x + w - nl.w : x + (w - nl.w) / 2);
+        for (const [t, px] of nl.parts) c.fillText(t, nx + px, by);
+        return;
+      }
+    }
+    let t = s, ww = tw(s, size, bold);
+    if (clip && ww > w) {
+      let lo = 0, hi = s.length;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (tw(s.slice(0, mid).trimEnd() + '…', size, bold) <= w) lo = mid; else hi = mid - 1; }
+      t = s.slice(0, lo).trimEnd() + '…'; ww = tw(t, size, bold);
+    }
+    c.fillText(t, snap(al === AL ? x : al === AR ? x + w - ww : x + (w - ww) / 2), by);
+  };
+  /* a single letter centred by its real outline (Painter.Glyph) */
+  P.glyph = (s, cx, cy, size, col) => {
+    if (P.dry) return;
+    const c = P.c; c.font = font(size, true); c.fillStyle = col;
+    const t = c.measureText(s);
+    c.fillText(s, cx - (t.actualBoundingBoxRight - t.actualBoundingBoxLeft) / 2 + t.actualBoundingBoxLeft, cy + (t.actualBoundingBoxAscent - t.actualBoundingBoxDescent) / 2);
+  };
+  function rr(c, x, y, w, h, r) { if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+  P.rect = (col, x, y, w, h, r = 0) => {
+    if (P.dry || w <= 0 || h <= 0) return;
+    r *= P.cs; if (r < 0.75) r = 0;
+    const c = P.c; c.fillStyle = col;
+    if (r > 0) { c.beginPath(); rr(c, x, y, w, h, Math.min(r, w / 2, h / 2)); c.fill(); } else c.fillRect(x, y, w, h);
+  };
+  P.part = (col, x, y, w, h, r, top) => {
+    if (P.dry || w <= 0 || h <= 0) return;
+    r = Math.min(r * P.cs, w / 2, h);
+    const c = P.c; c.fillStyle = col; c.beginPath();
+    if (r < 0.75) c.rect(x, y, w, h); else rr(c, x, y, w, h, top ? [r, r, 0, 0] : [0, 0, r, r]);
+    c.fill();
+  };
+  P.srect = (col, lw, x, y, w, h, r = 0) => { if (P.dry) return; const c = P.c; c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); rr(c, x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); c.stroke(); };
+  P.ell = (fill, cx, cy, rx, ry, stroke, lw) => {
+    if (P.dry) return;
+    const c = P.c; c.beginPath(); c.ellipse(cx, cy, Math.max(0, rx), Math.max(0, ry), 0, 0, Math.PI * 2);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
+  };
+  P.line = (col, lw, x1, y1, x2, y2, cap) => { if (P.dry) return; const c = P.c; c.strokeStyle = col; c.lineWidth = lw; c.lineCap = cap || 'butt'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  P.poly = (col, pts) => { if (P.dry) return; const c = P.c; c.fillStyle = col; c.beginPath(); c.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); };
+  P.clip = (x, y, w, h, r = 0) => { if (P.dry) return; const c = P.c; c.save(); c.beginPath(); if (r > 0) rr(c, x, y, w, h, r); else c.rect(x, y, w, h); c.clip(); };
+  P.push = (dx, dy, rot, cx, cy) => { if (P.dry) return; const c = P.c; c.save(); if (rot) { c.translate(cx, cy); c.rotate(rot); c.translate(-cx, -cy); } else c.translate(dx, dy); };
+  P.pop = () => { if (!P.dry) P.c.restore(); };
+  P.alpha = a => { if (!P.dry) P.c.globalAlpha = a; };
+  P.grad = (c1, c2, x, y, w, h) => { if (P.dry) return; const g = P.c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, c1); g.addColorStop(1, c2); P.c.fillStyle = g; P.c.fillRect(x, y, w, h); };
+  const IMG = new Map();
+  function img(path) {
+    let i = IMG.get(path);
+    if (!i) { i = new Image(); i.decoding = 'async'; i.src = base() + path; IMG.set(path, i); }
+    return i.complete && i.naturalWidth ? i : null;
+  }
+  P.img = (im, x, y, w, h) => { if (P.dry || !im) return; const c = P.c; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(im, x, y, w, h); };
+
+  /* ---------- Fmt ---------- */
+  const Fmt = { ir: 0, lic: 0, neutral: 'ru' };
+  Fmt.use = (i, l, n) => { Fmt.ir = clamp(i | 0, 0, 2); Fmt.lic = clamp(l | 0, 0, 2); Fmt.neutral = n || ''; };
+  const p2 = (v, dec) => { const s = v.toFixed(dec); return (v < 10 ? '0' : '') + s; };
+  Fmt.lap = t => { if (!(t > 0)) return ''; const m = Math.floor(t / 60), s = t - m * 60; return m > 0 ? m + ':' + p2(s, 3) : s.toFixed(3); };
+  Fmt.gap = (s, laps, dec = 2) => {
+    if (laps > 0) return '+' + laps + 'L';
+    if (isNaN(s)) return '';
+    dec = clamp(dec, 1, 3);
+    if (s < 60) return s.toFixed(dec);
+    const m = Math.floor(s / 60); return m + ':' + p2(s - m * 60, Math.max(1, dec - 1));
+  };
+  Fmt.delta = (s, dec = 1) => {
+    if (isNaN(s)) return '';
+    dec = clamp(dec, 1, 3);
+    const r = Math.round(s * 10 ** dec) / 10 ** dec, a = Math.abs(r);
+    return (r > 0 ? '+' : r < 0 ? '-' : '') + a.toFixed(a >= 100 ? 1 : dec);
+  };
+  Fmt.clock = (sec, hours = true) => {
+    if (sec < 0 || isNaN(sec) || sec > 3600 * 72) return '--:--';
+    const s = Math.floor(sec), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60, z = n => String(n).padStart(2, '0');
+    return hours || h > 0 ? `${h}:${z(m)}:${z(ss)}` : `${m}:${z(ss)}`;
+  };
+  Fmt.tod = sec => { const s = Math.floor(sec), z = n => String(n).padStart(2, '0'); return z(Math.floor(s / 3600) % 24) + ':' + z(Math.floor(s / 60) % 60); };
+  Fmt.irs = ir => ir <= 0 ? '' : Fmt.ir === 1 ? String(ir) : Fmt.ir === 2 ? Math.floor(ir / 1000) + 'k' : (ir / 1000).toFixed(1) + 'k';
+  Fmt.irW = () => Fmt.ir === 2 ? 2.1 : 2.9;
+  Fmt.licW = () => Fmt.lic === 1 ? 1.8 : Fmt.lic === 2 ? 2.6 : 3.4;
+  Fmt.f1 = v => v.toFixed(1);
+  Fmt.license = lic => {
+    if (!lic) return '';
+    const p = lic.split(' ');
+    if (p.length === 2 && !isNaN(parseFloat(p[1]))) { const srs = (Math.floor(parseFloat(p[1]) * 10) / 10).toFixed(1); return Fmt.lic === 1 ? p[0] : Fmt.lic === 2 ? srs : p[0] + ' ' + srs; }
+    return Fmt.lic === 2 ? '' : lic;
+  };
+  Fmt.name = (d, f) => {
+    const n = d.name || ''; if (!f) return n;
+    const p = n.split(' ').filter(Boolean); if (p.length < 2) return n;
+    const first = p[0]; let last = p[p.length - 1];
+    if (p.length > 2 && /\d/.test(last[0])) last = p[p.length - 2];
+    if (f === 1) return first[0] + '. ' + p.slice(1).join(' ');
+    if (f === 2) return first + ' ' + last[0] + '.';
+    if (f === 3) return p.slice(1).join(' ');
+    return n;
+  };
+
+  /* ---------- Visuals ---------- */
+  const ISO = {
+    'Russia': 'ru', 'Germany': 'de', 'Italy': 'it', 'France': 'fr', 'Czech Republic': 'cz', 'Norway': 'no', 'Poland': 'pl', 'Brazil': 'br', 'Spain': 'es', 'United Kingdom': 'gb',
+    'Denmark': 'dk', 'Japan': 'jp', 'Ukraine': 'ua', 'Sweden': 'se', 'Croatia': 'hr', 'Portugal': 'pt', 'Austria': 'at', 'Belarus': 'by', 'USA': 'us', 'Finland': 'fi',
+    'Netherlands': 'nl', 'Kazakhstan': 'kz', 'Turkey': 'tr', 'Mexico': 'mx',
+  };
+  function flag(country, x, y, w, h) {
+    if (!country) return;
+    if (country === 'Neutral' && Fmt.neutral) country = Fmt.neutral === 'by' ? 'Belarus' : 'Russia';
+    const iso = ISO[country], im = iso && img('assets/flags/' + iso + '.png');
+    if (!im) { P.rect(css(0xFF3A3936), x, y, w, h, 1.5); return; }
+    P.clip(x, y, w, h, 1.5); P.img(im, x, y, w, h); P.pop();
+  }
+  const BRANDS = [['porsche', 'POR', 'porsche'], ['ferrari', 'FER', 'ferrari'], ['bmw', 'BMW', 'bmw'], ['mercedesamg', 'MB', 'mercedes-benz'], ['amg', 'MB', 'mercedes-benz'],
+    ['mercedes', 'MB', 'mercedes-benz'], ['audi', 'AUDI', 'audi'], ['lamborghini', 'LAM', 'lamborghini'], ['mclaren', 'McL', 'mclaren'], ['aston', 'AMR', 'aston-martin'],
+    ['amvantage', 'AMR', 'aston-martin'], ['corvette', 'CHV', 'chevrolet'], ['chevrolet', 'CHV', 'chevrolet'], ['c8r', 'CHV', 'chevrolet'], ['ford', 'FORD', 'ford'], ['dallara', 'DAL', 'dallara']];
+  function brandBadge(d, x, y, w, h) {
+    const p = (d.path + ' ' + d.car).toLowerCase().replace(/[- ]/g, '');
+    const b = BRANDS.find(b => p.includes(b[0])) || ['', d.car.slice(0, 3).toUpperCase(), ''];
+    const im = b[2] && img('assets/brands/' + b[2] + '.png');
+    if (im) {
+      const ar = im.naturalWidth / Math.max(1, im.naturalHeight);
+      let iw = w, ih = w / ar; if (ih > h) { ih = h; iw = h * ar; }
+      P.img(im, snap(x + (w - iw) / 2), snap(y + (h - ih) / 2), iw, ih); return;
+    }
+    if (!P.dry && b[2]) return; /* logo still loading */
+    P.text(b[1], x, y, w, h, h * 0.6, css(0xFFE6E6E6), AC, true);
+  }
+  function licenseBadge(d, x, y, w, h, outline) {
+    let c = d.licColor; const t = Fmt.license(d.lic);
+    if (!t) return;
+    const cls = d.lic[0];
+    if (cls === 'P') c = 0xFF1B1B1B; else if (cls === 'A') c = 0xFF1957C2; else if (cls === 'B') c = 0xFF1E8A3C; else if (cls === 'R') c = 0xFFC2303A;
+    if (outline) {
+      const lc = cls === 'P' ? 0xFFB8B8B8 : readable(c);
+      P.srect(css(lc, 0.75), 1, x + 0.5, y + 2.5, w - 1, h - 5, 3 * P.cs);
+      P.text(t, x, y, w, h, h * 0.52, css(lc), AC, true); return;
+    }
+    P.rect(css(c), x, y + 2, w, h - 4, 3);
+    P.text(t, x, y, w, h, h * 0.52, luma(c) > 0.6 ? css(0xFF111111) : css(WHITE), AC, true);
+  }
+  function tyreBadge(compound, cx, cy, size, alpha = 1) {
+    const wet = compound === 1, letter = wet ? 'W' : 'D', col = wet ? 0xFF3D9BFF : 0xFFE8E8E8;
+    const r = size / 2, th = Math.max(1.2, size * 0.14);
+    P.ell(css(0xFF101114, 0.85 * alpha), cx, cy, r - th / 2, r - th / 2, css(col, alpha), th);
+    P.glyph(letter, cx, cy, size * 0.56, css(col, alpha));
+  }
+  function carFlag(f, x, y, s) {
+    const w = s * 1.3;
+    if (f === 'black') { P.rect(css(BLACK), x, y, w, s); P.srect(css(0xFFBBBBBB), 1, x, y, w, s); }
+    else if (f === 'repair') { P.rect(css(BLACK), x, y, w, s); P.srect(css(0xFFBBBBBB), 1, x, y, w, s); P.ell(css(0xFFFF8C00), x + w / 2, y + s / 2, s * 0.32, s * 0.32); }
+    else if (f === 'furled') { P.rect(css(WHITE), x, y, w, s); P.srect(css(0xFFBBBBBB), 1, x, y, w, s); P.poly(css(BLACK), [x + w, y, x + w, y + s, x, y + s]); }
+    else if (f === 'blue') { P.rect(css(0xFF1565C0), x, y, w, s); P.line(css(0xFFFFD600), s * 0.22, x, y + s, x + w, y); }
+  }
+
+  /* ---------- TableSkin ---------- */
+  const CLASSIC = 0, CARDS = 1, BROADCAST = 2, LINES = 3, CARD_R = 6;
+  const tclamp = s => s < 0 || s > 3 ? 0 : s | 0;
+  const rowGap = (st, fs) => st === CARDS ? Math.max(2, Math.round(fs * 0.22)) : st === BROADCAST ? 1 : 0;
+  const on = c => luma(c) > 0.55 ? css(0xFF0B0E13) : css(WHITE);
+  const readable = c => luma(c) < 0.45 ? mix(c, WHITE, 0.45) : hex(c);
+  function slab(col, x, y, w, h, left, right) { P.poly(col, [x + left, y, x + w, y, x + w - right, y + h, x, y + h]); }
+  const TS = {
+    panel(st, cs, bg, y, w, h, cr) {
+      if (st === CARDS) P.rect(css(cs.HeaderBg, bg), 0, y, w, h, CARD_R);
+      else if (st === BROADCAST) P.rect(css(cs.HeaderBg, bg), 0, y, w, h);
+      else if (st === LINES) P.rect(css(cs.RowBg, bg), 0, y, w, h);
+      else P.rect(css(cs.HeaderBg, bg), 0, y, w, h, cr);
+    },
+    edge(st, cs, y, w, h) {
+      if (st === BROADCAST) P.rect(css(cs.Accent), 0, y, w, 2);
+      else if (st === LINES) P.rect(css(cs.Accent, 0.8), 0, y + h - 1, w, 1);
+    },
+    label(st, color, s, x, y, w, h, size) {
+      if (st === LINES) { P.text(s, x, y, w, h, size, css(readable(color)), AC, true); return; }
+      if (st === BROADCAST) slab(css(color), x, y + h * 0.2, w, h * 0.64, h * 0.16, h * 0.16);
+      else P.rect(css(color), x, y + h * 0.18, w, h * 0.64, 3);
+      P.text(s, x, y, w, h, size, on(color), AC, true);
+    },
+    classHeader(st, cs, bg, color, name, y, w, h, fs) {
+      const size = fs * 0.9, t = P.width(name, size, true);
+      if (st === BROADCAST) {
+        const sk = h * 0.3, cw = t + 16 + sk;
+        P.rect(css(mix(cs.HeaderBg, color, 0.24), bg), 0, y, w, h);
+        slab(css(color), 0, y, cw, h, 0, sk);
+        P.text(name, 8, y, t + 2, h, size, on(color), AL, true);
+        return cw + 8;
+      }
+      if (st === LINES) {
+        P.rect(css(cs.RowBg, bg), 0, y, w, h); P.rect(css(color, 0.7), 0, y + h - 1, w, 1);
+        P.text(name, 8, y, t + 2, h, size, css(readable(color)), AL, true);
+        return 8 + t + fs;
+      }
+      const r = st === CARDS ? CARD_R : 3, cw = t + (st === CARDS ? 18 : 14);
+      P.rect(css(cs.HeaderBg, bg), 0, y, w, h, r); P.rect(css(color), 0, y, cw, h, r);
+      P.text(name, 0, y, cw, h, size, on(color), AC, true);
+      return cw + 10;
+    },
+    hair(cs, y, w, h) { P.rect(css(cs.Text, 0.1), 0, y + h - 1, w, 1); },
+    fade(color, op, y, w, h) { const c = hex(color); P.grad(css(c, op), css(c, op / 8), 0, y, w, h); },
+    row(st, cs, bg, even, y, w, h) {
+      if (st === CARDS) P.rect(css(mix(cs.RowBg, cs.Text, 0.06), bg), 0, y, w, h, CARD_R);
+      else if (st === BROADCAST) P.rect(css(cs.RowBg, bg), 0, y, w, h);
+      else if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.hair(cs, y, w, h); }
+      else P.rect(css(even ? cs.RowBg : cs.RowAltBg, bg), 0, y, w, h);
+    },
+    player(st, cs, bg, y, w, h) {
+      if (st === CARDS) { P.rect(css(cs.PlayerBg, bg), 0, y, w, h, CARD_R); P.srect(css(cs.Accent), 1.5, 0.75, y + 0.75, w - 1.5, h - 1.5, Math.max(0, CARD_R * P.cs - 0.75)); }
+      else if (st === BROADCAST) { P.rect(css(cs.PlayerBg, bg), 0, y, w, h); P.rect(css(cs.Accent), 0, y + h - 2, w, 2); }
+      else if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.fade(cs.Accent, 0.3, y, w, h); TS.hair(cs, y, w, h); }
+      else P.rect(css(cs.PlayerBg, bg), 0, y, w, h);
+    },
+    tint(st, cs, bg, color, y, w, h) {
+      if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.fade(color, 0.95, y, w, h); TS.hair(cs, y, w, h); }
+      else TS.fill(st, css(color, bg), y, w, h);
+    },
+    fill(st, b, y, w, h) { P.rect(b, 0, y, w, h, st === CARDS ? CARD_R : 0); },
+    mark(st, cs, bg, color, me, y, h) {
+      if (st === CARDS) P.rect(css(color), 2.5, y + Math.round(h * 0.22), 2.5, h - 2 * Math.round(h * 0.22), 1.5);
+      else if (st === LINES) P.ell(css(color), 5, y + h / 2, 2.5, 2.5);
+      else { P.rect(css(color), 0, y, 4, h); if (me && st === CLASSIC) P.rect(css(cs.Accent, bg), 4, y, 2, h); }
+    },
+    posSlab(color, alpha, pos, x, y, w, h, size, classColor) {
+      const sk = Math.round(h * 0.2), first = x <= 8.5, x0 = first ? 4 : x, x1 = x + w, xs = first && classColor ? 0 : x0;
+      slab(css(color, alpha), xs, y, x1 - xs, h, first ? 0 : sk, sk);
+      P.text(pos, x0, y, x1 - x0 - (first ? sk / 2 : 0), h, size, on(color), AC, true);
+    },
+    slabColor: (cs, me) => me ? hex(cs.Accent) : mix(cs.HeaderBg, cs.Text, 0.18),
+  };
+
+  /* ---------- animation helpers (UI/Anim.cs) ---------- */
+  let NOW = 0;
+  function RowAnim() {
+    const m = new Map(); let pitch = -1;
+    const o = { dur: 0.35, flash: true, active: false };
+    const cur = s => { if (o.dur <= 0) return s.to; const k = clamp((NOW - s.t0) / o.dur, 0, 1); return s.from + (s.to - s.from) * (1 - (1 - k) ** 3); };
+    o.begin = p => { if (p !== pitch) { m.clear(); pitch = p; } o.active = false; };
+    o.y = (id, target, pos) => {
+      let s = m.get(id);
+      if (!s) { s = { from: target, to: target, t0: -9, pos, fl: -99, sign: 0 }; m.set(id, s); }
+      if (s.to !== target) { s.from = cur(s); s.to = target; s.t0 = NOW; }
+      if (pos && s.pos && pos !== s.pos) { s.sign = pos < s.pos ? 1 : -1; s.fl = NOW; }
+      s.pos = pos;
+      const v = cur(s); if (Math.abs(v - s.to) > 0.01) o.active = true; return v;
+    };
+    o.flashOf = id => {
+      const s = m.get(id); if (!s || !o.flash) return [0, 0];
+      const k = (NOW - s.fl) / Math.max(0.6, o.dur * 3);
+      if (k < 0 || k >= 1) return [0, 0];
+      o.active = true; return [1 - k, s.sign];
+    };
+    return o;
+  }
+  function Smoother() {
+    const m = new Map(); const o = { tau: 0.5, hold: 0.2 };
+    o.get = (id, chn, v, jump = 3) => {
+      if (isNaN(v)) return v;
+      const k = id * 4 + chn; let s = m.get(k);
+      if (!s || Math.abs(v - s.target) > jump) { s = { shown: v, target: v, taken: NOW, last: NOW }; m.set(k, s); return v; }
+      if (NOW - s.taken >= o.hold) { s.target = v; s.taken = NOW; }
+      const dt = Math.max(0, NOW - s.last); s.last = NOW;
+      s.shown = o.tau > 0 ? s.shown + (s.target - s.shown) * (1 - Math.exp(-dt / o.tau)) : s.target;
+      return s.shown;
+    };
+    return o;
+  }
+  const order = (saved, defs) => {
+    const list = [];
+    (saved || '').split(',').forEach(p => { const d = defs.find(x => x.toLowerCase() === p.trim().toLowerCase()); if (d && !list.includes(d)) list.push(d); });
+    defs.forEach((k, i) => {
+      if (list.includes(k)) return;
+      let at = 0; for (let j = i - 1; j >= 0; j--) { const idx = list.indexOf(defs[j]); if (idx >= 0) { at = idx + 1; break; } }
+      list.splice(at, 0, k);
+    });
+    return list;
+  };
+
+  /* ---------- the demo race (Sdk/DemoSource.cs) ---------- */
+  const R = (function () {
+    let seed = 7;
+    const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const FIRST = ['Max', 'Lewis', 'Charles', 'Lando', 'Oscar', 'George', 'Carlos', 'Fernando', 'Sergio', 'Pierre', 'Esteban', 'Yuki', 'Alex', 'Daniel', 'Kevin', 'Nico', 'Valtteri', 'Zhou', 'Logan', 'Liam', 'Ollie', 'Felipe', 'Mika', 'Kimi', 'Jenson', 'Rubens', 'Juan', 'Ayrton', 'Alain', 'Niki', 'Dmitry', 'Ivan'];
+    const LAST = ['Petrov', 'Schmidt', 'Rossi', 'Dubois', 'Novak', 'Hansen', 'Kowalski', 'Silva', 'Garcia', 'Smith', 'Jensen', 'Ivanov', 'Tanaka', 'Moreau', 'Kuznetsov', 'Fischer', 'Bianchi', 'Lindqvist', 'Horvat', 'Nowak', 'Costa', 'Muller', 'Sokolov', 'Baker', 'Virtanen', 'Weber', 'Ricci', 'Meyer', 'Popov', 'Andersen', 'Kaya', 'Lopez'];
+    const CTRY = ['Russia', 'Germany', 'Italy', 'France', 'Czech Republic', 'Norway', 'Poland', 'Brazil', 'Spain', 'United Kingdom', 'Denmark', 'Russia', 'Japan', 'France', 'Ukraine', 'Germany', 'Italy', 'Sweden', 'Croatia', 'Poland', 'Portugal', 'Austria', 'Belarus', 'USA', 'Finland', 'Germany', 'Italy', 'Netherlands', 'Kazakhstan', 'Denmark', 'Turkey', 'Mexico'];
+    const CLS = [
+      { id: 1, name: 'LMP2', color: 0xFF2F80ED, lap: 128.5, cars: ['Dallara P217'], paths: ['dallarap217'], n: 6 },
+      { id: 2, name: 'GTE', color: 0xFFF2C94C, lap: 136.2, cars: ['Ferrari 488 GTE', 'Porsche 911 RSR', 'BMW M8 GTE', 'Corvette C8.R', 'Ford GT'], paths: ['ferrari488gte', 'porsche991rsr', 'bmwm8gte', 'c8rvettegte', 'fordgt2017'], n: 10 },
+      { id: 3, name: 'GT3', color: 0xFFEB5757, lap: 140.8, cars: ['Mercedes AMG GT3', 'Audi R8 GT3', 'Lamborghini Huracan', 'McLaren 720S GT3', 'Aston Martin Vantage', 'Porsche 911 GT3 R'], paths: ['mercedesamgevogt3', 'audir8lmsevo2gt3', 'lamborghinievogt3', 'mclaren720sgt3', 'amvantage4gt3', 'porsche992rgt3'], n: 12 },
+    ];
+    const LICS = ['A 4.12', 'A 2.87', 'B 3.45', 'B 1.92', 'C 3.10', 'D 2.40', 'P 4.99', 'A 1.05', 'B 4.70', 'C 2.15'];
+    const LICC = [0xFF0153DB, 0xFF0153DB, 0xFF00C702, 0xFF00C702, 0xFFFEEC04, 0xFFFC8A27, 0xFF7B1FA2, 0xFF0153DB, 0xFF00C702, 0xFFFEEC04];
+    const T = { time: 540, track: 'Circuit de Spa-Francorchamps', config: 'Grand Prix Pits', len: 7004, air: 24.6, trk: 33.9, hum: 0.55, bb: 54.5, fuel: 38, cars: [] };
+    const cars = T.cars;
+    let idx = 0;
+    CLS.forEach((cd, c) => {
+      for (let k = 0; k < cd.n; k++, idx++) {
+        const lic = (idx * 3) % LICS.length, car = k % cd.cars.length;
+        const d = {
+          name: FIRST[(idx * 7 + 3) % 32] + ' ' + LAST[(idx * 11 + 5) % 32], number: String((idx * 37 + 11) % 99 + 1), classId: cd.id, className: cd.name, classColor: cd.color, estLap: cd.lap,
+          ir: 900 + Math.floor(rnd() * 5200), lic: LICS[lic], licColor: LICC[lic], car: cd.cars[car], path: cd.paths[car], country: CTRY[(idx * 5 + 1) % 32],
+        };
+        cars.push({ i: idx, d, pace: cd.lap * (1 + rnd() * 0.025), prog: -(idx * 0.012) - c * 0.02, nextPit: 5 + Math.floor(rnd() * 5), grid: k + 1, lapStart: 0, pitUntil: 0, last: 0, best: 0, pitEnter: -1, pitDur: 0, pitLap: -1, stint: 0, wasPit: false, flag: '', tyre: idx % 5 === 2 ? 1 : 0 });
+      }
+    });
+    const me = cars[9];
+    me.d.name = 'You Driver'; me.d.lic = 'D 1.89'; me.d.licColor = 0xFFFC8A27;
+    cars.forEach(c => { c.prog += T.time / c.pace; c.lapStart = T.time - (c.prog - Math.floor(c.prog)) * c.pace; });
+    cars[cars.length - 1].prog -= 1.25; cars[cars.length - 2].prog -= 1.1; cars[0].prog += 0.75;
+    const burns = [2.91, 2.84, 2.88, 2.79, 2.86];
+    let lastBurnStart = T.fuel, myLap = Math.floor(me.prog);
+    T.player = me; T.burns = burns;
+    T.step = dt => {
+      dt = Math.min(0.25, Math.max(0, dt));
+      T.time += dt; const time = T.time;
+      for (const c of cars) {
+        const inPit = time < c.pitUntil, sf = inPit ? 0.18 : 1 + Math.sin(time * 0.21 + c.i) * 0.01, before = c.prog;
+        c.prog += dt / c.pace * sf;
+        if (Math.floor(c.prog) > Math.floor(before) && c.prog > 0) {
+          const lt = time - c.lapStart;
+          if (c.lapStart > 0 && lt > 60 && before > 1) c.last = lt;
+          if (c.last > 0 && (c.best <= 0 || c.last < c.best)) c.best = c.last;
+          c.lapStart = time;
+          const lapNow = Math.floor(c.prog);
+          if (lapNow >= c.nextPit && c !== me) { c.pitUntil = time + 28 + Math.floor(rnd() * 12); c.nextPit = lapNow + 9 + Math.floor(rnd() * 4); }
+        }
+        const lap = Math.max(0, Math.floor(c.prog));
+        c.inPit = time < c.pitUntil;
+        if (c.inPit && !c.wasPit) { c.pitEnter = time; c.pitLap = lap; }
+        if (!c.inPit && c.wasPit) { c.pitDur = time - c.pitEnter; c.pitEnter = -1; c.stint = lap; }
+        c.wasPit = c.inPit;
+        c.pitTimer = c.inPit ? time - c.pitEnter : c.pitDur;
+        c.pct = c.prog >= 0 ? c.prog - Math.floor(c.prog) : 1 + (c.prog % 1);
+        if (c.pct >= 1) c.pct = 0;
+        c.lap = lap;
+        if (c.best <= 0 && lap > 1) c.best = c.pace;
+        if (c.last <= 0 && lap > 1) c.last = c.pace + 0.4;
+        c.flag = '';
+      }
+      const ph = Math.floor(time / 20) % 4;
+      if (ph === 1) cars[3].flag = 'black'; if (ph === 2) cars[14].flag = 'repair'; if (ph === 3) cars[21].flag = 'furled';
+      cars[25].flag = 'blue';
+      T.remain = Math.max(0, 2700 - time);
+      T.tod = 14 * 3600 + 25 * 60 + time;
+      /* the player's car: fuel, inputs, wind, spotter */
+      const pp = me.pct;
+      const burn = 2.85 + Math.sin(time * 0.05) * 0.15;
+      T.fuel -= dt / me.pace * burn; if (T.fuel < 3) { T.fuel = 98; lastBurnStart = T.fuel; }
+      if (Math.floor(me.prog) > myLap) { myLap = Math.floor(me.prog); const used = lastBurnStart - T.fuel; if (used > 0.5 && used < 6) { burns.push(used); if (burns.length > 20) burns.shift(); } lastBurnStart = T.fuel; }
+      const a = pp * Math.PI * 22, s = Math.sin(a);
+      T.thr = clamp(0.55 + s * 0.8, 0, 1); T.brk = clamp(-s * 1.3 - 0.35, 0, 1); T.abs = T.brk > 0.85;
+      T.tc = T.thr > 0.55 && T.thr < 0.95 && Math.cos(a) > 0.2; T.clu = 0;
+      T.steer = Math.sin(a * 0.5 + 0.7) * 1.6 * Math.max(0, 1 - T.thr * 0.6);
+      T.speed = 35 + T.thr * 40; T.gear = clamp(Math.floor(T.speed / 13), 1, 6);
+      T.grind = Math.floor(time / 7) % 5 === 4 && (time % 7) < 0.25;
+      T.rpm = T.speed * 600 / T.gear * ((time % 20) < 1.5 ? 1.35 : 1);
+      T.yaw = pp * Math.PI * 6 + Math.sin(pp * Math.PI * 22) * 0.35;
+      T.windDir = 2.1 + Math.sin(time * 0.05) * 0.25; T.windVel = 4.2 + Math.sin(time * 0.17) * 1.1;
+      let left = 0, right = 0;
+      for (const c of cars) {
+        if (c === me || c.inPit) continue;
+        let d = c.pct - pp; if (d > 0.5) d -= 1; if (d < -0.5) d += 1;
+        if (Math.abs(d * T.len) < 6) { if (c.i % 2 === 0) left++; else right++; }
+      }
+      const sweep = Math.sin(time * 0.6) * 9;
+      if (Math.abs(sweep) < 6 && Math.floor(time / 10) % 2 === 0) right++;
+      T.spotOff = sweep;
+      T.lr = left > 0 && right > 0 ? 4 : left > 1 ? 5 : right > 1 ? 6 : left > 0 ? 2 : right > 0 ? 3 : 1;
+      const cyc = time % 60;
+      T.p2pActive = cyc < 12; T.p2pLeft = Math.max(0, 200 - Math.floor(time / 60) * 12 - Math.min(cyc, 12)) % 201; T.p2pOn = cyc; T.p2pUses = Math.floor(time / 60) + 1;
+      model();
+      T.tick = (T.tick || 0) + 1;
+    };
+
+    /* ---------- Core/RaceModel.cs, the parts the widgets read ---------- */
+    const BR1 = 1600 / Math.LN2;
+    const M = { rows: [], groups: [], rel: [], hist: new Map() };
+    T.M = M;
+    function gap(ahead, r, est) {
+      if (!ahead || ahead === r) return [0, 0];
+      const d = ahead.prog - r.prog;
+      if (d >= 1) return [NaN, Math.floor(d)];
+      if (d <= 0) return [0, 0];
+      return [d * est, 0];
+    }
+    const sof = list => list.length ? Math.round(BR1 * Math.log(list.length / list.reduce((a, r) => a + Math.exp(-r.d.ir / BR1), 0))) : 0;
+    function irDeltas(g) {
+      const n = g.length;
+      g.forEach((r, k) => {
+        let exp = -0.5;
+        const a = Math.exp(-r.d.ir / BR1);
+        for (const o of g) { const b = Math.exp(-o.d.ir / BR1); exp += ((1 - a) * b) / ((1 - b) * a + (1 - a) * b); }
+        const pos = k + 1, fudge = (n / 2 - pos) / 100;
+        r.irDelta = Math.round((n - pos - exp - fudge) * 200 / n); r.hasIr = true;
+      });
+    }
+    function model() {
+      const rows = cars.slice().sort((a, b) => b.prog - a.prog);
+      rows.forEach((r, k) => r.pos = k + 1);
+      M.rows = rows;
+      M.groups = CLS.map(cd => {
+        const g = rows.filter(r => r.d.classId === cd.id);
+        let fastest = 0; g.forEach(r => { if (r.best > 0 && (fastest <= 0 || r.best < fastest)) fastest = r.best; });
+        g.forEach((r, k) => {
+          r.classPos = k + 1; r.isLeader = k === 0; r.gained = r.grid - r.classPos;
+          [r.gapSec, r.lapsDown] = k ? gap(g[0], r, cd.lap) : [0, 0];
+          [r.intSec, r.intLaps] = k ? gap(g[k - 1], r, cd.lap) : [0, 0];
+          r.fastest = fastest > 0 && Math.abs(r.best - fastest) < 0.0005;
+          r.lastPb = r.last > 0 && r.best > 0 && Math.abs(r.last - r.best) < 0.0005;
+          r.stintLaps = Math.max(0, r.lap - r.stint);
+        });
+        irDeltas(g);
+        return { name: cd.name, color: cd.color, rows: g, sof: sof(g), onTrack: g.filter(r => !r.inPit).length, est: cd.lap, pi: g.indexOf(me) };
+      });
+      M.player = me; M.pg = M.groups.find(g => g.rows.includes(me));
+      M.sof = sof(rows); M.drivers = rows.length; M.onTrack = rows.filter(r => !r.inPit).length;
+      const lead = rows[0], rest = T.remain - (1 - lead.pct) * lead.pace;
+      M.lapsLeft = 1 + (rest > 0 ? Math.ceil(rest / lead.pace) : 0);
+      const lap = M.pg.est;
+      const h = M.hist, tnow = Math.floor(T.time);
+      for (const r of rows) {
+        if (r === me) { r.toMe = 0; r.toMeLaps = 0; r.hasToMe = true; r.hasTrend = false; continue; }
+        if (r.prog >= me.prog) { const [s, l] = gap(r, me, lap); r.toMe = s; r.toMeLaps = l; } else { const [s, l] = gap(me, r, lap); r.toMe = -s; r.toMeLaps = -l; }
+        r.hasToMe = true; r.hasTrend = false;
+        if (r.toMeLaps === 0 && !isNaN(r.toMe)) {
+          let q = h.get(r.i); if (!q) h.set(r.i, q = []);
+          if (!q.length || q[q.length - 1].t !== tnow) q.push({ t: tnow, g: r.toMe });
+          while (q.length && q[0].t < tnow - 10) q.shift();
+          if (q.length > 3) { r.trend = Math.abs(q[0].g) - Math.abs(r.toMe); r.hasTrend = true; }
+        }
+      }
+      const rel = [];
+      for (const r of rows) {
+        let dp = r.pct - me.pct; if (dp > 0.5) dp -= 1; if (dp < -0.5) dp += 1;
+        const o = r.relRow || (r.relRow = { car: r });
+        o.dist = dp; o.delta = r === me ? 0 : dp * lap; o.lapDiff = r === me ? 0 : Math.round((r.prog - me.prog) - dp);
+        rel.push(o);
+      }
+      rel.sort((a, b) => b.dist - a.dist);
+      M.rel = rel;
+    }
+    model();
+    return T;
+  })();
+  const M = R.M;
+
+  /* ---------- widgets: the C# Draw() methods, line for line where it matters ---------- */
+  let EDIT = false;
+  const W = {};
+  const colsOf = s => s.Colors;
+
+  function MyIrLine(y, width, fs, bg, st, track) {
+    const cs = colsOf(SS()), me = M.player, h = Math.round(fs * 1.7);
+    TS.panel(st, cs, bg, y, width, h, 3);
+    let x = 8;
+    const lbl = 'iRating ', lw = P.width(lbl, fs * 0.85);
+    P.text(lbl, x, y, lw + 2, h, fs * 0.85, css(cs.DimText), AL); x += lw;
+    const ir = String(me.d.ir), iw = P.width(ir, fs, true);
+    P.text(ir, x, y, iw + 2, h, fs, css(cs.Text), AL, true); x += iw + fs * 0.4;
+    const d = me.irDelta, ds = '(' + (d > 0 ? '+' : d < 0 ? '-' : '±') + Math.abs(d) + ')';
+    const b = d > 0 ? css(cs.Positive) : d < 0 ? css(cs.Negative) : css(cs.Text), dw = P.width(ds, fs, true);
+    P.text(ds, x, y, dw + 2, h, fs, b, AL, true); x += dw + fs * 0.5;
+    const tag = L('ir.proj'), tw_ = P.width(tag, fs * 0.68) + fs * 0.9, th = Math.round(fs * 1.15), tx = Math.max(x, width - 6 - tw_);
+    if (track) {
+      const tn = R.track + ', ' + R.config, room = tx - x - fs * 0.6;
+      if (room > fs * 3) { const nw = Math.min(room, P.width(tn, fs * 0.85) + 2), nx = x + (room - nw) / 2 + fs * 0.3; P.text(tn, nx, y, nw, h, fs * 0.85, css(cs.DimText), AL, false, true); }
+    }
+    if (tx + tw_ <= width - 2) {
+      P.rect(css(mix(cs.HeaderBg, cs.DimText, 0.22)), tx, y + (h - th) / 2, tw_, th, th / 2);
+      P.text(tag, tx, y + (h - th) / 2, tw_, th, fs * 0.68, css(cs.DimText), AC);
+    }
+    return h;
+  }
+  const paceDiff = r => { const s = SS().pace, me = M.player; if (!r || r === me) return NaN; if (s.SameClass && r.d.classId !== me.d.classId) return NaN; return r.pace - me.pace + Math.sin(R.time * 0.03 + r.i) * 0.08; };
+  function paceCell(diff, dec, cs, alpha = 1) {
+    if (isNaN(diff)) return ['N/A', css(cs.DimText, alpha * 0.8)];
+    const unit = 10 ** -dec;
+    if (Math.abs(diff) < unit / 2) return [(0).toFixed(dec), css(cs.Text, alpha)];
+    return [(diff > 0 ? '+' : '-') + Math.abs(diff).toFixed(dec), css(diff > 0 ? cs.Positive : cs.Negative, alpha)];
+  }
+  const bbText = () => 'BB ' + R.bb.toFixed(1) + '%';
+  const rubberText = () => L('hdr.rubber') + ' 43-57%';
+
+  W.standings = function () {
+    const COLS = ['Pos', 'Gained', 'Number', 'Country', 'Name', 'Brand', 'License', 'IRating', 'IrDelta', 'Gap', 'Interval', 'Pace', 'ToMe', 'Best', 'Last', 'Laps', 'Stint', 'Pit', 'Tyre', 'Flags'];
+    const HDRS = ['Session', 'Time', 'LapsLeft', 'TimeOfDay', 'Temp', 'Humidity', 'BrakeBias', 'Sof', 'Drivers', 'Rubber', 'Track'];
+    const anim = RowAnim(), sm = Smoother();
+    let hdrRight = 1e9;
+    function item(x, y, h, s, b, size, bold, maxW = 0) {
+      if (!s) return x;
+      let w = P.width(s, size, bold);
+      if (maxW > 10 && w > maxW) w = maxW;
+      if (maxW <= 10 && maxW !== 0) return x;
+      if (x + w > hdrRight) return x;
+      P.text(s, x, y, w + 2, h, size, b, AL, bold, maxW > 10);
+      return x + w + size * 1.1;
+    }
+    function draw() {
+      const all = SS(), s = all.standings, cs = all.Colors;
+      Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
+      const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+      const rowH = Math.round(fs * (s.Condensed ? 1.55 : 1.9)), gp = Math.max(2, Math.round(fs * 0.3)), st = tclamp(s.Style), rg = rowGap(st, fs);
+      const fit = (w, sample) => Math.max(w, Math.ceil(P.width(sample, fs)) + 4 + fs * 0.4);
+      const cols = [];
+      for (const c of order(s.ColOrder, COLS)) {
+        const w = {
+          Pos: s.ColPos && fs * 2.0, Gained: s.ColGained && fs * 2.5, Number: s.ColNumber && fs * 2.5, Country: s.ColCountry && fs * 1.9, Name: s.ColName && Math.max(40, s.NameWidth) * fs / 13,
+          Brand: s.ColBrand && fs * 3.0, License: s.ColLicense && fs * Fmt.licW(), IRating: s.ColIRating && fs * Fmt.irW(), IrDelta: s.ColIrDelta && fs * 3.0,
+          Gap: s.ColGap && fit(fs * 3.9, '0:00.0'), Interval: s.ColInterval && fit(fs * 3.6, '0:00.0'), Pace: s.ColPace && fs * 3.9, ToMe: s.ColToMe && (s.ColToMeTrend ? fs * 7.2 : fs * 4.0),
+          Best: s.ColBest && fit(fs * 4.6, '0:00.000'), Last: s.ColLast && fit(fs * 4.6, '0:00.000'), Laps: s.ColLaps && fs * 2.4, Stint: s.ColStint && fs * 2.3, Pit: s.ColPit && fs * 4.3,
+          Tyre: s.ColTyre && fs * 1.8, Flags: s.ColFlags && fs * 2.0,
+        }[c];
+        if (w) cols.push([c, w]);
+      }
+      anim.dur = clamp(s.AnimDuration, 0, 3); anim.flash = s.PosFlash; anim.begin(rowH + rg);
+      sm.tau = s.SmoothTimes ? 0.5 : 0; sm.hold = clamp(s.TimeRefresh, 0, 2);
+      let width = 8; cols.forEach(c => width += c[1]); width += 6;
+      let y = 0;
+      if (s.ShowHeader) {
+        const hh = Math.round(rowH * 1.1), hs = fs * 0.95, txt = css(cs.Text), dim = css(cs.DimText);
+        TS.panel(st, cs, bg, y, width, hh, 4); TS.edge(st, cs, y, width, hh);
+        let x = 8; hdrRight = width - 28;
+        for (const it of order(s.HdrOrder, HDRS)) {
+          if (it === 'Session' && s.HdrSession) {
+            const sl = L('hdr.race'), w = P.width(sl, hs * 0.85, true) + 12;
+            if (x + w > hdrRight) continue;
+            TS.label(st, hex(cs.Accent), sl, x, y, w, hh, hs * 0.85); x += w + 10;
+            const dm = L('demo'), dw = P.width(dm, hs * 0.75, true) + 10;
+            P.rect(css(0xFF3A3936), x, y + hh * 0.22, dw, hh * 0.56, 3); P.text(dm, x, y, dw, hh, hs * 0.75, css(WHITE), AC, true); x += dw + 10;
+          }
+          else if (it === 'Time' && s.HdrTime) x = item(x, y, hh, Fmt.clock(R.remain), txt, hs, true);
+          else if (it === 'LapsLeft' && s.HdrLapsLeft) x = item(x, y, hh, fmt(L('hdr.lapsleft'), '≈' + M.lapsLeft), txt, hs, true);
+          else if (it === 'TimeOfDay' && s.HdrTimeOfDay) x = item(x, y, hh, Fmt.tod(R.tod), dim, hs, false);
+          else if (it === 'Temp' && s.HdrTemp) x = item(x, y, hh, `${Fmt.f1(R.air)}° / ${Fmt.f1(R.trk)}°`, txt, hs, false);
+          else if (it === 'Humidity' && s.HdrHumidity) x = item(x, y, hh, `${L('hdr.hum')} ${Math.round(R.hum * 100)}%`, txt, hs, false);
+          else if (it === 'BrakeBias' && s.HdrBrakeBias) x = item(x, y, hh, bbText(), txt, hs, false);
+          else if (it === 'Sof' && s.HdrSof) x = item(x, y, hh, 'SOF ' + Fmt.irs(M.sof), txt, hs, true);
+          else if (it === 'Drivers' && s.HdrDrivers) x = item(x, y, hh, `${M.onTrack}/${M.drivers} ${L('hdr.drivers')}`, dim, hs, false);
+          else if (it === 'Rubber' && s.HdrRubber) x = item(x, y, hh, rubberText(), txt, hs, false);
+          else if (it === 'Track' && s.HdrTrack && !(s.IrTrack && s.MyIr > 0)) x = item(x, y, hh, R.track, dim, hs, false, width - x - 30);
+        }
+        y += hh + gp;
+      }
+      if (s.MyIr === 1) y += MyIrLine(y, width, fs, bg, st, s.IrTrack) + gp;
+      const mine = M.pg;
+      for (const g of M.groups) {
+        const isMine = g === mine;
+        if (!isMine && (!s.ShowOtherClasses || s.OtherClassRows <= 0)) continue;
+        const n = g.rows.length, sel = [];
+        if (!isMine) for (let i = 0; i < Math.min(n, s.OtherClassRows); i++) sel.push(i);
+        else {
+          const lead = Math.max(0, s.Leaders), around = Math.max(0, s.AroundMe), want = lead + around * 2 + 1;
+          if (n <= want) for (let i = 0; i < n; i++) sel.push(i);
+          else {
+            const win = around * 2 + 1, start = clamp(g.pi - around, lead, n - win);
+            for (let i = 0; i < lead; i++) sel.push(i);
+            for (let i = start; i < start + win; i++) sel.push(i);
+          }
+        }
+        if (!sel.length) continue;
+        if (s.ShowClassHeaders) {
+          const chh = Math.round(rowH * 0.95);
+          let x = TS.classHeader(st, cs, bg, g.color, g.name, y, width, chh, fs);
+          hdrRight = width - 6;
+          if (g.sof > 0) x = item(x, y, chh, 'SOF ' + Fmt.irs(g.sof), css(cs.Text), fs * 0.88, true);
+          x = item(x, y, chh, `${g.onTrack}/${g.rows.length}`, css(cs.DimText), fs * 0.88, false);
+          const f = g.rows.find(r => r.fastest);
+          if (f) item(x, y, chh, Fmt.lap(f.best), css(cs.Purple), fs * 0.88, false);
+          y += chh + rg;
+        }
+        let prev = -1; const top = y, list = [];
+        for (const i of sel) { if (prev >= 0 && i !== prev + 1) y += gp; list.push([g.rows[i], i, y]); y += rowH + rg; prev = i; }
+        y -= rg;
+        const bottom = y;
+        for (const [r, i, ry] of list) if (r !== M.player) TS.row(st, cs, bg, i % 2 === 0, ry, width, rowH);
+        P.clip(0, top, width, bottom - top);
+        for (let pass = 0; pass < 2; pass++)
+          for (const [r, i, ry] of list) {
+            if ((pass === 1) !== (r === M.player)) continue;
+            row(g, r, Math.round(top + anim.y(r.i, ry - top, r.classPos)), rowH, width, fs, s, cs, st, cols, bg);
+          }
+        P.pop();
+        y += gp * 2;
+      }
+      if (s.MyIr === 2) y += MyIrLine(y, width, fs, bg, st, s.IrTrack) + gp;
+      return [Math.ceil(width), Math.ceil(Math.max(y - gp, 20)), anim.active];
+    }
+    function row(g, r, y, h, width, fs, s, cs, st, cols, bg) {
+      const me = r === M.player;
+      if (me) TS.player(st, cs, bg, y, width, h);
+      const [fl, sign] = anim.flashOf(r.i);
+      if (fl > 0.01 && sign) TS.fill(st, css(sign > 0 ? cs.Positive : cs.Negative, 0.32 * fl), y, width, h);
+      const dec = clamp(s.Decimals, 1, 3);
+      TS.mark(st, cs, bg, g.color, me, y, h);
+      const txt = css(cs.Text), dim = css(cs.DimText), ts = fs, pos = css(cs.Positive), neg = css(cs.Negative);
+      let x = 8;
+      for (const [c, w] of cols) {
+        switch (c) {
+          case 'Pos':
+            if (st === BROADCAST) TS.posSlab(TS.slabColor(cs, me), 1, String(r.classPos), x, y, w, h, ts);
+            else P.text(String(r.classPos), x, y, w - 4, h, ts, txt, AR, true);
+            break;
+          case 'Gained': if (r.gained) P.text((r.gained > 0 ? '▲' : '▼') + Math.abs(r.gained), x + 2, y, w - 2, h, ts * 0.85, r.gained > 0 ? pos : neg, AL, true); break;
+          case 'Number': P.text(r.d.number, x, y, w - 4, h, ts, txt, AR); break;
+          case 'Country': flag(r.d.country, x + 2, y + (h - fs * 0.95) / 2, fs * 1.42, fs * 0.95); break;
+          case 'Name': P.text(Fmt.name(r.d, s.NameFormat), x + 4, y, w - 8, h, ts, txt, AL, me, true); break;
+          case 'Brand': brandBadge(r.d, x + 2, y + h * 0.08, w - 6, h * 0.84); break;
+          case 'License': licenseBadge(r.d, x + 2, y + h * 0.08, w - 6, h * 0.84, st === LINES); break;
+          case 'IRating': P.text(Fmt.irs(r.d.ir), x, y, w - 4, h, ts * 0.92, txt, AR); break;
+          case 'IrDelta': if (r.hasIr && (!s.IrDeltaOnlyMe || me)) P.text((r.irDelta >= 0 ? '▲' : '▼') + Math.abs(r.irDelta), x + 4, y, w - 6, h, ts * 0.85, r.irDelta >= 0 ? pos : neg, AL, true); break;
+          case 'Gap':
+            if (r.isLeader) P.text(L('gap'), x, y, w - 4, h, ts * 0.8, dim, AR, true);
+            else P.text(Fmt.gap(sm.get(r.i, 0, r.gapSec), r.lapsDown, dec), x, y, w - 4, h, ts, txt, AR);
+            break;
+          case 'Interval':
+            if (r.isLeader) P.text(L('int'), x, y, w - 4, h, ts * 0.8, dim, AR, true);
+            else P.text(Fmt.gap(sm.get(r.i, 1, r.intSec), r.intLaps, dec), x, y, w - 4, h, ts, txt, AR);
+            break;
+          case 'ToMe':
+            if (me) P.text(L('tome.me'), x, y, w - 4, h, ts * 0.75, dim, AC, true);
+            else if (r.hasToMe) {
+              const vw = s.ColToMeTrend ? w * 0.52 : w - 4;
+              const v = r.toMeLaps ? (r.toMeLaps > 0 ? '+' : '') + r.toMeLaps + 'L' : Fmt.delta(sm.get(r.i, 2, r.toMe), dec);
+              P.text(v, x, y, vw, h, ts, r.toMe >= 0 || r.toMeLaps > 0 ? txt : dim, AR);
+              if (s.ColToMeTrend && r.hasTrend && Math.abs(r.trend) >= 0.05) { const gain = r.trend > 0; P.text((gain ? '▲' : '▼') + Fmt.f1(Math.abs(r.trend)), x + vw + 4, y, w - vw - 6, h, ts * 0.8, gain ? pos : neg, AL, true); }
+            }
+            break;
+          case 'Best':
+            if (r.best > 0) { P.text(Fmt.lap(r.best), x, y, w - 4, h, ts, r.fastest ? css(cs.Purple) : txt, AR); if (r.fastest) P.rect(css(cs.Purple), x + 6, y + h - 2.5, w - 10, 2); }
+            break;
+          case 'Last': if (r.last > 0) P.text(Fmt.lap(r.last), x, y, w - 4, h, ts, r.lastPb ? (r.fastest ? css(cs.Purple) : pos) : txt, AR); break;
+          case 'Laps': P.text(String(r.lap), x, y, w - 4, h, ts, dim, AR); break;
+          case 'Stint': P.text(String(r.stintLaps), x, y, w - 4, h, ts, txt, AR); break;
+          case 'Pit':
+            if (r.inPit) { P.rect(css(cs.PitText, 0.25), x + 4, y + 2, w - 6, h - 4, 3); P.text(L('pit') + ' ' + Fmt.clock(r.pitTimer, false), x + 4, y, w - 6, h, ts * 0.85, css(cs.PitText), AC, true); }
+            else if (r.pitLap >= 0) { P.text(L('pit'), x + 6, y, w, h, ts * 0.72, dim, AL, true); P.text('L' + r.pitLap, x, y, w - 4, h, ts * 0.85, txt, AR); }
+            break;
+          case 'Tyre': tyreBadge(r.tyre, x + w / 2, y + h / 2, Math.min(h * 0.78, fs * 1.35)); break;
+          case 'Pace':
+            if (!me) { const pd = paceDiff(r); let [pt, pb] = paceCell(pd, 3, cs); if (isNaN(pd)) pt = ''; P.text(pt, x, y, w - 4, h, ts * 0.8, pb, AR, !isNaN(pd)); }
+            break;
+          case 'Flags': carFlag(r.flag, x + (w - fs * 1.3) / 2, y + (h - fs) / 2, fs); break;
+        }
+        x += w;
+      }
+    }
+    return { draw };
+  };
+
+  W.relative = function () {
+    const COLS = ['Pos', 'Number', 'Country', 'Name', 'Brand', 'License', 'IRating', 'IrDelta', 'Stint', 'Tyre', 'Flags', 'Pace', 'Delta'];
+    const HDRS = ['Time', 'LapsLeft', 'TimeOfDay', 'Laps', 'AirTemp', 'TrackTemp', 'Humidity', 'BrakeBias', 'Rubber'];
+    const anim = RowAnim(), sm = Smoother(); anim.flash = false;
+    let hdrRight = 1e9;
+    function item(x, h, s, b, size, bold) {
+      const w = P.width(s, size, bold);
+      if (x + w > hdrRight) return x;
+      P.text(s, x, 0, w + 2, h, size, b, AL, bold);
+      return x + w + size;
+    }
+    function draw() {
+      const all = SS(), s = all.relative, cs = all.Colors;
+      Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
+      const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1), rowH = Math.round(fs * 1.9), st = tclamp(s.Style), rg = rowGap(st, fs), pitch = rowH + rg;
+      const dec = clamp(s.Decimals, 1, 3), cols = [];
+      for (const c of order(s.ColOrder, COLS)) {
+        const w = {
+          Pos: s.ColPos && fs * 2.4, Number: s.ColNumber && fs * 2.6, Country: s.ColCountry && fs * 1.9, Name: Math.max(40, s.NameWidth) * fs / 13, Brand: s.ColBrand && fs * 3.0,
+          License: s.ColLicense && fs * Fmt.licW(), IRating: s.ColIRating && fs * Fmt.irW(), IrDelta: s.ColIrDelta && fs * 3.0, Stint: s.ColStint && fs * 2.3, Tyre: s.ColTyre && fs * 1.8,
+          Flags: s.ColFlags && fs * 2.0, Pace: s.ColPace && fs * 3.9, Delta: fs * (3.0 + 0.6 * dec),
+        }[c];
+        if (w) cols.push([c, w]);
+      }
+      let width = 14; cols.forEach(c => width += c[1]);
+      anim.dur = clamp(s.AnimDuration, 0, 3); anim.begin(pitch);
+      sm.tau = s.SmoothTimes ? 0.4 : 0; sm.hold = clamp(s.TimeRefresh, 0, 2);
+      let y = 0;
+      if (s.ShowHeader) {
+        const hh = Math.round(rowH * 1.05), trackRow = s.HdrTrack && !(s.IrTrack && s.MyIr > 0), th = trackRow ? Math.round(rowH * 0.85) : 0;
+        TS.panel(st, cs, bg, 0, width, hh + th, 4); TS.edge(st, cs, 0, width, hh + th);
+        let x = 8; const hs = fs * 0.9, txt = css(cs.Text), dim = css(cs.DimText);
+        hdrRight = width - 6;
+        for (const it of order(s.HdrOrder, HDRS)) {
+          if (it === 'Time' && s.HdrTimeRemain) x = item(x, hh, Fmt.clock(R.remain), txt, hs, true);
+          else if (it === 'LapsLeft' && s.HdrLapsLeft) x = item(x, hh, fmt(L('hdr.lapsleft'), '≈' + M.lapsLeft), txt, hs, true);
+          else if (it === 'TimeOfDay' && s.HdrTimeOfDay) x = item(x, hh, Fmt.tod(R.tod), dim, hs, false);
+          else if (it === 'Laps' && s.HdrLaps) x = item(x, hh, `${L('hdr.lap')} ${M.player.lap + 1}`, txt, hs, false);
+          else if (it === 'AirTemp' && s.HdrAirTemp) x = item(x, hh, `${L('hdr.air')} ${Fmt.f1(R.air)}°`, txt, hs, false);
+          else if (it === 'TrackTemp' && s.HdrTrackTemp) x = item(x, hh, `${L('hdr.trk')} ${Fmt.f1(R.trk)}°`, txt, hs, false);
+          else if (it === 'Humidity' && s.HdrHumidity) x = item(x, hh, `${L('hdr.hum')} ${Math.round(R.hum * 100)}%`, txt, hs, false);
+          else if (it === 'BrakeBias' && s.HdrBrakeBias) x = item(x, hh, bbText(), txt, hs, false);
+          else if (it === 'Rubber' && s.HdrRubber) x = item(x, hh, rubberText(), txt, hs, false);
+        }
+        y = hh;
+        if (trackRow) { P.text(R.track + ', ' + R.config, 8, y - 3, width - 16, th, hs * 0.9, dim, AL, false, true); y += th; }
+        y += rg;
+      }
+      if (s.MyIr === 1) y += MyIrLine(y, width, fs, bg, st, s.IrTrack) + rg;
+      const rel = M.rel, n = rel.length, pi = rel.findIndex(r => r.car === M.player), ahead = [], behind = [], view = [];
+      for (let k = 1; k < n && ahead.length < s.Ahead; k++) { const r = rel[(pi - k + n) % n]; if (r.dist < 0) break; if (!s.ShowPitCars && r.car.inPit) continue; ahead.push(r); }
+      for (let k = 1; k < n && behind.length < s.Behind; k++) { const r = rel[(pi + k) % n]; if (r.dist > 0) break; if (!s.ShowPitCars && r.car.inPit) continue; behind.push(r); }
+      for (let k = s.Ahead - 1; k >= 0; k--) view.push(ahead[k] || null);
+      view.push(rel[pi]);
+      for (let k = 0; k < s.Behind; k++) view.push(behind[k] || null);
+      view.forEach((r, i) => { if (r && (r.car === M.player || r.lapDiff)) return; TS.row(st, cs, bg, i % 2 === 0, y + i * pitch, width, rowH); });
+      P.clip(0, y, width, view.length * pitch);
+      for (let pass = 0; pass < 2; pass++)
+        view.forEach((r, i) => { if (!r || (pass === 1) !== (r.car === M.player)) return; row(r, y + Math.round(anim.y(r.car.i, i * pitch, 0)), rowH, width, fs, dec, s, cs, st, cols, bg); });
+      P.pop();
+      y += view.length * pitch;
+      if (s.MyIr === 2) y += MyIrLine(y, width, fs, bg, st, s.IrTrack); else y -= rg;
+      return [Math.ceil(width), Math.ceil(y), anim.active];
+    }
+    function row(rr, ry, rowH, width, fs, dec, s, cs, st, cols, bg) {
+      const r = rr.car, me = r === M.player;
+      if (me) TS.player(st, cs, bg, ry, width, rowH);
+      else if (rr.lapDiff < 0) TS.tint(st, cs, bg, cs.LapAheadBg, ry, width, rowH);
+      else if (rr.lapDiff > 0) TS.tint(st, cs, bg, cs.LapBehindBg, ry, width, rowH);
+      TS.mark(st, cs, bg, r.d.classColor, me, ry, rowH);
+      const alpha = r.inPit ? 0.55 : 1, txt = css(cs.Text, alpha);
+      let x = 8;
+      for (const [c, w] of cols) {
+        switch (c) {
+          case 'Pos': {
+            if (st === BROADCAST) { TS.posSlab(r.d.classColor, alpha, String(r.classPos), x, ry, w - 4, rowH, fs * 0.92, true); break; }
+            const pw = w - 6;
+            if (st === LINES) { P.text(String(r.classPos), x, ry, pw, rowH, fs, css(readable(r.d.classColor), alpha), AC, true); break; }
+            P.rect(css(r.d.classColor, 0.9 * alpha), x, ry + rowH * 0.16, pw, rowH * 0.68, 3);
+            P.text(String(r.classPos), x, ry, pw, rowH, fs * 0.85, luma(r.d.classColor) > 0.55 ? css(0xFF0B0E13) : css(WHITE), AC, true);
+            break;
+          }
+          case 'Number': P.text('#' + r.d.number, x, ry, w - 4, rowH, fs * 0.9, css(cs.DimText, alpha), AL); break;
+          case 'Country': flag(r.d.country, x, ry + (rowH - fs * 0.95) / 2, fs * 1.42, fs * 0.95); break;
+          case 'Name': {
+            const nb = me || !rr.lapDiff ? txt : css(rr.lapDiff < 0 ? 0xFFFF8A80 : 0xFF8FD3FF, alpha);
+            P.text(Fmt.name(r.d, s.NameFormat), x + 2, ry, w - 6, rowH, fs, nb, AL, me, true);
+            if (r.inPit) P.text(L('pit'), x, ry, w - 4, rowH, fs * 0.75, css(cs.PitText), AR, true);
+            break;
+          }
+          case 'Brand': brandBadge(r.d, x + 2, ry + rowH * 0.08, w - 6, rowH * 0.84); break;
+          case 'License': licenseBadge(r.d, x + 2, ry + rowH * 0.08, w - 6, rowH * 0.84, st === LINES); break;
+          case 'IRating': P.text(Fmt.irs(r.d.ir), x, ry, w - 4, rowH, fs * 0.92, txt, AR); break;
+          case 'IrDelta': if (r.hasIr && (!s.IrDeltaOnlyMe || me)) P.text((r.irDelta >= 0 ? '▲' : '▼') + Math.abs(r.irDelta), x + 4, ry, w - 6, rowH, fs * 0.85, css(r.irDelta >= 0 ? cs.Positive : cs.Negative), AL, true); break;
+          case 'Stint': P.text(String(r.stintLaps), x, ry, w - 4, rowH, fs * 0.9, txt, AR); break;
+          case 'Tyre': tyreBadge(r.tyre, x + w / 2, ry + rowH / 2, Math.min(rowH * 0.78, fs * 1.35), alpha); break;
+          case 'Flags': carFlag(r.flag, x + (w - fs * 1.3) / 2, ry + (rowH - fs) / 2, fs); break;
+          case 'Pace': if (!me) { const pd = paceDiff(r); let [pt, pb] = paceCell(pd, 3, cs, alpha); if (isNaN(pd)) pt = ''; P.text(pt, x, ry, w - 4, rowH, fs * 0.8, pb, AR, !isNaN(pd)); } break;
+          case 'Delta':
+            if (!me) {
+              const d = sm.get(r.i, 0, rr.delta, 3), db = rr.lapDiff < 0 ? css(0xFFFF8A80) : rr.lapDiff > 0 ? css(0xFF8FD3FF) : css(cs.Text);
+              P.text(Fmt.delta(d, dec), x, ry, w - 2, rowH, fs, db, AR, true);
+            }
+            break;
+        }
+        x += w;
+      }
+    }
+    return { draw };
+  };
+
+  /* fuel (UI/FuelWidget.cs + the numbers of Core/FuelModel.cs) */
+  W.fuel = function () {
+    function cell(x, y, w, h, label, value, vb, fs, cs) {
+      const lh = h * 0.38;
+      P.text(label, x, y + h * 0.04, w - 6, lh, fs * 0.72, css(cs.DimText), AL, false, true);
+      P.text(value, x, y + lh, w - 6, h - lh, fs * 1.15, vb, AL, true, true);
+    }
+    function draw() {
+      const all = SS(), s = all.fuel, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+      const g = s.Gallons, V = l => (g ? l * 0.264172 : l).toFixed(1), V2 = l => (g ? l * 0.264172 : l).toFixed(2), unit = L(g ? 'f.u.gal' : 'f.u.l');
+      const n = clamp(s.AvgLaps | 0, 1, 20), b = R.burns.slice(-n), avg = b.reduce((a, v) => a + v, 0) / b.length, last = R.burns[R.burns.length - 1];
+      const me = M.player, fuel = R.fuel, tank = 100;
+      const toGo = Math.ceil(R.remain / me.pace) + 1 - me.pct, toFinish = toGo * avg, delta = fuel - toFinish, inTank = fuel / avg;
+      const toAdd = delta >= 0 ? 0 : Math.min(tank, toFinish + clamp(s.MarginLaps, 0, 5) * avg - fuel), stops = delta >= 0 ? 0 : Math.ceil((toFinish + s.MarginLaps * avg - fuel) / tank);
+      const save = delta < 0 && fuel / toGo > avg * 0.88 ? fuel / toGo : 0;
+      const pad = Math.round(fs * 0.8), colW = Math.round(fs * 9.6), width = pad * 2 + colW * 2, cellH = Math.round(fs * 2.55);
+      const txt = css(cs.Text), dim = css(cs.DimText), pos = css(cs.Positive), neg = css(cs.Negative), acc = css(cs.Accent);
+      const rows = 4 + (s.ShowSaveTarget ? 1 : 0), headH = Math.round(fs * 2.5), barH = Math.max(4, Math.round(fs * 0.4));
+      const height = headH + pad * 0.6 + barH + pad * 0.6 + rows * cellH + pad * 0.5;
+      P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+      P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+      P.rect(acc, 0, headH - 2, width, 2);
+      P.text(L('f.title'), pad, 0, colW, headH, fs * 0.85, txt, AL, true);
+      P.text(V(fuel) + ' ' + unit, width - pad - colW, 0, colW, headH, fs * 1.4, txt, AR, true);
+      const by = headH + pad * 0.6, bx = pad, bw = width - pad * 2;
+      P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), bx, by, bw, barH, barH / 2);
+      P.rect(delta >= 0 ? pos : inTank < 2 ? neg : acc, bx, by, bw * clamp(fuel / tank, 0, 1), barH, barH / 2);
+      if (toFinish > 0 && toFinish < tank) P.rect(css(WHITE), bx + bw * (toFinish / tank) - 1, by - 2, 2, barH + 4);
+      let y = by + barH + pad * 0.6; const xl = pad, xr = pad + colW;
+      cell(xl, y, colW, cellH, L('f.avg'), V2(avg), txt, fs, cs);
+      if (s.ShowLastLap) cell(xr, y, colW, cellH, L('f.last'), V2(last), txt, fs, cs);
+      y += cellH;
+      cell(xl, y, colW, cellH, L('f.laps'), Fmt.f1(inTank), inTank < 2 ? neg : txt, fs, cs);
+      cell(xr, y, colW, cellH, L('f.togo'), Fmt.f1(toGo), txt, fs, cs);
+      y += cellH;
+      cell(xl, y, colW, cellH, L('f.finish'), V(toFinish), txt, fs, cs);
+      cell(xr, y, colW, cellH, L(delta >= 0 ? 'f.spare' : 'f.short'), V(Math.abs(delta)) + ' ' + unit, delta >= 0 ? pos : neg, fs, cs);
+      y += cellH;
+      cell(xl, y, colW, cellH, L('f.add'), V(toAdd), toAdd > 0 ? acc : txt, fs, cs);
+      cell(xr, y, colW, cellH, L('f.stops'), String(stops), txt, fs, cs);
+      y += cellH;
+      if (s.ShowSaveTarget) cell(xl, y, colW * 2, cellH, L('f.save'), save > 0 ? V2(save) + ' ' + unit + L('f.perlap') : '—', save > 0 ? acc : dim, fs, cs);
+      return [Math.ceil(width), Math.ceil(height)];
+    }
+    return { draw };
+  };
+
+  /* spotter (UI/SpotterWidget.cs: capsule and radar) */
+  W.spotter = function () {
+    const shown = [NaN, NaN, NaN, NaN], smooth = {}, seen = {};
+    let last = 0;
+    function near(carLen) {
+      const me = M.player, out = [];
+      for (const r of M.rows) {
+        if (r === me || r.inPit) continue;
+        let d = r.pct - me.pct; if (d > 0.5) d -= 1; if (d < -0.5) d += 1;
+        let m = d * R.len;
+        if (NOW - (seen[r.i] || -9) > 0.5 || Math.abs(m - smooth[r.i]) > carLen * 2) smooth[r.i] = m; else smooth[r.i] += (m - smooth[r.i]) * 0.35;
+        seen[r.i] = NOW; m = smooth[r.i];
+        if (Math.abs(m) < carLen * 2) out.push(m);
+      }
+      return out.sort((a, b) => Math.abs(a) - Math.abs(b));
+    }
+    function draw() {
+      const all = SS(), sp = all.spotter, cs = all.Colors, H = Math.max(40, sp.BarHeight), bw = Math.max(3, sp.BarWidth);
+      const carLen = clamp(sp.CarLengthM, 2, 10), lr = R.lr;
+      const dt = last > 0 ? clamp(NOW - last, 0, 0.1) : 0; last = NOW;
+      const ease = (si, target) => { if (isNaN(shown[si])) shown[si] = target; else shown[si] += (target - shown[si]) * (1 - Math.exp(-dt / 0.05)); return shown[si]; };
+      const nr = near(carLen);
+      if (sp.Style === 4) {
+        const Wd = Math.round(H * 0.9), left = lr === 5 ? 2 : lr === 2 || lr === 4 ? 1 : 0, right = lr === 6 ? 2 : lr === 3 || lr === 4 ? 1 : 0;
+        const beside = left + (right > 0 ? right - 1 : 0);
+        let queue = false; for (let i = beside; i < nr.length; i++) if (Math.abs(nr[i]) > carLen * 1.05) queue = true;
+        if (left + right === 0) shown.fill(NaN);
+        if (left + right === 0 && !queue && !sp.ShowGuides && !EDIT) return [Wd, H];
+        const cx = Wd / 2, cy = H / 2, carH = snap(H * 0.25), carW = snap(H * 0.125), lane = H * 0.21, corner = Math.min(10, H * 0.06) * Math.max(0.4, P.cs), cr = carW * 0.22, text = hex(cs.Text);
+        P.clip(0, 0, Wd, H, corner);
+        for (const y of [cy - carH / 2, cy + carH / 2]) P.rect(css(text, 0.16), H * 0.08, snap(y), Wd - H * 0.16, 1 / P.px);
+        const carAt = (x, off, b) => { const l = snap(x - carW / 2), t = snap(cy - carH / 2 - off / carLen * carH), e = 1 / P.px; P.srect(css(0x99000000), e, l - e / 2, t - e / 2, carW + e, carH + e, cr); P.rect(b, l, t, carW, carH, cr / Math.max(0.01, P.cs)); };
+        let next = 0; const barW = snap(Math.max(3, H * 0.03)), barH = snap(H * 0.62);
+        for (let side = 0; side < 2; side++) {
+          const cars = side === 0 ? left : right; let closest = 0;
+          for (let k = 0; k < 2; k++) {
+            const si = side * 2 + k;
+            if (k >= cars) { shown[si] = NaN; continue; }
+            let target = side === 1 && k === 0 ? R.spotOff : next < nr.length ? nr[next++] : 0;
+            const off = ease(si, clamp(target, -carLen, carLen)), ov = 1 - Math.abs(off) / carLen;
+            closest = Math.max(closest, ov);
+            carAt(cx + (side === 0 ? -lane : lane), off, css(ov > 0.25 ? sp.DangerColor : sp.CarColor));
+          }
+          const bar = cars > 0 ? css(closest > 0.25 ? sp.DangerColor : sp.CarColor) : css(text, 0.12);
+          P.rect(bar, side === 0 ? snap(H * 0.04) : Wd - snap(H * 0.04) - barW, snap(cy - barH / 2), barW, barH, barW / 2);
+        }
+        for (let i = beside; i < nr.length; i++) if (Math.abs(nr[i]) > carLen * 1.05) carAt(cx, nr[i], css(text, 0.45));
+        carAt(cx, 0, css(text));
+        P.pop();
+        return [Wd, H];
+      }
+      const width = Math.max(bw * 2 + 10, sp.Spacing + bw * 2);
+      const lb = lr === 2 || lr === 4 || lr === 5, rb = lr === 3 || lr === 4 || lr === 6, guides = sp.ShowGuides || EDIT;
+      if (!lb && !rb && !guides) { shown.fill(NaN); return [width, H]; }
+      const n0 = nr.length ? nr[0] : 0, n1 = nr.length > 1 ? nr[1] : n0, r = Math.min(bw / 2, 6 * Math.max(0.4, P.cs) + bw * 0.2), share = clamp(sp.CarShare, 0.2, 0.65);
+      const bg = clamp(sp.BgOpacity, 0, 1);
+      for (let side = 0; side < 2; side++) {
+        const busy = side === 0 ? lb : rb;
+        if (!busy && !guides) { shown[side * 2] = shown[side * 2 + 1] = NaN; continue; }
+        const x = side === 0 ? 0 : width - bw;
+        P.rect(css(cs.RowAltBg, Math.max(0.6, bg)), x, 0, bw, H, r / P.cs);
+        if (!busy) { shown[side * 2] = shown[side * 2 + 1] = NaN; continue; }
+        const cars = (side === 0 && lr === 5) || (side === 1 && lr === 6) ? 2 : 1;
+        for (let k = 0; k < cars; k++) {
+          const target = side === 1 ? R.spotOff : lr === 4 ? (side === 0 ? n0 : n1) : k === 0 ? n0 : n1;
+          const off = ease(side * 2 + k, clamp(target, -carLen, carLen)), blockH = H * share;
+          const top = snap((H - blockH) / 2 - off / carLen * blockH), ov = 1 - Math.abs(off) / carLen;
+          P.clip(x, 0, bw, H, r); P.rect(css(ov > 0.25 ? sp.DangerColor : sp.CarColor), x, top, bw, snap(blockH), r / P.cs); P.pop();
+        }
+      }
+      for (let side = 0; side < 2; side++) {
+        if (!(side === 0 ? lb : rb) && !guides) continue;
+        const x = side === 0 ? 0 : width - bw, th = Math.max(2, Math.round(2 * P.px)) / P.px, sh = 1 / P.px;
+        for (const f of [(1 - share) / 2, (1 + share) / 2]) { const ly = snap(H * f) - th / 2; P.rect(css(0x99000000), x, ly - sh, bw, th + sh * 2); P.rect(css(cs.Text), x, ly, bw, th); }
+      }
+      return [width, H];
+    }
+    return { draw };
+  };
+
+  /* inputs (UI/InputsWidget.cs): trace, bars, wheel, brake bias, gear + speed, rev bar */
+  function drawTach(t, x, y, w, h) {
+    const all = SS(), cs = all.Colors, s = all.inputs, TL = 24;
+    const red = t.red, shift = t.shift, first = t.first, blink = t.blink, hi = Math.max(red, Math.max(shift, blink) * 1.02), lo = Math.min(first - (shift - first) * 1.2, hi * 0.55), mid = (first + shift) / 2;
+    const blinkAll = blink > 0 && t.rpm >= blink, off = blinkAll && (Math.floor(NOW * 8) & 1) === 1;
+    const gap = Math.max(1, Math.round(w / TL * 0.18)), lw = (w - gap * (TL - 1)) / TL, own = s.TachCustom;
+    const dark = own ? css(s.TachOffColor) : css(0x33FFFFFF), low = own ? css(s.TachLowColor) : css(cs.DimText), green = own ? css(s.TachGreenColor) : css(cs.Positive);
+    const amber = own ? css(s.TachAmberColor) : css(cs.PitText), rd = own ? css(s.TachRedColor) : css(cs.Negative), bl = own ? css(s.TachBlinkColor) : rd;
+    for (let i = 0; i < TL; i++) {
+      const v = lo + (hi - lo) * (i + 0.5) / TL, lit = t.rpm >= lo + (hi - lo) * i / TL && t.rpm > 1;
+      const b = !lit || off ? dark : blinkAll ? bl : v >= shift ? rd : v >= mid ? amber : v >= first ? green : low;
+      P.rect(b, Math.round(x + i * (lw + gap)), y, Math.max(1, Math.round(lw)), h, Math.min(2, h / 3));
+    }
+  }
+  const CAR_TACH = () => ({ rpm: R.rpm, first: 6400, shift: 7500, blink: 7800, red: 8200 });
+  W.inputs = function () {
+    const N = 2400, ts = new Float64Array(N), thr = new Float32Array(N), brk = new Float32Array(N), clu = new Float32Array(N), abs = new Uint8Array(N), tc = new Uint8Array(N);
+    let head = 0, count = 0, tick = -1, lastGear = null, glowStart = -10, glowColor = null;
+    const idx = back => (head - 1 - back + N * 2) % N;
+    function sample() {
+      if (R.tick === tick) return; tick = R.tick;
+      ts[head] = NOW; thr[head] = R.thr; brk[head] = R.brk; clu[head] = R.clu; abs[head] = R.abs ? 1 : 0; tc[head] = R.tc ? 1 : 0;
+      head = (head + 1) % N; if (count < N) count++;
+    }
+    function line(buf, now, win, x, y, w, h, col, lw) {
+      if (P.dry) return;
+      const c = P.c; c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath();
+      c.moveTo(x + w, y + h - 1 - buf[idx(0)] * (h - 2));
+      for (let k = 0; k < count; k++) { const i = idx(k), px = x + w - (now - ts[i]) / win * w; c.lineTo(px, y + h - 1 - buf[i] * (h - 2)); if (px < x) break; }
+      c.stroke();
+    }
+    function highlight(buf, flag, now, win, x, y, w, h, col) {
+      if (P.dry) return;
+      const c = P.c; c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); let open = false;
+      for (let k = 0; k < count - 1; k++) {
+        const i = idx(k), j = idx(k + 1), px = x + w - (now - ts[i]) / win * w;
+        if (px < x) break;
+        if (flag[i]) { if (!open) { c.moveTo(px, y + h - 1 - buf[i] * (h - 2)); open = true; } c.lineTo(x + w - (now - ts[j]) / win * w, y + h - 1 - buf[j] * (h - 2)); }
+        else open = false;
+      }
+      c.stroke();
+    }
+    function marks(flag, now, win, x, y, w, h, col) {
+      for (let k = 0; k < count; k++) { const i = idx(k), px = x + w - (now - ts[i]) / win * w; if (px < x) break; if (flag[i]) P.rect(col, px - 0.75, y, 1.5, h); }
+    }
+    function bar(x, y, w, h, v, b, fs, s, cs) {
+      v = clamp(v, 0, 1);
+      P.rect(css(0x55000000), x, y, w, h, 2);
+      P.rect(b, x, y + h - h * v, w, h * v, 2);
+      P.text(String(Math.round(v * 100)), x - 6, s.BarLabelsTop ? y - fs * 1.1 : y + h, w + 12, fs * 1.1, fs * 0.7, css(cs.DimText), AC);
+    }
+    function wheel(cx, cy, r, ang, style) {
+      P.push(0, 0, ang, cx, cy);
+      const im = style >= 1 && img('assets/brands/wheel-gtneo.png');
+      if (im) { const w = r * 1.8, h = w / (im.naturalWidth / im.naturalHeight); P.img(im, cx - w / 2, cy - h / 2, w, h); P.pop(); return; }
+      const ink = css(0xFFE6E9EF);
+      P.ell(null, cx, cy, r * 0.85, r * 0.85, ink, Math.max(2, r * 0.15));
+      P.line(ink, Math.max(2, r * 0.14), cx - r * 0.8, cy, cx + r * 0.8, cy); P.line(ink, Math.max(2, r * 0.14), cx, cy, cx, cy + r * 0.8);
+      P.rect(css(0xFFE5484D), cx - r * 0.07, cy - r * 0.95, r * 0.14, r * 0.28, 1);
+      P.pop();
+    }
+    function glow(s, x, y, w, h) {
+      if (R.grind) { glowColor = s.ShiftFailColor; glowStart = NOW; }
+      else if (lastGear !== null && R.gear !== lastGear) { glowColor = R.gear > lastGear ? s.ShiftUpColor : s.ShiftDownColor; glowStart = NOW; }
+      lastGear = R.gear;
+      if (!s.ShiftGlow) return;
+      const k = (NOW - glowStart) / 0.45;
+      if (k < 0 || k >= 1 || !glowColor) return;
+      const a = Math.round((1 - k * k) * 20) / 20, rx = Math.round(x) + 1, ry = Math.round(y) + 1, rw = Math.round(w) - 2, rh = Math.round(h) - 2;
+      P.rect(css(glowColor, 0.3 * a), rx, ry, rw, rh, 6);
+      P.srect(css(glowColor, 0.35 * a), 5, rx + 2.5, ry + 2.5, rw - 5, rh - 5, 5);
+      P.srect(css(glowColor, 0.95 * a), 2, rx + 1, ry + 1, rw - 2, rh - 2, 6);
+    }
+    function draw() {
+      sample();
+      const all = SS(), s = all.inputs, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+      const h = Math.max(40, s.Height), pad = 6, traceW = s.ShowTrace ? Math.max(60, s.TraceWidth) : 0, barW = Math.max(8, fs * 0.95);
+      const nBars = s.ShowBars ? (s.ShowClutch ? 3 : 2) : 0, barsW = nBars ? nBars * (barW + 5) + 4 : 0, wheelD = s.ShowSteering ? h - pad * 2 : 0;
+      const gearW = s.ShowGearSpeed ? fs * 4.2 : 0, bbW = s.ShowBrakeBias ? Math.max(P.width('88.8', fs * 1.25, true), P.width('BB', fs * 0.75)) + fs * 0.9 : 0;
+      let totalW = pad + (traceW ? traceW + pad : 0) + (barsW ? barsW + pad : 0) + (wheelD ? wheelD + pad : 0) + (bbW ? bbW + pad : 0) + (gearW ? gearW + pad : 0);
+      if (totalW < 40) totalW = 40;
+      const tachH = s.ShowTach ? Math.round(Math.max(6, fs * 0.7)) + pad : 0;
+      P.rect(css(cs.RowBg, bg), 0, 0, totalW, h + tachH, 6);
+      if (tachH) { drawTach(CAR_TACH(), pad, pad, totalW - pad * 2, tachH - pad); P.push(0, tachH); }
+      let x = pad;
+      if (traceW) {
+        const ty = pad, th = h - pad * 2, now = NOW, win = clamp(s.TraceSeconds, 1, 30);
+        P.rect(css(0x40000000), x, ty, traceW, th, 3);
+        for (let i = 1; i < 4; i++) P.rect(css(0x22FFFFFF), x, ty + th * i / 4 - 0.5, traceW, 1);
+        if (count > 1) {
+          P.clip(x, ty, traceW, th);
+          if (s.ShowClutch) line(clu, now, win, x, ty, traceW, th, css(s.ClutchColor), 1.5);
+          line(thr, now, win, x, ty, traceW, th, css(s.ThrottleColor), 2);
+          if (s.ShowTc && s.TcStyle !== 1) highlight(thr, tc, now, win, x, ty, traceW, th, css(s.TcColor));
+          line(brk, now, win, x, ty, traceW, th, css(s.BrakeColor), 2);
+          if (s.AbsStyle !== 1) highlight(brk, abs, now, win, x, ty, traceW, th, css(s.AbsColor));
+          if (s.AbsStyle !== 0) marks(abs, now, win, x, ty + th - 4, traceW, 4, css(s.AbsColor));
+          if (s.ShowTc && s.TcStyle !== 0) marks(tc, now, win, x, ty, traceW, 4, css(s.TcColor));
+          P.pop();
+        }
+        if (s.ShowFps || EDIT) P.text('60 fps', x + 4, ty + 2, traceW - 8, fs, fs * 0.7, css(0xAAFFFFFF), AR);
+        x += traceW + pad;
+      }
+      if (nBars) {
+        const lh = fs * 1.1, by = s.BarLabelsTop ? pad + lh : pad, bh = h - pad * 2 - lh;
+        if (s.ShowClutch) { bar(x, by, barW, bh, R.clu, css(s.ClutchColor), fs, s, cs); x += barW + 5; }
+        bar(x, by, barW, bh, R.brk, css(R.abs ? s.AbsColor : s.BrakeColor), fs, s, cs); x += barW + 5;
+        bar(x, by, barW, bh, R.thr, css(s.ShowTc && R.tc ? s.TcColor : s.ThrottleColor), fs, s, cs); x += barW + 5;
+        x += 4 + pad;
+      }
+      if (wheelD) { wheel(x + wheelD / 2, h / 2, wheelD / 2, -R.steer, s.WheelStyle); x += wheelD + pad; }
+      if (bbW) {
+        const lh = fs, vh = fs * 1.5, top = (h - lh - vh) / 2;
+        P.text('BB', x, top, bbW, lh, fs * 0.75, css(cs.DimText), AC, true);
+        P.text(R.bb.toFixed(1), x, top + lh, bbW, vh, fs * 1.25, css(cs.Text), AC, true);
+        x += bbW + pad;
+      }
+      if (gearW) {
+        glow(s, x, 2, gearW, h - 4);
+        const t = CAR_TACH(), shiftNow = s.ShowTach && R.gear > 0 && R.rpm >= t.shift, blinkOff = shiftNow && R.rpm >= t.blink && (Math.floor(NOW * 8) & 1) === 1;
+        const gc = shiftNow && !blinkOff ? (s.TachCustom ? css(R.rpm >= t.blink ? s.TachBlinkColor : s.TachRedColor) : css(cs.Negative)) : css(cs.Text);
+        P.text(String(R.gear), x, pad, gearW, h * 0.6, h * 0.48, gc, AC, true);
+        P.text(String(Math.round(s.Kmh ? R.speed * 3.6 : R.speed * 2.23694)), x, h * 0.55, gearW, h * 0.25, fs * 1.1, css(cs.Text), AC, true);
+        P.text(s.Kmh ? 'km/h' : 'mph', x, h * 0.75, gearW, h * 0.2, fs * 0.7, css(cs.DimText), AC);
+        x += gearW + pad;
+      }
+      if (tachH) P.pop();
+      return [Math.ceil(totalW), Math.ceil(h + tachH), true];
+    }
+    return { draw };
+  };
+
+  /* pit limiter (UI/PitWidget.cs), shown with its sample values like the app does while you set it up */
+  W.pit = function () {
+    return {
+      draw() {
+        const all = SS(), ps = all.pit, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const speed = 78, limit = 80, dist = 120, width = Math.round(fs * 15), pad = Math.round(fs * 0.7), bannerH = Math.round(fs * 2.6);
+        const okC = hex(cs.Positive), badC = hex(cs.Negative), accC = hex(cs.Accent), bodyH = Math.round(fs * 3.0) + Math.round(fs * 2.4);
+        P.part(css(cs.RowBg, bg), 0, bannerH, width, bodyH, 6, false);
+        P.part(css(accC), 0, 0, width, bannerH, 6, true);
+        P.text(L('p.on'), 0, 0, width, bannerH, fs * 1.15, luma(accC) > 0.55 ? css(0xFF121211) : css(WHITE), AC, true);
+        let y = bannerH; const rowH = Math.round(fs * 3.0), k = ps.Kmh ? 1 : 0.621371, unit = ps.Kmh ? 'km/h' : 'mph';
+        P.text(String(Math.round(speed * k)), pad, y, width * 0.5, rowH, fs * 2.0, css(okC), AL, true);
+        P.text(`${L('p.limit')} ${Math.round(limit * k)} ${unit}`, width * 0.4, y, width * 0.6 - pad, rowH, fs * 0.9, css(cs.DimText), AR);
+        y += rowH;
+        const dh = Math.round(fs * 2.4), bw = width - pad * 2, bh = Math.max(4, Math.round(fs * 0.35)), by = y + dh * 0.6;
+        P.text(`${L('p.line')}: ${dist} m`, pad, y, width - pad * 2, dh * 0.55, fs * 0.85, css(cs.Text), AL, true);
+        P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, by, bw, bh, bh / 2);
+        P.rect(css(accC), pad, by, Math.round(bw * clamp(dist / 300, 0, 1)), bh, bh / 2);
+        y += dh;
+        return [width, Math.ceil(y)];
+      }
+    };
+  };
+
+  /* safety rating estimate (UI/SafetyWidget.cs) */
+  W.safety = function () {
+    const Sr = v => v.toFixed(2), Signed = v => (v >= 0.005 ? '+' : v <= -0.005 ? '-' : '') + Math.abs(v).toFixed(2);
+    function cell(x, y, w, h, label, value, vb, fs, cs) {
+      const lh = h * 0.38;
+      P.text(label, x, y + h * 0.04, w - 6, lh, fs * 0.72, css(cs.DimText), AL, false, true);
+      P.text(value, x, y + lh, w - 6, h - lh, fs * 1.15, vb, AL, true, true);
+    }
+    return {
+      draw() {
+        const all = SS(), ss = all.safety, cs = all.Colors, fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
+        const me = M.player, turns = 19, corners = Math.max(0, me.prog) * turns, inc = 2, atEnd = (Math.max(0, me.prog) + Math.ceil(R.remain / me.pace) + 1 - me.pct) * turns;
+        const start = 1.89, delta = corners * 0.00125 - inc * 0.04, proj = start + delta, clean = start + atEnd * 0.00125 - inc * 0.04;
+        const safeLeft = Math.max(0, Math.floor(corners * 0.00125 / 0.04) - inc);
+        const pad = Math.round(fs * 0.8), width = Math.round(fs * 18), headH = Math.round(fs * 2.3);
+        const txt = css(cs.Text), dim = css(cs.DimText), pos = css(cs.Positive), neg = css(cs.Negative), acc = css(cs.Accent);
+        const finish = ss.ShowFinish && atEnd > corners + 0.5, jump = Math.floor(proj + 1e-9) !== Math.floor(start + 1e-9);
+        const mainH = Math.round(fs * 3.4), capH = Math.round(fs * 1.15), jumpH = jump ? Math.round(fs * 1.4) : 0, barH = Math.max(4, Math.round(fs * 0.35)), cellH = Math.round(fs * 2.55), colW = (width - pad * 2) / 2;
+        let height = headH + mainH + capH + jumpH;
+        if (ss.ShowDetails) height += pad * 0.4 + barH + pad * 0.5 + cellH * 2 + (finish ? cellH : 0) + cellH;
+        height += pad * 0.5;
+        P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+        P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+        P.rect(acc, 0, headH - 2, width, 2);
+        P.text(L('sr.title'), pad, 0, width * 0.6, headH, fs * 0.85, txt, AL, true);
+        const est = L('sr.est'), ew = P.width(est, fs * 0.68) + fs * 0.9, eh = Math.round(fs * 1.25), ex = width - pad - ew, ey = Math.round((headH - eh) / 2);
+        P.rect(css(mix(cs.HeaderBg, cs.DimText, 0.22)), ex, ey, ew, eh, eh / 2); P.text(est, ex, ey, ew, eh, fs * 0.68, dim, AC);
+        let y = headH;
+        const bs = Math.round(fs * 2.1), by = y + Math.round((mainH - bs) / 2), cc = 0xFFE0781F;
+        P.rect(css(cc), pad, by, bs, bs, 4); P.text('D', pad, by, bs, bs, fs * 1.15, luma(cc) > 0.6 ? css(0xFF111111) : css(WHITE), AC, true);
+        let x = pad + bs + Math.round(fs * 0.6);
+        const a = Sr(start), aw = P.width(a, fs * 1.25, true);
+        P.text(a, x, y, aw + 2, mainH, fs * 1.25, dim, AL, true); x += aw + Math.round(fs * 0.5);
+        const ay = y + mainH / 2, al = Math.round(fs * 1.1), ah = Math.round(fs * 0.38), lw = Math.max(1.5, fs * 0.12);
+        P.line(dim, lw, x, ay, x + al, ay); P.line(dim, lw, x + al - ah, ay - ah, x + al, ay); P.line(dim, lw, x + al - ah, ay + ah, x + al, ay);
+        x += al + Math.round(fs * 0.5);
+        const pb = Math.abs(delta) < 0.005 ? txt : delta > 0 ? pos : neg, b = Sr(proj), bw = P.width(b, fs * 2.0, true);
+        P.text(b, x, y, bw + 4, mainH, fs * 2.0, pb, AL, true);
+        const rx = x + bw + Math.round(fs * 0.5); P.text(Signed(delta), rx, y, width - pad - rx, mainH, fs * 1.1, pb, AR, true, true);
+        y += mainH;
+        P.text(L('sr.now'), pad, y - Math.round(fs * 0.5), width - pad * 2, capH, fs * 0.72, dim, AL, false, true); y += capH;
+        if (jump) { const edge = proj > start ? Math.floor(proj) : Math.floor(start); P.text(fmt(L('sr.jump'), proj > start ? '+0.40' : '-0.40', Sr(edge)), pad, y - Math.round(fs * 0.35), width - pad * 2, jumpH, fs * 0.78, proj > start ? pos : neg, AL, true, true); y += jumpH; }
+        if (ss.ShowDetails) {
+          y += pad * 0.4;
+          const bw2 = width - pad * 2;
+          P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, y, bw2, barH, barH / 2);
+          const frac = clamp(corners / atEnd, 0, 1); if (frac > 0) P.rect(acc, pad, y, Math.max(barH, Math.round(bw2 * frac)), barH, barH / 2);
+          y += barH + pad * 0.5;
+          cell(pad, y, colW, cellH, L('sr.corners'), String(Math.floor(corners)), txt, fs, cs);
+          cell(pad + colW, y, colW, cellH, L('sr.inc'), inc + 'x', txt, fs, cs); y += cellH;
+          cell(pad, y, colW, cellH, L('sr.cpi'), (corners / inc).toFixed(0), txt, fs, cs);
+          cell(pad + colW, y, colW, cellH, L('sr.spare'), safeLeft + 'x', safeLeft > 0 ? pos : neg, fs, cs); y += cellH;
+          cell(pad, y, colW, cellH, L('sr.topen'), '15x', txt, fs, cs); cell(pad + colW, y, colW, cellH, L('sr.todq'), '23x', txt, fs, cs); y += cellH;
+          if (finish) {
+            const fd = clean - start, fb = fd >= 0.005 ? pos : fd <= -0.005 ? neg : txt, lh = cellH * 0.38;
+            P.text(L('sr.finish'), pad, y + cellH * 0.04, colW * 2 - 6, lh, fs * 0.72, dim, AL, false, true);
+            const fv = Sr(clean), fw = P.width(fv, fs * 1.15, true);
+            P.text(fv, pad, y + lh, fw + 4, cellH - lh, fs * 1.15, fb, AL, true);
+            P.text(fmt(L('sr.fromstart'), Signed(fd), Sr(start)), pad + fw + Math.round(fs * 0.5), y + lh, colW * 2 - fw - Math.round(fs * 0.5) - 6, cellH - lh, fs * 0.85, fb, AL, true, true);
+            y += cellH;
+          }
+        }
+        return [Math.ceil(width), Math.ceil(height)];
+      }
+    };
+  };
+
+  /* wind (UI/WindWidget.cs) */
+  W.wind = function () {
+    let ang = NaN, vel = 0, flow = 0, last = 0;
+    const wrap = a => { a %= Math.PI * 2; if (a > Math.PI) a -= Math.PI * 2; if (a <= -Math.PI) a += Math.PI * 2; return a; };
+    return {
+      draw() {
+        const all = SS(), ws = all.wind, cs = all.Colors, fs = clamp(ws.FontSize, 8, 32), bg = clamp(ws.BgOpacity, 0, 1);
+        const pad = Math.round(fs * 0.8), width = Math.round(fs * 12), headH = Math.round(fs * 2.3), dial = width - pad * 2, labelH = ws.ShowLabel ? Math.round(fs * 2.0) : 0;
+        const height = headH + pad * 0.7 + dial + (labelH > 0 ? labelH : pad * 0.7), txt = css(cs.Text);
+        const target = wrap(R.windDir - R.yaw), v = Math.max(0, R.windVel), dt = last > 0 ? clamp(NOW - last, 0, 0.2) : 0; last = NOW;
+        if (isNaN(ang)) { ang = target; vel = v; }
+        ang = wrap(ang + wrap(target - ang) * (1 - Math.exp(-dt / 0.18))); vel += (v - vel) * (1 - Math.exp(-dt / 0.5));
+        const calm = vel < 0.5;
+        const sp = ws.Unit === 1 ? vel.toFixed(1) + ' ' + L('wd.ms') : ws.Unit === 2 ? Math.round(vel * 2.23694) + ' mph' : Math.round(vel * 3.6) + ' ' + L('wd.kmh');
+        P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+        P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+        P.rect(css(cs.Accent), 0, headH - 2, width, 2);
+        P.text(L('wd.title'), pad, 0, width * 0.45, headH, fs * 0.85, txt, AL, true);
+        P.text(sp, width * 0.4, 0, width * 0.6 - pad, headH, fs * 1.15, txt, AR, true, true);
+        const Rr = dial / 2, cx = pad + Rr, cy = headH + pad * 0.7 + Rr;
+        P.ell(css(mix(cs.RowAltBg, BLACK, 0.15), bg), cx, cy, Rr - 1, Rr - 1, css(cs.DimText, 0.35), Math.max(1, fs * 0.08));
+        for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, s = Math.sin(a), co = -Math.cos(a), r0 = Rr * (i % 3 === 0 ? 0.84 : 0.89); P.line(css(cs.DimText, 0.55), Math.max(1, fs * 0.08), cx + s * r0, cy + co * r0, cx + s * Rr * 0.95, cy + co * Rr * 0.95); }
+        const sa = Math.sin(ang), ca = Math.cos(ang), fx = -sa, fy = ca, nx = ca, ny = sa;
+        if (ws.Flow && !calm) {
+          const speedPx = Rr * Math.min(2.5, 0.25 + vel * 0.14); flow = (flow + dt * speedPx) % (Rr * 24);
+          const Lh = Rr * 0.28, span = Rr * 2.6;
+          for (let i = 0; i < 9; i++) {
+            const vv = (i / 8 * 2 - 1) * Rr * 0.78, phase = (i * 0.618 % 1) * span, u = (flow + phase) % span - span / 2 + Lh / 2, mid = u - Lh / 2;
+            let fade = clamp((Rr * 0.9 - Math.hypot(mid, vv)) / (Rr * 0.3), 0, 1); if (fade <= 0.02) continue;
+            fade = Math.round(fade * 10) / 10;
+            P.line(css(cs.Text, 0.32 * fade), Math.max(1, fs * 0.1), cx + fx * (u - Lh) + nx * vv, cy + fy * (u - Lh) + ny * vv, cx + fx * u + nx * vv, cy + fy * u + ny * vv);
+          }
+        }
+        const cw = Math.round(Rr * 0.30), chh = Math.round(Rr * 0.62);
+        P.rect(css(mix(cs.Text, cs.RowBg, 0.25)), cx - cw / 2, cy - chh / 2, cw, chh, cw * 0.38 / Math.max(0.01, P.cs));
+        P.rect(css(cs.HeaderBg), cx - cw * 0.36, cy - chh * 0.22, cw * 0.72, chh * 0.2, cw * 0.12);
+        P.rect(css(cs.HeaderBg), cx - cw * 0.32, cy + chh * 0.22, cw * 0.64, chh * 0.12, cw * 0.1);
+        const sx = sa, sy = -ca, ab = css(calm ? cs.DimText : cs.Accent), rTip = Rr * 0.5, rBase = Rr * 0.8, hd = Rr * 0.17;
+        const tx = cx + sx * rTip, ty = cy + sy * rTip, hx = cx + sx * (rTip + hd), hy = cy + sy * (rTip + hd);
+        P.line(ab, Math.max(2, fs * 0.22), cx + sx * rBase, cy + sy * rBase, hx, hy);
+        P.poly(ab, [tx, ty, hx + nx * hd * 0.62, hy + ny * hd * 0.62, hx - nx * hd * 0.62, hy - ny * hd * 0.62]);
+        P.ell(ab, cx + sx * Rr * 0.9, cy + sy * Rr * 0.9, Math.max(2, fs * 0.25), Math.max(2, fs * 0.25));
+        if (labelH) { const deg = ((wrap(ang) * 180 / Math.PI) + 360) % 360, sec = Math.floor((deg + 22.5) / 45) % 8; P.text(calm ? L('wd.calm') : L('wd.s' + sec), pad, headH + pad * 0.7 + dial, width - pad * 2, labelH, fs * 0.85, txt, AC, true, true); }
+        return [Math.ceil(width), Math.ceil(height), true];
+      }
+    };
+  };
+
+  /* push to pass (UI/P2PWidget.cs) */
+  W.p2p = function () {
+    const Sec = s => s < 0 ? '—' : s >= 100 ? Math.round(s) + 's' : s.toFixed(1) + 's';
+    return {
+      draw() {
+        const all = SS(), ps = all.p2p, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const pad = Math.round(fs * 0.75), width = Math.round(fs * 17), headH = Math.round(fs * 2.2), txt = css(cs.Text), dim = css(cs.DimText);
+        const active = R.p2pActive, sc = active ? 0xFF3D8BF2 : hex(cs.Positive), left = R.p2pLeft;
+        const rows = [];
+        if (ps.ShowOthers) {
+          const rel = M.rel, n = rel.length, pi = rel.findIndex(r => r.car === M.player), up = [];
+          for (let k = 1; k < n && up.length < clamp(ps.OthersAhead, 0, 6); k++) { const r = rel[(pi - k + n) % n]; if (r.dist < 0) break; up.push([r, true]); }
+          for (let k = up.length - 1; k >= 0; k--) rows.push(up[k]);
+          for (let k = 1, b = 0; k < n && b < clamp(ps.OthersBehind, 0, 6); k++) { const r = rel[(pi + k) % n]; if (r.dist > 0) break; rows.push([r, false]); b++; }
+        }
+        const mainH = Math.round(fs * 3.0), barH = Math.max(4, Math.round(fs * 0.4)), infoH = Math.round(fs * 1.5), rowH = Math.round(fs * 1.65);
+        let height = headH + mainH + barH + pad * 0.6 + infoH + pad * 0.6;
+        if (rows.length) height += pad * 0.3 + rows.length * rowH;
+        P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+        P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+        P.rect(css(sc), 0, headH - 2, width, 2);
+        P.text(L('p2p.title'), pad, 0, width * 0.62, headH, fs * 0.85, txt, AL, true, true);
+        P.text('IR18', width * 0.5, 0, width * 0.5 - pad, headH, fs * 0.68, dim, AR, false, true);
+        let y = headH;
+        const st = L(active ? 'p2p.active' : 'p2p.avail'), chipH = Math.round(fs * 1.5), chipW = P.width(st, fs * 0.8, true) + fs * 1.2, cy = y + (mainH - chipH) / 2;
+        P.rect(css(sc), pad, cy, chipW, chipH, chipH / 2); P.text(st, pad, cy, chipW, chipH, fs * 0.8, luma(sc) > 0.55 ? css(0xFF0B0E13) : css(WHITE), AC, true);
+        P.text(Sec(left), pad + chipW + fs * 0.5, y, width - pad * 2 - chipW - fs * 0.5, mainH, fs * 1.9, css(sc), AR, true);
+        y += mainH;
+        const bw = width - pad * 2;
+        P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, y, bw, barH, barH / 2);
+        const frac = clamp(left / 200, 0, 1); if (frac > 0) P.rect(css(sc), pad, y, Math.max(barH, Math.round(bw * frac)), barH, barH / 2);
+        y += barH + pad * 0.6;
+        P.text(fmt(L('p2p.of'), Sec(200)), pad, y, bw / 2, infoH, fs * 0.75, dim, AL, false, true);
+        P.text(active ? fmt(L('p2p.on'), Sec(R.p2pOn)) : fmt(L('p2p.uses'), R.p2pUses), pad + bw / 2, y, bw / 2, infoH, fs * 0.75, dim, AR, false, true);
+        y += infoH;
+        if (rows.length) {
+          y += pad * 0.3;
+          for (const [rr, up] of rows) {
+            const r = rr.car, cyc = (R.time + r.i * 13) % 60, act = cyc < 12, c = act ? 0xFF3D8BF2 : hex(cs.Positive), v = Math.max(0, 200 - r.i * 9 - Math.min(cyc, 12));
+            P.rect(css(r.d.classColor), 0, y + 2, 3, rowH - 4);
+            P.text((up ? '▲ ' : '▼ ') + '#' + r.d.number, pad, y, fs * 3.6, rowH, fs * 0.78, dim, AL, false, true);
+            P.text(Fmt.name(r.d, 3), pad + fs * 3.6, y, width * 0.42, rowH, fs * 0.85, txt, AL, false, true);
+            const dot = fs * 0.55; P.rect(css(c), width - pad - fs * 3.6 - dot - 4, y + (rowH - dot) / 2, dot, dot, dot / 2);
+            P.text(Sec(v), width - pad - fs * 3.6, y, fs * 3.6, rowH, fs * 0.85, css(c), AR, true);
+            y += rowH;
+          }
+        }
+        y += pad * 0.6;
+        return [Math.ceil(width), Math.ceil(Math.max(y, height))];
+      }
+    };
+  };
+
+  /* stopped car ahead (UI/StoppedCarWidget.cs, its demo loop) */
+  W.stopped = function () {
+    return {
+      draw() {
+        const all = SS(), ss = all.stopped, cs = all.Colors, fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
+        const pad = Math.round(fs * 0.7), width = Math.round(fs * 15), headH = Math.round(fs * 1.7), mainH = Math.round(fs * 2.4), subH = ss.ShowName ? Math.round(fs * 1.25) : 0, noteH = Math.round(fs * 1.0);
+        const height = headH + mainH + subH + noteH + pad * 0.4, ph = (NOW % 7.5) / 7.5, sec = 11 - ph * 10.5, dist = sec * 40;
+        const band = sec > 10 ? 0 : sec > 5 ? 1 : sec > 2 ? 2 : 3, col = [hex(cs.Text), 0xFFFFD23F, 0xFFFF8A3D, hex(cs.Negative)][band];
+        P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+        P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+        P.rect(css(col), 0, headH - 2, width, 2);
+        if (band >= 2) P.rect(css(col, band === 3 ? 0.9 : 0.6), 0, headH, 4, height - headH);
+        P.text(L('sc.title'), pad, 0, width - pad * 2, headH, fs * 0.78, css(cs.Text), AL, true, true);
+        let y = headH;
+        const ts = sec.toFixed(sec < 10 ? 1 : 0) + 's', ds = Math.round(dist) + 'm', t = P.width(ts, fs * 1.75, true);
+        P.text(ts, pad, y, t + 4, mainH, fs * 1.75, css(col), AL, true);
+        const sx = pad + t + fs * 0.45;
+        P.rect(css(cs.DimText), sx, y + mainH * 0.28, Math.max(1, fs * 0.08), mainH * 0.44);
+        P.text(ds, sx + fs * 0.45, y, width - pad - sx - fs * 0.45, mainH, fs * 1.3, css(cs.Text), AL, true);
+        y += mainH;
+        if (subH) { P.text('#17 ' + L('demo'), pad, y - fs * 0.25, width - pad * 2, subH, fs * 0.75, css(cs.DimText), AL, false, true); y += subH; }
+        P.text(L('sc.approx'), pad, y - fs * 0.2, width - pad * 2, noteH, fs * 0.62, css(cs.DimText), AL, false, true);
+        return [Math.ceil(width), Math.ceil(height), true];
+      }
+    };
+  };
+
+  /* pace over the last laps (UI/PaceWidget.cs) */
+  W.pace = function () {
+    return {
+      draw() {
+        const all = SS(), ps = all.pace, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const pad = Math.round(fs * 0.7), rowH = Math.round(fs * 1.75), headH = Math.round(fs * 2.0), dec = clamp(ps.Decimals, 1, 3);
+        const wNum = fs * 2.8, wVal = fs * (3.4 + 0.5 * dec), wName = fs * 8.5, width = Math.round(pad + wNum + wName + wVal + pad), n = [5, 10].includes(ps.Laps) ? ps.Laps : 3;
+        const me = M.player, src = ps.SameClass ? M.pg.rows : M.rows, pi = src.indexOf(me), want = clamp(ps.Rows, 2, 12), list = [];
+        const start = clamp(pi - Math.floor(want / 2), 0, Math.max(0, src.length - want - 1));
+        for (let i = start; i < src.length && list.length < want + 1; i++) list.push(src[i]);
+        const height = headH + rowH * 1.1 + Math.max(1, list.length) * rowH + pad * 0.5;
+        P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
+        P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
+        P.rect(css(cs.Accent), 0, headH - 2, width, 2);
+        P.text(fmt(L('pc.title'), n), pad, 0, width - pad * 2, headH, fs * 0.82, css(cs.Text), AL, true, true);
+        P.text(L(ps.SameClass ? 'pc.class' : 'pc.all'), pad, 0, width - pad * 2, headH, fs * 0.66, css(cs.DimText), AR, false, true);
+        let y = headH;
+        P.text(L('pc.mine'), pad, y, wNum + wName, rowH * 1.1, fs * 0.8, css(cs.DimText), AL, false, true);
+        P.text(Fmt.lap(me.pace + 0.21), pad + wNum + wName * 0.3, y, wName * 0.7 + wVal, rowH * 1.1, fs * 0.9, css(cs.Text), AR, true, true);
+        y += rowH * 1.1;
+        list.forEach((r, i) => {
+          const mine = r === me;
+          if (mine) { P.rect(css(cs.PlayerBg, bg), 0, y, width, rowH); P.rect(css(cs.Accent, bg), 0, y, 2, rowH); }
+          else if (i % 2 === 1) P.rect(css(cs.RowAltBg, bg), 0, y, width, rowH);
+          P.rect(css(r.d.classColor), 2, y + 3, 2, rowH - 6);
+          P.text('P' + (ps.SameClass ? r.classPos : r.pos), pad, y, wNum, rowH, fs * 0.8, css(cs.DimText), AL, true);
+          P.text(Fmt.name(r.d, 3), pad + wNum, y, wName - 4, rowH, fs * 0.9, css(cs.Text), AL, mine, true);
+          if (!mine) { const [t, b] = paceCell(paceDiff(r), dec, cs); P.text(t, pad + wNum + wName, y, wVal, rowH, fs * 0.9, b, AR, true); }
+          y += rowH;
+        });
+        return [Math.ceil(width), Math.ceil(height)];
+      }
+    };
+  };
+
+  /* stream chat with the app's sample messages (UI/ChatWidget.cs) */
+  W.chat = function () {
+    const PC = [0xFF9146FF, 0xFFFF0033, 0xFF0077FF], NP = [0xFFFF7F50, 0xFF5FB3F9, 0xFF7BD88F, 0xFFF5C451, 0xFFC792EA, 0xFFFF6B9A, 0xFF4FD1C5, 0xFFF29E4C, 0xFF9AA8FF, 0xFFB5E06B];
+    const msgs = ru => [
+      [0, 'apex_hunter', 0xFF1E90FF, ru ? 'какой темп в третьем секторе 🔥' : 'what a pace in sector three 🔥'],
+      [1, 'Mila K', 0, ru ? 'привет из Казани! удачи в гонке' : 'hi from Lisbon! good luck in the race'],
+      [2, 'drift_king', 0xFFE68A46, ru ? 'держи внутреннюю в первом повороте' : 'keep the inside into turn one', null, true],
+      [0, 'pitwall_pete', 0xFF9ACD32, ru ? 'топлива хватит до финиша?' : 'enough fuel to the finish?'],
+      [1, 'Racing Fan', 0, ru ? 'на кофе для пит-стопа' : 'coffee for the pit stop', '$5.00'],
+      [2, 'Sergey', 0xFF46A8E6, ru ? 'обгон был чистый 👏' : 'that pass was clean 👏'],
+    ];
+    function nick(m, s, cs) {
+      if (s.NickColors === 1) return hex(cs.Accent); if (s.NickColors === 2) return hex(cs.Text);
+      let c = m[2];
+      if (!c) { let h = 0; for (const x of m[1]) h = (h * 31 + x.charCodeAt(0)) | 0; c = NP[(h & 0x7FFFFFFF) % NP.length]; }
+      const l = luma(c); if (l < 0.5) c = mix(c, WHITE, Math.min(0.6, (0.5 - l) * 1.6 + 0.15));
+      return c;
+    }
+    function icon(p, x, y, sz) {
+      P.rect(css(PC[p]), x, y, sz, sz, sz * 0.22);
+      const w = css(WHITE), c = x + sz / 2, m = y + sz / 2;
+      if (p === 0) { P.rect(w, x + sz * 0.3, y + sz * 0.28, sz * 0.12, sz * 0.3); P.rect(w, x + sz * 0.56, y + sz * 0.28, sz * 0.12, sz * 0.3); }
+      else if (p === 1) P.poly(w, [c - sz * 0.16, m - sz * 0.22, c + sz * 0.24, m, c - sz * 0.16, m + sz * 0.22]);
+      else P.text('vk', x, y, sz, sz, sz * 0.62, w, AC, true);
+    }
+    /* lays out one message: returns height, draws when y is given */
+    function lay(m, s, cs, fs, width, y0) {
+      const lineH = Math.max(Math.round(fs * 1.45), Math.round(fs * 1.6));
+      let x = 0, y = 0;
+      const nl = () => { x = 0; y += lineH; };
+      const out = y0 !== undefined;
+      if (s.Icons === 0) { const sz = Math.round(fs * 1.15); if (out) icon(m[0], x, y0 + y + (lineH - sz) / 2, sz); x += sz + Math.round(fs * 0.4); }
+      if (m[5]) { const mk = '⚑', mw = P.width(mk, fs * 0.85, true); if (out) P.text(mk, x, y0 + y, mw + 2, lineH, fs * 0.85, css(cs.Accent), AL, true); x += mw + Math.round(fs * 0.25); }
+      const nk = m[1] + ':', nw = Math.min(P.width(nk, fs, true), width - x);
+      if (out) P.text(nk, x, y0 + y, nw + 1, lineH, fs, css(nick(m, s, cs)), AL, true, true);
+      x += nw + Math.round(fs * 0.35);
+      if (m[4]) {
+        const pw = P.width(m[4], fs * 0.85, true), cw = pw + fs * 0.8, ph = fs * 1.2;
+        if (x + cw > width && x > 0) nl();
+        if (out) { P.rect(css(cs.Accent), x, y0 + y + (lineH - ph) / 2, cw, ph, 3); P.text(m[4], x, y0 + y, cw, lineH, fs * 0.85, luma(cs.Accent) > 0.55 ? css(0xFF121212) : css(WHITE), AC, true); }
+        x += cw + Math.round(fs * 0.35);
+      }
+      const sp = P.width(' ', fs);
+      for (const word of m[3].split(' ')) {
+        const ww = P.width(word, fs);
+        if (x + ww > width && x > 0) nl();
+        if (out) P.text(word, x, y0 + y, ww + 2, lineH, fs, css(cs.Text), AL);
+        x += ww + sp;
+      }
+      return y + lineH;
+    }
+    return {
+      draw() {
+        const all = SS(), s = all.chat, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+        const Wd = Math.round(clamp(s.Width, 160, 1600)), H = Math.round(clamp(s.Height, 80, 1600)), bub = s.Style === 1, pad = Math.round(fs * 0.7), headH = s.ShowHeader ? Math.round(fs * 2.2) : 0;
+        if (!bub) {
+          if (headH) { P.part(css(cs.HeaderBg, bg), 0, 0, Wd, headH, 6, true); P.part(css(cs.RowBg, bg), 0, headH, Wd, H - headH, 6, false); P.rect(css(cs.Accent), 0, headH - 2, Wd, 2); }
+          else P.rect(css(cs.RowBg, bg), 0, 0, Wd, H, 6);
+        }
+        if (headH) {
+          const items = [[0, 'Twitch', s.Twitch], [1, 'YouTube', s.YouTube], [2, 'VK', s.Vk]].filter(i => (i[2] || '').trim());
+          const title = P.width(L('chat.title'), fs * 0.85, true), small = fs * 0.72, dot = Math.round(fs * 0.5);
+          let total = title; items.forEach(i => total += pad + dot + 4 + P.width(i[1], small));
+          if (bub) P.rect(css(cs.HeaderBg, bg), 0, 0, Math.min(Wd, total + pad * 2), headH, 6);
+          P.text(L('chat.title'), pad, 0, title + 2, headH, fs * 0.85, css(cs.Text), AL, true);
+          let x = pad + title + pad;
+          if (!items.length && !bub) P.text(L('chat.nochannels'), x, 0, Wd - x - pad, headH, small, css(cs.DimText), AL, false, true);
+          for (const it of items) {
+            const lw = P.width(it[1], small); if (x + dot + 4 + lw > Wd - pad) break;
+            P.rect(css(mix(cs.DimText, cs.RowBg, 0.35)), x, Math.round((headH - dot) / 2), dot, dot, dot / 2);
+            P.text(it[1], x + dot + 4, 0, lw + 2, headH, small, css(cs.DimText)); x += dot + 4 + lw + pad;
+          }
+        }
+        const top = headH + (bub ? pad * 0.5 : pad * 0.6), bottom = H - (bub ? 0 : pad * 0.6), gap = bub ? Math.round(fs * 0.35) : Math.round(fs * 0.25);
+        const bx = bub ? Math.round(fs * 0.65) : 0, byp = bub ? Math.round(fs * 0.3) : 0, edge = s.Icons === 1 ? Math.max(3, Math.round(fs * 0.22)) + Math.round(fs * 0.45) : 0;
+        const left = bub ? 0 : pad, innerW = Wd - left * 2 - bx * 2 - edge, list = msgs(SS().Language !== 'en');
+        P.clip(0, top, Wd, Math.max(0, bottom - top));
+        let y = bottom;
+        for (let i = list.length - 1; i >= 0 && y > top; i--) {
+          const m = list[i], h = lay(m, s, cs, fs, innerW) + byp * 2;
+          y -= h;
+          if (bub) P.rect(m[4] ? css(mix(cs.RowBg, cs.Accent, 0.35), bg) : css(cs.RowBg, bg), 0, y, Wd, h, 6);
+          else if (m[4]) P.rect(css(cs.Accent, 0.18), left - pad * 0.4, y - gap * 0.4, innerW + edge + pad * 0.8, h + gap * 0.8, 4);
+          if (edge) P.rect(css(PC[m[0]]), left + bx, y + byp + 1, Math.max(3, Math.round(fs * 0.22)), h - byp * 2 - 2, 1.5);
+          P.push(left + bx + edge, 0); lay(m, s, cs, fs, innerW, y + byp); P.pop();
+          y -= gap;
+        }
+        P.pop();
+        return [Wd, H];
+      }
+    };
+  };
+
+  /* ---------- hosting: overlays on the demo screen, previews in the settings window ---------- */
+  const live = [];
+  let last = 0, raf = 0;
+  const fitK = () => Math.min(1, innerWidth / 2100);
+  function setup(s) { P.fam = FAM[s.Font] || FAM.Bahnschrift; P.cs = clamp(s.Colors.Corners == null ? 1 : s.Colors.Corners, 0, 1.5); EDIT = !s.Locked; }
+  function paint(o, sz, k, visH) {
+    const cv = o.cv, dpr = Math.min(3, window.devicePixelRatio || 1), cw = Math.max(1, Math.ceil(sz[0] * k)), chh = Math.max(1, Math.ceil(visH));
+    const bw = Math.round(cw * dpr), bh = Math.round(chh * dpr);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    if (o.cw !== cw || o.ch !== chh) { cv.style.width = cw + 'px'; cv.style.height = chh + 'px'; o.cw = cw; o.ch = chh; }
+    const c = o.ctx || (o.ctx = cv.getContext('2d'));
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bw, bh);
+    c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.textBaseline = 'alphabetic'; c.globalAlpha = 1;
+    P.c = c; P.px = k * dpr; P.dry = false;
+    o.w.draw();
+    P.dry = true;
+  }
+  function render(o) {
+    const s = SS(); setup(s);
+    if (o.mode === 'tach') {
+      const W_ = o.cv.parentNode.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1), H = 46;
+      const bw = Math.round(W_ * dpr), bh = Math.round(H * dpr), cv = o.cv;
+      if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; cv.style.width = W_ + 'px'; cv.style.height = H + 'px'; }
+      const c = o.ctx || (o.ctx = cv.getContext('2d'));
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bw, bh); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      P.c = c; P.px = dpr; P.dry = false;
+      const ph = NOW % 4, rpm = ph < 2.6 ? 3500 + 4400 * (ph / 2.6) : ph < 3.4 ? 7900 : 3500, w = Math.min(W_ - 24, 520);
+      drawTach({ rpm, first: 5900, shift: 7300, blink: 7650, red: 8000 }, Math.round((W_ - w) / 2), 15, w, 16);
+      P.dry = true; return;
+    }
+    const ws = s[o.key];
+    P.dry = true; P.px = 1;
+    if (o.mode === 'ov') {
+      const k = clamp(ws.Scale, 0.4, 3) * fitK(); P.px = k * Math.min(3, window.devicePixelRatio || 1);
+      const sz = o.w.draw(); paint(o, sz, k, sz[1] * k);
+    } else {
+      const sz = o.w.draw(), W_ = o.cv.parentNode.clientWidth - 20;
+      const k = Math.min(1, W_ / Math.max(1, sz[0])), vis = Math.min(sz[1] * k, o.maxH);
+      o.cv.parentNode.classList.toggle('cut', sz[1] * k > o.maxH + 0.5);
+      paint(o, sz, k, vis);
+    }
+  }
+  function visible(o) {
+    const cv = o.cv;
+    if (!cv.offsetParent && o.mode !== 'ov') return false;
+    if (o.mode === 'ov') return !cv.classList.contains('off') && !!cv.offsetParent;
+    const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight;
+  }
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    for (let i = live.length - 1; i >= 0; i--) if (!live[i].cv.isConnected) live.splice(i, 1);
+    if (!live.length || !SS()) { cancelAnimationFrame(raf); raf = 0; last = 0; return; }
+    const vis = live.filter(visible);
+    if (!vis.length) { last = 0; return; }
+    const now = t / 1000, dt = last ? now - last : 0; last = now; NOW = now;
+    R.step(dt);
+    for (const o of vis) { try { render(o); } catch (e) { P.dry = true; console.error(e); } }
+  }
+  function add(o) { o.w = o.key ? W[o.key]() : null; live.push(o); if (!raf) raf = requestAnimationFrame(frame); return o; }
+  window.SSW = {
+    has: k => !!W[k],
+    overlay: (cv, key) => add({ cv, key, mode: 'ov' }),
+    preview: (cv, key, maxH) => add({ cv, key, mode: 'prev', maxH: maxH || 230 }),
+    tach: cv => add({ cv, mode: 'tach' }),
+    race: R,
+  };
+})();

@@ -348,3 +348,6 @@ html.demo-on { overflow: hidden; }
 
 /* hover: a small hole in the middle of the big inverted circle shows exactly where the pointer is */
 html.cur-hover .cur > .cur-dot { background: radial-gradient(circle, transparent 0 3.4px, #fff 4px); }
+/* the demo is a desktop thing: on phones, tablets and narrow windows the whole "try it" block is gone */
+html.touch #try, html.touch #demo { display: none !important; }
+@media (max-width: 999px) { #try, #demo { display: none !important; } }
