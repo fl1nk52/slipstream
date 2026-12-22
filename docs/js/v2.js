@@ -372,10 +372,16 @@
   const mouse = { x: -100, y: -100, nx: 0, ny: 0, px: -100, py: -100, vx: 0, vy: 0 };
   const cur = $('.cur'), cdot = $('.cur-dot'), trail = $('.cur-trail'), tctx = trail.getContext('2d');
   const pts = []; let trailDirty = false;
-  function sizeTrail() { const d = Math.min(2, devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tctx.setTransform(d, 0, 0, d, 0, 0); }
-  sizeTrail(); addEventListener('resize', sizeTrail);
+  /* the bitmap follows the canvas's own box: with scrollbar-gutter: stable, 100vw and innerWidth include the scrollbar
+     but the box does not, and a stretched bitmap drifts away from the pointer towards the right edge */
+  function sizeTrail() {
+    const d = Math.min(2, devicePixelRatio || 1), r = trail.getBoundingClientRect();
+    trail.width = Math.round(r.width * d); trail.height = Math.round(r.height * d);
+    tctx.setTransform(trail.width / r.width, 0, 0, trail.height / r.height, 0, 0);
+  }
   const useCur = fine;
   if (useCur) root.classList.add('has-cur');
+  sizeTrail(); addEventListener('resize', sizeTrail);
   let lastT = 0, lastEv = 0;
   function setHover(el) {
     const h = !!(el && el.closest && el.closest('a,button,[data-pal]'));
@@ -421,7 +427,8 @@
   function drawCursor() {
     const now = performance.now();
     while (pts.length && now - pts[0].t > LIFE) pts.shift();
-    if (trailDirty) { tctx.clearRect(0, 0, innerWidth, innerHeight); trailDirty = false; }
+    if (!trail.width && useCur) sizeTrail();
+    if (trailDirty) { tctx.clearRect(0, 0, trail.width, trail.height); trailDirty = false; }
     if (pts.length < 2 || root.classList.contains('cur-hover') || !cur.classList.contains('live')) return;
     const acc = '#8A8A8A';
     /* one filled, tapered ribbon (no overlapping segment strokes, so no beads) */
