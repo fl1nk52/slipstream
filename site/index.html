@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=206">
+<link rel="stylesheet" href="css/v2.css?v=207">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -65,7 +65,6 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><img src="assets/real/clean.jpg?v=202" alt=""></div>
     <canvas id="speed" aria-hidden="true"></canvas>
     <div class="hero-in wrap">
       <p class="ver hi"><span data-version>v1.5.6</span> <i></i> <span data-ru>оверлей для iRacing · Windows</span><span data-en>iRacing overlay · Windows</span></p>
@@ -388,14 +387,13 @@
 
 <div class="demo" id="demo" hidden>
   <div class="d-screen" id="dScreen">
-    <img class="bg" src="assets/real/clean.jpg?v=202" alt="" width="1600" height="900">
-    <img class="dw" data-w="relative" data-anim="relative" style="left:66.2%;top:66.5%;width:31.4%" alt="" src="assets/anim/relative.webp?v=202">
-    <img class="dw" data-w="standings" data-anim="standings" style="left:1%;top:2%;width:33.7%" alt="" src="assets/anim/standings.webp?v=202">
-    <img class="dw" data-w="fuel" data-anim="fuel" style="left:17.5%;top:76%;width:14.3%" alt="" src="assets/anim/fuel.webp?v=202">
-    <img class="dw" data-w="inputs" data-anim="inputs" style="left:38.4%;top:58%;width:23.4%" alt="" src="assets/anim/inputs.webp?v=202">
-    <img class="dw" data-w="safety" data-anim="safety" style="left:1.5%;top:42%;width:14.6%" alt="" src="assets/anim/safety.webp?v=202">
-    <img class="dw" data-w="wind" data-anim="wind" style="left:90.6%;top:3%;width:8.3%" alt="" src="assets/anim/wind.webp?v=202">
-    <img class="dw" data-w="spotter" data-anim="spotter" style="left:38%;top:30%;width:24%" alt="" src="assets/anim/spotter.webp?v=202">
+    <img class="dw off" data-w="standings" data-anim="standings" data-src="assets/anim/standings" style="left:1%;top:2%" alt="">
+    <img class="dw off" data-w="relative" data-anim="relative" data-src="assets/anim/relative" style="left:1%;top:62%" alt="">
+    <img class="dw off" data-w="safety" data-anim="safety" data-src="assets/anim/safety" style="left:28%;top:50%" alt="">
+    <img class="dw off" data-w="fuel" data-anim="fuel" data-src="assets/anim/fuel" style="left:28%;top:74%" alt="">
+    <img class="dw off" data-w="spotter" data-anim="spotter" data-src="assets/anim/spotter" style="left:3%;top:49%" alt="">
+    <img class="dw off" data-w="inputs" data-anim="inputs" data-src="assets/anim/inputs" style="left:1%;top:88%" alt="">
+    <img class="dw off" data-w="pit" data-anim="pit" data-src="assets/anim/pit" style="left:44%;top:87%" alt="">
   </div>
   <div class="d-win" id="dWin">
     <div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button id="dClose" aria-label="Close">×</button></span></div>
@@ -431,7 +429,7 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=206"></script>
+<script src="js/v2.js?v=207"></script>
 <script src="js/snow.js?v=202"></script>
 </body>
 </html>

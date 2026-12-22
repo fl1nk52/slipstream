@@ -291,7 +291,7 @@
     body.classList.add('p-widgets');
     let noteT;
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
-    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); setTimeout(() => say('Включи виджеты переключателями справа', 'Turn widgets on with the switches on the right'), 600); }
     function close(toDownload) {
       if (demo.classList.contains('out')) return;
       /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */
@@ -333,10 +333,21 @@
       if (on) { demo.classList.remove('hidden-ov'); say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); }
     });
     /* widget switches on the Widgets page */
-    $$('.tg', demo).forEach(t => t.addEventListener('click', () => {
-      const off = t.classList.toggle('off');
-      const w = $('.dw[data-w="' + t.dataset.t + '"]', demo); if (w) w.classList.toggle('off', off);
-    }));
+    /* everything starts switched off: a widget is loaded and shown only when its switch is turned on,
+       at the size it really has on a 1080p screen (renders are 2x, so half their pixels) */
+    const fit = w => { if (w.naturalWidth) w.style.width = (w.naturalWidth / 2 * Math.min(1, innerWidth / 1920)).toFixed(1) + 'px'; };
+    $$('.dw', demo).forEach(w => w.addEventListener('load', () => fit(w)));
+    addEventListener('resize', () => $$('.dw', demo).forEach(fit));
+    $$('.tg', demo).forEach(t => {
+      t.classList.add('off');
+      t.addEventListener('click', () => {
+        const off = t.classList.toggle('off');
+        const w = $('.dw[data-w="' + t.dataset.t + '"]', demo); if (!w) return;
+        if (!off && !w.getAttribute('src')) w.src = B + 'assets/anim/' + w.dataset.anim + sfx() + '.webp' + V;
+        w.classList.toggle('off', off);
+        if (!off) demo.classList.remove('hidden-ov');
+      });
+    });
     /* the window: close to "tray", drag by its title bar */
     $('#dClose').addEventListener('click', () => { win.classList.add('closed'); $('#dOpen').hidden = false; });
     $('#dOpen').addEventListener('click', () => { win.classList.remove('closed'); $('#dOpen').hidden = true; });
@@ -352,7 +363,7 @@
       });
     }
     drag($('#dBar'), win, {
-      start: () => { const r = win.getBoundingClientRect(); win.style.right = 'auto'; win.style.bottom = 'auto'; return r; },
+      start: () => { const r = win.getBoundingClientRect(); win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.translate = 'none'; return r; },
       move: (r, dx, dy) => { win.style.left = Math.max(-r.width + 80, Math.min(innerWidth - 80, r.left + dx)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 40, r.top + dy)) + 'px'; }
     });
     const scr = $('#dScreen');
