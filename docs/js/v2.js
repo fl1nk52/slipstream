@@ -79,6 +79,91 @@
   /* settings tabs */
   chips('#appTabs', d => { const i = $('#appImg'); i.dataset.app = d.t; i.src = `${B}assets/app/settings-${d.t}${sfx()}.webp${V}`; });
 
+
+  /* ---------- motion ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.hi').forEach((e, i) => setTimeout(() => e.classList.add('in'), 120 + i * 140));
+  $$('.bento .tile').forEach((e, i) => e.style.transitionDelay = (i % 4) * 80 + 'ms');
+  $$('.tl li, .steps li').forEach((e, i) => e.style.transitionDelay = (i % 4) * 90 + 'ms');
+  const screen = $('#screen');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => screen.classList.add('on'), 350); o.disconnect(); } }), { threshold: .25 }).observe(screen);
+
+  /* the cockpit lies back and straightens up as you scroll */
+  function tilt() {
+    const r = screen.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (r.top - innerHeight * .12) / (innerHeight * .55)));
+    screen.style.setProperty('--t', reduce ? 0 : t.toFixed(3));
+  }
+  addEventListener('scroll', tilt, { passive: true }); addEventListener('resize', tilt); tilt();
+
+  /* counters */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.textContent || +el.dataset.to, t0 = performance.now();
+    if (reduce) return;
+    (function step(now) { const k = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+  }), { threshold: .6 });
+  $$('.stats b').forEach(b => cio.observe(b));
+
+  /* speed lines behind the logo */
+  const cv = $('#speed'), cx = cv.getContext('2d');
+  let lines = [], cw = 0, ch = 0;
+  function sizeSpeed() { const d = Math.min(2, devicePixelRatio || 1); cw = cv.clientWidth; ch = cv.clientHeight; cv.width = cw * d; cv.height = ch * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    lines = Array.from({ length: Math.round(cw / 22) }, () => mk(true)); }
+  function mk(any) { return { x: any ? Math.random() * cw : -400, y: Math.pow(Math.random(), 1.4) * ch * .75, l: 80 + Math.random() * 320, v: 500 + Math.random() * 1400, a: .05 + Math.random() * .22 }; }
+  sizeSpeed(); addEventListener('resize', sizeSpeed);
+  let heroVis = true;
+  new IntersectionObserver(es => heroVis = es[0].isIntersecting).observe(cv);
+  let lt = performance.now();
+  function speed(now) {
+    const dt = Math.min(.05, (now - lt) / 1000); lt = now;
+    if (heroVis && !document.hidden) {
+      cx.clearRect(0, 0, cw, ch);
+      const sp = 1 + Math.min(3, Math.abs(scrollY) / 300);
+      for (const s of lines) {
+        s.x += s.v * dt * sp; if (s.x - s.l > cw) Object.assign(s, mk(false));
+        const g = cx.createLinearGradient(s.x - s.l, 0, s.x, 0);
+        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${s.a})`);
+        cx.strokeStyle = g; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(s.x - s.l, s.y); cx.lineTo(s.x, s.y); cx.stroke();
+      }
+    }
+    requestAnimationFrame(speed);
+  }
+  if (!reduce) requestAnimationFrame(speed);
+
+  /* things that play by themselves until you touch them */
+  function auto(box, ms, when) {
+    let stop = false, el = $(box); if (!el) return;
+    el.addEventListener('pointerdown', () => stop = true, { capture: true });
+    let vis = false; new IntersectionObserver(es => vis = es[0].isIntersecting, { threshold: .3 }).observe(el);
+    setInterval(() => { if (!stop && vis && !document.hidden) when(); }, ms);
+    return () => stop;
+  }
+  function nextChip(sel) { const bs = $$(sel + ' button'); const i = bs.findIndex(b => b.classList.contains('on')); bs[(i + 1) % bs.length].click(); }
+  /* settings tabs every 4.5 s with a progress line */
+  const shot = $('.app-shot');
+  function restartProg() { shot.classList.remove('run'); void shot.offsetWidth; shot.classList.add('run'); }
+  let appStopped = false;
+  $('#appTabs').addEventListener('pointerdown', () => { appStopped = true; shot.classList.remove('run'); });
+  let appVis = false; new IntersectionObserver(es => { appVis = es[0].isIntersecting; if (appVis && !appStopped) restartProg(); }, { threshold: .3 }).observe(shot);
+  setInterval(() => { if (!appStopped && appVis && !document.hidden) { nextChip('#appTabs'); restartProg(); } }, 4500);
+  /* style compare: the handle sweeps and the style changes until you grab it */
+  let sweep = !reduce, sw0 = performance.now();
+  ['pointerdown', 'keydown'].forEach(ev => cmp.addEventListener(ev, () => sweep = false));
+  $('#styleChips').addEventListener('pointerdown', () => sweep = false);
+  let lastStyle = 0;
+  (function sw(now) {
+    if (sweep) {
+      const p = 50 + 32 * Math.sin((now - sw0) / 1300);
+      cmp.style.setProperty('--p', p.toFixed(1) + '%'); range.value = p;
+      if (now - lastStyle > 8200) { if (lastStyle) nextChip('#styleChips'); lastStyle = now; }
+      requestAnimationFrame(sw);
+    }
+  })(sw0);
+  /* spotter flips between capsule and radar */
+  auto('#spotView', 3500, () => nextChip('#spotChips'));
+  $('#spotChips').addEventListener('pointerdown', () => { const v = $('#spotView'); v.dispatchEvent(new PointerEvent('pointerdown')); });
+
   /* ---------- cursor ----------
      The dot is moved inside the pointer event itself (no easing, no lag).
      A comet tail behind it follows the real path of the pointer. */

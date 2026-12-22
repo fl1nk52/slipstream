@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=200" rel="stylesheet"/>
+<link href="../css/v2.css?v=201" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'en';
@@ -63,43 +63,39 @@
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-<div class="wrap hero-top">
-<div>
-<p class="ver"><span data-version="">v1.5.6</span> <i></i> <span>Windows 10 and 11</span></p>
-<h1><span>The iRacing overlay<br/>that stays out of your way</span></h1>
-</div>
-<div class="hero-side">
-<p class="lead"><span>Standings, relative, fuel, spotter, inputs, a Safety Rating calculator and seven more widgets in one small .exe. No browser, smooth up to 240 Hz.</span></p>
-<div class="cta">
+<canvas aria-hidden="true" id="speed"></canvas>
+<div class="hero-in wrap">
+<p class="ver hi"><span data-version="">v1.5.6</span> <i></i> <span>iRacing overlay · Windows</span></p>
+<h1 aria-label="SlipStream" class="mark hi"><span>Slip</span><span>Stream</span></h1>
+<p class="lead hi"><span>Standings, relative, fuel, spotter, inputs and a Safety Rating calculator on top of the game. Light, smooth, one .exe.</span></p>
+<div class="cta hi">
 <a class="btn btn-w btn-lg" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
 <svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
 <span>Download</span> <small><span data-size="">69,6</span><span> MB</span></small>
 </a>
-<a class="btn btn-g btn-lg" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a>
+<a class="btn btn-g btn-lg" href="#widgets"><span>What it does</span></a>
 </div>
 <p class="pc-note"><span>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
 </div>
-</div>
-<div class="wrap">
+<div class="wrap stage">
 <div class="screen" id="screen">
 <img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=200" width="1600"/>
-<img alt="" class="w" data-anim="standings" height="1100" src="../assets/anim/standings-en.webp?v=200" style="left:.1%;top:.2%;width:33.7%" width="1586"/>
-<img alt="" class="w" data-anim="safety" height="516" src="../assets/anim/safety-en.webp?v=200" style="left:1.5%;top:41.3%;width:14.6%" width="468"/>
-<img alt="" class="w" data-anim="fuel" height="438" src="../assets/anim/fuel-en.webp?v=200" style="left:17.5%;top:78.9%;width:14.3%" width="540"/>
-<img alt="" class="w" data-anim="inputs" height="210" src="../assets/anim/inputs-en.webp?v=200" style="left:38.4%;top:58%;width:23.4%" width="1136"/>
-<img alt="" class="w" data-anim="wind" height="398" src="../assets/anim/wind-en.webp?v=200" style="left:91.6%;top:11.6%;width:8.3%" width="312"/>
-<img alt="" class="w" data-anim="chat" height="600" src="../assets/anim/chat-en.webp?v=200" style="left:80%;top:31.6%;width:20%" width="760"/>
-<img alt="" class="w" data-anim="relative" height="546" src="../assets/anim/relative-en.webp?v=200" style="left:68.4%;top:68.8%;width:31.4%" width="958"/>
+<img alt="" class="w" data-anim="relative" height="546" src="../assets/anim/relative-en.webp?v=200" style="left:66%;top:63%;width:32%" width="958"/>
+<img alt="" class="w" data-anim="inputs" height="210" src="../assets/anim/inputs-en.webp?v=200" style="left:37%;top:66%;width:26%" width="1136"/>
+<img alt="" class="w" data-anim="fuel" height="438" src="../assets/anim/fuel-en.webp?v=200" style="left:2%;top:66%;width:15%" width="540"/>
 </div>
-<p class="cap"><span>A real iRacing frame. Every widget on it is recorded from the app itself, not a mock-up.</span></p>
-</div>
-<div class="wrap stats">
-<div><b>12</b><span>widgets</span></div>
-<div><b>4</b><span>table styles</span></div>
-<div><b>6</b><span>one-click palettes</span></div>
-<div><b data-count="">30</b><span>releases since 8 December</span></div>
 </div>
 </section>
+<div aria-hidden="true" class="ticker"><div class="ticker-t">
+<span>STANDINGS</span><span>RELATIVE</span><span>FUEL</span><span>SPOTTER</span><span>RADAR</span><span>INPUTS</span><span>SAFETY RATING</span><span>WIND</span><span>PUSH-TO-PASS</span><span>PACE</span><span>OBS</span><span>TRADING PAINTS</span>
+<span>STANDINGS</span><span>RELATIVE</span><span>FUEL</span><span>SPOTTER</span><span>RADAR</span><span>INPUTS</span><span>SAFETY RATING</span><span>WIND</span><span>PUSH-TO-PASS</span><span>PACE</span><span>OBS</span><span>TRADING PAINTS</span>
+</div></div>
+<div class="wrap stats">
+<div><b data-to="12">12</b><span>widgets</span></div>
+<div><b data-to="4">4</b><span>table styles</span></div>
+<div><b data-to="6">6</b><span>one-click palettes</span></div>
+<div><b data-count="" data-to="30">30</b><span>releases since 8 December</span></div>
+</div>
 <!-- WIDGETS -->
 <section class="band" id="widgets">
 <div class="wrap">
@@ -279,7 +275,7 @@
 <button data-t="obs">OBS</button>
 <button data-t="behaviour"><span>Behaviour</span></button>
 </div>
-<div class="app-shot"><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=200" width="2528"/></div>
+<div class="app-shot"><i class="prog" id="appProg"></i><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=200" width="2528"/></div>
 </div>
 </section>
 <!-- CHANGELOG -->
@@ -331,7 +327,7 @@
 <div class="links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
 </footer>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
-<script src="../js/v2.js?v=200"></script>
+<script src="../js/v2.js?v=201"></script>
 <script src="../js/snow.js?v=200"></script>
 </body>
 </html>

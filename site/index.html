@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=200">
+<link rel="stylesheet" href="css/v2.css?v=201">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -65,43 +65,41 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hero-top">
-      <div>
-        <p class="ver"><span data-version>v1.5.6</span> <i></i> <span data-ru>Windows 10 и 11</span><span data-en>Windows 10 and 11</span></p>
-        <h1><span data-ru>Оверлей для iRacing,<br>который не мешает ехать</span><span data-en>The iRacing overlay<br>that stays out of your way</span></h1>
+    <canvas id="speed" aria-hidden="true"></canvas>
+    <div class="hero-in wrap">
+      <p class="ver hi"><span data-version>v1.5.6</span> <i></i> <span data-ru>оверлей для iRacing · Windows</span><span data-en>iRacing overlay · Windows</span></p>
+      <h1 class="mark hi" aria-label="SlipStream"><span>Slip</span><span>Stream</span></h1>
+      <p class="lead hi"><span data-ru>Таблица, релатив, топливо, спотер, инпуты и калькулятор Safety Rating поверх игры. Лёгкий, плавный, в одном .exe.</span><span data-en>Standings, relative, fuel, spotter, inputs and a Safety Rating calculator on top of the game. Light, smooth, one .exe.</span></p>
+      <div class="cta hi">
+        <a class="btn btn-w btn-lg" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-ru>Скачать</span><span data-en>Download</span> <small><span data-size>69,6</span><span data-ru> МБ</span><span data-en> MB</span></small>
+        </a>
+        <a class="btn btn-g btn-lg" href="#widgets"><span data-ru>Что умеет</span><span data-en>What it does</span></a>
       </div>
-      <div class="hero-side">
-        <p class="lead"><span data-ru>Таблица, релатив, топливо, спотер, инпуты, калькулятор Safety Rating и ещё семь виджетов в одном небольшом .exe. Без браузера, плавно до 240 Гц.</span><span data-en>Standings, relative, fuel, spotter, inputs, a Safety Rating calculator and seven more widgets in one small .exe. No browser, smooth up to 240 Hz.</span></p>
-        <div class="cta">
-          <a class="btn btn-w btn-lg" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
-            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-ru>Скачать</span><span data-en>Download</span> <small><span data-size>69,6</span><span data-ru> МБ</span><span data-en> MB</span></small>
-          </a>
-          <a class="btn btn-g btn-lg" href="https://github.com/fl1nk52/slipstream" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <p class="pc-note"><span data-ru>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span><span data-en>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
-      </div>
+      <p class="pc-note"><span data-ru>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span><span data-en>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
     </div>
-    <div class="wrap">
+    <div class="wrap stage">
       <div class="screen" id="screen">
         <img class="bg" src="assets/real/clean.jpg?v=200" alt="" width="1600" height="900" fetchpriority="high">
-        <img class="w" data-anim="standings" style="left:.1%;top:.2%;width:33.7%" alt="" src="assets/anim/standings.webp?v=200">
-        <img class="w" data-anim="safety" style="left:1.5%;top:41.3%;width:14.6%" alt="" src="assets/anim/safety.webp?v=200">
-        <img class="w" data-anim="fuel" style="left:17.5%;top:78.9%;width:14.3%" alt="" src="assets/anim/fuel.webp?v=200">
-        <img class="w" data-anim="inputs" style="left:38.4%;top:58%;width:23.4%" alt="" src="assets/anim/inputs.webp?v=200">
-        <img class="w" data-anim="wind" style="left:91.6%;top:11.6%;width:8.3%" alt="" src="assets/anim/wind.webp?v=200">
-        <img class="w" data-anim="chat" style="left:80%;top:31.6%;width:20%" alt="" src="assets/anim/chat.webp?v=200">
-        <img class="w" data-anim="relative" style="left:68.4%;top:68.8%;width:31.4%" alt="" src="assets/anim/relative.webp?v=200">
+        <img class="w" data-anim="relative" style="left:66%;top:63%;width:32%" alt="" src="assets/anim/relative.webp?v=200">
+        <img class="w" data-anim="inputs" style="left:37%;top:66%;width:26%" alt="" src="assets/anim/inputs.webp?v=200">
+        <img class="w" data-anim="fuel" style="left:2%;top:66%;width:15%" alt="" src="assets/anim/fuel.webp?v=200">
       </div>
-      <p class="cap"><span data-ru>Настоящий кадр из iRacing. Все виджеты на нём записаны из самой программы, это не макет.</span><span data-en>A real iRacing frame. Every widget on it is recorded from the app itself, not a mock-up.</span></p>
-    </div>
-    <div class="wrap stats">
-      <div><b>12</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
-      <div><b>4</b><span data-ru>стиля таблиц</span><span data-en>table styles</span></div>
-      <div><b>6</b><span data-ru>палитр в один клик</span><span data-en>one-click palettes</span></div>
-      <div><b data-count>30</b><span data-ru>релизов с 8 декабря</span><span data-en>releases since 8 December</span></div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-t">
+    <span>STANDINGS</span><span>RELATIVE</span><span>FUEL</span><span>SPOTTER</span><span>RADAR</span><span>INPUTS</span><span>SAFETY RATING</span><span>WIND</span><span>PUSH-TO-PASS</span><span>PACE</span><span>OBS</span><span>TRADING PAINTS</span>
+    <span>STANDINGS</span><span>RELATIVE</span><span>FUEL</span><span>SPOTTER</span><span>RADAR</span><span>INPUTS</span><span>SAFETY RATING</span><span>WIND</span><span>PUSH-TO-PASS</span><span>PACE</span><span>OBS</span><span>TRADING PAINTS</span>
+  </div></div>
+
+  <div class="wrap stats">
+    <div><b data-to="12">12</b><span data-ru>виджетов</span><span data-en>widgets</span></div>
+    <div><b data-to="4">4</b><span data-ru>стиля таблиц</span><span data-en>table styles</span></div>
+    <div><b data-to="6">6</b><span data-ru>палитр в один клик</span><span data-en>one-click palettes</span></div>
+    <div><b data-count data-to="30">30</b><span data-ru>релизов с 8 декабря</span><span data-en>releases since 8 December</span></div>
+  </div>
 
   <!-- WIDGETS -->
   <section class="band" id="widgets">
@@ -294,7 +292,7 @@
         <button data-t="obs">OBS</button>
         <button data-t="behaviour"><span data-ru>Программа</span><span data-en>Behaviour</span></button>
       </div>
-      <div class="app-shot"><img id="appImg" data-app="widgets" src="assets/app/settings-widgets.webp?v=200" alt="" loading="lazy"></div>
+      <div class="app-shot"><i class="prog" id="appProg"></i><img id="appImg" data-app="widgets" src="assets/app/settings-widgets.webp?v=200" alt="" loading="lazy"></div>
     </div>
   </section>
 
@@ -351,7 +349,7 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=200"></script>
+<script src="js/v2.js?v=201"></script>
 <script src="js/snow.js?v=200"></script>
 </body>
 </html>
