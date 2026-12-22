@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const fine = matchMedia('(pointer: fine)').matches;
   const B = window.SS_BASE || '';
-  const V = '?v=200';
+  const V = '?v=202';
   const lang = () => root.lang === 'en' ? 'en' : 'ru';
   const sfx = () => lang() === 'en' ? '-en' : '';
 
@@ -85,16 +85,32 @@
   $$('.hi').forEach((e, i) => setTimeout(() => e.classList.add('in'), 120 + i * 140));
   $$('.bento .tile').forEach((e, i) => e.style.transitionDelay = (i % 4) * 80 + 'ms');
   $$('.tl li, .steps li').forEach((e, i) => e.style.transitionDelay = (i % 4) * 90 + 'ms');
-  const screen = $('#screen');
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => screen.classList.add('on'), 350); o.disconnect(); } }), { threshold: .25 }).observe(screen);
-
-  /* the cockpit lies back and straightens up as you scroll */
-  function tilt() {
-    const r = screen.getBoundingClientRect();
-    const t = Math.max(0, Math.min(1, (r.top - innerHeight * .12) / (innerHeight * .55)));
+  /* story: the cockpit straightens up, pins, and widgets arrive one by one while you scroll */
+  const screen = $('#screen'), story = $('#tour'), ws = $$('#screen .w'), caps = $$('#storyCap .cap-step'), bar = $('#storyBar');
+  let lastStep = -1;
+  function storyTick() {
+    const r = story.getBoundingClientRect(), pinTop = 61;
+    const t = Math.max(0, Math.min(1, (r.top - pinTop) / (innerHeight * .7)));
     screen.style.setProperty('--t', reduce ? 0 : t.toFixed(3));
+    const p = Math.max(0, Math.min(.9999, (pinTop - r.top) / (r.height - (innerHeight - pinTop))));
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    const step = Math.floor(p * 8);
+    if (step === lastStep) return; lastStep = step;
+    ws.forEach(w => { const s = +w.dataset.step; w.classList.toggle('show', s <= step); w.classList.toggle('cur', s === step); });
+    screen.classList.toggle('all', step >= 7);
+    caps.forEach(c => c.classList.toggle('on', +c.dataset.step === step));
   }
-  addEventListener('scroll', tilt, { passive: true }); addEventListener('resize', tilt); tilt();
+  addEventListener('scroll', storyTick, { passive: true }); addEventListener('resize', storyTick); storyTick();
+
+  /* switching pictures must be instant: load every variant up front */
+  addEventListener('load', () => setTimeout(() => {
+    const L = sfx(), list = [];
+    ['standings', 'relative'].forEach(w => [0, 1, 2, 3].forEach(i => list.push('assets/styles/' + w + '-' + i + '.webp')));
+    [0, 1, 2, 3, 4, 5].forEach(i => list.push('assets/styles/pal-' + i + '.webp'));
+    ['Arial', 'Consolas', 'Roboto', 'Segoe_UI'].forEach(f => list.push('assets/styles/font-' + f + '.webp'));
+    $$('#appTabs button').forEach(b => list.push('assets/app/settings-' + b.dataset.t + L + '.webp'));
+    list.forEach(u => { const i = new Image(); i.src = B + u + V; });
+  }, 600));
 
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {

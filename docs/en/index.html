@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=201" rel="stylesheet"/>
+<link href="../css/v2.css?v=202" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'en';
@@ -77,12 +77,32 @@
 </div>
 <p class="pc-note"><span>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
 </div>
-<div class="wrap stage">
+</section>
+<!-- STORY: pinned cockpit, widgets appear one by one while you scroll -->
+<section class="story" id="tour">
+<div class="story-pin">
+<div class="wrap story-in">
 <div class="screen" id="screen">
-<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=200" width="1600"/>
-<img alt="" class="w" data-anim="relative" height="546" src="../assets/anim/relative-en.webp?v=200" style="left:66%;top:63%;width:32%" width="958"/>
-<img alt="" class="w" data-anim="inputs" height="210" src="../assets/anim/inputs-en.webp?v=200" style="left:37%;top:66%;width:26%" width="1136"/>
-<img alt="" class="w" data-anim="fuel" height="438" src="../assets/anim/fuel-en.webp?v=200" style="left:2%;top:66%;width:15%" width="540"/>
+<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=202" width="1600"/>
+<img alt="" class="w" data-anim="relative" data-step="1" height="546" src="../assets/anim/relative-en.webp?v=202" style="left:68.4%;top:68.8%;width:31.4%" width="958"/>
+<img alt="" class="w" data-anim="standings" data-step="2" height="1100" src="../assets/anim/standings-en.webp?v=202" style="left:.1%;top:.2%;width:33.7%" width="1586"/>
+<img alt="" class="w" data-anim="fuel" data-step="3" height="438" src="../assets/anim/fuel-en.webp?v=202" style="left:17.5%;top:78.9%;width:14.3%" width="540"/>
+<img alt="" class="w" data-anim="inputs" data-step="4" height="210" src="../assets/anim/inputs-en.webp?v=202" style="left:38.4%;top:58%;width:23.4%" width="1136"/>
+<img alt="" class="w" data-anim="safety" data-step="5" height="516" src="../assets/anim/safety-en.webp?v=202" style="left:1.5%;top:41.3%;width:14.6%" width="468"/>
+<img alt="" class="w" data-anim="wind" data-step="6" height="398" src="../assets/anim/wind-en.webp?v=202" style="left:91.6%;top:11.6%;width:8.3%" width="312"/>
+<img alt="" class="w" data-anim="chat" data-step="6" height="600" src="../assets/anim/chat-en.webp?v=202" style="left:80%;top:31.6%;width:20%" width="760"/>
+</div>
+<div class="story-cap" id="storyCap">
+<div class="cap-step on" data-step="0"><b>00</b><h3><span>This is iRacing. No overlay yet.</span></h3><p><span>Scroll and SlipStream adds the widgets one by one.</span></p></div>
+<div class="cap-step" data-step="1"><b>01</b><h3><span>Relative</span></h3><p><span>Who is near you on track and by how much. Colour shows which lap they are on.</span></p></div>
+<div class="cap-step" data-step="2"><b>02</b><h3><span>Standings</span></h3><p><span>The whole race by class: positions, iRating, licences, best laps and gaps.</span></p></div>
+<div class="cap-step" data-step="3"><b>03</b><h3><span>Fuel</span></h3><p><span>Laps left in the tank and how much to add at the stop.</span></p></div>
+<div class="cap-step" data-step="4"><b>04</b><h3><span>Inputs and rev lights</span></h3><p><span>Throttle, brake, wheel, gear and shift lights. Smooth even at 240 Hz.</span></p></div>
+<div class="cap-step" data-step="5"><b>05</b><h3>Safety Rating</h3><p><span>The SR you would get if the session ended right now.</span></p></div>
+<div class="cap-step" data-step="6"><b>06</b><h3><span>Wind and stream chat</span></h3><p><span>Where the wind comes from, and Twitch, YouTube and VK messages in one window.</span></p></div>
+<div class="cap-step" data-step="7"><b>07</b><h3><span>All together</span></h3><p><span>Each widget turns on separately and goes where you want it. All of it is one small .exe.</span></p></div>
+<div class="story-bar"><i id="storyBar"></i></div>
+</div>
 </div>
 </div>
 </section>
@@ -104,18 +124,18 @@
 <p><span>Each one turns on separately, scales from a corner and remembers its place, even on triple screens.</span></p>
 </div>
 <div class="bento">
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings-en.webp?v=200" width="1586"/></div><h3><span>Standings</span></h3><p><span>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative-en.webp?v=200" width="958"/></div><h3><span>Relative</span></h3><p><span>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel-en.webp?v=200" width="540"/></div><h3><span>Fuel</span></h3><p><span>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=200" width="664"/></div><h3><span>Spotter</span></h3><p><span>A to-scale capsule or the new radar with the cars around you.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=200" width="468"/></div><h3>Safety Rating</h3><p><span>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind-en.webp?v=200" width="312"/></div><h3><span>Wind</span></h3><p><span>Where the wind blows from relative to your nose.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=200" width="1136"/></div><h3><span>Inputs and rev lights</span></h3><p><span>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=200" width="442"/></div><h3>Push-to-Pass / OTS</h3><p><span>IndyCar and Super Formula: status, seconds, reserve and cooldown.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=200" width="480"/></div><h3><span>Stopped car</span></h3><p><span>Seconds until you reach a stopped or crawling car.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=200" width="458"/></div><h3><span>Pace</span></h3><p><span>Your average over clean laps against your class.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="pit" height="224" loading="lazy" src="../assets/anim/pit-en.webp?v=200" width="420"/></div><h3><span>Pit limiter</span></h3><p><span>Limiter state, speed against the limit and distance to the line.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=200" width="760"/></div><h3><span>Stream chat</span></h3><p><span>Twitch, YouTube and VK in one window, no login needed.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings-en.webp?v=202" width="1586"/></div><h3><span>Standings</span></h3><p><span>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative-en.webp?v=202" width="958"/></div><h3><span>Relative</span></h3><p><span>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel-en.webp?v=202" width="540"/></div><h3><span>Fuel</span></h3><p><span>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/></div><h3><span>Spotter</span></h3><p><span>A to-scale capsule or the new radar with the cars around you.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=202" width="468"/></div><h3>Safety Rating</h3><p><span>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind-en.webp?v=202" width="312"/></div><h3><span>Wind</span></h3><p><span>Where the wind blows from relative to your nose.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=202" width="1136"/></div><h3><span>Inputs and rev lights</span></h3><p><span>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=202" width="442"/></div><h3>Push-to-Pass / OTS</h3><p><span>IndyCar and Super Formula: status, seconds, reserve and cooldown.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=202" width="480"/></div><h3><span>Stopped car</span></h3><p><span>Seconds until you reach a stopped or crawling car.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=202" width="458"/></div><h3><span>Pace</span></h3><p><span>Your average over clean laps against your class.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pit" height="224" loading="lazy" src="../assets/anim/pit-en.webp?v=202" width="420"/></div><h3><span>Pit limiter</span></h3><p><span>Limiter state, speed against the limit and distance to the line.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=202" width="760"/></div><h3><span>Stream chat</span></h3><p><span>Twitch, YouTube and VK in one window, no login needed.</span></p></article>
 </div>
 </div>
 </section>
@@ -138,8 +158,8 @@
 </div>
 </div>
 <div class="cmp" id="cmpStyle" style="--p:50%">
-<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=200" width="1190"/>
-<img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=200" width="1190"/>
+<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=202" width="1190"/>
+<img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=202" width="1190"/>
 <span class="tag tag-l"><span>Classic</span></span><span class="tag tag-r" id="cmpName"><span>Cards</span></span>
 <input aria-label="Compare" max="100" min="0" type="range" value="50"/>
 <i class="handle"></i>
@@ -165,7 +185,7 @@
 <button data-f="Consolas">Consolas</button>
 </div>
 </div>
-<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=200" width="1190"/></div>
+<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=202" width="1190"/></div>
 </div>
 <div class="wrap lab">
 <div class="lab-text">
@@ -177,8 +197,8 @@
 </div>
 </div>
 <div class="frame frame-scene" id="spotView">
-<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=200" width="664"/>
-<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=200" width="1078"/>
+<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/>
+<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=202" width="1078"/>
 </div>
 </div>
 </section>
@@ -190,7 +210,7 @@
 <p><span>Everything comes from the official iRacing SDK only. Where iRacing gives no data, the feature simply switches off.</span></p>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=200" width="468"/></div>
+<div class="pic-box"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=202" width="468"/></div>
 <div>
 <h3><span>Know your Safety Rating before the finish</span></h3>
 <p><span>The calculator counts corners and incidents and shows the SR you would get if the session ended now, and how many more incidents you can afford.</span></p>
@@ -199,7 +219,7 @@
 </div>
 </div>
 <div class="row row-rev">
-<div class="pic-box"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=200" width="480"/></div>
+<div class="pic-box"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped-en.webp?v=202" width="480"/></div>
 <div>
 <h3><span>A stopped car round the corner</span></h3>
 <p><span>After a car hits the wall the warning shows in about half a second. It also catches cars limping along the wall: slower than half their class's normal speed at that spot.</span></p>
@@ -207,21 +227,21 @@
 </div>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=200" width="458"/></div>
+<div class="pic-box"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace-en.webp?v=202" width="458"/></div>
 <div>
 <h3><span>Pace and projected iRating</span></h3>
 <p><span>Your average over 3, 5 or 10 clean laps against your class: pit laps, off-tracks, lap one and cautions are left out. The "iRating 1029 (+55)" line shows what you would get right now.</span></p>
 </div>
 </div>
 <div class="row row-rev">
-<div class="pic-box"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=200" width="442"/></div>
+<div class="pic-box"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p-en.webp?v=202" width="442"/></div>
 <div>
 <h3>Push-to-Pass <span>and</span> OTS</h3>
 <p><span>For IndyCar and Super Formula SF23: available, active, cooldown. A reserve bar and a timer, and the same for rivals nearby. On cars without it the widget hides itself.</span></p>
 </div>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=200" width="1136"/></div>
+<div class="pic-box"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=202" width="1136"/></div>
 <div>
 <h3><span>Your own pedals in replays</span></h3>
 <p><span>While you drive, SlipStream records pedals, wheel, gear, rpm and brake bias. In the replay the inputs play second by second, with pause and rewind. The last 6 events are kept.</span></p>
@@ -240,18 +260,18 @@
 <section class="band band-alt" id="stream">
 <div class="wrap duo">
 <article class="card">
-<div class="card-pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=200" width="760"/></div>
+<div class="card-pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat-en.webp?v=202" width="760"/></div>
 <h3><span>One chat for three platforms</span></h3>
 <p><span>Twitch, YouTube and VK Video Live in one overlay at once. Platform icons, nickname colours and emotes.</span></p>
 </article>
 <article class="card">
-<div class="card-pic shot"><img alt="" data-app="obs" height="1642" loading="lazy" src="../assets/app/settings-obs-en.webp?v=200" width="2528"/></div>
+<div class="card-pic shot"><img alt="" data-app="obs" height="1642" loading="lazy" src="../assets/app/settings-obs-en.webp?v=202" width="2528"/></div>
 <h3><span>Widgets straight into OBS</span></h3>
 <p><span>Each widget has its own link, for example localhost:8787/w/relative. Add it as a Browser Source and the widget appears on a transparent background, no window capture.</span></p>
 </article>
 </div>
 <div class="wrap row paints" id="paints">
-<div class="pic-box shot"><img alt="" data-app="paints" height="1642" loading="lazy" src="../assets/app/settings-paints-en.webp?v=200" width="2528"/></div>
+<div class="pic-box shot"><img alt="" data-app="paints" height="1642" loading="lazy" src="../assets/app/settings-paints-en.webp?v=202" width="2528"/></div>
 <div>
 <h3><span>Trading Paints liveries without another app</span></h3>
 <p><span>While you are in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. The "Update my paints" button fetches your own paints for every car again. Helmets and suits if you want them.</span></p>
@@ -275,7 +295,7 @@
 <button data-t="obs">OBS</button>
 <button data-t="behaviour"><span>Behaviour</span></button>
 </div>
-<div class="app-shot"><i class="prog" id="appProg"></i><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=200" width="2528"/></div>
+<div class="app-shot"><i class="prog" id="appProg"></i><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets-en.webp?v=202" width="2528"/></div>
 </div>
 </section>
 <!-- CHANGELOG -->
@@ -327,7 +347,7 @@
 <div class="links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
 </footer>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
-<script src="../js/v2.js?v=201"></script>
-<script src="../js/snow.js?v=200"></script>
+<script src="../js/v2.js?v=202"></script>
+<script src="../js/snow.js?v=202"></script>
 </body>
 </html>

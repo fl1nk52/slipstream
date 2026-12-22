@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=201">
+<link rel="stylesheet" href="css/v2.css?v=202">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -79,12 +79,33 @@
       </div>
       <p class="pc-note"><span data-ru>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span><span data-en>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
     </div>
-    <div class="wrap stage">
-      <div class="screen" id="screen">
-        <img class="bg" src="assets/real/clean.jpg?v=200" alt="" width="1600" height="900" fetchpriority="high">
-        <img class="w" data-anim="relative" style="left:66%;top:63%;width:32%" alt="" src="assets/anim/relative.webp?v=200">
-        <img class="w" data-anim="inputs" style="left:37%;top:66%;width:26%" alt="" src="assets/anim/inputs.webp?v=200">
-        <img class="w" data-anim="fuel" style="left:2%;top:66%;width:15%" alt="" src="assets/anim/fuel.webp?v=200">
+  </section>
+
+  <!-- STORY: pinned cockpit, widgets appear one by one while you scroll -->
+  <section class="story" id="tour">
+    <div class="story-pin">
+      <div class="wrap story-in">
+        <div class="screen" id="screen">
+          <img class="bg" src="assets/real/clean.jpg?v=202" alt="" width="1600" height="900" fetchpriority="high">
+          <img class="w" data-step="1" data-anim="relative" style="left:68.4%;top:68.8%;width:31.4%" alt="" src="assets/anim/relative.webp?v=202">
+          <img class="w" data-step="2" data-anim="standings" style="left:.1%;top:.2%;width:33.7%" alt="" src="assets/anim/standings.webp?v=202">
+          <img class="w" data-step="3" data-anim="fuel" style="left:17.5%;top:78.9%;width:14.3%" alt="" src="assets/anim/fuel.webp?v=202">
+          <img class="w" data-step="4" data-anim="inputs" style="left:38.4%;top:58%;width:23.4%" alt="" src="assets/anim/inputs.webp?v=202">
+          <img class="w" data-step="5" data-anim="safety" style="left:1.5%;top:41.3%;width:14.6%" alt="" src="assets/anim/safety.webp?v=202">
+          <img class="w" data-step="6" data-anim="wind" style="left:91.6%;top:11.6%;width:8.3%" alt="" src="assets/anim/wind.webp?v=202">
+          <img class="w" data-step="6" data-anim="chat" style="left:80%;top:31.6%;width:20%" alt="" src="assets/anim/chat.webp?v=202">
+        </div>
+        <div class="story-cap" id="storyCap">
+          <div class="cap-step on" data-step="0"><b>00</b><h3><span data-ru>Это iRacing. Пока без оверлея.</span><span data-en>This is iRacing. No overlay yet.</span></h3><p><span data-ru>Крути вниз, и SlipStream по одному добавит виджеты.</span><span data-en>Scroll and SlipStream adds the widgets one by one.</span></p></div>
+          <div class="cap-step" data-step="1"><b>01</b><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Кто рядом с тобой по трассе и на сколько. Цвет показывает, на каком круге соперник.</span><span data-en>Who is near you on track and by how much. Colour shows which lap they are on.</span></p></div>
+          <div class="cap-step" data-step="2"><b>02</b><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Вся гонка по классам: позиции, iRating, лицензии, лучшие круги и отрывы.</span><span data-en>The whole race by class: positions, iRating, licences, best laps and gaps.</span></p></div>
+          <div class="cap-step" data-step="3"><b>03</b><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Сколько кругов хватит и сколько залить на пит-стопе.</span><span data-en>Laps left in the tank and how much to add at the stop.</span></p></div>
+          <div class="cap-step" data-step="4"><b>04</b><h3><span data-ru>Инпуты и тахометр</span><span data-en>Inputs and rev lights</span></h3><p><span data-ru>Газ, тормоз, руль, передача и шифт-лайты. Плавно даже на 240 Гц.</span><span data-en>Throttle, brake, wheel, gear and shift lights. Smooth even at 240 Hz.</span></p></div>
+          <div class="cap-step" data-step="5"><b>05</b><h3>Safety Rating</h3><p><span data-ru>Какой SR у тебя будет, если сессия закончится прямо сейчас.</span><span data-en>The SR you would get if the session ended right now.</span></p></div>
+          <div class="cap-step" data-step="6"><b>06</b><h3><span data-ru>Ветер и чат стрима</span><span data-en>Wind and stream chat</span></h3><p><span data-ru>Откуда дует, и сообщения с Twitch, YouTube и VK в одном окне.</span><span data-en>Where the wind comes from, and Twitch, YouTube and VK messages in one window.</span></p></div>
+          <div class="cap-step" data-step="7"><b>07</b><h3><span data-ru>Всё вместе</span><span data-en>All together</span></h3><p><span data-ru>Каждый виджет включается отдельно и ставится куда удобно. Всё это один небольшой .exe.</span><span data-en>Each widget turns on separately and goes where you want it. All of it is one small .exe.</span></p></div>
+          <div class="story-bar"><i id="storyBar"></i></div>
+        </div>
       </div>
     </div>
   </section>
@@ -109,18 +130,18 @@
         <p><span data-ru>Каждый включается отдельно, тянется за угол до нужного размера и помнит своё место, даже на трёх мониторах.</span><span data-en>Each one turns on separately, scales from a corner and remembers its place, even on triple screens.</span></p>
       </div>
       <div class="bento">
-        <article class="tile t-wide"><div class="pic"><img data-anim="standings" src="assets/anim/standings.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Мультикласс блоками, флаги, марки, лицензии, iRating с прогнозом, отставание, интервал, шины и темп. Колонки переставляются мышкой.</span><span data-en>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
-        <article class="tile t-wide"><div class="pic"><img data-anim="relative" src="assets/anim/relative.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Машины рядом по трассе, дельта до сотых и цвет по кругам: белый на одном круге, красный круговой, синий на круг впереди. В шапке время, погода, резина на трассе и BB.</span><span data-en>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="fuel" src="assets/anim/fuel.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Расход, на сколько кругов хватит, сколько залить и сколько пит-стопов. Литры или галлоны.</span><span data-en>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="spotter" src="assets/anim/spotter.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Капсула в масштабе машины или новый радар с машинами вокруг.</span><span data-en>A to-scale capsule or the new radar with the cars around you.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="safety" src="assets/anim/safety.webp?v=200" alt="" loading="lazy"></div><h3>Safety Rating</h3><p><span data-ru>Какой SR будет, если сессия закончится сейчас, и запас инцидентов.</span><span data-en>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="wind" src="assets/anim/wind.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Откуда дует относительно носа машины.</span><span data-en>Where the wind blows from relative to your nose.</span></p></article>
-        <article class="tile t-wide"><div class="pic"><img data-anim="inputs" src="assets/anim/inputs.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Инпуты и тахометр</span><span data-en>Inputs and rev lights</span></h3><p><span data-ru>Газ, тормоз, сцепление, руль, ABS, передача и шифт-лайты по данным машины. В повторе показывает твои настоящие педали, секунда в секунду.</span><span data-en>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="p2p" src="assets/anim/p2p.webp?v=200" alt="" loading="lazy"></div><h3>Push-to-Pass / OTS</h3><p><span data-ru>IndyCar и Super Formula: статус, секунды, запас и перезарядка.</span><span data-en>IndyCar and Super Formula: status, seconds, reserve and cooldown.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="stopped" src="assets/anim/stopped.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Машина впереди</span><span data-en>Stopped car</span></h3><p><span data-ru>Через сколько секунд ты доедешь до вставшей или ползущей машины.</span><span data-en>Seconds until you reach a stopped or crawling car.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="pace" src="assets/anim/pace.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Темп</span><span data-en>Pace</span></h3><p><span data-ru>Твой средний темп по чистым кругам против своего класса.</span><span data-en>Your average over clean laps against your class.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="pit" src="assets/anim/pit.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span></h3><p><span data-ru>Лимитер, скорость против лимита и расстояние до линии.</span><span data-en>Limiter state, speed against the limit and distance to the line.</span></p></article>
-        <article class="tile t-wide"><div class="pic"><img data-anim="chat" src="assets/anim/chat.webp?v=200" alt="" loading="lazy"></div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK в одном окне, без входа в аккаунты.</span><span data-en>Twitch, YouTube and VK in one window, no login needed.</span></p></article>
+        <article class="tile t-wide"><div class="pic"><img data-anim="standings" src="assets/anim/standings.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Мультикласс блоками, флаги, марки, лицензии, iRating с прогнозом, отставание, интервал, шины и темп. Колонки переставляются мышкой.</span><span data-en>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
+        <article class="tile t-wide"><div class="pic"><img data-anim="relative" src="assets/anim/relative.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Машины рядом по трассе, дельта до сотых и цвет по кругам: белый на одном круге, красный круговой, синий на круг впереди. В шапке время, погода, резина на трассе и BB.</span><span data-en>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="fuel" src="assets/anim/fuel.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Расход, на сколько кругов хватит, сколько залить и сколько пит-стопов. Литры или галлоны.</span><span data-en>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Капсула в масштабе машины или новый радар с машинами вокруг.</span><span data-en>A to-scale capsule or the new radar with the cars around you.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="safety" src="assets/anim/safety.webp?v=202" alt="" loading="lazy"></div><h3>Safety Rating</h3><p><span data-ru>Какой SR будет, если сессия закончится сейчас, и запас инцидентов.</span><span data-en>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="wind" src="assets/anim/wind.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Откуда дует относительно носа машины.</span><span data-en>Where the wind blows from relative to your nose.</span></p></article>
+        <article class="tile t-wide"><div class="pic"><img data-anim="inputs" src="assets/anim/inputs.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Инпуты и тахометр</span><span data-en>Inputs and rev lights</span></h3><p><span data-ru>Газ, тормоз, сцепление, руль, ABS, передача и шифт-лайты по данным машины. В повторе показывает твои настоящие педали, секунда в секунду.</span><span data-en>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="p2p" src="assets/anim/p2p.webp?v=202" alt="" loading="lazy"></div><h3>Push-to-Pass / OTS</h3><p><span data-ru>IndyCar и Super Formula: статус, секунды, запас и перезарядка.</span><span data-en>IndyCar and Super Formula: status, seconds, reserve and cooldown.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="stopped" src="assets/anim/stopped.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Машина впереди</span><span data-en>Stopped car</span></h3><p><span data-ru>Через сколько секунд ты доедешь до вставшей или ползущей машины.</span><span data-en>Seconds until you reach a stopped or crawling car.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="pace" src="assets/anim/pace.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Темп</span><span data-en>Pace</span></h3><p><span data-ru>Твой средний темп по чистым кругам против своего класса.</span><span data-en>Your average over clean laps against your class.</span></p></article>
+        <article class="tile"><div class="pic"><img data-anim="pit" src="assets/anim/pit.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span></h3><p><span data-ru>Лимитер, скорость против лимита и расстояние до линии.</span><span data-en>Limiter state, speed against the limit and distance to the line.</span></p></article>
+        <article class="tile t-wide"><div class="pic"><img data-anim="chat" src="assets/anim/chat.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Чат стрима</span><span data-en>Stream chat</span></h3><p><span data-ru>Twitch, YouTube и VK в одном окне, без входа в аккаунты.</span><span data-en>Twitch, YouTube and VK in one window, no login needed.</span></p></article>
       </div>
     </div>
   </section>
@@ -144,8 +165,8 @@
         </div>
       </div>
       <div class="cmp" id="cmpStyle" style="--p:50%">
-        <img class="a" src="assets/styles/standings-0.webp?v=200" alt="Классика / Classic">
-        <img class="b" src="assets/styles/standings-1.webp?v=200" alt="">
+        <img class="a" src="assets/styles/standings-0.webp?v=202" alt="Классика / Classic">
+        <img class="b" src="assets/styles/standings-1.webp?v=202" alt="">
         <span class="tag tag-l"><span data-ru>Классика</span><span data-en>Classic</span></span><span class="tag tag-r" id="cmpName"><span data-ru>Карточки</span><span data-en>Cards</span></span>
         <input type="range" min="0" max="100" value="50" aria-label="Compare">
         <i class="handle"></i>
@@ -172,7 +193,7 @@
           <button data-f="Consolas">Consolas</button>
         </div>
       </div>
-      <div class="frame"><img id="palImg" src="assets/styles/pal-2.webp?v=200" alt="" loading="lazy"></div>
+      <div class="frame"><img id="palImg" src="assets/styles/pal-2.webp?v=202" alt="" loading="lazy"></div>
     </div>
 
     <div class="wrap lab">
@@ -185,8 +206,8 @@
         </div>
       </div>
       <div class="frame frame-scene" id="spotView">
-        <img class="v-cap" data-anim="spotter" src="assets/anim/spotter.webp?v=200" alt="" loading="lazy">
-        <img class="v-radar" src="assets/styles/radar.webp?v=200" alt="" loading="lazy">
+        <img class="v-cap" data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy">
+        <img class="v-radar" src="assets/styles/radar.webp?v=202" alt="" loading="lazy">
       </div>
     </div>
   </section>
@@ -200,7 +221,7 @@
       </div>
 
       <div class="row">
-        <div class="pic-box"><img data-anim="safety" src="assets/anim/safety.webp?v=200" alt="" loading="lazy"></div>
+        <div class="pic-box"><img data-anim="safety" src="assets/anim/safety.webp?v=202" alt="" loading="lazy"></div>
         <div>
           <h3><span data-ru>Знай свой Safety Rating до финиша</span><span data-en>Know your Safety Rating before the finish</span></h3>
           <p><span data-ru>Калькулятор считает пройденные повороты и инциденты и показывает, какой SR будет, если сессия закончится сейчас, и сколько ещё инцидентов можно поймать без потерь.</span><span data-en>The calculator counts corners and incidents and shows the SR you would get if the session ended now, and how many more incidents you can afford.</span></p>
@@ -210,7 +231,7 @@
       </div>
 
       <div class="row row-rev">
-        <div class="pic-box"><img data-anim="stopped" src="assets/anim/stopped.webp?v=200" alt="" loading="lazy"></div>
+        <div class="pic-box"><img data-anim="stopped" src="assets/anim/stopped.webp?v=202" alt="" loading="lazy"></div>
         <div>
           <h3><span data-ru>Вставшая машина за поворотом</span><span data-en>A stopped car round the corner</span></h3>
           <p><span data-ru>После удара в стену предупреждение появляется примерно через полсекунды. Ловит и машины, что ползут вдоль стены: медленнее половины обычной скорости своего класса в этом месте трассы.</span><span data-en>After a car hits the wall the warning shows in about half a second. It also catches cars limping along the wall: slower than half their class's normal speed at that spot.</span></p>
@@ -219,7 +240,7 @@
       </div>
 
       <div class="row">
-        <div class="pic-box"><img data-anim="pace" src="assets/anim/pace.webp?v=200" alt="" loading="lazy"></div>
+        <div class="pic-box"><img data-anim="pace" src="assets/anim/pace.webp?v=202" alt="" loading="lazy"></div>
         <div>
           <h3><span data-ru>Темп и прогноз iRating</span><span data-en>Pace and projected iRating</span></h3>
           <p><span data-ru>Средний темп по 3, 5 или 10 чистым кругам против соперников своего класса: боксы, вылеты, первый круг и жёлтые флаги не в счёт. Строка «iRating 1029 (+55)» в гонке показывает, сколько ты получишь сейчас.</span><span data-en>Your average over 3, 5 or 10 clean laps against your class: pit laps, off-tracks, lap one and cautions are left out. The "iRating 1029 (+55)" line shows what you would get right now.</span></p>
@@ -227,7 +248,7 @@
       </div>
 
       <div class="row row-rev">
-        <div class="pic-box"><img data-anim="p2p" src="assets/anim/p2p.webp?v=200" alt="" loading="lazy"></div>
+        <div class="pic-box"><img data-anim="p2p" src="assets/anim/p2p.webp?v=202" alt="" loading="lazy"></div>
         <div>
           <h3>Push-to-Pass <span data-ru>и</span><span data-en>and</span> OTS</h3>
           <p><span data-ru>Для IndyCar и Super Formula SF23: доступно, активно, перезарядка. Полоска запаса и таймер, то же у соперников рядом. На машинах без системы виджет прячется сам.</span><span data-en>For IndyCar and Super Formula SF23: available, active, cooldown. A reserve bar and a timer, and the same for rivals nearby. On cars without it the widget hides itself.</span></p>
@@ -235,7 +256,7 @@
       </div>
 
       <div class="row">
-        <div class="pic-box"><img data-anim="inputs" src="assets/anim/inputs.webp?v=200" alt="" loading="lazy"></div>
+        <div class="pic-box"><img data-anim="inputs" src="assets/anim/inputs.webp?v=202" alt="" loading="lazy"></div>
         <div>
           <h3><span data-ru>Твои педали в повторе</span><span data-en>Your own pedals in replays</span></h3>
           <p><span data-ru>Пока ты едешь, SlipStream записывает педали, руль, передачу, обороты и баланс тормозов. В повторе инпуты идут секунда в секунду, с паузой и перемоткой. Хранятся последние 6 гонок.</span><span data-en>While you drive, SlipStream records pedals, wheel, gear, rpm and brake bias. In the replay the inputs play second by second, with pause and rewind. The last 6 events are kept.</span></p>
@@ -256,18 +277,18 @@
   <section class="band band-alt" id="stream">
     <div class="wrap duo">
       <article class="card">
-        <div class="card-pic"><img data-anim="chat" src="assets/anim/chat.webp?v=200" alt="" loading="lazy"></div>
+        <div class="card-pic"><img data-anim="chat" src="assets/anim/chat.webp?v=202" alt="" loading="lazy"></div>
         <h3><span data-ru>Один чат на три площадки</span><span data-en>One chat for three platforms</span></h3>
         <p><span data-ru>Twitch, YouTube и VK Video Live в одном оверлее одновременно. Иконки платформ, цвета ников и смайлы.</span><span data-en>Twitch, YouTube and VK Video Live in one overlay at once. Platform icons, nickname colours and emotes.</span></p>
       </article>
       <article class="card">
-        <div class="card-pic shot"><img data-app="obs" src="assets/app/settings-obs.webp?v=200" alt="" loading="lazy"></div>
+        <div class="card-pic shot"><img data-app="obs" src="assets/app/settings-obs.webp?v=202" alt="" loading="lazy"></div>
         <h3><span data-ru>Виджеты прямо в OBS</span><span data-en>Widgets straight into OBS</span></h3>
         <p><span data-ru>У каждого виджета своя ссылка, например localhost:8787/w/relative. Добавь её как Browser Source, и виджет появится на прозрачном фоне, без захвата окна.</span><span data-en>Each widget has its own link, for example localhost:8787/w/relative. Add it as a Browser Source and the widget appears on a transparent background, no window capture.</span></p>
       </article>
     </div>
     <div class="wrap row paints" id="paints">
-      <div class="pic-box shot"><img data-app="paints" src="assets/app/settings-paints.webp?v=200" alt="" loading="lazy"></div>
+      <div class="pic-box shot"><img data-app="paints" src="assets/app/settings-paints.webp?v=202" alt="" loading="lazy"></div>
       <div>
         <h3><span data-ru>Ливреи Trading Paints без отдельной программы</span><span data-en>Trading Paints liveries without another app</span></h3>
         <p><span data-ru>Когда ты в сессии, SlipStream скачивает ливреи всех пилотов и обновляет их в iRacing. Кнопка «Обновить мои ливреи» заново берёт твои ливреи для всех машин. Шлемы и комбинезоны по желанию.</span><span data-en>While you are in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. The "Update my paints" button fetches your own paints for every car again. Helmets and suits if you want them.</span></p>
@@ -292,7 +313,7 @@
         <button data-t="obs">OBS</button>
         <button data-t="behaviour"><span data-ru>Программа</span><span data-en>Behaviour</span></button>
       </div>
-      <div class="app-shot"><i class="prog" id="appProg"></i><img id="appImg" data-app="widgets" src="assets/app/settings-widgets.webp?v=200" alt="" loading="lazy"></div>
+      <div class="app-shot"><i class="prog" id="appProg"></i><img id="appImg" data-app="widgets" src="assets/app/settings-widgets.webp?v=202" alt="" loading="lazy"></div>
     </div>
   </section>
 
@@ -349,7 +370,7 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=201"></script>
-<script src="js/snow.js?v=200"></script>
+<script src="js/v2.js?v=202"></script>
+<script src="js/snow.js?v=202"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=201" rel="stylesheet"/>
+<link href="../css/v2.css?v=202" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'ru';
@@ -77,12 +77,32 @@
 </div>
 <p class="pc-note"><span>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span></p>
 </div>
-<div class="wrap stage">
+</section>
+<!-- STORY: pinned cockpit, widgets appear one by one while you scroll -->
+<section class="story" id="tour">
+<div class="story-pin">
+<div class="wrap story-in">
 <div class="screen" id="screen">
-<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=200" width="1600"/>
-<img alt="" class="w" data-anim="relative" height="546" src="../assets/anim/relative.webp?v=200" style="left:66%;top:63%;width:32%" width="958"/>
-<img alt="" class="w" data-anim="inputs" height="210" src="../assets/anim/inputs.webp?v=200" style="left:37%;top:66%;width:26%" width="1136"/>
-<img alt="" class="w" data-anim="fuel" height="438" src="../assets/anim/fuel.webp?v=200" style="left:2%;top:66%;width:15%" width="540"/>
+<img alt="" class="bg" fetchpriority="high" height="900" src="../assets/real/clean.jpg?v=202" width="1600"/>
+<img alt="" class="w" data-anim="relative" data-step="1" height="546" src="../assets/anim/relative.webp?v=202" style="left:68.4%;top:68.8%;width:31.4%" width="958"/>
+<img alt="" class="w" data-anim="standings" data-step="2" height="1100" src="../assets/anim/standings.webp?v=202" style="left:.1%;top:.2%;width:33.7%" width="1586"/>
+<img alt="" class="w" data-anim="fuel" data-step="3" height="438" src="../assets/anim/fuel.webp?v=202" style="left:17.5%;top:78.9%;width:14.3%" width="540"/>
+<img alt="" class="w" data-anim="inputs" data-step="4" height="210" src="../assets/anim/inputs.webp?v=202" style="left:38.4%;top:58%;width:23.4%" width="1136"/>
+<img alt="" class="w" data-anim="safety" data-step="5" height="516" src="../assets/anim/safety.webp?v=202" style="left:1.5%;top:41.3%;width:14.6%" width="468"/>
+<img alt="" class="w" data-anim="wind" data-step="6" height="398" src="../assets/anim/wind.webp?v=202" style="left:91.6%;top:11.6%;width:8.3%" width="312"/>
+<img alt="" class="w" data-anim="chat" data-step="6" height="600" src="../assets/anim/chat.webp?v=202" style="left:80%;top:31.6%;width:20%" width="760"/>
+</div>
+<div class="story-cap" id="storyCap">
+<div class="cap-step on" data-step="0"><b>00</b><h3><span>Это iRacing. Пока без оверлея.</span></h3><p><span>Крути вниз, и SlipStream по одному добавит виджеты.</span></p></div>
+<div class="cap-step" data-step="1"><b>01</b><h3><span>Релатив</span></h3><p><span>Кто рядом с тобой по трассе и на сколько. Цвет показывает, на каком круге соперник.</span></p></div>
+<div class="cap-step" data-step="2"><b>02</b><h3><span>Таблица</span></h3><p><span>Вся гонка по классам: позиции, iRating, лицензии, лучшие круги и отрывы.</span></p></div>
+<div class="cap-step" data-step="3"><b>03</b><h3><span>Топливо</span></h3><p><span>Сколько кругов хватит и сколько залить на пит-стопе.</span></p></div>
+<div class="cap-step" data-step="4"><b>04</b><h3><span>Инпуты и тахометр</span></h3><p><span>Газ, тормоз, руль, передача и шифт-лайты. Плавно даже на 240 Гц.</span></p></div>
+<div class="cap-step" data-step="5"><b>05</b><h3>Safety Rating</h3><p><span>Какой SR у тебя будет, если сессия закончится прямо сейчас.</span></p></div>
+<div class="cap-step" data-step="6"><b>06</b><h3><span>Ветер и чат стрима</span></h3><p><span>Откуда дует, и сообщения с Twitch, YouTube и VK в одном окне.</span></p></div>
+<div class="cap-step" data-step="7"><b>07</b><h3><span>Всё вместе</span></h3><p><span>Каждый виджет включается отдельно и ставится куда удобно. Всё это один небольшой .exe.</span></p></div>
+<div class="story-bar"><i id="storyBar"></i></div>
+</div>
 </div>
 </div>
 </section>
@@ -104,18 +124,18 @@
 <p><span>Каждый включается отдельно, тянется за угол до нужного размера и помнит своё место, даже на трёх мониторах.</span></p>
 </div>
 <div class="bento">
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings.webp?v=200" width="1586"/></div><h3><span>Таблица</span></h3><p><span>Мультикласс блоками, флаги, марки, лицензии, iRating с прогнозом, отставание, интервал, шины и темп. Колонки переставляются мышкой.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative.webp?v=200" width="958"/></div><h3><span>Релатив</span></h3><p><span>Машины рядом по трассе, дельта до сотых и цвет по кругам: белый на одном круге, красный круговой, синий на круг впереди. В шапке время, погода, резина на трассе и BB.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel.webp?v=200" width="540"/></div><h3><span>Топливо</span></h3><p><span>Расход, на сколько кругов хватит, сколько залить и сколько пит-стопов. Литры или галлоны.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=200" width="664"/></div><h3><span>Спотер</span></h3><p><span>Капсула в масштабе машины или новый радар с машинами вокруг.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety.webp?v=200" width="468"/></div><h3>Safety Rating</h3><p><span>Какой SR будет, если сессия закончится сейчас, и запас инцидентов.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind.webp?v=200" width="312"/></div><h3><span>Ветер</span></h3><p><span>Откуда дует относительно носа машины.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs.webp?v=200" width="1136"/></div><h3><span>Инпуты и тахометр</span></h3><p><span>Газ, тормоз, сцепление, руль, ABS, передача и шифт-лайты по данным машины. В повторе показывает твои настоящие педали, секунда в секунду.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p.webp?v=200" width="442"/></div><h3>Push-to-Pass / OTS</h3><p><span>IndyCar и Super Formula: статус, секунды, запас и перезарядка.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped.webp?v=200" width="480"/></div><h3><span>Машина впереди</span></h3><p><span>Через сколько секунд ты доедешь до вставшей или ползущей машины.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace.webp?v=200" width="458"/></div><h3><span>Темп</span></h3><p><span>Твой средний темп по чистым кругам против своего класса.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="pit" height="224" loading="lazy" src="../assets/anim/pit.webp?v=200" width="420"/></div><h3><span>Пит-лимитер</span></h3><p><span>Лимитер, скорость против лимита и расстояние до линии.</span></p></article>
-<article class="tile t-wide"><div class="pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat.webp?v=200" width="760"/></div><h3><span>Чат стрима</span></h3><p><span>Twitch, YouTube и VK в одном окне, без входа в аккаунты.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings.webp?v=202" width="1586"/></div><h3><span>Таблица</span></h3><p><span>Мультикласс блоками, флаги, марки, лицензии, iRating с прогнозом, отставание, интервал, шины и темп. Колонки переставляются мышкой.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative.webp?v=202" width="958"/></div><h3><span>Релатив</span></h3><p><span>Машины рядом по трассе, дельта до сотых и цвет по кругам: белый на одном круге, красный круговой, синий на круг впереди. В шапке время, погода, резина на трассе и BB.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel.webp?v=202" width="540"/></div><h3><span>Топливо</span></h3><p><span>Расход, на сколько кругов хватит, сколько залить и сколько пит-стопов. Литры или галлоны.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=202" width="664"/></div><h3><span>Спотер</span></h3><p><span>Капсула в масштабе машины или новый радар с машинами вокруг.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety.webp?v=202" width="468"/></div><h3>Safety Rating</h3><p><span>Какой SR будет, если сессия закончится сейчас, и запас инцидентов.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind.webp?v=202" width="312"/></div><h3><span>Ветер</span></h3><p><span>Откуда дует относительно носа машины.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs.webp?v=202" width="1136"/></div><h3><span>Инпуты и тахометр</span></h3><p><span>Газ, тормоз, сцепление, руль, ABS, передача и шифт-лайты по данным машины. В повторе показывает твои настоящие педали, секунда в секунду.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p.webp?v=202" width="442"/></div><h3>Push-to-Pass / OTS</h3><p><span>IndyCar и Super Formula: статус, секунды, запас и перезарядка.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped.webp?v=202" width="480"/></div><h3><span>Машина впереди</span></h3><p><span>Через сколько секунд ты доедешь до вставшей или ползущей машины.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace.webp?v=202" width="458"/></div><h3><span>Темп</span></h3><p><span>Твой средний темп по чистым кругам против своего класса.</span></p></article>
+<article class="tile"><div class="pic"><img alt="" data-anim="pit" height="224" loading="lazy" src="../assets/anim/pit.webp?v=202" width="420"/></div><h3><span>Пит-лимитер</span></h3><p><span>Лимитер, скорость против лимита и расстояние до линии.</span></p></article>
+<article class="tile t-wide"><div class="pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat.webp?v=202" width="760"/></div><h3><span>Чат стрима</span></h3><p><span>Twitch, YouTube и VK в одном окне, без входа в аккаунты.</span></p></article>
 </div>
 </div>
 </section>
@@ -138,8 +158,8 @@
 </div>
 </div>
 <div class="cmp" id="cmpStyle" style="--p:50%">
-<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=200" width="1190"/>
-<img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=200" width="1190"/>
+<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=202" width="1190"/>
+<img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=202" width="1190"/>
 <span class="tag tag-l"><span>Классика</span></span><span class="tag tag-r" id="cmpName"><span>Карточки</span></span>
 <input aria-label="Compare" max="100" min="0" type="range" value="50"/>
 <i class="handle"></i>
@@ -165,7 +185,7 @@
 <button data-f="Consolas">Consolas</button>
 </div>
 </div>
-<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=200" width="1190"/></div>
+<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=202" width="1190"/></div>
 </div>
 <div class="wrap lab">
 <div class="lab-text">
@@ -177,8 +197,8 @@
 </div>
 </div>
 <div class="frame frame-scene" id="spotView">
-<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=200" width="664"/>
-<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=200" width="1078"/>
+<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=202" width="664"/>
+<img alt="" class="v-radar" height="420" loading="lazy" src="../assets/styles/radar.webp?v=202" width="1078"/>
 </div>
 </div>
 </section>
@@ -190,7 +210,7 @@
 <p><span>Всё считается только по официальному iRacing SDK. Где iRacing данных не даёт, функция просто выключается.</span></p>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety.webp?v=200" width="468"/></div>
+<div class="pic-box"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety.webp?v=202" width="468"/></div>
 <div>
 <h3><span>Знай свой Safety Rating до финиша</span></h3>
 <p><span>Калькулятор считает пройденные повороты и инциденты и показывает, какой SR будет, если сессия закончится сейчас, и сколько ещё инцидентов можно поймать без потерь.</span></p>
@@ -199,7 +219,7 @@
 </div>
 </div>
 <div class="row row-rev">
-<div class="pic-box"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped.webp?v=200" width="480"/></div>
+<div class="pic-box"><img alt="" data-anim="stopped" height="212" loading="lazy" src="../assets/anim/stopped.webp?v=202" width="480"/></div>
 <div>
 <h3><span>Вставшая машина за поворотом</span></h3>
 <p><span>После удара в стену предупреждение появляется примерно через полсекунды. Ловит и машины, что ползут вдоль стены: медленнее половины обычной скорости своего класса в этом месте трассы.</span></p>
@@ -207,21 +227,21 @@
 </div>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace.webp?v=200" width="458"/></div>
+<div class="pic-box"><img alt="" data-anim="pace" height="434" loading="lazy" src="../assets/anim/pace.webp?v=202" width="458"/></div>
 <div>
 <h3><span>Темп и прогноз iRating</span></h3>
 <p><span>Средний темп по 3, 5 или 10 чистым кругам против соперников своего класса: боксы, вылеты, первый круг и жёлтые флаги не в счёт. Строка «iRating 1029 (+55)» в гонке показывает, сколько ты получишь сейчас.</span></p>
 </div>
 </div>
 <div class="row row-rev">
-<div class="pic-box"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p.webp?v=200" width="442"/></div>
+<div class="pic-box"><img alt="" data-anim="p2p" height="384" loading="lazy" src="../assets/anim/p2p.webp?v=202" width="442"/></div>
 <div>
 <h3>Push-to-Pass <span>и</span> OTS</h3>
 <p><span>Для IndyCar и Super Formula SF23: доступно, активно, перезарядка. Полоска запаса и таймер, то же у соперников рядом. На машинах без системы виджет прячется сам.</span></p>
 </div>
 </div>
 <div class="row">
-<div class="pic-box"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs.webp?v=200" width="1136"/></div>
+<div class="pic-box"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs.webp?v=202" width="1136"/></div>
 <div>
 <h3><span>Твои педали в повторе</span></h3>
 <p><span>Пока ты едешь, SlipStream записывает педали, руль, передачу, обороты и баланс тормозов. В повторе инпуты идут секунда в секунду, с паузой и перемоткой. Хранятся последние 6 гонок.</span></p>
@@ -240,18 +260,18 @@
 <section class="band band-alt" id="stream">
 <div class="wrap duo">
 <article class="card">
-<div class="card-pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat.webp?v=200" width="760"/></div>
+<div class="card-pic"><img alt="" data-anim="chat" height="600" loading="lazy" src="../assets/anim/chat.webp?v=202" width="760"/></div>
 <h3><span>Один чат на три площадки</span></h3>
 <p><span>Twitch, YouTube и VK Video Live в одном оверлее одновременно. Иконки платформ, цвета ников и смайлы.</span></p>
 </article>
 <article class="card">
-<div class="card-pic shot"><img alt="" data-app="obs" height="1642" loading="lazy" src="../assets/app/settings-obs.webp?v=200" width="2528"/></div>
+<div class="card-pic shot"><img alt="" data-app="obs" height="1642" loading="lazy" src="../assets/app/settings-obs.webp?v=202" width="2528"/></div>
 <h3><span>Виджеты прямо в OBS</span></h3>
 <p><span>У каждого виджета своя ссылка, например localhost:8787/w/relative. Добавь её как Browser Source, и виджет появится на прозрачном фоне, без захвата окна.</span></p>
 </article>
 </div>
 <div class="wrap row paints" id="paints">
-<div class="pic-box shot"><img alt="" data-app="paints" height="1642" loading="lazy" src="../assets/app/settings-paints.webp?v=200" width="2528"/></div>
+<div class="pic-box shot"><img alt="" data-app="paints" height="1642" loading="lazy" src="../assets/app/settings-paints.webp?v=202" width="2528"/></div>
 <div>
 <h3><span>Ливреи Trading Paints без отдельной программы</span></h3>
 <p><span>Когда ты в сессии, SlipStream скачивает ливреи всех пилотов и обновляет их в iRacing. Кнопка «Обновить мои ливреи» заново берёт твои ливреи для всех машин. Шлемы и комбинезоны по желанию.</span></p>
@@ -275,7 +295,7 @@
 <button data-t="obs">OBS</button>
 <button data-t="behaviour"><span>Программа</span></button>
 </div>
-<div class="app-shot"><i class="prog" id="appProg"></i><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets.webp?v=200" width="2528"/></div>
+<div class="app-shot"><i class="prog" id="appProg"></i><img alt="" data-app="widgets" height="1642" id="appImg" loading="lazy" src="../assets/app/settings-widgets.webp?v=202" width="2528"/></div>
 </div>
 </section>
 <!-- CHANGELOG -->
@@ -327,7 +347,7 @@
 <div class="links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
 </footer>
 <div class="toast" id="toast"><span>Загрузка началась. Запусти SlipStream.exe из своей папки.</span></div>
-<script src="../js/v2.js?v=201"></script>
-<script src="../js/snow.js?v=200"></script>
+<script src="../js/v2.js?v=202"></script>
+<script src="../js/snow.js?v=202"></script>
 </body>
 </html>
