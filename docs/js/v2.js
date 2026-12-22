@@ -388,7 +388,7 @@
     if (!useCur || e.pointerType !== 'mouse') return;
     cdot.style.translate = `${mouse.x}px ${mouse.y}px`;
     const now = performance.now();
-    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; }
+    if (!cur.classList.contains('live')) { cur.classList.add('live'); mouse.vx = mouse.vy = 0; pts.length = 0; }
     else {
       const dt = Math.min(0.1, Math.max(0.004, (now - lastT) / 1000));
       const k = 1 - Math.exp(-dt * 14);
@@ -396,7 +396,11 @@
     }
     lastT = lastEv = now;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-    for (const c of (evs.length ? evs : [e])) pts.push({ x: c.clientX, y: c.clientY, t: now });
+    for (const c of (evs.length ? evs : [e])) {
+      const q = pts[pts.length - 1];
+      if (q && Math.hypot(c.clientX - q.x, c.clientY - q.y) > 260) pts.length = 0;   /* a jump (window switch, touchpad lift): no streak across the page */
+      pts.push({ x: c.clientX, y: c.clientY, t: now });
+    }
     if (pts.length > 80) pts.splice(0, pts.length - 80);
     setHover(e.target);
   }, { passive: true });
@@ -444,12 +448,13 @@
       if (i === n - 1) head = w;
       L.push(P[i].x - ty * w, P[i].y + tx * w); R.push(P[i].x + ty * w, P[i].y - tx * w);
     }
-    tctx.beginPath(); tctx.moveTo(L[0], L[1]);
-    for (let i = 2; i < L.length; i += 2) tctx.lineTo(L[i], L[i + 1]);
     const hx = P[n - 1].x, hy = P[n - 1].y;
-    tctx.arc(hx, hy, Math.max(head, 0.01), Math.atan2(L[L.length - 1] - hy, L[L.length - 2] - hx), Math.atan2(R[R.length - 1] - hy, R[R.length - 2] - hx), true);
-    for (let i = R.length - 2; i >= 0; i -= 2) tctx.lineTo(R[i], R[i + 1]);
-    tctx.closePath();
+    tctx.beginPath();
+    /* the ribbon as quads, all in one path and one fill with the nonzero rule: sharp turns cannot leave gaps or wedges */
+    for (let i = 0; i < L.length - 2; i += 2) {
+      tctx.moveTo(L[i], L[i + 1]); tctx.lineTo(L[i + 2], L[i + 3]); tctx.lineTo(R[i + 2], R[i + 3]); tctx.lineTo(R[i], R[i + 1]); tctx.closePath();
+    }
+    tctx.moveTo(hx + head, hy); tctx.arc(hx, hy, Math.max(head, 0.01), 0, Math.PI * 2);
     const g = tctx.createLinearGradient(P[0].x, P[0].y, hx, hy);
     g.addColorStop(0, hexA(acc, 0)); g.addColorStop(0.55, hexA(acc, 0.6)); g.addColorStop(1, 'rgba(255,255,255,.9)');
     tctx.fillStyle = g; tctx.fill();

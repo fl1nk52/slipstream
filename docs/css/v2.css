@@ -345,3 +345,6 @@ html.demo-on { overflow: hidden; }
 /* v2.6: the app window in the demo */
 .d-win .d-body { flex: 1; min-height: 0; container-type: normal; }
 .d-note { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; z-index: 5; font: 600 14px Inter, sans-serif; padding: 9px 18px; }
+
+/* hover: a small hole in the middle of the big inverted circle shows exactly where the pointer is */
+html.cur-hover .cur > .cur-dot { background: radial-gradient(circle, transparent 0 3.4px, #fff 4px); }
