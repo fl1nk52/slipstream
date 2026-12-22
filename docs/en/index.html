@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=205" rel="stylesheet"/>
+<link href="../css/v2.css?v=206" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'en';
@@ -128,7 +128,7 @@
 <article class="tile t-wide"><div class="pic"><img alt="" data-anim="standings" height="1100" loading="lazy" src="../assets/anim/standings-en.webp?v=202" width="1586"/></div><h3><span>Standings</span></h3><p><span>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
 <article class="tile t-wide"><div class="pic"><img alt="" data-anim="relative" height="546" loading="lazy" src="../assets/anim/relative-en.webp?v=202" width="958"/></div><h3><span>Relative</span></h3><p><span>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
 <article class="tile"><div class="pic"><img alt="" data-anim="fuel" height="438" loading="lazy" src="../assets/anim/fuel-en.webp?v=202" width="540"/></div><h3><span>Fuel</span></h3><p><span>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
-<article class="tile"><div class="pic"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/></div><h3><span>Spotter</span></h3><p><span>A to-scale capsule or the new radar with the cars around you.</span></p></article>
+<article class="tile"><div class="pic pic2"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/><canvas aria-label="Radar" class="radar-cv" height="400" width="360"></canvas></div><h3><span>Spotter: two looks</span></h3><p><span>Left, the to-scale capsule. Right, the new radar with the cars around you.</span></p></article>
 <article class="tile"><div class="pic"><img alt="" data-anim="safety" height="516" loading="lazy" src="../assets/anim/safety-en.webp?v=202" width="468"/></div><h3>Safety Rating</h3><p><span>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
 <article class="tile"><div class="pic"><img alt="" data-anim="wind" height="398" loading="lazy" src="../assets/anim/wind-en.webp?v=202" width="312"/></div><h3><span>Wind</span></h3><p><span>Where the wind blows from relative to your nose.</span></p></article>
 <article class="tile t-wide"><div class="pic"><img alt="" data-anim="inputs" height="210" loading="lazy" src="../assets/anim/inputs-en.webp?v=202" width="1136"/></div><h3><span>Inputs and rev lights</span></h3><p><span>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
@@ -145,61 +145,64 @@
 <div class="wrap lab">
 <div class="lab-text">
 <p class="kick"><span>New in 1.5.6</span></p>
-<h2><span>Four styles for standings and relative</span></h2>
-<p><span>Classic, Cards, Broadcast and Lines. One family, different character. Pick a style for standings and for relative separately, colours always come from your palette.</span></p>
-<p class="hint"><span>Drag the handle across the picture: Classic on the left, the chosen style on the right.</span></p>
-<div class="chips" id="styleChips" role="tablist">
-<button class="on" data-s="1"><span>Cards</span></button>
-<button data-s="2"><span>Broadcast</span></button>
-<button data-s="3"><span>Lines</span></button>
+<h2><span>Four standings styles</span></h2>
+<p><span>Classic, Cards, Broadcast and Lines. One family, different character. Colours always come from your palette.</span></p>
+<p class="hint"><span>Drag the handle to an edge: the hidden side turns into the next style.</span></p>
+<div class="snames" data-for="cmpS"><span><span>Classic</span></span><span><span>Cards</span></span><span><span>Broadcast</span></span><span><span>Lines</span></span></div>
 </div>
-<div class="chips chips-sm" id="styleWidget">
-<button class="on" data-w="standings"><span>Standings</span></button>
-<button data-w="relative"><span>Relative</span></button>
-</div>
-</div>
-<div class="cmp" id="cmpStyle" style="--p:50%">
-<img alt="Классика / Classic" class="a" height="825" src="../assets/styles/standings-0.webp?v=202" width="1190"/>
+<div class="cmp" data-set="standings" id="cmpS" style="--p:50%">
+<img alt="" class="a" height="825" src="../assets/styles/standings-0.webp?v=202" width="1190"/>
 <img alt="" class="b" height="897" src="../assets/styles/standings-1.webp?v=202" width="1190"/>
-<span class="tag tag-l"><span>Classic</span></span><span class="tag tag-r" id="cmpName"><span>Cards</span></span>
-<input aria-label="Compare" max="100" min="0" type="range" value="50"/>
+<span class="tag tag-l"></span><span class="tag tag-r"></span>
 <i class="handle"></i>
 </div>
 </div>
 <div class="wrap lab lab-rev">
 <div class="lab-text">
-<h2><span>Palette and font in one click</span></h2>
-<p><span>Six ready palettes plus your own. The settings window recolours along with the overlays. Black is the default.</span></p>
-<div class="chips sw" id="palChips">
-<button class="on" data-p="2" style="--c:#f2f2f2"><span>Black</span></button>
-<button data-p="4" style="--c:#2E6CF6">iRacing</button>
-<button data-p="1" style="--c:#4D8DF0"><span>Blue</span></button>
-<button data-p="5" style="--c:#E8333F"><span>Red</span></button>
-<button data-p="3" style="--c:#3DDC97"><span>Green</span></button>
-<button data-p="0" style="--c:#D97757"><span>Warm</span></button>
+<h2><span>And four relative styles</span></h2>
+<p><span>The relative has its own style setting: Broadcast for standings and Lines for relative works fine.</span></p>
+<p class="hint"><span>Same here: drag to an edge and the next one appears.</span></p>
+<div class="snames" data-for="cmpR"><span><span>Classic</span></span><span><span>Cards</span></span><span><span>Broadcast</span></span><span><span>Lines</span></span></div>
 </div>
-<div class="chips chips-sm" id="fontChips">
-<button class="on" data-f="">Bahnschrift</button>
-<button data-f="Roboto">Roboto</button>
-<button data-f="Segoe_UI">Segoe UI</button>
-<button data-f="Arial">Arial</button>
-<button data-f="Consolas">Consolas</button>
+<div class="cmp" data-set="relative" id="cmpR" style="--p:50%">
+<img alt="" class="a" height="410" src="../assets/styles/relative-0.webp?v=202" width="719"/>
+<img alt="" class="b" height="455" src="../assets/styles/relative-1.webp?v=202" width="719"/>
+<span class="tag tag-l"></span><span class="tag tag-r"></span>
+<i class="handle"></i>
 </div>
-</div>
-<div class="frame"><img alt="" height="825" id="palImg" loading="lazy" src="../assets/styles/pal-2.webp?v=202" width="1190"/></div>
 </div>
 <div class="wrap lab">
 <div class="lab-text">
+<h2><span>Palette and font in one click</span></h2>
+<p><span>Six ready palettes plus your own, five fonts. The settings window recolours along with the overlays. Black is the default.</span></p>
+<div class="chips sw" id="palChips">
+<button class="on" data-k="pal-2" style="--c:#f2f2f2"><span>Black</span></button>
+<button data-k="pal-4" style="--c:#2E6CF6">iRacing</button>
+<button data-k="pal-1" style="--c:#4D8DF0"><span>Blue</span></button>
+<button data-k="pal-5" style="--c:#E8333F"><span>Red</span></button>
+<button data-k="pal-3" style="--c:#3DDC97"><span>Green</span></button>
+<button data-k="pal-0" style="--c:#D97757"><span>Warm</span></button>
+</div>
+<div class="chips chips-sm" id="fontChips">
+<button data-k="font-Roboto">Roboto</button>
+<button data-k="font-Segoe_UI">Segoe UI</button>
+<button data-k="font-Arial">Arial</button>
+<button data-k="font-Consolas">Consolas</button>
+</div>
+</div>
+<div class="frame xf" id="palView"><img alt="" class="x0 on" height="825" src="../assets/styles/pal-2.webp?v=202" width="1190"/><img alt="" class="x1"/></div>
+</div>
+<div class="wrap lab lab-rev">
+<div class="lab-text">
 <h2><span>Spotter: capsule or radar</span></h2>
-<p><span>The capsule shows your neighbour to scale, notches mark your nose and tail. The radar draws the cars around you and lights the side bar when someone is alongside. The radar has a transparent background.</span></p>
-<div class="chips" id="spotChips">
-<button class="on" data-v="cap"><span>Capsule</span></button>
-<button data-v="radar"><span>Radar</span></button>
+<p><span>Left, the capsule: your neighbour to scale, notches mark your nose and tail. Right, the radar: the cars around you and side bars that light up when someone is alongside. Both have a transparent background and never hide the track.</span></p>
+<p class="hint"><span>Hover the left or right side of the picture.</span></p>
 </div>
-</div>
-<div class="frame frame-scene" id="spotView">
-<img alt="" class="v-cap" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/>
-<canvas aria-label="Radar" class="v-radar" height="400" id="radar" width="360"></canvas>
+<div class="cmp cmp-scene" id="cmpSpot" style="--p:50%">
+<div class="a"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter-en.webp?v=202" width="664"/></div>
+<div class="b"><canvas aria-label="Radar" class="radar-cv" height="400" width="360"></canvas></div>
+<span class="tag tag-l"><span>Capsule</span></span><span class="tag tag-r"><span>Radar</span></span>
+<i class="handle"></i>
 </div>
 </div>
 </section>
@@ -402,7 +405,7 @@
 <div class="d-exit"><button id="dExit"><span>Exit demo</span></button><p><span>or keep scrolling down</span> <i id="dExitBar"></i></p></div>
 </div>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
-<script src="../js/v2.js?v=205"></script>
+<script src="../js/v2.js?v=206"></script>
 <script src="../js/snow.js?v=202"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=205">
+<link rel="stylesheet" href="css/v2.css?v=206">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -134,7 +134,7 @@
         <article class="tile t-wide"><div class="pic"><img data-anim="standings" src="assets/anim/standings.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Таблица</span><span data-en>Standings</span></h3><p><span data-ru>Мультикласс блоками, флаги, марки, лицензии, iRating с прогнозом, отставание, интервал, шины и темп. Колонки переставляются мышкой.</span><span data-en>Multiclass blocks, flags, brands, licences, iRating with projection, gap, interval, tyres and pace. Drag columns into any order.</span></p></article>
         <article class="tile t-wide"><div class="pic"><img data-anim="relative" src="assets/anim/relative.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Релатив</span><span data-en>Relative</span></h3><p><span data-ru>Машины рядом по трассе, дельта до сотых и цвет по кругам: белый на одном круге, красный круговой, синий на круг впереди. В шапке время, погода, резина на трассе и BB.</span><span data-en>Cars around you on track, gaps in hundredths and colour by lap: white same lap, red lapped, blue a lap up. The header has time, weather, track rubber and BB.</span></p></article>
         <article class="tile"><div class="pic"><img data-anim="fuel" src="assets/anim/fuel.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Топливо</span><span data-en>Fuel</span></h3><p><span data-ru>Расход, на сколько кругов хватит, сколько залить и сколько пит-стопов. Литры или галлоны.</span><span data-en>Usage, laps in the tank, fuel to add and pit stops. Litres or gallons.</span></p></article>
-        <article class="tile"><div class="pic"><img data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Спотер</span><span data-en>Spotter</span></h3><p><span data-ru>Капсула в масштабе машины или новый радар с машинами вокруг.</span><span data-en>A to-scale capsule or the new radar with the cars around you.</span></p></article>
+        <article class="tile"><div class="pic pic2"><img data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy"><canvas class="radar-cv" width="360" height="400" aria-label="Radar"></canvas></div><h3><span data-ru>Спотер: два вида</span><span data-en>Spotter: two looks</span></h3><p><span data-ru>Слева капсула в масштабе машины, справа новый радар с машинами вокруг.</span><span data-en>Left, the to-scale capsule. Right, the new radar with the cars around you.</span></p></article>
         <article class="tile"><div class="pic"><img data-anim="safety" src="assets/anim/safety.webp?v=202" alt="" loading="lazy"></div><h3>Safety Rating</h3><p><span data-ru>Какой SR будет, если сессия закончится сейчас, и запас инцидентов.</span><span data-en>The SR you would get if the session ended now, and incidents to spare.</span></p></article>
         <article class="tile"><div class="pic"><img data-anim="wind" src="assets/anim/wind.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Ветер</span><span data-en>Wind</span></h3><p><span data-ru>Откуда дует относительно носа машины.</span><span data-en>Where the wind blows from relative to your nose.</span></p></article>
         <article class="tile t-wide"><div class="pic"><img data-anim="inputs" src="assets/anim/inputs.webp?v=202" alt="" loading="lazy"></div><h3><span data-ru>Инпуты и тахометр</span><span data-en>Inputs and rev lights</span></h3><p><span data-ru>Газ, тормоз, сцепление, руль, ABS, передача и шифт-лайты по данным машины. В повторе показывает твои настоящие педали, секунда в секунду.</span><span data-en>Throttle, brake, clutch, wheel, ABS, gear and shift lights from the car's own data. In replays it shows your real pedals, second by second.</span></p></article>
@@ -152,63 +152,67 @@
     <div class="wrap lab">
       <div class="lab-text">
         <p class="kick"><span data-ru>Новое в 1.5.6</span><span data-en>New in 1.5.6</span></p>
-        <h2><span data-ru>Четыре стиля таблицы и релатива</span><span data-en>Four styles for standings and relative</span></h2>
-        <p><span data-ru>Классика, Карточки, Эфир и Линии. Одна стилистика, разный характер. Стиль выбирается отдельно для таблицы и для релатива, цвета всегда берутся из твоей палитры.</span><span data-en>Classic, Cards, Broadcast and Lines. One family, different character. Pick a style for standings and for relative separately, colours always come from your palette.</span></p>
-        <p class="hint"><span data-ru>Тяни ползунок по картинке: слева Классика, справа выбранный стиль.</span><span data-en>Drag the handle across the picture: Classic on the left, the chosen style on the right.</span></p>
-        <div class="chips" id="styleChips" role="tablist">
-          <button data-s="1" class="on"><span data-ru>Карточки</span><span data-en>Cards</span></button>
-          <button data-s="2"><span data-ru>Эфир</span><span data-en>Broadcast</span></button>
-          <button data-s="3"><span data-ru>Линии</span><span data-en>Lines</span></button>
-        </div>
-        <div class="chips chips-sm" id="styleWidget">
-          <button data-w="standings" class="on"><span data-ru>Таблица</span><span data-en>Standings</span></button>
-          <button data-w="relative"><span data-ru>Релатив</span><span data-en>Relative</span></button>
-        </div>
+        <h2><span data-ru>Четыре стиля таблицы</span><span data-en>Four standings styles</span></h2>
+        <p><span data-ru>Классика, Карточки, Эфир и Линии. Одна стилистика, разный характер. Цвета всегда берутся из твоей палитры.</span><span data-en>Classic, Cards, Broadcast and Lines. One family, different character. Colours always come from your palette.</span></p>
+        <p class="hint"><span data-ru>Тяни ползунок до края: на спрятанной стороне появляется следующий стиль.</span><span data-en>Drag the handle to an edge: the hidden side turns into the next style.</span></p>
+        <div class="snames" data-for="cmpS"><span><span data-ru>Классика</span><span data-en>Classic</span></span><span><span data-ru>Карточки</span><span data-en>Cards</span></span><span><span data-ru>Эфир</span><span data-en>Broadcast</span></span><span><span data-ru>Линии</span><span data-en>Lines</span></span></div>
       </div>
-      <div class="cmp" id="cmpStyle" style="--p:50%">
-        <img class="a" src="assets/styles/standings-0.webp?v=202" alt="Классика / Classic">
+      <div class="cmp" id="cmpS" data-set="standings" style="--p:50%">
+        <img class="a" src="assets/styles/standings-0.webp?v=202" alt="">
         <img class="b" src="assets/styles/standings-1.webp?v=202" alt="">
-        <span class="tag tag-l"><span data-ru>Классика</span><span data-en>Classic</span></span><span class="tag tag-r" id="cmpName"><span data-ru>Карточки</span><span data-en>Cards</span></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare">
+        <span class="tag tag-l"></span><span class="tag tag-r"></span>
         <i class="handle"></i>
       </div>
     </div>
 
     <div class="wrap lab lab-rev">
       <div class="lab-text">
-        <h2><span data-ru>Палитра и шрифт в один клик</span><span data-en>Palette and font in one click</span></h2>
-        <p><span data-ru>Шесть готовых палитр и свои собственные. Окно настроек перекрашивается вместе с оверлеями. Чёрная палитра стоит по умолчанию.</span><span data-en>Six ready palettes plus your own. The settings window recolours along with the overlays. Black is the default.</span></p>
-        <div class="chips sw" id="palChips">
-          <button data-p="2" class="on" style="--c:#f2f2f2"><span data-ru>Чёрная</span><span data-en>Black</span></button>
-          <button data-p="4" style="--c:#2E6CF6">iRacing</button>
-          <button data-p="1" style="--c:#4D8DF0"><span data-ru>Синяя</span><span data-en>Blue</span></button>
-          <button data-p="5" style="--c:#E8333F"><span data-ru>Красная</span><span data-en>Red</span></button>
-          <button data-p="3" style="--c:#3DDC97"><span data-ru>Зелёная</span><span data-en>Green</span></button>
-          <button data-p="0" style="--c:#D97757"><span data-ru>Тёплая</span><span data-en>Warm</span></button>
-        </div>
-        <div class="chips chips-sm" id="fontChips">
-          <button data-f="" class="on">Bahnschrift</button>
-          <button data-f="Roboto">Roboto</button>
-          <button data-f="Segoe_UI">Segoe UI</button>
-          <button data-f="Arial">Arial</button>
-          <button data-f="Consolas">Consolas</button>
-        </div>
+        <h2><span data-ru>И четыре стиля релатива</span><span data-en>And four relative styles</span></h2>
+        <p><span data-ru>Стиль релатива выбирается отдельно от таблицы: можно Эфир в таблице и Линии в релативе.</span><span data-en>The relative has its own style setting: Broadcast for standings and Lines for relative works fine.</span></p>
+        <p class="hint"><span data-ru>Здесь так же: тяни до края, и появится следующий.</span><span data-en>Same here: drag to an edge and the next one appears.</span></p>
+        <div class="snames" data-for="cmpR"><span><span data-ru>Классика</span><span data-en>Classic</span></span><span><span data-ru>Карточки</span><span data-en>Cards</span></span><span><span data-ru>Эфир</span><span data-en>Broadcast</span></span><span><span data-ru>Линии</span><span data-en>Lines</span></span></div>
       </div>
-      <div class="frame"><img id="palImg" src="assets/styles/pal-2.webp?v=202" alt="" loading="lazy"></div>
+      <div class="cmp" id="cmpR" data-set="relative" style="--p:50%">
+        <img class="a" src="assets/styles/relative-0.webp?v=202" alt="">
+        <img class="b" src="assets/styles/relative-1.webp?v=202" alt="">
+        <span class="tag tag-l"></span><span class="tag tag-r"></span>
+        <i class="handle"></i>
+      </div>
     </div>
 
     <div class="wrap lab">
       <div class="lab-text">
-        <h2><span data-ru>Спотер: капсула или радар</span><span data-en>Spotter: capsule or radar</span></h2>
-        <p><span data-ru>Капсула показывает соседа точно в масштабе машины, засечки отмечают твой нос и хвост. Радар рисует машины вокруг и красит полосу сбоку, когда кто-то рядом. Фон у радара прозрачный.</span><span data-en>The capsule shows your neighbour to scale, notches mark your nose and tail. The radar draws the cars around you and lights the side bar when someone is alongside. The radar has a transparent background.</span></p>
-        <div class="chips" id="spotChips">
-          <button data-v="cap" class="on"><span data-ru>Капсула</span><span data-en>Capsule</span></button>
-          <button data-v="radar"><span data-ru>Радар</span><span data-en>Radar</span></button>
+        <h2><span data-ru>Палитра и шрифт в один клик</span><span data-en>Palette and font in one click</span></h2>
+        <p><span data-ru>Шесть готовых палитр и свои собственные, пять шрифтов. Окно настроек перекрашивается вместе с оверлеями. Чёрная палитра стоит по умолчанию.</span><span data-en>Six ready palettes plus your own, five fonts. The settings window recolours along with the overlays. Black is the default.</span></p>
+        <div class="chips sw" id="palChips">
+          <button data-k="pal-2" class="on" style="--c:#f2f2f2"><span data-ru>Чёрная</span><span data-en>Black</span></button>
+          <button data-k="pal-4" style="--c:#2E6CF6">iRacing</button>
+          <button data-k="pal-1" style="--c:#4D8DF0"><span data-ru>Синяя</span><span data-en>Blue</span></button>
+          <button data-k="pal-5" style="--c:#E8333F"><span data-ru>Красная</span><span data-en>Red</span></button>
+          <button data-k="pal-3" style="--c:#3DDC97"><span data-ru>Зелёная</span><span data-en>Green</span></button>
+          <button data-k="pal-0" style="--c:#D97757"><span data-ru>Тёплая</span><span data-en>Warm</span></button>
+        </div>
+        <div class="chips chips-sm" id="fontChips">
+          <button data-k="font-Roboto">Roboto</button>
+          <button data-k="font-Segoe_UI">Segoe UI</button>
+          <button data-k="font-Arial">Arial</button>
+          <button data-k="font-Consolas">Consolas</button>
         </div>
       </div>
-      <div class="frame frame-scene" id="spotView">
-        <img class="v-cap" data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy">
-        <canvas class="v-radar" id="radar" width="360" height="400" aria-label="Radar"></canvas>
+      <div class="frame xf" id="palView"><img class="x0 on" src="assets/styles/pal-2.webp?v=202" alt=""><img class="x1" alt=""></div>
+    </div>
+
+    <div class="wrap lab lab-rev">
+      <div class="lab-text">
+        <h2><span data-ru>Спотер: капсула или радар</span><span data-en>Spotter: capsule or radar</span></h2>
+        <p><span data-ru>Слева капсула: сосед точно в масштабе машины, засечки отмечают твой нос и хвост. Справа радар: машины вокруг и полосы по бокам, которые загораются, когда кто-то рядом. У обоих прозрачный фон, трассу они не закрывают.</span><span data-en>Left, the capsule: your neighbour to scale, notches mark your nose and tail. Right, the radar: the cars around you and side bars that light up when someone is alongside. Both have a transparent background and never hide the track.</span></p>
+        <p class="hint"><span data-ru>Наведи на левую или правую часть картинки.</span><span data-en>Hover the left or right side of the picture.</span></p>
+      </div>
+      <div class="cmp cmp-scene" id="cmpSpot" style="--p:50%">
+        <div class="a"><img data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy"></div>
+        <div class="b"><canvas class="radar-cv" width="360" height="400" aria-label="Radar"></canvas></div>
+        <span class="tag tag-l"><span data-ru>Капсула</span><span data-en>Capsule</span></span><span class="tag tag-r"><span data-ru>Радар</span><span data-en>Radar</span></span>
+        <i class="handle"></i>
       </div>
     </div>
   </section>
@@ -427,7 +431,7 @@
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=205"></script>
+<script src="js/v2.js?v=206"></script>
 <script src="js/snow.js?v=202"></script>
 </body>
 </html>

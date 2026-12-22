@@ -56,26 +56,72 @@
       fn(b.dataset);
     });
   }
-  /* style compare: Classic on the left, the chosen style on the right */
-  const cmp = $('#cmpStyle'), range = $('input', cmp);
-  let sty = '1', wid = 'standings';
-  const names = { 1: ['Карточки', 'Cards'], 2: ['Эфир', 'Broadcast'], 3: ['Линии', 'Lines'] };
-  function setStyle() {
-    $('.a', cmp).src = `${B}assets/styles/${wid}-0.webp${V}`;
-    $('.b', cmp).src = `${B}assets/styles/${wid}-${sty}.webp${V}`;
-    $('#cmpName').textContent = names[sty][lang() === 'en' ? 1 : 0];
+  /* ---------- compare sliders ----------
+     Drag (or hover with a mouse) to move the split. For the style sliders, whenever one side is fully
+     hidden it turns into the next style, so swiping back and forth walks through all four. */
+  const SNAMES = [['Классика', 'Classic'], ['Карточки', 'Cards'], ['Эфир', 'Broadcast'], ['Линии', 'Lines']];
+  function compare(el, opt) {
+    if (!el) return;
+    const tl = $('.tag-l', el), tr = $('.tag-r', el), ia = $('.a', el), ib = $('.b', el);
+    let p = 50, target = 50, a = 0, b = 1, user = false, hover = false, vis = false;
+    const names = el.dataset.set ? $('.snames[data-for="' + el.id + '"]') : null;
+    function label() {
+      if (!el.dataset.set) return;
+      const k = lang() === 'en' ? 1 : 0;
+      tl.textContent = SNAMES[a][k]; tr.textContent = SNAMES[b][k];
+      if (names) $$(':scope > span', names).forEach((s, i) => s.className = i === a || i === b ? 'on' : '');
+    }
+    function src(i) { return B + 'assets/styles/' + el.dataset.set + '-' + i + '.webp' + V; }
+    function next(skip, from) { let n = (from + 1) % 4; if (n === skip) n = (n + 1) % 4; return n; }
+    function edge() {
+      if (!el.dataset.set) return;
+      if (p <= 2 && !el.dataset.lockA) { a = next(b, Math.max(a, b)); ia.src = src(a); el.dataset.lockA = 1; label(); }
+      if (p >= 98 && !el.dataset.lockB) { b = next(a, Math.max(a, b)); ib.src = src(b); el.dataset.lockB = 1; label(); }
+      if (p > 10) delete el.dataset.lockA;
+      if (p < 90) delete el.dataset.lockB;
+    }
+    function set(v) { p = Math.max(0, Math.min(100, v)); el.style.setProperty('--p', p.toFixed(2) + '%'); edge(); }
+    const at = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    let dragging = false;
+    el.addEventListener('pointerdown', e => { user = true; dragging = true; el.setPointerCapture(e.pointerId); target = at(e); set(target); });
+    el.addEventListener('pointermove', e => {
+      if (dragging) { target = at(e); set(target); return; }
+      if (opt.hover && e.pointerType === 'mouse') { user = true; hover = true; target = at(e) < 50 ? 100 : 0; }
+    });
+    const up = () => { dragging = false; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', () => { if (opt.hover && hover) { hover = false; target = 50; } });
+    new IntersectionObserver(es => vis = es[0].isIntersecting).observe(el);
+    label();
+    const t0 = performance.now();
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      if (!vis || dragging) return;
+      if (!user && !reduce && opt.sweep) target = 50 + 62 * Math.sin((now - t0) / 1400);   /* goes past the edges, so it rests there a moment */
+      if (Math.abs(target - p) > .05) set(p + (Math.max(0, Math.min(100, target)) - p) * (opt.hover && user ? .12 : .2));
+    })(t0);
   }
-  chips('#styleChips', d => { sty = d.s; setStyle(); });
-  chips('#styleWidget', d => { wid = d.w; setStyle(); });
-  range.addEventListener('input', () => cmp.style.setProperty('--p', range.value + '%'));
-  /* palette and font */
-  const pal = $('#palImg');
-  let pIdx = '2', font = '';
-  function setPal() { pal.src = font ? `${B}assets/styles/font-${font}.webp${V}` : `${B}assets/styles/pal-${pIdx}.webp${V}`; }
-  chips('#palChips', d => { pIdx = d.p; font = ''; $$('#fontChips button').forEach((x, i) => x.classList.toggle('on', i === 0)); setPal(); });
-  chips('#fontChips', d => { font = d.f; pIdx = '2'; $$('#palChips button').forEach(x => x.classList.toggle('on', x.dataset.p === '2')); setPal(); });
-  /* spotter */
-  chips('#spotChips', d => $('#spotView').classList.toggle('radar', d.v === 'radar'));
+  compare($('#cmpS'), { sweep: true });
+  compare($('#cmpR'), { sweep: true });
+  compare($('#cmpSpot'), { hover: true, sweep: true });
+
+  /* ---------- palette and font: a new one every 2 s, cross-faded ---------- */
+  const pv = $('#palView');
+  if (pv) {
+    const keys = $$('#palChips button, #fontChips button');
+    const imgs = $$('img', pv);
+    let cur = 0, front = 0, pause = 0, pvis = false;
+    new IntersectionObserver(es => pvis = es[0].isIntersecting).observe(pv);
+    function show(i) {
+      cur = i; keys.forEach((k, j) => k.classList.toggle('on', j === i));
+      const back = imgs[1 - front];
+      back.onload = () => { back.classList.add('on'); imgs[front].classList.remove('on'); front = 1 - front; };
+      back.src = B + 'assets/styles/' + keys[i].dataset.k + '.webp' + V;
+    }
+    keys.forEach((k, i) => k.addEventListener('click', () => { pause = performance.now() + 6000; show(i); }));
+    setInterval(() => { if (pvis && !document.hidden && !reduce && performance.now() > pause) show((cur + 1) % keys.length); }, 2000);
+  }
+
   /* settings tabs */
   chips('#appTabs', d => { const i = $('#appImg'); i.dataset.app = d.t; i.src = `${B}assets/app/settings-${d.t}${sfx()}.webp${V}`; });
 
@@ -128,8 +174,7 @@
   storyTick();
 
   /* radar spotter: the app's DrawRadar ported 1:1 (same geometry and colours), driven by a 12 s demo loop */
-  const rc = $('#radar');
-  if (rc) {
+  $$('.radar-cv').forEach(rc => {
     const g = rc.getContext('2d'), H = 400, W = 360, cx = W / 2, cy = H / 2;
     const carH = H * .25, carW = H * .125, lane = H * .21, cr = carW * .22, carLen = 4.6;
     const CAR = '#F0B35A', DANGER = '#F0646A';
@@ -175,7 +220,7 @@
       car(cx, 0, '#fff');
       g.restore();
     })(t0);
-  }
+  });
 
   /* switching pictures must be instant: load every variant up front */
   addEventListener('load', () => setTimeout(() => {
@@ -238,22 +283,6 @@
   $('#appTabs').addEventListener('pointerdown', () => { appStopped = true; shot.classList.remove('run'); });
   let appVis = false; new IntersectionObserver(es => { appVis = es[0].isIntersecting; if (appVis && !appStopped) restartProg(); }, { threshold: .3 }).observe(shot);
   setInterval(() => { if (!appStopped && appVis && !document.hidden) { nextChip('#appTabs'); restartProg(); } }, 4500);
-  /* style compare: the handle sweeps and the style changes until you grab it */
-  let sweep = !reduce, sw0 = performance.now();
-  ['pointerdown', 'keydown'].forEach(ev => cmp.addEventListener(ev, () => sweep = false));
-  $('#styleChips').addEventListener('pointerdown', () => sweep = false);
-  let lastStyle = 0;
-  (function sw(now) {
-    if (sweep) {
-      const p = 50 + 32 * Math.sin((now - sw0) / 1300);
-      cmp.style.setProperty('--p', p.toFixed(1) + '%'); range.value = p;
-      if (now - lastStyle > 8200) { if (lastStyle) nextChip('#styleChips'); lastStyle = now; }
-      requestAnimationFrame(sw);
-    }
-  })(sw0);
-  /* spotter flips between capsule and radar */
-  auto('#spotView', 3500, () => nextChip('#spotChips'));
-  $('#spotChips').addEventListener('pointerdown', () => { const v = $('#spotView'); v.dispatchEvent(new PointerEvent('pointerdown')); });
 
   /* ---------- try it: a full-screen demo with the real settings window ---------- */
   const demo = $('#demo');
@@ -264,8 +293,11 @@
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
     function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); }
     function close(toDownload) {
-      demo.hidden = true; root.classList.remove('demo-on');
-      if (toDownload) $('#download').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      if (demo.classList.contains('out')) return;
+      /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */
+      if (toDownload) scrollTo({ top: $('#download').offsetTop - 61, behavior: 'instant' });
+      demo.classList.add('out');
+      setTimeout(() => { demo.hidden = true; demo.classList.remove('out'); root.classList.remove('demo-on'); }, 450);
     }
     $('#tryYes').addEventListener('click', open);
     $('#tryNo').addEventListener('click', () => $('#download').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
