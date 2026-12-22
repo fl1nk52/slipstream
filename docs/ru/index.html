@@ -33,8 +33,9 @@
 <script>window.SS_BASE="../";window.SS_PAGE=true;</script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../css/v2.css?v=207" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@500;700&amp;family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../css/v2.css?v=208" rel="stylesheet"/>
+<link href="../css/app.css?v=208" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'ru';
@@ -195,7 +196,7 @@
 <div class="lab-text">
 <h2><span>Спотер: капсула или радар</span></h2>
 <p><span>Слева капсула: сосед точно в масштабе машины, засечки отмечают твой нос и хвост. Справа радар: машины вокруг и полосы по бокам, которые загораются, когда кто-то рядом. У обоих прозрачный фон, трассу они не закрывают.</span></p>
-<p class="hint"><span>Наведи на левую или правую часть картинки.</span></p>
+<p class="hint"><span>Тяни ползунок влево или вправо.</span></p>
 </div>
 <div class="cmp cmp-scene" id="cmpSpot" style="--p:50%">
 <div class="a"><img alt="" data-anim="spotter" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=202" width="664"/></div>
@@ -373,37 +374,16 @@
 </div>
 <div class="d-win" id="dWin">
 <div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button aria-label="Close" id="dClose">×</button></span></div>
-<div class="d-body">
-<img alt="" data-app="widgets" height="1642" id="dPage" src="../assets/app/settings-widgets.webp?v=202" width="2528"/>
-<button class="hs" data-go="widgets" style="top:7.9%"></button>
-<button class="hs" data-go="look" style="top:12.4%"></button>
-<button class="hs" data-go="colors" style="top:16.9%"></button>
-<button class="hs" data-go="paints" style="top:25.6%"></button>
-<button class="hs" data-go="obs" style="top:30%"></button>
-<button class="hs" data-go="none" style="top:38.8%"></button>
-<button class="hs" data-go="behaviour" style="top:43.4%"></button>
-<button class="hs" data-go="none" style="top:47.8%"></button>
-<button class="hs" data-go="none" style="top:52.2%"></button>
-<button class="hs hs-btn" id="dMove" style="top:59%"><span><span>Закрепить оверлеи</span></span></button>
-<button class="hs hs-btn" id="dHide" style="top:64.5%"><span><span>Показать оверлеи</span></span></button>
-<div class="pg-widgets" id="dToggles">
-<button class="tg" data-t="standings" style="top:46.5%"></button>
-<button class="tg" data-t="relative" style="top:54%"></button>
-<button class="tg" data-t="fuel" style="top:61.4%"></button>
-<button class="tg" data-t="pit" style="top:68.7%"></button>
-<button class="tg" data-t="spotter" style="top:76.1%"></button>
-<button class="tg" data-t="inputs" style="top:83.5%"></button>
-<button class="tg" data-t="safety" style="top:91%"></button>
-<button class="cfg" data-go="standings" style="top:46.5%"></button>
+<div class="d-body" id="dApp"></div>
 </div>
 <p class="d-note" id="dNote"></p>
-</div>
-</div>
 <button class="d-open" hidden="" id="dOpen"><span>Открыть настройки</span></button>
 <div class="d-exit"><button id="dExit"><span>Выйти из демо</span></button><p><span>или листай вниз</span> <i id="dExitBar"></i></p></div>
 </div>
 <div class="toast" id="toast"><span>Загрузка началась. Запусти SlipStream.exe из своей папки.</span></div>
-<script src="../js/v2.js?v=207"></script>
+<script src="../js/app-data.js?v=208"></script>
+<script src="../js/app.js?v=208"></script>
+<script src="../js/v2.js?v=208"></script>
 <script src="../js/snow.js?v=202"></script>
 </body>
 </html>

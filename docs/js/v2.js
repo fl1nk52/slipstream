@@ -83,9 +83,9 @@
     function set(v) { p = Math.max(0, Math.min(100, v)); el.style.setProperty('--p', p.toFixed(2) + '%'); edge(); }
     const at = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
     let dragging = false;
-    el.addEventListener('pointerdown', e => { user = true; dragging = true; el.setPointerCapture(e.pointerId); target = at(e); set(target); });
+    el.addEventListener('pointerdown', e => { user = true; dragging = true; el.setPointerCapture(e.pointerId); target = at(e); });
     el.addEventListener('pointermove', e => {
-      if (dragging) { target = at(e); set(target); return; }
+      if (dragging) { target = at(e); return; }
       if (opt.hover && e.pointerType === 'mouse') { user = true; hover = true; target = at(e) < 50 ? 100 : 0; }
     });
     const up = () => { dragging = false; };
@@ -96,14 +96,14 @@
     const t0 = performance.now();
     (function loop(now) {
       requestAnimationFrame(loop);
-      if (!vis || dragging) return;
-      if (!user && !reduce && opt.sweep) target = 50 + 62 * Math.sin((now - t0) / 1400);   /* goes past the edges, so it rests there a moment */
-      if (Math.abs(target - p) > .05) set(p + (Math.max(0, Math.min(100, target)) - p) * (opt.hover && user ? .12 : .2));
+      if (!vis) return;
+      if (!user && !reduce && opt.sweep) target = 50 + 62 * Math.sin((now - t0) / 2600);   /* goes past the edges, so it rests there a moment */
+      if (Math.abs(target - p) > .05) set(p + (Math.max(0, Math.min(100, target)) - p) * (dragging ? .3 : user ? .15 : .08));
     })(t0);
   }
   compare($('#cmpS'), { sweep: true });
   compare($('#cmpR'), { sweep: true });
-  compare($('#cmpSpot'), { hover: true, sweep: true });
+  compare($('#cmpSpot'), { sweep: true });
 
   /* ---------- palette and font: a new one every 2 s, cross-faded ---------- */
   const pv = $('#palView');
@@ -287,11 +287,10 @@
   /* ---------- try it: a full-screen demo with the real settings window ---------- */
   const demo = $('#demo');
   if (demo) {
-    const page = $('#dPage'), body = $('.d-body', demo), win = $('#dWin'), note = $('#dNote');
-    body.classList.add('p-widgets');
+    const win = $('#dWin'), note = $('#dNote');
     let noteT;
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
-    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); setTimeout(() => say('Включи виджеты переключателями справа', 'Turn widgets on with the switches on the right'), 600); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); exitAcc = 0; setExit(); startApp(); setTimeout(() => say('Включай виджеты переключателями', 'Turn widgets on with the switches'), 700); }
     function close(toDownload) {
       if (demo.classList.contains('out')) return;
       /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */
@@ -318,36 +317,30 @@
     demo.addEventListener('touchstart', e => ty0 = e.touches[0].clientY, { passive: true });
     demo.addEventListener('touchmove', e => { if (ty0 == null) return; const y = e.touches[0].clientY; push((ty0 - y) * 2); ty0 = y; }, { passive: true });
 
-    /* sidebar: switch between the real settings pages */
-    const pages = { widgets: 1, look: 1, colors: 1, paints: 1, obs: 1, behaviour: 1, standings: 1 };
-    $$('[data-go]', demo).forEach(b => b.addEventListener('click', () => {
-      const p = b.dataset.go;
-      if (!pages[p]) { say('Этот раздел есть в программе', 'This section is in the app'); return; }
-      page.dataset.app = p; page.src = B + 'assets/app/settings-' + p + sfx() + '.webp' + V;
-      body.classList.toggle('p-widgets', p === 'widgets');
-    }));
-    /* the two real buttons at the bottom of the sidebar */
-    $('#dHide').addEventListener('click', () => demo.classList.toggle('hidden-ov'));
-    $('#dMove').addEventListener('click', () => {
-      const on = demo.classList.toggle('move');
-      if (on) { demo.classList.remove('hidden-ov'); say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); }
-    });
-    /* widget switches on the Widgets page */
-    /* everything starts switched off: a widget is loaded and shown only when its switch is turned on,
-       at the size it really has on a 1080p screen (renders are 2x, so half their pixels) */
-    const fit = w => { if (w.naturalWidth) w.style.width = (w.naturalWidth / 2 * Math.min(1, innerWidth / 1920)).toFixed(1) + 'px'; };
+    /* the settings window itself: the app rebuilt in HTML (js/app.js), every widget starts switched off */
+    function showW(k, on) {
+      const w = $('.dw[data-w="' + k + '"]', demo); if (!w) { if (on) say('Этот виджет появится в игре', 'This widget shows up in the game'); return; }
+      if (on && !w.getAttribute('src')) w.src = B + 'assets/anim/' + w.dataset.anim + sfx() + '.webp' + V;
+      w.classList.toggle('off', !on);
+    }
+    const fit = w => { if (w.naturalWidth) w.style.width = (w.naturalWidth / 2 * Math.min(1, innerWidth / 2100)).toFixed(1) + 'px'; };
     $$('.dw', demo).forEach(w => w.addEventListener('load', () => fit(w)));
     addEventListener('resize', () => $$('.dw', demo).forEach(fit));
-    $$('.tg', demo).forEach(t => {
-      t.classList.add('off');
-      t.addEventListener('click', () => {
-        const off = t.classList.toggle('off');
-        const w = $('.dw[data-w="' + t.dataset.t + '"]', demo); if (!w) return;
-        if (!off && !w.getAttribute('src')) w.src = B + 'assets/anim/' + w.dataset.anim + sfx() + '.webp' + V;
-        w.classList.toggle('off', off);
-        if (!off) demo.classList.remove('hidden-ov');
+    let app = null;
+    function startApp() {
+      if (app || !window.SSApp) return;
+      const S = window.SSApp.S;
+      ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'safety', 'wind', 'chat', 'p2p', 'stopped', 'pace', 'meme'].forEach(k => S[k] && (S[k].Enabled = false));
+      S.Locked = true; S.Language = lang();
+      app = window.SSApp.mount($('#dApp'), {
+        widget: showW,
+        lock: moving => { demo.classList.toggle('move', moving); if (moving) say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); },
+        hide: h => demo.classList.toggle('hidden-ov', h),
+        reset: k => { const w = $('.dw[data-w="' + k + '"]', demo); if (w) { w.style.left = w.dataset.l; w.style.top = w.dataset.t; } },
+        spotter: radar => say(radar ? 'В игре спотер станет радаром' : 'В игре спотер станет капсулой', radar ? 'In the game the spotter becomes the radar' : 'In the game the spotter becomes the capsule'),
       });
-    });
+    }
+    $$('.dw', demo).forEach(w => { w.dataset.l = w.style.left; w.dataset.t = w.style.top; });
     /* the window: close to "tray", drag by its title bar */
     $('#dClose').addEventListener('click', () => { win.classList.add('closed'); $('#dOpen').hidden = false; });
     $('#dOpen').addEventListener('click', () => { win.classList.remove('closed'); $('#dOpen').hidden = true; });

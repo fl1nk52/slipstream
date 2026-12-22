@@ -28,8 +28,9 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=207">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@500;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v2.css?v=208">
+<link rel="stylesheet" href="css/app.css?v=208">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -205,7 +206,7 @@
       <div class="lab-text">
         <h2><span data-ru>Спотер: капсула или радар</span><span data-en>Spotter: capsule or radar</span></h2>
         <p><span data-ru>Слева капсула: сосед точно в масштабе машины, засечки отмечают твой нос и хвост. Справа радар: машины вокруг и полосы по бокам, которые загораются, когда кто-то рядом. У обоих прозрачный фон, трассу они не закрывают.</span><span data-en>Left, the capsule: your neighbour to scale, notches mark your nose and tail. Right, the radar: the cars around you and side bars that light up when someone is alongside. Both have a transparent background and never hide the track.</span></p>
-        <p class="hint"><span data-ru>Наведи на левую или правую часть картинки.</span><span data-en>Hover the left or right side of the picture.</span></p>
+        <p class="hint"><span data-ru>Тяни ползунок влево или вправо.</span><span data-en>Drag the handle left or right.</span></p>
       </div>
       <div class="cmp cmp-scene" id="cmpSpot" style="--p:50%">
         <div class="a"><img data-anim="spotter" src="assets/anim/spotter.webp?v=202" alt="" loading="lazy"></div>
@@ -397,39 +398,18 @@
   </div>
   <div class="d-win" id="dWin">
     <div class="d-bar" id="dBar"><b>SlipStream</b><span class="d-ctl"><i></i><i></i><button id="dClose" aria-label="Close">×</button></span></div>
-    <div class="d-body">
-      <img id="dPage" data-app="widgets" src="assets/app/settings-widgets.webp?v=202" alt="" width="2528" height="1642">
-      <button class="hs" data-go="widgets" style="top:7.9%"></button>
-      <button class="hs" data-go="look" style="top:12.4%"></button>
-      <button class="hs" data-go="colors" style="top:16.9%"></button>
-      <button class="hs" data-go="paints" style="top:25.6%"></button>
-      <button class="hs" data-go="obs" style="top:30%"></button>
-      <button class="hs" data-go="none" style="top:38.8%"></button>
-      <button class="hs" data-go="behaviour" style="top:43.4%"></button>
-      <button class="hs" data-go="none" style="top:47.8%"></button>
-      <button class="hs" data-go="none" style="top:52.2%"></button>
-      <button class="hs hs-btn" id="dMove" style="top:59%"><span><span data-ru>Закрепить оверлеи</span><span data-en>Lock overlays</span></span></button>
-      <button class="hs hs-btn" id="dHide" style="top:64.5%"><span><span data-ru>Показать оверлеи</span><span data-en>Show overlays</span></span></button>
-      <div class="pg-widgets" id="dToggles">
-        <button class="tg" data-t="standings" style="top:46.5%"></button>
-        <button class="tg" data-t="relative" style="top:54%"></button>
-        <button class="tg" data-t="fuel" style="top:61.4%"></button>
-        <button class="tg" data-t="pit" style="top:68.7%"></button>
-        <button class="tg" data-t="spotter" style="top:76.1%"></button>
-        <button class="tg" data-t="inputs" style="top:83.5%"></button>
-        <button class="tg" data-t="safety" style="top:91%"></button>
-        <button class="cfg" data-go="standings" style="top:46.5%"></button>
-      </div>
-      <p class="d-note" id="dNote"></p>
-    </div>
+    <div class="d-body" id="dApp"></div>
   </div>
+  <p class="d-note" id="dNote"></p>
   <button class="d-open" id="dOpen" hidden><span data-ru>Открыть настройки</span><span data-en>Open settings</span></button>
   <div class="d-exit"><button id="dExit"><span data-ru>Выйти из демо</span><span data-en>Exit demo</span></button><p><span data-ru>или листай вниз</span><span data-en>or keep scrolling down</span> <i id="dExitBar"></i></p></div>
 </div>
 
 <div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
 
-<script src="js/v2.js?v=207"></script>
+<script src="js/app-data.js?v=208"></script>
+<script src="js/app.js?v=208"></script>
+<script src="js/v2.js?v=208"></script>
 <script src="js/snow.js?v=202"></script>
 </body>
 </html>
