@@ -983,17 +983,42 @@
   };
 
   /* inputs (UI/InputsWidget.cs): trace, bars, wheel, brake bias, gear + speed, rev bar */
+  // InputsWidget.TachHeight (1.5.7): thickness for the font size, times Inputs.TachSize
+  const tachHeight = fs => Math.round(Math.max(4, Math.max(6, fs * 0.7) * clamp(SS().inputs.TachSize == null ? 1 : SS().inputs.TachSize, 0.4, 2.5)));
   function drawTach(t, x, y, w, h) {
-    const all = SS(), cs = all.Colors, s = all.inputs, TL = 24;
-    const red = t.red, shift = t.shift, first = t.first, blink = t.blink, hi = Math.max(red, Math.max(shift, blink) * 1.02), lo = Math.min(first - (shift - first) * 1.2, hi * 0.55), mid = (first + shift) / 2;
-    const blinkAll = blink > 0 && t.rpm >= blink, off = blinkAll && (Math.floor(NOW * 8) & 1) === 1;
-    const gap = Math.max(1, Math.round(w / TL * 0.18)), lw = (w - gap * (TL - 1)) / TL, own = s.TachCustom;
-    const dark = own ? css(s.TachOffColor) : css(0x33FFFFFF), low = own ? css(s.TachLowColor) : css(cs.DimText), green = own ? css(s.TachGreenColor) : css(cs.Positive);
+    if (w < 4 || h < 1) return;
+    const all = SS(), cs = all.Colors, s = all.inputs;
+    const red = t.red, shift = t.shift > 0 ? t.shift : red > 0 ? red * 0.93 : 7000, first = t.first, blink = t.blink;
+    let hi = blink > shift ? blink : shift + Math.max(100, (shift - first) * 0.25);
+    if (blink <= 0 && red > shift) hi = Math.min(hi, red);
+    const lo = Math.min(first - (shift - first) * 1.2, hi * 0.55), mid = (first + shift) / 2;
+    const blinkAll = blink > 0 && t.rpm >= blink, off = blinkAll && (Math.floor(NOW * 8) & 1) === 1, own = s.TachCustom;
+    const dark = own ? css(s.TachOffColor) : css(0x33FFFFFF), green = own ? css(s.TachGreenColor) : css(cs.Positive), low = own ? css(s.TachLowColor) : green;
     const amber = own ? css(s.TachAmberColor) : css(cs.PitText), rd = own ? css(s.TachRedColor) : css(cs.Negative), bl = own ? css(s.TachBlinkColor) : rd;
-    for (let i = 0; i < TL; i++) {
-      const v = lo + (hi - lo) * (i + 0.5) / TL, lit = t.rpm >= lo + (hi - lo) * i / TL && t.rpm > 1;
-      const b = !lit || off ? dark : blinkAll ? bl : v >= shift ? rd : v >= mid ? amber : v >= first ? green : low;
-      P.rect(b, Math.round(x + i * (lw + gap)), y, Math.max(1, Math.round(lw)), h, Math.min(2, h / 3));
+    const fill = off || t.rpm <= 1 ? 0 : blinkAll ? 1 : clamp((t.rpm - lo) / (hi - lo), 0, 1), style = s.TachStyle | 0;
+    if (style === 1) {
+      let r = Math.min(3, h / 2);
+      P.rect(dark, x, y, w, h, r);
+      if (fill <= 0) return;
+      if (blinkAll) { P.rect(bl, x, y, w, h, r); return; }
+      const end = w * fill, At = v => w * clamp((v - lo) / (hi - lo), 0, 1);
+      P.clip(x, y, w, h, r * P.cs);
+      const zone = (b, a0, z) => { z = Math.min(z, end); if (z > a0) P.rect(b, x + a0, y, z - a0, h); };
+      const x1 = Math.round(At(first)), x2 = Math.round(At(mid)), x3 = Math.round(At(shift));
+      if (low === green) zone(green, 0, x2); else { zone(low, 0, x1); zone(green, x1, x2); }
+      zone(amber, x2, x3); zone(rd, x3, w);
+      P.pop(); return;
+    }
+    const dots = style === 2, gap = Math.max(1, Math.round(h * (dots ? 0.35 : 0.22)));
+    const n = clamp(Math.round((w + gap) / (h + gap)), 8, 160), pitch = (w + gap) / n;
+    const lit = off || t.rpm <= 1 ? 0 : blinkAll ? n : Math.ceil(fill * n);
+    for (let i = 0; i < n; i++) {
+      const v = lo + (hi - lo) * (i + 0.5) / n;
+      const b = i >= lit ? dark : blinkAll ? bl : v >= shift || i === n - 1 ? rd : v >= mid ? amber : v >= first ? green : low;
+      const x0 = x + i * pitch;
+      if (dots) { const d = Math.min(h, pitch - 1); P.ell(b, x + d / 2 + i * (w - d) / (n - 1), y + h / 2, d / 2, d / 2); continue; }
+      const a0 = Math.round(x0), z = Math.round(x0 + pitch - gap);
+      P.rect(b, a0, y, Math.max(1, z - a0), h, Math.min(2, h / 3));
     }
   }
   const CAR_TACH = () => ({ rpm: R.rpm, first: 6400, shift: 7500, blink: 7800, red: 8200 });
@@ -1063,7 +1088,7 @@
       const gearW = s.ShowGearSpeed ? fs * 4.2 : 0, bbW = s.ShowBrakeBias ? Math.max(P.width('88.8', fs * 1.25, true), P.width('BB', fs * 0.75)) + fs * 0.9 : 0;
       let totalW = pad + (traceW ? traceW + pad : 0) + (barsW ? barsW + pad : 0) + (wheelD ? wheelD + pad : 0) + (bbW ? bbW + pad : 0) + (gearW ? gearW + pad : 0);
       if (totalW < 40) totalW = 40;
-      const tachH = s.ShowTach ? Math.round(Math.max(6, fs * 0.7)) + pad : 0;
+      const tachH = s.ShowTach ? tachHeight(fs) + pad : 0;
       P.rect(css(cs.RowBg, bg), 0, 0, totalW, h + tachH, 6);
       if (tachH) { drawTach(CAR_TACH(), pad, pad, totalW - pad * 2, tachH - pad); P.push(0, tachH); }
       let x = pad;
@@ -1481,14 +1506,15 @@
   function render(o) {
     const s = SS(); setup(s);
     if (o.mode === 'tach') {
-      const W_ = o.cv.parentNode.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1), H = 46;
+      const W_ = o.cv.parentNode.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1), H = 56;
       const bw = Math.round(W_ * dpr), bh = Math.round(H * dpr), cv = o.cv;
       if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; cv.style.width = W_ + 'px'; cv.style.height = H + 'px'; }
       const c = o.ctx || (o.ctx = cv.getContext('2d'));
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bw, bh); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       P.c = c; P.px = dpr; P.dry = false;
       const ph = NOW % 4, rpm = ph < 2.6 ? 3500 + 4400 * (ph / 2.6) : ph < 3.4 ? 7900 : 3500, w = Math.min(W_ - 24, 520);
-      drawTach({ rpm, first: 5900, shift: 7300, blink: 7650, red: 8000 }, Math.round((W_ - w) / 2), 15, w, 16);
+      const th = Math.min(H - 8, tachHeight(clamp(s.inputs.FontSize, 8, 32)));
+      drawTach({ rpm, first: 5900, shift: 7300, blink: 7650, red: 8000 }, Math.round((W_ - w) / 2), Math.round((H - th) / 2), w, th);
       P.dry = true; return;
     }
     const ws = s[o.key];

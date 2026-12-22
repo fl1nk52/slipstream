@@ -469,6 +469,8 @@
         g.appendChild(Check(L('i.fps'), () => s.ShowFps, v => s.ShowFps = v));
         const tg = group(L('i.tachgroup'));
         tg.appendChild(tachPrev());
+        tg.appendChild(Row(L('i.tachstyle'), Segment([L('i.ts.squares'), L('i.ts.strip'), L('i.ts.dots')], cl(s.TachStyle, 0, 2), i => s.TachStyle = i)));
+        tg.appendChild(Row(L('i.tachsize'), Slider(() => s.TachSize, v => s.TachSize = v, 0.4, 2.5, '0%', true), L('i.tachsized')));
         tg.appendChild(Check(L('i.tachcustom'), () => s.TachCustom, v => s.TachCustom = v, L('i.tachcustomd')));
         [['low', 'TachLowColor'], ['green', 'TachGreenColor'], ['amber', 'TachAmberColor'], ['red', 'TachRedColor'], ['blink', 'TachBlinkColor'], ['off', 'TachOffColor']]
           .forEach(([k, p]) => tg.appendChild(Row(L('i.tl.' + k), ColorCtl(() => s[p], v => s[p] = v))));
