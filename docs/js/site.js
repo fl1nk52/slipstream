@@ -20,7 +20,15 @@
   const lang = () => root.lang === 'en' ? 'en' : 'ru';
 
   /* ---------- language ---------- */
-  $('#lang').addEventListener('click', () => {
+  $('#lang').addEventListener('click', (e) => {
+    if (window.SS_PAGE) {
+      /* separate /ru/ and /en/ pages: go to the other one, same scroll spot */
+      const to = lang() === 'ru' ? 'en' : 'ru';
+      try { localStorage.setItem('ss-lang', to); } catch (er) {}
+      e.stopImmediatePropagation();
+      location.href = '../' + to + '/' + location.hash;
+      return;
+    }
     root.lang = lang() === 'ru' ? 'en' : 'ru';
     try { localStorage.setItem('ss-lang', root.lang); } catch (e) {}
     buildHero(); buildStage(); lastP = -1; palKey = '';
@@ -159,8 +167,8 @@
   function buildHero() {
     /* real animations rendered by the app (Black theme) */
     const sfx = lang() === 'en' ? '-en' : '';
-    heroRel.innerHTML = `<img src="assets/anim/relative${sfx}.webp?v=151" alt="" width="500" height="277" decoding="async" style="display:block">`;
-    heroIn.innerHTML = `<img src="assets/anim/inputs${sfx}.webp?v=151" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
+    heroRel.innerHTML = `<img src="${window.SS_BASE||''}assets/anim/relative${sfx}.webp?v=152" alt="" width="500" height="277" decoding="async" style="display:block">`;
+    heroIn.innerHTML = `<img src="${window.SS_BASE||''}assets/anim/inputs${sfx}.webp?v=152" alt="" width="470" height="81.5" decoding="async" style="display:block">`;
     fitHero();
   }
   function fitHero() {
@@ -224,7 +232,7 @@
       if (o.anchor === 'br') d.style.transformOrigin = '100% 100%';
       if (o.anim) {
         /* real frames rendered by the app itself (SlipStream.exe --shots), one animated WebP per widget */
-        const src = `assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp?v=151`;
+        const src = `${window.SS_BASE||''}assets/anim/${o.anim}${lang() === 'en' ? '-en' : ''}.webp?v=152`;
         const sz = o.h ? `width:${o.w}px;height:${o.h}px` : `width:${o.w}px`;
         const img = `<img src="${src}" alt="" decoding="async" loading="lazy" style="${sz};display:block;max-width:none${o.side === 'r' ? `;margin-left:${o.clip - o.w}px` : ''}">`;
         d.innerHTML = o.clip ? `<div style="width:${o.clip}px;overflow:hidden">${img}</div>` : img;

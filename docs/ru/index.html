@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SlipStream: оверлей для iRacing. Релатив, топливо, споттер, калькулятор Safety Rating</title>
+<meta content="Landing page for SlipStream, a lightweight overlay app for iRacing. Strict black, grey and white racing look with speed lines, a custom cursor and a pinned scroll tour that shows the widgets, colour palettes and resizing. Ends with a download button, GitHub link and Ko-fi donation button. Russian and English." name="claude:search"/>
+<meta content="SlipStream: лёгкий оверлей для iRacing на Windows. Таблица, релатив, топливо, споттер, инпуты, пит-лимитер, калькулятор Safety Rating, ветер, Push-to-Pass, темп, чат Twitch, YouTube и VK для стримеров. Один небольшой .exe." name="description"/>
+<meta content="iRacing overlay, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing safety rating calculator, iRacing SR calculator, iRacing wind overlay, калькулятор safety rating iRacing, iRacing stream chat overlay, Twitch YouTube chat overlay, оверлей iRacing, оверлей для iRacing, SlipStream" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://slipstream-overlay.com/ru/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="SlipStream" property="og:site_name"/>
+<meta content="https://slipstream-overlay.com/ru/" property="og:url"/>
+<meta content="SlipStream: оверлей для iRacing" property="og:title"/>
+<meta content="Таблица, релатив, топливо, споттер, инпуты, пит-лимитер, калькулятор Safety Rating и ветер в одном небольшом .exe для Windows. Плавно до 240 Гц." property="og:description"/>
+<meta content="https://slipstream-overlay.com/assets/og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://slipstream-overlay.com/assets/og.jpg" name="twitter:image"/>
+<meta content="#000000" name="theme-color"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":"SlipStream overlay for iRacing","description":"Lightweight overlay for iRacing: standings, relative, fuel, spotter, inputs, pit limiter, live Safety Rating calculator, wind, stream chat, push-to-pass, stopped car ahead and pace. Triple screens, OBS browser source and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["en","ru"],"sameAs":["https://github.com/fl1nk52/slipstream"]}
+</script>
+<link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
+<link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/ru/">
+<link rel="alternate" hreflang="en" href="https://slipstream-overlay.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/">
+<script>window.SS_BASE="../";window.SS_PAGE=true;</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,700;0,800;1,800;1,900&amp;family=Inter:wght@400;500;600&amp;family=Roboto+Condensed:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../css/site.css?v=152" rel="stylesheet"/>
+<script>
+  (function () {
+    document.documentElement.lang = 'ru';
+    /* phones and tablets: no exe download, show a quiet "get it on your PC" note instead */
+    if (matchMedia('(hover: none), (pointer: coarse)').matches) document.documentElement.classList.add('touch');
+  })();
+</script>
+</head>
+<body>
+<div aria-hidden="true" class="cur"><canvas class="cur-trail"></canvas><div class="cur-dot"></div></div>
+<div aria-hidden="true" class="grain"></div>
+<header class="nav">
+<a class="brand" href="#top"><img alt="" src="../assets/logo.svg"/><span>SlipStream</span></a>
+<nav class="nav-links">
+<a href="#tour"><span>Обзор</span></a>
+<a href="#new15"><span>Новое</span></a>
+<a href="#paints"><span>Ливреи</span></a>
+<a href="#sr">Safety Rating</a>
+<a href="#stream"><span>Стримерам</span></a>
+<a href="#widgets"><span>Виджеты</span></a>
+<a href="#install"><span>Установка</span></a>
+<a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a>
+<a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank"><span>Поддержать</span></a>
+</nav>
+<div class="nav-right">
+<button aria-label="Snow" class="snow-btn" id="snowBtn" title="Снег / Snow">❄</button>
+<button aria-label="Language" class="lang" id="lang"><b data-l="ru">RU</b><i></i><b data-l="en">EN</b></button>
+<a class="btn btn-sm btn-primary" href="#download"><span>Скачать</span></a>
+</div>
+</header>
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+<canvas aria-hidden="true" id="speed"></canvas>
+<div aria-hidden="true" class="hero-glow"></div>
+<div class="hero-inner">
+<div class="hero-text">
+<div class="eyebrow reveal"><span class="pulse"></span><span>Оверлей для iRacing · Windows</span></div>
+<h1 class="reveal"><span class="line">Slip<em>Stream</em></span></h1>
+<p class="lead reveal">
+<span>Лёгкий и красивый оверлей для iRacing. Таблица, релатив, топливо, спотер, инпуты и ливреи Trading Paints в одном exe, без браузера и без нагрузки на систему.</span>
+
+</p>
+<div class="hero-cta reveal">
+<a class="btn btn-primary btn-lg magnetic" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+<span>Скачать</span>
+</a>
+<a class="btn btn-ghost btn-lg magnetic" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" fill="currentColor"></path></svg>
+            GitHub
+          </a>
+<a class="btn btn-kofi btn-lg touch-only" href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm14 1.5h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17v-2ZM10 9.2c-.9-1-2.6-.6-2.6.9 0 1.4 2.6 3 2.6 3s2.6-1.6 2.6-3c0-1.5-1.7-1.9-2.6-.9Z" fill="currentColor"></path></svg>
+            Ko-fi
+          </a>
+</div>
+<div class="hero-meta reveal"><span data-version="">v1.5.0</span><span class="sep"></span><span>один .exe, <span data-size="">69,6</span> МБ</span><span class="sep"></span><span>RU / EN</span></div>
+<p class="pc-note"><span>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span></p>
+</div>
+<div class="hero-visual" id="heroVisual">
+<div class="tilt" id="tilt">
+<div class="ss float-a" id="heroRel"></div>
+<div class="ss float-b" id="heroInputs"></div>
+</div>
+</div>
+</div>
+<a class="scroll-hint" href="#tour"><span>Крути вниз</span><i></i></a>
+</section>
+<!-- MARQUEE -->
+<div aria-hidden="true" class="marquee"><div class="marquee-track">
+<span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+<span>LIVERIES</span><b>/</b><span>STANDINGS</span><b>/</b><span>RELATIVE</span><b>/</b><span>FUEL</span><b>/</b><span>SPOTTER</span><b>/</b><span>INPUTS</span><b>/</b><span>PIT LIMITER</span><b>/</b><span>PUSH-TO-PASS</span><b>/</b><span>PACE</span><b>/</b><span>OBS</span><b>/</b><span>SAFETY RATING</span><b>/</b><span>WIND</span><b>/</b><span>STREAM CHAT</span><b>/</b>
+</div></div>
+<!-- PINNED TOUR -->
+<section class="tour" id="tour">
+<div class="tour-pin">
+<div class="tour-text">
+<div class="tour-count"><span id="stepNum">01</span><i></i><span>05</span></div>
+<div class="steps">
+<article class="step" data-step="0">
+<h2><span>Так он выглядит в игре</span></h2>
+<p><span>Таблица и релатив читаются за долю секунды: классы, лицензии, iRating, отставания до сотых и логотипы марок. Ничего лишнего на экране.</span></p>
+</article>
+<article class="step" data-step="1">
+<h2><span>Цвет в один клик</span></h2>
+<p><span>Готовые палитры перекрашивают все виджеты сразу. Или настрой каждый цвет сам и сохрани свою.</span></p>
+<div class="chips" id="chips">
+<button data-pal="black"><i style="--c:#FFFFFF;--b:#000000"></i><span>Чёрная</span></button>
+<button data-pal="iracing"><i style="--c:#2E6CF6;--b:#0D1119"></i>iRacing</button>
+<button data-pal="blue"><i style="--c:#4D8DF0;--b:#12161D"></i><span>Синяя</span></button>
+<button data-pal="red"><i style="--c:#E8333F;--b:#161012"></i><span>Красная</span></button>
+<button data-pal="green"><i style="--c:#3DDC97;--b:#101A16"></i><span>Зелёная</span></button>
+<button data-pal="brown"><i style="--c:#D97757;--b:#1C1B19"></i><span>Тёплая</span></button>
+</div>
+</article>
+<article class="step" data-step="2">
+<h2><span>Любой размер</span></h2>
+<p><span>Нажми Ctrl+Shift+L и потяни за уголок, и виджет вырастет или сожмётся. Прилипание к краям и центру, выравнивание в один клик.</span></p>
+<div class="scale-read"><span id="scaleVal">100</span>%</div>
+</article>
+<article class="step" data-step="3">
+<h2><span>Всё, что нужно в гонке</span></h2>
+<p><span>Топливо до финиша, спотер в масштабе машины, график газа и тормоза, пит-лимитер с расстоянием до линии.</span></p>
+</article>
+<article class="step" data-step="4">
+<h2><span>Лёгкий, как слипстрим</span></h2>
+<div class="stats">
+<div><b data-count="1">1</b><span>exe, без установки</span></div>
+<div><b data-count="240">240</b><span>Гц, плавные инпуты</span></div>
+<div><b data-count="9">9</b><span>виджетов</span></div>
+<div><b data-count="2">2</b><span>языка, RU и EN</span></div>
+</div>
+<a class="btn btn-primary btn-lg magnetic step-dl" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+<span>Скачать SlipStream</span>
+</a>
+<p class="pc-note step-note"><span>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span></p>
+</article>
+</div>
+<div class="tour-progress"><i id="tourBar"></i></div>
+</div>
+<div class="tour-screen">
+<div class="monitor">
+<div class="screen" id="screen">
+<div aria-hidden="true" class="track-bg"><img alt="" src="../assets/real/clean.jpg"/></div>
+<div class="stage ss" id="stage"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- NEW IN 1.5 -->
+<section class="section" id="new15">
+<div class="sr-head reveal">
+<div class="kicker"><span>Новое в 1.5</span></div>
+<h2><span>Три монитора, P2P, темп и OBS</span></h2>
+<p class="lead"><span>Все новые функции берут данные только из официального iRacing SDK и выключаются там, где iRacing их не даёт.</span></p>
+</div>
+<div class="feature">
+<div class="feature-text reveal">
+<div class="kicker"><span>Мониторы</span></div>
+<h2><span>Три монитора без Surround</span></h2>
+<p class="lead"><span>У каждого виджета свой монитор: Свободно, Левый, Центр или Правый. Виджет помнит место внутри своего монитора и остаётся там при другом разрешении или после перестановки экранов.</span></p>
+<ul class="ticks">
+<li><span>Левый монитор с отрицательными координатами работает, виджеты перетаскиваются между экранами</span></li>
+<li><span>Размер окна iRacing берётся из rendererDX11Monitor.ini, если он есть</span></li>
+<li><span>Один широкий экран (Surround, Eyefinity, 32:9) делится на три части</span></li>
+<li><span>Раскладка видна в настройках, в карточке «Мониторы»</span></li>
+</ul>
+</div>
+<div class="feature-demo reveal"><div aria-hidden="true" class="mon3"><div class="mon"><b><span>Левый</span></b><i class="mw" style="left:10%;top:18%;width:46%;height:30%"></i></div><div class="mon mon-c"><b><span>Центр</span></b><i class="mw" style="left:6%;top:8%;width:40%;height:34%"></i><i class="mw" style="right:6%;bottom:10%;width:42%;height:26%"></i><i class="mw" style="left:30%;bottom:10%;width:30%;height:10%"></i></div><div class="mon"><b><span>Правый</span></b><i class="mw" style="right:10%;top:18%;width:44%;height:40%"></i></div></div></div>
+</div>
+<div class="feature feature-rev">
+<div class="feature-text reveal">
+<div class="kicker"><span>Новый виджет</span></div>
+<h2><span>Push-to-Pass и OTS</span></h2>
+<p class="lead"><span>Новый виджет для IndyCar (P2P) и Super Formula SF23 (Overtake System): статус, секунды из iRacing, запас и перезарядка.</span></p>
+<ul class="ticks">
+<li><span>Доступно, Активно, Перезарядка, Недоступно: зелёный, синий, оранжевый, серый</span></li>
+<li><span>Полоска запаса, таймер перезарядки и число включений</span></li>
+<li><span>То же у соперников рядом, если iRacing это отдаёт</span></li>
+<li><span>Сам прячется на машинах без системы</span></li>
+</ul>
+</div>
+<div class="feature-demo reveal"><div class="real-w"><img alt="Виджет Push-to-Pass" class="real-img" decoding="async" height="384" loading="lazy" src="../assets/anim/p2p.webp?v=151" width="442"/></div></div>
+</div>
+<div class="feature">
+<div class="feature-text reveal">
+<div class="kicker"><span>Новый виджет</span></div>
+<h2><span>Вставшая машина впереди</span></h2>
+<p class="lead"><span>Виджет показывает, через сколько секунд ты доедешь до вставшей или еле ползущей машины, например 4.2s | 180m.</span></p>
+<ul class="ticks">
+<li><span>Белый больше 10 секунд, жёлтый 5-10, оранжевый 2-5, красный меньше 2</span></li>
+<li><span>Не срабатывает на пит-лейн, стартовую решётку, прогревочный круг и повторы</span></li>
+<li><span>Значение сглажено, чтобы не прыгало</span></li>
+</ul>
+<p class="note"><span>Это примерное время, а не точное время до столкновения.</span></p>
+</div>
+<div class="feature-demo reveal"><div class="real-w"><img alt="Виджет «Вставшая машина впереди»" class="real-img" decoding="async" height="212" loading="lazy" src="../assets/anim/stopped.webp?v=151" width="480"/></div></div>
+</div>
+<div class="feature feature-rev">
+<div class="feature-text reveal">
+<div class="kicker"><span>Релатив и таблица</span></div>
+<h2><span>Темп и твой iRating</span></h2>
+<p class="lead"><span>Колонка «Темп» в релативе и таблице и отдельный компактный виджет: твой средний темп последних чистых кругов против соперников своего класса.</span></p>
+<ul class="ticks">
+<li><span>Плюс зелёным: ты быстрее, минус красным: медленнее</span></li>
+<li><span>Среднее по 3, 5 или 10 кругам. Боксы, вылеты, первый круг и жёлтые флаги не считаются</span></li>
+<li><span>Строка «iRating 2540 (+67)» сверху или снизу релатива и таблицы, только в гонке</span></li>
+<li><span>Изменение iRating у остальных можно спрятать</span></li>
+</ul>
+</div>
+<div class="feature-demo reveal"><div class="real-w"><img alt="Виджет темпа" class="real-img" decoding="async" height="434" loading="lazy" src="../assets/anim/pace.webp?v=151" width="458"/></div></div>
+</div>
+<div class="feature">
+<div class="feature-text reveal">
+<div class="kicker"><span>Для стримеров</span></div>
+<h2><span>Виджеты прямо в OBS</span></h2>
+<p class="lead"><span>Каждый виджет доступен по своей ссылке, например http://localhost:8787/w/relative. Добавь её в OBS как Browser Source, и виджет появится на прозрачном фоне.</span></p>
+<ul class="ticks">
+<li><span>Без захвата окна или экрана</span></li>
+<li><span>Те же настройки и цвета, что в программе</span></li>
+<li><span>Масштаб, прозрачность и частота кадров настраиваются</span></li>
+<li><span>Включается на новой странице «OBS»</span></li>
+</ul>
+</div>
+<div class="feature-demo reveal"><img alt="Страница OBS в настройках" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-obs.webp?v=151" width="2528"/></div>
+</div>
+</section>
+<!-- LIVERIES -->
+<section class="section" id="paints">
+<div class="feature">
+<div class="feature-text reveal">
+<div class="kicker"><span>С 1.3 · ливреи</span></div>
+<h2><span>Ливреи Trading Paints без отдельной программы</span></h2>
+<p class="lead"><span>Когда ты в сессии, SlipStream скачивает ливреи всех пилотов и обновляет их в iRacing.</span></p>
+<ul class="ticks">
+<li><span>Шлемы и комбинезоны по желанию</span></li>
+<li><span>Старые ливреи удаляются, твои собственные файлы не трогаются</span></li>
+<li><span>Список ливрей на компьютере: свои, этой сессии или все, поиск по машине и пилоту</span></li>
+</ul>
+<p class="note"><span>Ливреи видишь только ты, как и в Trading Paints. Свою ливрею загружай на сайт Trading Paints как обычно. Это неофициальная интеграция.</span></p>
+</div>
+<div class="feature-demo reveal"><img alt="Страница ливрей в SlipStream" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-paints.webp?v=151" width="2528"/></div>
+</div>
+</section>
+<!-- SAFETY RATING -->
+<section class="section sr-sec" id="sr">
+<div class="sr-head reveal">
+<div class="kicker"><span>Калькулятор</span></div>
+<h2><span>Знай свой <span class="nb">Safety Rating</span> ещё до финиша</span></h2>
+<p class="lead"><span>Калькулятор прямо в гонке показывает, какой SR у тебя будет, если сессия закончится сейчас. Считает пройденные повороты, инциденты и сколько ещё можно поймать, не потеряв рейтинг.</span></p>
+</div>
+<div class="feature sr-feature">
+<div class="feature-demo reveal"><div class="real-w"><img alt="Виджет Safety Rating" class="real-img" decoding="async" height="486" loading="lazy" src="../assets/anim/safety.webp?v=151" width="468"/></div></div>
+<div class="feature-text reveal">
+<div class="sr-jump">
+<div class="sr-jump-row"><b>1.89</b><i>+0.12</i><s>2.01</s><em>2.41</em></div>
+<p><span>Переход через целое число в iRacing даёт скачок на 0.40 в обе стороны. 1.89 плюс 0.12 за гонку это не 2.01, а 2.41. Калькулятор это учитывает и показывает отдельной строкой.</span></p>
+</div>
+<ul class="ticks">
+<li><span>Сколько поворотов уже пройдено</span></li>
+<li><span>Поворотов на инцидент и запас инцидентов</span></li>
+<li><span>Прогноз на финиш, если больше не ошибаться</span></li>
+<li><span>Гонка и квала считаются полностью, warmup наполовину, тайм-триал с весом 0.35, практика и хостед-сессии не считаются</span></li>
+</ul>
+<p class="note"><span>iRacing не публикует формулу, поэтому это оценка. Чем выше класс лицензии, тем сильнее бьют инциденты.</span></p>
+</div>
+</div>
+</section>
+<!-- NEW IN 1.2: wind, capsule spotter, settings window -->
+<section class="section" id="new">
+<div class="section-head reveal">
+<div class="kicker"><span>Виджеты</span></div>
+<h2><span>Ветер и новый спотер</span></h2>
+</div>
+<div class="duo">
+<div class="duo-card reveal">
+<div class="duo-stage scene" style="background-position:88% 18%"><img alt="Виджет ветра" class="duo-img wind-img" decoding="async" height="398" loading="lazy" src="../assets/anim/wind.webp?v=151" width="312"/></div>
+<h3><span>Ветер</span></h3>
+<p><span>Показывает, откуда дует относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</span></p>
+</div>
+<div class="duo-card reveal">
+<div class="duo-stage scene" style="background-position:46% 42%"><img alt="Спотер" class="duo-img spot-img" decoding="async" height="340" loading="lazy" src="../assets/anim/spotter.webp?v=151" width="664"/></div>
+<h3><span>Спотер «Капсула»</span></h3>
+<p><span>Блок соперника стоит точно на его отрыве, яркие засечки отмечают нос и хвост твоей машины. Когда машины перекрываются больше чем на четверть, блок краснеет. Размер машины на полосе настраивается.</span></p>
+</div>
+</div>
+<div class="feature set-feature set-wrap">
+<div class="feature-demo reveal"><div class="set-tabs" role="tablist"><button class="on" data-tab="widgets"><span>Виджеты</span></button><button data-tab="paints"><span>Ливреи</span></button><button data-tab="look"><span>Внешний вид</span></button><button data-tab="colors"><span>Цвета</span></button><button data-tab="standings"><span>Таблица</span></button></div><div class="set-panes"><div class="set-pane on" data-pane="widgets"><img alt="Окно настроек: Виджеты" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-widgets.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="paints"><img alt="Окно настроек: Ливреи" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-paints.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="look"><img alt="Окно настроек: Внешний вид" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-look.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="colors"><img alt="Окно настроек: Цвета" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-colors.webp?v=151" width="2528"/></div><div class="set-pane" data-pane="standings"><img alt="Окно настроек: Таблица" class="setshot" decoding="async" height="1642" loading="lazy" src="../assets/app/settings-standings.webp?v=151" width="2528"/></div></div></div>
+<div class="feature-text reveal">
+<div class="kicker"><span>Программа</span></div>
+<h2><span>Новое меню</span></h2>
+<p class="lead"><span>Слева разделы: виджеты, внешний вид, цвета, ливреи, программа. У каждого виджета своя кнопка «Настроить». Окно увеличивается целиком, если его растянуть.</span></p>
+<ul class="ticks">
+<li><span>Кнопка «Скрыть оверлеи» прячет все виджеты разом и возвращает их обратно</span></li>
+<li><span>Цвета окна настроек отдельно от оверлеев: как у оверлеев или своя палитра</span></li>
+<li><span>Логотипы марок чётче, у Mercedes звезда, у McLaren фирменный знак</span></li>
+<li><span>Русский или английский одной кнопкой. При первом запуске язык берётся из Windows</span></li>
+<li><span>Горячие клавиши можно переназначить. Если сочетание занято, программа предупредит</span></li>
+<li><span>Крестик спрашивает: свернуть в трей или закрыть программу. Выбор можно запомнить</span></li>
+<li><span>Снег в окне настроек включается и выключается одной кнопкой</span></li>
+<li><span>Формат iRating (1.8k, 1800, 1k) и лицензии, нейтральный флаг: нейтральный, Россия или Беларусь</span></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- STREAMERS (new in 1.2) -->
+<section class="section streamers" id="stream">
+<div class="feature">
+<div class="feature-text reveal">
+<div class="kicker"><span>Новое в 1.2 · для стримеров</span></div>
+<h2><span>Twitch, YouTube и VK в одном чате</span></h2>
+<p class="lead"><span>Подключи чаты всех трёх площадок, и сообщения идут в один оверлей одновременно. Входить в аккаунты не нужно.</span></p>
+<ul class="ticks">
+<li><span>Прозрачность, размер текста и фон</span></li>
+<li><span>Иконки платформ и цвета ников</span></li>
+<li><span>Смайлы прямо в сообщениях</span></li>
+<li><span>Цвета берутся из твоей палитры</span></li>
+</ul>
+<div aria-label="palette" class="pal-dots" id="palDots">
+<button class="on" data-p="black" style="--c:#FFFFFF"></button><button data-p="iracing" style="--c:#2E6CF6"></button><button data-p="blue" style="--c:#4D8DF0"></button><button data-p="red" style="--c:#E8333F"></button><button data-p="green" style="--c:#3DDC97"></button><button data-p="brown" style="--c:#D97757"></button>
+<span><span>попробуй палитры</span></span>
+</div>
+</div>
+<div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="chatDemo"></div></div></div>
+</div>
+<div class="feature feature-rev">
+<div class="feature-text reveal">
+<div class="kicker"><span>Новое в 1.2 · стрик</span></div>
+<h2><span>Сколько дней подряд ты в iRacing</span></h2>
+<p class="lead"><span>На главной странице SlipStream есть стрик: дни подряд, когда ты заходил в iRacing. Чем длиннее серия, тем сильнее разгорается пламя, а мини-календарь показывает весь сезон.</span></p>
+<p class="note"><span>Это чистый визуал: ничего не грузит и не мешает гонке.</span></p>
+</div>
+<div class="feature-demo reveal"><div class="demo-fit"><div class="ss" id="streakDemo"></div></div></div>
+</div>
+</section>
+<!-- WIDGETS -->
+<section class="section" id="widgets">
+<div class="section-head reveal">
+<div class="kicker"><span>Виджеты</span></div>
+<h2><span>Двенадцать виджетов. Ноль лишнего.</span></h2>
+</div>
+<div class="cards">
+<div class="card reveal"><div class="card-num">01</div><h3><span>Таблица</span></h3><p><span>Позиции, флаги, марки, лицензии, iRating и прогноз после гонки, отставание и интервал, лучший круг. Мультикласс блоками, плавные обгоны, шины и колонка темпа.</span></p></div>
+<div class="card reveal"><div class="card-num">02</div><h3><span>Релатив</span></h3><p><span>Машины рядом по трассе, цвета классов, круговые подсвечены, дельта до сотых. Время, круги до конца, погода, шины, темп и прогноз твоего iRating.</span></p></div>
+<div class="card reveal"><div class="card-num">03</div><h3><span>Топливо</span></h3><p><span>Расход за круг, на сколько хватит, сколько залить и сколько пит-стопов. Цель экономии. Литры или галлоны.</span></p></div>
+<div class="card reveal"><div class="card-num">04</div><h3><span>Спотер</span></h3><p><span>Полосы слева и справа в масштабе машины. Видно, насколько соперник впереди или сзади. Появляется, только когда рядом машина.</span></p></div>
+<div class="card reveal"><div class="card-num">05</div><h3><span>Инпуты</span></h3><p><span>Газ, тормоз и сцепление на графике, ABS и TC, руль, передача, скорость. Плавно даже на 240 Гц и работает в повторах.</span></p></div>
+<div class="card reveal"><div class="card-num">06</div><h3><span>Пит-лимитер</span></h3><p><span>«Лимитер включён», предупреждение без лимитера, скорость против лимита и расстояние до линии.</span></p></div>
+<div class="card card-hot reveal"><div class="card-num">07</div><h3>Safety Rating</h3><p><span>SR, который ты получишь, если сессия закончится сейчас. Повороты, инциденты, запас и скачок через целое число.</span></p></div>
+<div class="card reveal"><div class="card-num">08</div><h3><span>Ветер</span></h3><p><span>Циферблат с машиной носом вверх: стрелка показывает, откуда дует, и крутится, когда ты поворачиваешь. Скорость в км/ч, м/с или mph.</span></p></div>
+<div class="card reveal"><div class="card-num">09</div><h3><span>Чат стрима</span></h3><p><span>Twitch, YouTube и VK Video Live в одном окне одновременно. Иконки платформ, цвета ников и смайлы.</span></p></div>
+<div class="card card-hot reveal"><div class="card-num">10 <em>NEW</em></div><h3><span>Push-to-Pass / OTS</span></h3><p><span>IndyCar и Super Formula SF23: статус, секунды, запас и перезарядка. Прячется на машинах без системы.</span></p></div>
+<div class="card card-hot reveal"><div class="card-num">11 <em>NEW</em></div><h3><span>Вставшая машина</span></h3><p><span>Через сколько секунд ты доедешь до вставшей машины впереди, с цветом по срочности.</span></p></div>
+<div class="card card-hot reveal"><div class="card-num">12 <em>NEW</em></div><h3><span>Темп</span></h3><p><span>Твой средний темп по чистым кругам против соперников своего класса.</span></p></div>
+</div>
+</section>
+<!-- INSTALL -->
+<section class="section" id="install">
+<div class="section-head reveal">
+<div class="kicker"><span>Установка</span></div>
+<h2><span>На трассе через минуту</span></h2>
+</div>
+<ol class="install">
+<li class="reveal"><b>1</b><div><h3><span>Скачай</span></h3><p><span>Положи SlipStream.exe в свою папку, например C:\Games\SlipStream.</span></p></div></li>
+<li class="reveal"><b>2</b><div><h3><span>Запусти</span></h3><p><span>Если Windows покажет SmartScreen, нажми «Подробнее» → «Выполнить в любом случае».</span></p></div></li>
+<li class="reveal"><b>3</b><div><h3><span>Расставь</span></h3><p><span>Расставь виджеты мышью и закрепи: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>. iRacing запускай в режиме Borderless или Windowed.</span></p></div></li>
+</ol>
+</section>
+<!-- DOWNLOAD -->
+<section class="download" id="download">
+<div aria-hidden="true" class="finish"></div>
+<div class="download-inner reveal">
+<h2><span>Поехали.</span></h2>
+<p class="lead"><span>Без регистрации. Новые версии ставятся сами.</span></p>
+<a class="btn btn-primary btn-xl magnetic" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
+<svg height="24" viewbox="0 0 24 24" width="24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
+<span><span>Скачать SlipStream</span><small><span data-version="">v1.5.0</span> · Windows 10 / 11</small></span>
+</a>
+<div class="download-alt">
+<a class="btn btn-ghost magnetic" href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">
+<svg height="18" viewbox="0 0 24 24" width="18"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" fill="currentColor"></path></svg>
+<span>Все релизы на GitHub</span>
+</a>
+<a class="btn btn-ghost magnetic" href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M19.6 5.3A17.6 17.6 0 0 0 15.3 4l-.5 1.1a16.3 16.3 0 0 0-5.6 0L8.7 4a17.5 17.5 0 0 0-4.3 1.3C1.7 9.4 1 13.3 1.3 17.2a17.7 17.7 0 0 0 5.4 2.7l1.1-1.8c-.6-.2-1.2-.5-1.7-.9l.4-.3a12.6 12.6 0 0 0 11 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.8a17.6 17.6 0 0 0 5.4-2.7c.4-4.5-.7-8.4-3.1-11.9ZM8.5 14.8c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z" fill="currentColor"></path></svg>
+<span>Discord: баги и идеи</span>
+</a>
+<a class="btn btn-kofi magnetic" href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">
+<svg height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6Zm14 1.5h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17v-2ZM10 9.2c-.9-1-2.6-.6-2.6.9 0 1.4 2.6 3 2.6 3s2.6-1.6 2.6-3c0-1.5-1.7-1.9-2.6-.9Z" fill="currentColor"></path></svg>
+<span>Угостить кофе на Ko-fi</span>
+</a>
+</div>
+<p class="pc-note"><span>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span></p>
+<p class="fine"><span>Нашёл баг или есть идея? Пиши в наш <a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a>.</span></p>
+<p class="fine"><span>Если SlipStream тебе пригодился, можно поддержать разработку на Ko-fi.</span></p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div><img alt="" src="../assets/logo.svg"/> SlipStream</div>
+<p><span>Неофициальный проект. Не связан с iRacing.com Motorsport Simulations. iRacing является товарным знаком своего владельца.</span></p>
+<div class="footer-links"><a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank">GitHub</a><a href="https://discord.gg/cHj5M7EyY" rel="noopener" target="_blank">Discord</a><a href="https://ko-fi.com/fl1nkq" rel="noopener" target="_blank">Ko-fi</a></div>
+</footer>
+<div class="toast" id="toast"><span>Загрузка началась. Запусти SlipStream.exe из своей папки.</span></div>
+<script src="../js/widgets.js?v=152"></script>
+<script src="../js/site.js?v=152"></script>
+<script src="../js/streamer.js?v=152"></script>
+<script src="../js/snow.js?v=152"></script>
+<script src="../js/v13.js?v=152"></script>
+</body>
+</html>

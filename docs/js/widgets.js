@@ -36,7 +36,7 @@
       pitOn: 'PIT LIMITER ON', limit: 'limit', toLine: 'To pit lane line', names: { standings: 'Standings', relative: 'Relative', fuel: 'Fuel', inputs: 'Inputs', pit: 'Pit limiter', spotter: 'Spotter' } },
   };
 
-  const BASE = 'assets/';
+  const BASE = (window.SS_BASE || '') + 'assets/';
   /* class and licence colours as the app draws them (DemoSource / Visuals.LicenseBadge) */
   const CLS = { LMP2: '#2F80ED', GTE: '#F2C94C', GT3: '#EB5757' };
   const LIC = { A: '#1957C2', B: '#1E8A3C', C: '#FEEC04', D: '#FC8A27', P: '#1B1B1B', R: '#C2303A' };

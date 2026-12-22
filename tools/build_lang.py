@@ -1,0 +1,123 @@
+"""Build docs/ru/index.html, docs/en/index.html and the docs/index.html language
+redirect from the bilingual template site/index.html. Run after every site edit:
+    python3 tools/build_lang.py
+"""
+import re, pathlib
+from bs4 import BeautifulSoup
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / 'site' / 'index.html'
+DOCS = ROOT / 'docs'
+URL = 'https://slipstream-overlay.com/'
+
+META = {
+    'ru': dict(
+        title='SlipStream: оверлей для iRacing. Релатив, топливо, споттер, калькулятор Safety Rating',
+        desc='SlipStream: лёгкий оверлей для iRacing на Windows. Таблица, релатив, топливо, '
+             'споттер, инпуты, пит-лимитер, калькулятор Safety Rating, ветер, Push-to-Pass, '
+             'темп, чат Twitch, YouTube и VK для стримеров. Один небольшой .exe.',
+        og_title='SlipStream: оверлей для iRacing',
+        og_desc='Таблица, релатив, топливо, споттер, инпуты, пит-лимитер, калькулятор Safety '
+                'Rating и ветер в одном небольшом .exe для Windows. Плавно до 240 Гц.',
+        locale='ru_RU', alt_locale='en_US'),
+    'en': dict(
+        title='SlipStream: iRacing overlay. Relative, fuel calculator, spotter, Safety Rating calculator',
+        desc='SlipStream is a lightweight iRacing overlay for Windows: standings, relative, fuel '
+             'calculator, spotter, inputs, pit limiter, live Safety Rating calculator, wind, '
+             'Push-to-Pass, pace and a Twitch, YouTube and VK stream chat in one small exe.',
+        og_title='SlipStream, an overlay for iRacing',
+        og_desc='Standings, relative, fuel, spotter, inputs, pit limiter, a live Safety Rating '
+                'calculator and wind in one small Windows exe. Smooth at 240 Hz.',
+        locale='en_US', alt_locale='ru_RU'),
+}
+
+def alternates():
+    return (f'<link rel="alternate" hreflang="ru" href="{URL}ru/">\n'
+            f'<link rel="alternate" hreflang="en" href="{URL}en/">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{URL}">\n')
+
+def build(lang):
+    other = 'en' if lang == 'ru' else 'ru'
+    m = META[lang]
+    html = SRC.read_text(encoding='utf-8')
+    soup = BeautifulSoup(html, 'html.parser')
+    for el in soup.select(f'[data-{other}]'):
+        el.decompose()
+    for el in soup.select(f'[data-{lang}]'):
+        del el[f'data-{lang}']
+    soup.html['lang'] = lang
+    soup.title.string = m['title']
+    def meta(attr, key, val):
+        t = soup.find('meta', attrs={attr: key})
+        if t: t['content'] = val
+    meta('name', 'description', m['desc'])
+    meta('property', 'og:title', m['og_title'])
+    meta('property', 'og:description', m['og_desc'])
+    meta('property', 'og:locale', m['locale'])
+    meta('property', 'og:locale:alternate', m['alt_locale'])
+    meta('property', 'og:url', f'{URL}{lang}/')
+    soup.find('link', rel='canonical')['href'] = f'{URL}{lang}/'
+    out = str(soup)
+    # one fixed language: drop the auto-pick, keep the touch check
+    out = re.sub(r"var s = null;.*?document\.documentElement\.lang = [^;]*;",
+                 f"document.documentElement.lang = '{lang}';", out, flags=re.S)
+    out = out.replace('<link href="https://fonts.googleapis.com',
+                      alternates() + '<script>window.SS_BASE="../";window.SS_PAGE=true;</script>\n<link href="https://fonts.googleapis.com', 1)
+    # assets live one folder up
+    out = re.sub(r'(src|href)="(assets|css|js)/', r'\1="../\2/', out)
+    (DOCS / lang).mkdir(exist_ok=True)
+    (DOCS / lang / 'index.html').write_text(out, encoding='utf-8')
+
+def build_root():
+    (DOCS / 'index.html').write_text(f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlipStream: iRacing overlay | оверлей для iRacing</title>
+<meta name="description" content="{META['en']['desc']}">
+<link rel="canonical" href="{URL}">
+{alternates()}<meta property="og:type" content="website">
+<meta property="og:site_name" content="SlipStream">
+<meta property="og:url" content="{URL}">
+<meta property="og:title" content="{META['en']['og_title']}">
+<meta property="og:description" content="{META['en']['og_desc']}">
+<meta property="og:image" content="{URL}assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{URL}assets/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+  (function () {{
+    var s = null; try {{ s = localStorage.getItem('ss-lang'); }} catch (e) {{}}
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    var first = String(langs[0] || 'en').toLowerCase().split('-')[0];
+    var cis = ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg', 'tk', 'az', 'hy', 'ka', 'mo'];
+    var l = (s === 'ru' || s === 'en') ? s : (cis.indexOf(first) >= 0 ? 'ru' : 'en');
+    location.replace(l + '/' + location.hash);
+  }})();
+</script>
+<style>body{{background:#000;color:#bbb;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#fff;margin:0 12px}}</style>
+</head>
+<body>
+<p><a href="ru/" hreflang="ru">Русский</a> <a href="en/" hreflang="en">English</a></p>
+</body>
+</html>
+''', encoding='utf-8')
+
+def build_sitemap():
+    import datetime
+    d = datetime.date.today().isoformat()
+    alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{URL}{p}"/>'
+                  for h, p in (('ru', 'ru/'), ('en', 'en/'), ('x-default', '')))
+    urls = ''.join(f'\n  <url>\n    <loc>{URL}{p}</loc>\n    <lastmod>{d}</lastmod>{alt}\n  </url>'
+                   for p in ('ru/', 'en/'))
+    (DOCS / 'sitemap.xml').write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n', encoding='utf-8')
+
+for l in ('ru', 'en'):
+    build(l)
+build_root()
+build_sitemap()
+print('ok')
