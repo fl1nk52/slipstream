@@ -29,7 +29,7 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 Каждый виджет ниже снят из самой программы на демо-гонке и показан во всех готовых палитрах.
 
 <h3 align="center">Таблица</h3>
-<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, темп за последние 3/5/10 чистых кругов, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. Внизу твой прогноз iRating после гонки, например «iRating 2540 (+67)»; дельты соперников можно скрыть.</p>
+<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, темп за последние 3/5/10 чистых кругов, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. Внизу твой прогноз iRating после гонки, например «iRating 2540 (+67)»; дельты соперников можно скрыть. Четыре стиля таблицы: Классика, Карточки, Эфир и Линии.</p>
 <p align="center"><img src="screenshots/w/standings.webp" alt="Таблица"></p>
 
 <h3 align="center">Релатив</h3>
@@ -41,7 +41,7 @@ SlipStream: оверлей для iRacing в строгом тёмном сти�
 <p align="center"><img src="screenshots/w/fuel.webp" alt="Топливо"></p>
 
 <h3 align="center">Спотер</h3>
-<p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Четыре стиля: капсула, рамка, контур и две полосы рядом.</p>
+<p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Два стиля: капсула у центра экрана и радар без фона.</p>
 <p align="center"><img src="screenshots/w/spotter.webp" alt="Спотер"></p>
 
 <h3 align="center">Инпуты</h3>
@@ -122,7 +122,7 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 Every widget below is captured from the app itself on the demo race and shown in all the ready-made palettes.
 
 <h3 align="center">Standings</h3>
-<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, pace over the last 3/5/10 clean laps, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations. Your projected iRating after the race in the footer, like "iRating 2540 (+67)"; other drivers' deltas can be hidden.</p>
+<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, pace over the last 3/5/10 clean laps, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations. Your projected iRating after the race in the footer, like "iRating 2540 (+67)"; other drivers' deltas can be hidden. Four table styles: Classic, Cards, Broadcast and Lines.</p>
 <p align="center"><img src="screenshots/w/standings-en.webp" alt="Standings"></p>
 
 <h3 align="center">Relative</h3>
@@ -134,7 +134,7 @@ Every widget below is captured from the app itself on the demo race and shown in
 <p align="center"><img src="screenshots/w/fuel-en.webp" alt="Fuel"></p>
 
 <h3 align="center">Spotter</h3>
-<p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Four styles: capsule, box, outline and side by side.</p>
+<p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Two styles: a capsule near the screen centre and a radar with no background.</p>
 <p align="center"><img src="screenshots/w/spotter-en.webp" alt="Spotter"></p>
 
 <h3 align="center">Inputs</h3>
