@@ -23,7 +23,28 @@
     const z = Math.random();
     return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: 0.8 + z * 2.2, v: 18 + z * 42, s: Math.random() * 6.28, w: 0.4 + Math.random() * 0.8, z };
   }
-  function pile(el) { let p = piles.get(el); if (!p) { p = { h: new Float32Array(Math.ceil(el.offsetWidth / BIN) + 1), el }; piles.set(el, p); el.addEventListener('pointerenter', () => shake(el)); el.addEventListener('pointerdown', () => shake(el)); } return p; }
+  function pile(el) { let p = piles.get(el); if (!p) { p = { h: new Float32Array(Math.ceil(el.offsetWidth / BIN) + 1), el }; piles.set(el, p); } return p; }
+  /* the cursor brushes snow off only where it passes, and throws it the way it moves */
+  const M = { x: -99, y: -99, px: -99, py: -99, vx: 0, vy: 0 };
+  addEventListener('pointermove', e => { M.x = e.clientX; M.y = e.clientY; }, { passive: true });
+  function brush(tg, dt) {
+    if (!dt) return;
+    M.vx = (M.x - M.px) / dt; M.vy = (M.y - M.py) / dt;
+    const steps = Math.max(1, Math.ceil(Math.hypot(M.x - M.px, M.y - M.py) / 6));
+    for (let k = 1; k <= steps; k++) {
+      const x = M.px + (M.x - M.px) * k / steps, y = M.py + (M.y - M.py) * k / steps;
+      for (const [el, r] of tg) {
+        const p = piles.get(el); if (!p || x < r.left - 10 || x > r.right + 10 || y < r.top - MAXH - 10 || y > r.top + 10) continue;
+        const i0 = Math.max(0, Math.floor((x - r.left - 10) / BIN)), i1 = Math.min(p.h.length - 1, Math.ceil((x - r.left + 10) / BIN));
+        for (let i = i0; i <= i1; i++) {
+          if (p.h[i] < 0.4 || y < r.top - p.h[i] - 8) continue;
+          const n = Math.ceil(p.h[i] / 2.5);
+          for (let q = 0; q < n; q++) falls.push({ x: r.left + i * BIN + Math.random() * BIN, y: r.top - Math.random() * p.h[i], vx: Math.max(-600, Math.min(600, M.vx)) * (0.25 + Math.random() * 0.3) + (Math.random() - 0.5) * 40, vy: Math.max(-400, Math.min(0, M.vy * 0.3)) - 30 - Math.random() * 70, r: 0.9 + Math.random() * 1.4, t: 0 });
+          p.h[i] = 0;
+        }
+      }
+    }
+  }
   function shake(el) {
     const p = piles.get(el); if (!p) return; const r = el.getBoundingClientRect();
     for (let i = 0; i < p.h.length; i++) if (p.h[i] > 0.5) {
@@ -48,6 +69,7 @@
     const light = root.dataset.theme === 'light';
     const col = light ? '255,255,255' : '235,238,245';
     const tg = targets();
+    if (M.px > -90) brush(tg, dt); M.px = M.x; M.py = M.y;
     bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H);
     if (light) { bg.shadowColor = 'rgba(0,0,0,.18)'; bg.shadowBlur = 3; fg.shadowColor = 'rgba(0,0,0,.22)'; fg.shadowBlur = 3; } else { bg.shadowBlur = 0; fg.shadowBlur = 0; }
     for (const f of flakes) {
