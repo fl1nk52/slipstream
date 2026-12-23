@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SlipStreamDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/v3.css?v=323">
+<link rel="stylesheet" href="css/v3.css?v=330">
 <link rel="stylesheet" href="css/app.css?v=320">
 <script>
   (function () {
@@ -86,6 +86,21 @@
     </div>
   </section>
 
+  <section class="window" id="window">
+    <div class="wrap">
+      <div class="try">
+        <div class="try-t">
+          <p class="kick"><span data-ru>Демо прямо в браузере</span><span data-en>Demo right in the browser</span></p>
+          <h2 class="big"><span data-ru>Попробуй<br>без установки</span><span data-en>Try it<br>without installing</span></h2>
+          <p class="lead"><span data-ru>Настоящее окно SlipStream 2.0: включай виджеты, меняй стиль и цвета, двигай их по экрану. Всё видно сразу.</span><span data-en>The real SlipStream 2.0 window: turn widgets on, change styles and colours, move them around the screen. You see it all at once.</span></p>
+          <button class="btn xl try-go pc" id="tryYes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4,2.5 L13,8 L4,13.5 Z"/></svg><span data-ru>Открыть демо</span><span data-en>Open the demo</span></button>
+          <p class="phone"><span data-ru>Демо работает на компьютере.</span><span data-en>The demo runs on a computer.</span></p>
+        </div>
+        <button class="try-pic" id="still" type="button" aria-label="Open the demo"><img src="assets/w2/widgets.webp" alt="" loading="lazy"><i class="pc"><svg viewBox="0 0 16 16"><path d="M4,2.5 L13,8 L4,13.5 Z"/></svg></i></button>
+      </div>
+    </div>
+  </section>
+
   <section class="tour" id="tour" style="--n:11">
     <div class="tour-pin">
       <div class="wrap tour-in">
@@ -110,15 +125,6 @@
           <div class="pcap"><b id="pnum">01</b><span>/ 11</span><p id="pdesc"></p></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="window" id="window">
-    <div class="wrap">
-      <h2 class="big"><span data-ru>Всё в одном окне</span><span data-en>All in one window</span></h2>
-      <p class="lead"><span data-ru>Слева виджеты, справа живое превью: любая настройка сразу видна. Светлая и тёмная тема, профили раскладок.</span><span data-en>Widgets on the left, a live preview on the right: every setting shows at once. Light and dark theme, layout profiles.</span></p>
-      <div class="cta pc"><button class="btn ink" id="tryYes"><span data-ru>Открыть демо</span><span data-en>Open the demo</span></button></div>
-      <img class="still" id="still" src="assets/w2/widgets.webp" alt="" loading="lazy">
     </div>
   </section>
 
@@ -177,7 +183,7 @@
 <script src="js/app-data.js?v=304"></script>
 <script src="js/wlive.js?v=312"></script>
 <script src="js/app.js?v=320"></script>
-<script src="js/v3.js?v=322"></script>
+<script src="js/v3.js?v=330"></script>
 <script src="js/snow3.js?v=322" defer></script>
 </body>
 </html>
