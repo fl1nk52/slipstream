@@ -463,13 +463,13 @@
       const burn = 2.85 + Math.sin(time * 0.05) * 0.15;
       T.fuel -= dt / me.pace * burn; if (T.fuel < 3) { T.fuel = 98; lastBurnStart = T.fuel; }
       if (Math.floor(me.prog) > myLap) { myLap = Math.floor(me.prog); const used = lastBurnStart - T.fuel; if (used > 0.5 && used < 6) { burns.push(used); if (burns.length > 20) burns.shift(); } lastBurnStart = T.fuel; }
-      const a = pp * Math.PI * 22, s = Math.sin(a);
-      T.thr = clamp(0.55 + s * 0.8, 0, 1); T.brk = clamp(-s * 1.3 - 0.35, 0, 1); T.abs = T.brk > 0.85;
-      T.tc = T.thr > 0.55 && T.thr < 0.95 && Math.cos(a) > 0.2; T.clu = 0;
-      T.steer = Math.sin(a * 0.5 + 0.7) * 1.6 * Math.max(0, 1 - T.thr * 0.6);
-      T.speed = 35 + T.thr * 40; T.gear = clamp(Math.floor(T.speed / 13), 1, 6);
-      T.grind = Math.floor(time / 7) % 5 === 4 && (time % 7) < 0.25;
-      T.rpm = T.speed * 600 / T.gear * ((time % 20) < 1.5 ? 1.35 : 1);
+      const a = pp * Math.PI * 22;
+      /* DemoSource.DriveStep: the demo car really drives corners, so the rev bar grows, blinks, then shifts */
+      for (let n = Math.max(1, Math.ceil(dt * 120 - 1e-6)), i = 0; i < n; i++) driveStep(dt / n);
+      T.thr = DV.thr; T.brk = DV.brk; T.clu = 0; T.steer = DV.wheel; T.speed = DV.v; T.gear = DV.gear;
+      T.rpm = Math.min(8150, 7900 * DV.v / GEAR_TOP[DV.gear]); T.grind = DV.grind > 0;
+      T.abs = DV.brk > 0.9 && DV.v > 30 && Math.floor(DV.run * 5) % 3 !== 0;
+      T.tc = DV.phase === 0 && DV.at < 0.9 && DV.thr > 0.5 && DV.gear <= 3 && Math.abs(DV.wheel) > 0.35;
       T.yaw = pp * Math.PI * 6 + Math.sin(pp * Math.PI * 22) * 0.35;
       T.windDir = 2.1 + Math.sin(time * 0.05) * 0.25; T.windVel = 4.2 + Math.sin(time * 0.17) * 1.1;
       let left = 0, right = 0;
@@ -1001,6 +1001,33 @@
     return { draw };
   };
 
+  const GEAR_TOP = [0, 17, 26, 36, 47, 58, 70], CORNERS = [[57, 23, 2.3, 1.3], [43, 32, -1.05, 0.9], [37, 34, 0.8, 0.7], [62, 27, -1.6, 1.2]];
+  const DV = { v: 24, wheel: 0, thr: 0, brk: 0, at: 0, blink: 0, since: 1, cut: 0, grind: 0, run: 0, gear: 2, corner: 0, phase: 0, shifts: 0 };
+  function driveStep(dt) {
+    const d = DV, c = CORNERS[d.corner];
+    d.run += dt; d.at += dt; d.since += dt; d.cut = Math.max(0, d.cut - dt); d.grind = Math.max(0, d.grind - dt);
+    let wheel = 0.03 * Math.sin(d.run * 2.1) + 0.02 * Math.sin(d.run * 5.3), turn = 5, thr, brk = 0;
+    if (d.phase === 0) { thr = Math.min(1, 0.35 + d.at * 1.1); turn = 2.6; if (d.v >= c[0]) { d.phase = 1; d.at = 0; } }
+    else if (d.phase === 1) {
+      thr = 0; const left = (d.v - c[1]) / Math.max(1, c[0] - c[1]);
+      brk = clamp(left * 3.2, 0.1, c[0] - c[1] > 8 ? 0.97 : 0.35);
+      if (left < 0.3) { wheel = c[2] * (1 - left * 2); turn = 4.5; }
+      if (d.v <= c[1]) { d.phase = 2; d.at = 0; }
+    } else {
+      thr = clamp((d.at - 0.25) * 0.5, 0, 0.3); wheel = c[2] + 0.05 * Math.sin(d.run * 7);
+      if (d.at >= c[3]) { d.phase = 0; d.at = 0; d.corner = (d.corner + 1) % CORNERS.length; }
+    }
+    if (d.cut > 0) thr = Math.min(thr, 0.3);
+    d.thr += clamp(thr - d.thr, -14 * dt, 7 * dt); d.brk += clamp(brk - d.brk, -6 * dt, 9 * dt);
+    d.wheel += (wheel - d.wheel) * Math.min(1, turn * dt);
+    d.v = clamp(d.v + (d.thr * 10.5 * (1 - d.v / 86) - d.brk * 18 - 0.6 * Math.abs(d.wheel) - 0.25) * dt, 14, 68);
+    const rpm = 7900 * d.v / GEAR_TOP[d.gear];
+    d.blink = rpm >= 7800 ? d.blink + dt : 0;
+    if (d.blink > 0.38 && d.gear < 6 && d.phase !== 1) {
+      if (++d.shifts % 9 === 0) { d.grind = 0.22; d.blink = 0.1; return; }
+      d.gear++; d.since = 0; d.cut = 0.09; d.blink = 0;
+    } else if (d.phase !== 0 && d.gear > 2 && d.since > 0.24 && 7900 * d.v / GEAR_TOP[d.gear - 1] < 7000) { d.gear--; d.since = 0; }
+  }
   /* inputs (UI/InputsWidget.cs): trace, bars, wheel, brake bias, gear + speed, rev bar */
   // InputsWidget.TachHeight / TachMotion / DrawTach (1.5.7): 12 lamps in the middle, or a solid bar as wide as them
   const TL = 12;
