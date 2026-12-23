@@ -60,7 +60,7 @@
   /* ---------- tour: the app's big list, driven by scrolling ---------- */
   const tour = $('#tour'), items = $$('#blist li'), panel = $('#panel');
   if (tour) {
-    let cur = -1;
+    let cur = -1, turn = 0;
     const show = i => {
       if (i === cur) return;
       const dir = i > cur ? 'u' : 'd'; cur = i;
@@ -70,10 +70,17 @@
       $('#pnum').textContent = String(i + 1).padStart(2, '0');
       const d = $('#pdesc'), em = li.querySelector('em[data-' + lang() + ']') || li.querySelector('em');
       d.textContent = em ? em.textContent : ''; d.classList.remove('sw'); void d.offsetWidth; d.classList.add('sw');
-      const pv = document.createElement('div'); pv.className = 'pv ' + (reduce ? '' : dir);
+      // the new picture wipes in only once it is decoded, the old one stays under it until then
+      const pv = document.createElement('div'); pv.className = 'pv wait';
       const im = document.createElement('img'); im.className = 'rec'; im.alt = ''; im.dataset.rec = 'rec/' + li.dataset.w; recSet(im); pv.appendChild(im); panel.appendChild(pv);
-      const olds = $$('.pv', panel).slice(0, -1);
-      setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
+      const me = ++turn;
+      const go = () => {
+        if (me !== turn) { pv.remove(); return; }
+        pv.classList.remove('wait'); if (!reduce) pv.classList.add(dir);
+        const olds = $$('.pv', panel).filter(o => o !== pv);
+        setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
+      };
+      (im.decode ? im.decode() : Promise.resolve()).then(go, go);
     };
     const step = () => {
       const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight;
@@ -81,6 +88,7 @@
       show(Math.floor(p * items.length));
     };
     addEventListener('scroll', step, { passive: true }); addEventListener('resize', step);
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); items.forEach(li => { if (li.dataset.w !== 'inputs') { const p = new Image(); p.src = recSrc('rec/' + li.dataset.w); } }); }, { rootMargin: '600px 0px' }).observe(tour);
     items.forEach((li, k) => li.addEventListener('click', () => {
       const span = tour.offsetHeight - innerHeight;
       scrollTo({ top: tour.offsetTop + span * (k + 0.5) / items.length, behavior: reduce ? 'auto' : 'smooth' });
