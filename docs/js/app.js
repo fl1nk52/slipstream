@@ -823,8 +823,13 @@
       pop.innerHTML = '';
       pop.append(E('b', null, S[key].Scale.toFixed(2) + 'x'), Btn(L('pf.setup'), () => go(key), true));
       const x = Btn('×', () => { S[key].Enabled = false; widgetChanged(key); rebuildView(); }); x.title = L('pf.remove'); x.classList.add('x'); pop.appendChild(x);
-      const r = cv.offsetLeft, t = cv.offsetTop + cv.offsetHeight + 8;
-      pop.style.left = Math.min(layer.clientWidth - 240, r) + 'px'; pop.style.top = Math.min(layer.clientHeight - 50, t) + 'px';
+      /* ProfileScreen.PlaceTip: under the widget, right-aligned; above it when there is no room below; never over it */
+      const pw = pop.offsetWidth, ph = pop.offsetHeight, LW = layer.clientWidth, LH = layer.clientHeight;
+      const px = Math.max(6, Math.min(LW - pw - 6, cv.offsetLeft + cv.offsetWidth + 4 - pw));
+      let y = cv.offsetTop + cv.offsetHeight + 14;
+      if (y + ph > LH - 4) y = cv.offsetTop - 14 - ph;
+      if (y < 4) y = LH - ph - 14;
+      pop.style.left = Math.round(px) + "px"; pop.style.top = Math.round(y) + 'px';
       handles(layer, key, cv);
     }
     /* ProfileScreen: drag a corner of the selected widget to scale it, the opposite corner stays */
