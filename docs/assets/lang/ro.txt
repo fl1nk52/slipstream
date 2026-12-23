@@ -803,3 +803,154 @@ Steering	Volan
 Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: volanul e o linie în graficul pedalelor și există o bară de unghi. Ambele se schimbă din setările widgetului.
 Steering in the trace	Volanul în grafic
 A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	O linie în graficul pedalelor: drept e la mijloc, stânga urcă, dreapta coboară, cu gradele alături
+Tyres	Anvelope
+TYRES	ANVELOPE
+Temperature, pressure and wear of every tyre while you drive in practice and test drive.	Temperatura, presiunea și uzura fiecărei anvelope în timp ce conduci la antrenamente și în test drive.
+Temperature shown	Temperatura afișată
+Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Suprafață: aceeași valoare ca pe afișajul mașinii, se schimbă în fiecare viraj. Numărul mic de pe anvelopă este temperatura din interior, care crește în 5 până la 7 minute. Interior: invers, suprafața este banda din fața anvelopei.
+inside	interior
+surface	suprafață
+Degrees	Grade
+Pressure units	Unitate de presiune
+Temperature of the three zones	Temperatura celor trei zone
+Pressure	Presiune
+Tread left	Bandă de rulare rămasă
+The crew's last reading of this set. iRacing does not send wear while you drive.	Ultima măsurătoare a mecanicilor pe acest set. iRacing nu trimite uzura în timp ce conduci.
+Show in qualifying and races	Arată în calificări și în cursă
+Off: only practice, test drive and warm-up.	Oprit: doar antrenamente, test drive și warm-up.
+Adjust to my car	Adaptează la mașina mea
+SlipStream reads finished iRacing recordings from Documents, iRacing, telemetry and checks its numbers against them. Only while you are not driving. The files are not sent anywhere.	SlipStream citește înregistrările iRacing încheiate din Documente, iRacing, telemetry și își compară valorile cu ele. Doar când nu conduci. Fișierele nu sunt trimise nicăieri.
+{0}: recordings checked {1}, usual surface error {2} °C	{0}: înregistrări comparate {1}, eroare obișnuită la suprafață {2} °C
+iRacing does not send tyre temperatures and pressures to other programs while you drive. SlipStream calculates them from speed, g-forces and sliding. This is a calculation, not a measurement, and it can be off. iRacing recordings are switched on in the game with Alt+L. Green: the usual temperature for this car.	iRacing nu trimite temperatura și presiunea anvelopelor către alte programe în timp ce conduci. SlipStream le calculează din viteză, forțele g și alunecare. Este un calcul, nu o măsurătoare, și poate greși. Înregistrările iRacing se pornesc în joc cu Alt+L. Verde: temperatura obișnuită pentru această mașină.
+Cold tyre	Anvelopă rece
+Usual temperature	Temperatură obișnuită
+Hotter than usual	Mai caldă decât de obicei
+Overheated tyre	Anvelopă supraîncălzită
+Corner speed	Viteza în viraje
+Corners	Viraje
+Your speed in the corner and your record there	Viteza ta în viraj și recordul tău acolo
+Your speed in every corner and your record: the highest speed you have ever carried through it.	Viteza ta în fiecare viraj și recordul: cea mai mare viteză cu care l-ai parcurs.
+CORNER {0}	VIRAJ {0}
+CORNERS	VIRAJE
+speed	viteză
+record	record
+difference	diferență
+not counted	nu contează
+Learning the track: {0} %	Învăț pista: {0} %
+Previous corners listed	Viraje anterioare în listă
+Useful in sequences where corners follow one another. 0 hides the list.	Util la virajele legate. 0 ascunde lista.
+What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	Contează cea mai mică viteză din viraj, la apex: la intrare e mereu mai mare și nu spune nimic. În primul tur pe o pistă nouă, SlipStream învață unde sunt virajele, pentru că iRacing nu trimite asta. De aceea numerele pot diferi puțin de cele oficiale. Recordurile se păstrează pentru fiecare pistă și mașină. Un viraj cu ieșire de pe pistă sau incident nu e record.
+Reset the records of this track	Șterge recordurile acestei piste
+Reset all records	Șterge toate recordurile
+Sure? Click again	Sigur? Apasă din nou
+Who to show	Pe cine arăt
+Driver	Pilot
+Driver and team	Pilot și echipă
+In a team race: the driver at the wheel, the team name, or both. Other races always show the driver.	Într-o cursă pe echipe: pilotul de la volan, numele echipei sau ambele. În celelalte curse apare mereu pilotul.
+Team and driver in the tables	Echipa și pilotul în tabele
+In a team race Standings and Relative show the driver, the team, or both. Choose it on the page of the widget: Who to show.	Într-o cursă pe echipe, clasamentul și Relative arată pilotul, echipa sau ambele. Alegi pe pagina widgetului: Pe cine arăt.
+Places in long races	Pozițiile în cursele lungi
+A rival's car disappears from the track: a driver swap, a lost connection, repairs. It used to drop to the bottom of the table and you "gained" places that were not yours. Now it keeps its place, as in iRacing.	Mașina unui rival dispare de pe pistă: schimb de piloți, conexiune pierdută, reparații. Înainte cădea la coada tabelului, iar tu „câștigai” locuri care nu erau ale tale. Acum își păstrează locul, ca în iRacing.
+Your teammate is driving: the team's car stays yours, even when the camera shows another one.	Conduce coechipierul tău: mașina echipei rămâne a ta, chiar și când camera arată alta.
+A towed car no longer gets part of a lap for free.	O mașină tractată nu mai primește gratis o parte din tur.
+The order was checked in a simulated 24 hour race.	Ordinea a fost verificată într-o cursă simulată de 24 de ore.
+Experimental	Experimentale
+Experimental features	Funcții experimentale
+Experimental widgets	Widgeturi experimentale
+Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	Încă neterminate: pot greși sau pot să nu funcționeze deloc. Apar într-un grup separat, în partea de jos a listei de widgeturi.
+warm-up {0} %	încălzire {0} %
+There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	Există widgeturi noi la care încă se lucrează. Le poți încerca deja: activează-le aici și vor apărea în partea de jos a listei de widgeturi.
+They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	Pot afișa valori inexacte sau pot avea erori. Le poți dezactiva aici sau în setări: General, chiar jos.
+Recent races	Ultimele curse
+Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	Aici vor apărea cursele tale: locul, cel mai bun tur, câștigătorul, iRating și Safety Rating. SlipStream le înregistrează pe cele pe care le conduci cât timp este deschis.
+The exact iRating and Safety Rating come from iRacing when you join your next online session of this category. If it has not counted the race yet, then with the one after that.	Valorile exacte iRating și Safety Rating vin de la iRacing când intri în următoarea sesiune online din această categorie. Dacă nu a calculat încă cursa, vin cu sesiunea de după.
+waiting for iRacing	așteptăm iRacing
+with the next race	cu următoarea cursă
+races: {0}	curse: {0}
+Winner: {0}	Câștigător: {0}
+You won!	Ai câștigat!
+Left before the finish	Ieșit înainte de final
+Race in progress	Cursă în desfășurare
+{0} of {1}	{0} din {1}
+not rated	fără punctaj
+iRacing updated the ratings only after the next race, so the change is shown there.	iRacing a actualizat punctajele abia după cursa următoare, schimbarea este afișată acolo.
+The change covers several races in a row.	Schimbarea cuprinde mai multe curse la rând.
+The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	Fila „Serie” arată acum în stânga ultimele curse: locul, cel mai bun tur, câștigătorul, iRating și Safety Rating. Primele trei locuri sunt aur, argint și bronz. SlipStream înregistrează cursele pe care le conduci cât timp este deschis.
+Safety Rating calculator	Calculator Safety Rating
+Safety Rating	Safety Rating
+How much Safety Rating this session gives or takes	Cât Safety Rating aduce sau ia această sesiune
+Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	Safety Rating-ul tău acum și la sosire: cursă curată, ieșire de pe pistă, tete-a-queue sau contact.
+estimate	estimare
+if you stop now, was {0}	dacă te oprești acum, era {0}
+your rating	ratingul tău
+corners	viraje
+incidents	incidente
+can still take	rezervă
+AT THE FINISH	LA SOSIRE
+IF RIGHT NOW	DACĂ ACUM
+Clean from here	Curat de aici
+Off track	Ieșire de pe pistă
+Spin, wall	Tete-a-queue, zid
+Spin, contact	Tete-a-queue, contact
+Heavy contact	Contact puternic
+Clean laps to {0}	Tururi curate până la {0}
+Only 4.99 is above	Mai sus doar 4.99
+To the penalty	Până la penalizare
+To disqualification	Până la descalificare
+On the edge: {0} or {1}	La limită: {0} sau {1}
+This session counts {0} %	Această sesiune contează {0} %
+Qualifying and warm-up are included	Calificări și încălzire incluse
+Dirt oval: less accurate	Oval de pământ: mai puțin precis
+Safety Rating does not change here	Aici Safety Rating nu se schimbă
+iRacing sent no number of corners	iRacing nu a trimis numărul de viraje
+Waiting for your licence from iRacing	Aștept licența de la iRacing
+What happens at the finish	Ce va fi la sosire
+The rating after a clean finish, a 1x off-track, a 2x spin and a 4x heavy contact.	Ratingul după o sosire curată, ieșire 1x, tete-a-queue 2x și contact puternic 4x.
+Clean laps to the next whole number	Tururi curate până la următorul întreg
+Crossing a whole number moves the rating by about 0.40 more, up and down.	La trecerea peste un întreg, ratingul sare cu încă circa 0.40, în sus sau în jos.
+Points left to the penalty	Puncte până la penalizare
+Incident points left to a drive-through or disqualification.	Puncte de incident până la drive-through sau descalificare.
+iRacing does not publish the formula, so this is an estimate. It was checked on 123 thousand official results: the usual error is 0.01, and on tarmac 95 % are within 0.05. The formula builds on the open Nishizumi SR research. The whole event counts: practice inside the race event, qualifying, warm-up and the race.	iRacing nu publică formula, deci este o estimare. Verificată pe 123 de mii de rezultate oficiale: eroarea obișnuită e 0.01, iar pe asfalt 95 % sunt în limita a 0.05. Formula se bazează pe cercetarea deschisă Nishizumi SR. Contează tot evenimentul: antrenamentul din cadrul cursei, calificările, încălzirea și cursa.
+Checked on your races	Verificat pe cursele tale
+After a race this shows what SlipStream calculated and what iRacing gave. The real value is known once you join the next race.	După o cursă vezi aici ce a calculat SlipStream și ce a dat iRacing. Valoarea reală se află când intri în cursa următoare.
+estimate {0}, real {1}	estimat {0}, real {1}
+Rating goes up	Ratingul crește
+Rating goes down	Ratingul scade
+Close to a whole number	Aproape de un întreg
+Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	La trei widgeturi încă se lucrează: Anvelope, Viraje și Safety Rating. Activează-le aici și vor apărea în partea de jos a listei de widgeturi.
+Radio	Radio
+Internet radio with buttons right in the game	Radio pe internet cu butoane direct în joc
+Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	Radio pe internet peste joc. Apasă butoanele cu mouse-ul, rotița schimbă volumul.
+Volume	Volum
+No stations	Niciun post
+Tuning in…	Caut semnalul…
+No signal	Fără semnal
+The station directory does not answer. Check your internet.	Catalogul de posturi nu răspunde. Verifică internetul.
+Switched off	Oprit
+My stations	Posturile mele
+Add a station	Adaugă un post
+A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	Numele unui post din catalogul Radio Browser sau un link direct către stream. O căutare goală arată posturile populare din țara ta.
+Find	Caută
+Searching…	Se caută…
+Nothing found.	Nu s-a găsit nimic.
+Empty for now. When first switched on, the radio picks popular stations of your country by itself.	Deocamdată e gol. La prima pornire, radioul alege singur posturi populare din țara ta.
+Get popular ones	Ia posturile populare
+Move up	Mai sus
+Remove	Elimină
+Switch off	Oprește
+Listen	Ascultă
+Add to my stations	Adaugă la posturile mele
+Mouse clicks in the game	Clicuri cu mouse-ul în joc
+Switch off if the radio gets in the way of clicking in the game. Then only the hotkeys control it.	Dezactivează dacă radioul te încurcă la clicuri în joc. Atunci se controlează doar cu tastele rapide.
+Start together with iRacing	Pornește odată cu iRacing
+Play without iRacing too	Cântă și fără iRacing
+The radio stays on the desktop when iRacing is closed.	Radioul rămâne pe desktop când iRacing este închis.
+Bars that follow the music	Bare în ritmul muzicii
+Radio: on or off	Radio: pornit sau oprit
+Radio: next station	Radio: postul următor
+Radio: previous station	Radio: postul anterior
+Radio: louder	Radio: mai tare
+Radio: quieter	Radio: mai încet
+Display	Afișaj
+Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Radio pe internet peste joc, ca într-un simulator de camioane. Schimbă volumul cu rotița și posturile cu mouse-ul sau cu tastele rapide. Se activează în lista de widgeturi, iar posturile se caută după nume.
+SR	SR

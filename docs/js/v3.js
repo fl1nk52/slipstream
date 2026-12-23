@@ -80,6 +80,9 @@
         fig(im, 'Капсулы', 'Capsules');
         const cv = document.createElement('canvas'); fig(cv, 'Радар', 'Radar');
         SSW.card(cv, 'spotter', 300, 1.6, { Style: 4, ShowGuides: true });
+      } else if (li.dataset.w === 'radio' && window.SSW) {
+        /* the radio is live and works with the mouse right in the tour */
+        const cv = document.createElement('canvas'); pv.appendChild(cv); SSW.card(cv, 'radio', 300, 2.2); SSW.radio(cv);
       } else pv.appendChild(im);
       panel.appendChild(pv);
       const me = ++turn;
@@ -89,7 +92,7 @@
         const olds = $$('.pv', panel).filter(o => o !== pv);
         setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
       };
-      (im.decode ? im.decode() : Promise.resolve()).then(go, go);
+      (li.dataset.w !== 'radio' && im.decode ? im.decode() : Promise.resolve()).then(go, go);
     };
     const step = () => {
       const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight;
@@ -97,7 +100,7 @@
       show(Math.floor(p * items.length));
     };
     addEventListener('scroll', step, { passive: true }); addEventListener('resize', step);
-    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); items.forEach(li => { if (li.dataset.w !== 'inputs') { const p = new Image(); p.src = recSrc('rec/' + li.dataset.w); } }); }, { rootMargin: '600px 0px' }).observe(tour);
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); items.forEach(li => { if (li.dataset.w !== 'inputs' && li.dataset.w !== 'radio') { const p = new Image(); p.src = recSrc('rec/' + li.dataset.w); } }); }, { rootMargin: '600px 0px' }).observe(tour);
     items.forEach((li, k) => li.addEventListener('click', () => {
       const span = tour.offsetHeight - innerHeight;
       scrollTo({ top: tour.offsetTop + span * (k + 0.5) / items.length, behavior: reduce ? 'auto' : 'smooth' });
@@ -156,7 +159,7 @@
     }
     function showW(k, on) {
       const w = $('.dw[data-w="' + k + '"]', demo); if (!w) return;
-      if (on && !w.dataset.live && window.SSW) { SSW.overlay(w, k); w.dataset.live = '1'; }
+      if (on && !w.dataset.live && window.SSW) { SSW.overlay(w, k); w.dataset.live = '1'; if (k === 'radio') SSW.radio(w); }
       w.classList.toggle('off', !on);
       if (on) { if (w.dataset.moved) fromS(w); else requestAnimationFrame(() => requestAnimationFrame(() => place(w))); }
     }
@@ -173,7 +176,7 @@
     function startApp() {
       if (app || !window.SSApp) return;
       const S = window.SSApp.S;
-      ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'wind', 'chat', 'p2p', 'stopped', 'pace', 'meme'].forEach(k => S[k] && (S[k].Enabled = false));
+      ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'wind', 'chat', 'p2p', 'stopped', 'pace', 'meme', 'radio'].forEach(k => S[k] && (S[k].Enabled = false));
       S.Locked = true; S.Language = lang();
       app = window.SSApp.mount($('#dApp'), {
         widget: showW,

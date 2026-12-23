@@ -13,7 +13,7 @@
   }
   const S = cls('AppSettings');
   const W = { standings: 'StandingsSettings', relative: 'RelativeSettings', fuel: 'FuelSettings', spotter: 'SpotterSettings', inputs: 'InputsSettings',
-    pit: 'PitSettings', wind: 'WindSettings', chat: 'ChatSettings', p2p: 'P2PSettings', stopped: 'StoppedCarSettings', pace: 'PaceSettings', meme: 'MemeSettings' };
+    pit: 'PitSettings', wind: 'WindSettings', chat: 'ChatSettings', p2p: 'P2PSettings', stopped: 'StoppedCarSettings', pace: 'PaceSettings', meme: 'MemeSettings', radio: 'RadioSettings' };
   Object.keys(W).forEach(k => S[k] = cls(W[k]));
   S.Obs = cls('ObsSettings'); S.Paints = cls('PaintsSettings');
   S.Colors = Object.assign({}, D.pal[2]);
@@ -74,6 +74,7 @@
     safety: 'M8,1.5 L13.5,3.5 V8 C13.5,11 11.2,13.4 8,14.5 C4.8,13.4 2.5,11 2.5,8 V3.5 Z M5.5,8 L7.3,9.8 L10.7,6.3',
     wind: 'M2,6 H10 A2,2 0 1 0 8,4 M2,10 H12 A2,2 0 1 1 10,12', chat: 'M2,3 H14 V11 H7 L4,14 V11 H2 Z', p2p: 'M9,1.5 L3.5,9 H8 L7,14.5 L12.5,7 H8 Z',
     stopped: 'M8,2 L14.5,13.5 H1.5 Z M8,6.5 V9.5 M8,11.5 V11.8', pace: 'M2,13 L6,8 L9,10 L14,3 M10.5,3 H14 V6.5',
+    radio: 'M1.5,5.5 H14.5 V13.5 H1.5 Z M3.5,5.5 L11,2 M5.2,8 A1.7,1.7 0 1 0 5.2,11.4 A1.7,1.7 0 1 0 5.2,8 Z M9,8.5 H12.5 M9,11 H12.5',
     obs: 'M8,1.5 A6.5,6.5 0 1 0 8,14.5 A6.5,6.5 0 1 0 8,1.5 Z M6,5.5 V10.5 L10.5,8 Z',
     behaviour: 'M8,5.5 A2.5,2.5 0 1 0 8,10.5 A2.5,2.5 0 1 0 8,5.5 Z M8,1.5 V3.5 M8,12.5 V14.5 M1.5,8 H3.5 M12.5,8 H14.5 M3.4,3.4 L4.8,4.8 M11.2,11.2 L12.6,12.6 M3.4,12.6 L4.8,11.2 M11.2,4.8 L12.6,3.4',
     paints: 'M3,13 C3,10.5 5,10.5 5.5,9.5 L11.5,2.5 A1.4,1.4 0 0 1 13.5,4.5 L6.5,10.5 C5.5,11 5.5,13 3,13 Z',
@@ -95,6 +96,7 @@
     pace: WCL('text', 'dim', 'accent', 'header', 'rowbg', 'rowalt', 'player', 'pos=faster', 'neg=slower'),
     stopped: WCL('text', 'dim', 'header', 'rowbg=bg', 'warn1', 'warn2', 'neg=now'),
     chat: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'neg=offline'),
+    radio: WCL('text', 'dim', 'accent', 'header=bg', 'rowbg=display', 'neg=nosignal'),
     pit: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=track', 'pos=speedok', 'neg=toofast'),
     p2p: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=track', 'pos=ready', 'active', 'recharge'),
     wind: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=dial'),
@@ -109,7 +111,7 @@
   const wGet = (w, k) => w.Own && w.Own[k] ? w.Own[k] : S.Colors[SLOT[k]];
   function wSet(w, k, v) { const o = Object.assign({}, w.Own || {}); if (v == null || sameC(v, S.Colors[SLOT[k]])) delete o[k]; else o[k] = v; w.Own = Object.keys(o).length ? o : null; }
   const TABS = ['widgets', 'profiles', 'look', 'paints', 'obs', 'behaviour'];
-  const WPAGES = ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'wind', 'pace', 'chat', 'pit', 'p2p', 'stopped'];
+  const WPAGES = ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'wind', 'pace', 'chat', 'radio', 'pit', 'p2p', 'stopped'];
   const FLAME = 'M8,1.5 C8.6,4 11.5,5.2 11.5,9 A3.5,3.5 0 0 1 4.5,9 C4.5,7.2 5.6,6.1 6.2,4.9 C6.4,6.1 7,6.8 7.6,6.8 C7.6,5 7,3.6 8,1.5 Z';
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
@@ -544,6 +546,19 @@
           .forEach(([k, p]) => tg.appendChild(Row(L('i.tl.' + k), ColorCtl(() => s[p], v => s[p] = v))));
         const sg = group(L('i.shift'));
         sg.appendChild(Check(L('i.shiftglow'), () => s.ShiftGlow, v => s.ShiftGlow = v));
+      },
+      radio() {
+        const s = S.radio, R_ = window.SSW && SSW.radioState;
+        const mine = group(L('rd.mine'));
+        if (R_) R_.st.forEach(([n], i) => mine.appendChild(Row((i + 1) + '.  ' + n, E('span', 'sa-d', i === R_.idx ? '♪' : ''))));
+        mine.appendChild(note(ru() ? 'В программе станции ищутся по названию в каталоге Radio Browser, можно вставить и прямую ссылку на поток. На сайте играют выдуманные станции и без звука.' : 'In the app, stations are found by name in the Radio Browser directory, or you paste a direct stream link. On the site the stations are made up and silent.'));
+        const g = group(L('w.radio'));
+        if (R_) g.appendChild(Row(L('rd.volume'), Slider(() => R_.vol, v => { R_.vol = v; }, 0, 1, '0%', true)));
+        g.appendChild(Check(L('rd.mouse'), () => s.Mouse, v => s.Mouse = v, L('rd.moused')));
+        g.appendChild(Check(L('rd.auto'), () => s.AutoPlay, v => s.AutoPlay = v));
+        g.appendChild(Check(L('rd.always'), () => s.ShowAlways, v => s.ShowAlways = v, L('rd.alwaysd')));
+        g.appendChild(Check(L('rd.bars'), () => s.Bars, v => s.Bars = v));
+        Common(s);
       },
       pit() {
         const s = S.pit; Common(s); const g = group(L('tab.pit'));

@@ -803,3 +803,154 @@ Steering	方向盘
 Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	输入组件：方向盘作为一条线显示在踏板曲线中，另有转角条。两者都在组件设置中开关。
 Steering in the trace	曲线中的方向盘
 A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	踏板曲线中的一条线：直行在中间，左转向上，右转向下，旁边显示度数
+Tyres	轮胎
+TYRES	轮胎
+Temperature, pressure and wear of every tyre while you drive in practice and test drive.	在练习和试车中驾驶时，显示每条轮胎的温度、胎压和磨损。
+Temperature shown	显示的温度
+Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	表面：与车内仪表显示的数值相同，每个弯道都会变化。轮胎上的小数字是内部温度，需要 5 到 7 分钟才能热起来。内部：相反，表面温度由轮胎前端的色条显示。
+inside	内部
+surface	表面
+Degrees	温度单位
+Pressure units	胎压单位
+Temperature of the three zones	三个区域的温度
+Pressure	胎压
+Tread left	剩余胎面
+The crew's last reading of this set. iRacing does not send wear while you drive.	车队对这套轮胎的最近一次测量。驾驶时 iRacing 不发送磨损数据。
+Show in qualifying and races	在排位赛和正赛中显示
+Off: only practice, test drive and warm-up.	关闭：仅在练习、试车和热身中显示。
+Adjust to my car	适应我的赛车
+SlipStream reads finished iRacing recordings from Documents, iRacing, telemetry and checks its numbers against them. Only while you are not driving. The files are not sent anywhere.	SlipStream 读取“文档”、iRacing、telemetry 中已完成的 iRacing 记录，并用它们校对计算结果。仅在你没有驾驶时进行。文件不会发送到任何地方。
+{0}: recordings checked {1}, usual surface error {2} °C	{0}：已校对记录 {1} 份，表面温度常见误差 {2} °C
+iRacing does not send tyre temperatures and pressures to other programs while you drive. SlipStream calculates them from speed, g-forces and sliding. This is a calculation, not a measurement, and it can be off. iRacing recordings are switched on in the game with Alt+L. Green: the usual temperature for this car.	驾驶时 iRacing 不会向其他程序发送轮胎温度和胎压。SlipStream 根据车速、G 值和滑动来计算。这是计算值，不是测量值，可能有误差。在游戏中按 Alt+L 开启 iRacing 记录。绿色：这辆车的常见温度。
+Cold tyre	轮胎偏冷
+Usual temperature	常见温度
+Hotter than usual	高于平常
+Overheated tyre	轮胎过热
+Corner speed	弯道速度
+Corners	弯道
+Your speed in the corner and your record there	你在弯道中的速度和该弯的个人纪录
+Your speed in every corner and your record: the highest speed you have ever carried through it.	你在每个弯道的速度和纪录：你通过该弯时保持过的最高速度。
+CORNER {0}	弯道 {0}
+CORNERS	弯道列表
+speed	速度
+record	纪录
+difference	差值
+not counted	不计入
+Learning the track: {0} %	正在学习赛道：{0} %
+Previous corners listed	列出之前的弯道数
+Useful in sequences where corners follow one another. 0 hides the list.	适合连续弯道。0 表示隐藏列表。
+What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	计算的是弯道中的最低速度，也就是弯心速度：入弯时速度总是更高，没有参考意义。在新赛道的第一圈，SlipStream 会学习弯道的位置，因为 iRacing 不提供这项数据。因此编号可能与官方略有不同。纪录按赛道和赛车分别保存。冲出赛道或发生事故的弯道不计入纪录。
+Reset the records of this track	清除本赛道的纪录
+Reset all records	清除所有纪录
+Sure? Click again	确定吗？再点一次
+Who to show	显示谁
+Driver	车手
+Driver and team	车手和车队
+In a team race: the driver at the wheel, the team name, or both. Other races always show the driver.	车队赛中：显示正在驾驶的车手、车队名称，或两者都显示。其他比赛始终显示车手。
+Team and driver in the tables	表格中的车队和车手
+In a team race Standings and Relative show the driver, the team, or both. Choose it on the page of the widget: Who to show.	在车队赛中，排名表和相对表可以显示车手、车队或两者。在小组件页面的“显示谁”中选择。
+Places in long races	长距离比赛中的名次
+A rival's car disappears from the track: a driver swap, a lost connection, repairs. It used to drop to the bottom of the table and you "gained" places that were not yours. Now it keeps its place, as in iRacing.	对手的赛车从赛道上消失：换车手、掉线、维修。以前它会掉到表格最底部，你就“得到”了不属于你的名次。现在它会保留自己的名次，与 iRacing 一致。
+Your teammate is driving: the team's car stays yours, even when the camera shows another one.	队友在驾驶时：车队的赛车仍然是你的，即使镜头对着别的车。
+A towed car no longer gets part of a lap for free.	被拖回维修区的赛车不再白得一段圈程。
+The order was checked in a simulated 24 hour race.	名次顺序已在模拟的 24 小时比赛中验证。
+Experimental	实验性
+Experimental features	实验性功能
+Experimental widgets	实验性组件
+Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	尚未完成：数据可能不准，也可能完全无法使用。它们会单独成组，显示在组件列表底部。
+warm-up {0} %	升温 {0} %
+There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	有一些新组件仍在开发中。现在就可以试用：在这里打开，它们会出现在组件列表底部。
+They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	它们可能显示不准确的数值，也可能有错误。可以在这里关闭，也可以在设置的“通用”页面最底部关闭。
+Recent races	最近的比赛
+Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	你的比赛会显示在这里：名次、最快圈、冠军、iRating 和 Safety Rating。SlipStream 只记录它打开时你参加的比赛。
+The exact iRating and Safety Rating come from iRacing when you join your next online session of this category. If it has not counted the race yet, then with the one after that.	进入同一类别的下一个在线场次后，iRacing 会提供准确的 iRating 和 Safety Rating。如果那时比赛尚未结算，则在再下一个场次提供。
+waiting for iRacing	等待 iRacing
+with the next race	与下一场合计
+races: {0}	比赛数：{0}
+Winner: {0}	冠军：{0}
+You won!	你赢了！
+Left before the finish	完赛前离开
+Race in progress	比赛进行中
+{0} of {1}	第 {0} 名，共 {1} 名
+not rated	不计分
+iRacing updated the ratings only after the next race, so the change is shown there.	iRacing 在下一场比赛之后才更新评分，变化显示在那一场。
+The change covers several races in a row.	该变化包含连续几场比赛。
+The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	“连续天数”页面左侧现在会列出你最近的比赛：名次、最快圈、冠军、iRating 和 Safety Rating。前三名分别为金、银、铜色。SlipStream 只记录它打开时你参加的比赛。
+Safety Rating calculator	Safety Rating 计算器
+Safety Rating	Safety Rating
+How much Safety Rating this session gives or takes	本节比赛会增减多少 Safety Rating
+Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	你现在和完赛时的 Safety Rating：干净完赛、冲出赛道、打转或碰撞后各是多少。
+estimate	估算
+if you stop now, was {0}	现在结束的话，之前 {0}
+your rating	你的评分
+corners	弯道
+incidents	事故点
+can still take	剩余余量
+AT THE FINISH	完赛时
+IF RIGHT NOW	如果现在
+Clean from here	之后保持干净
+Off track	冲出赛道
+Spin, wall	打转、撞墙
+Spin, contact	打转、碰撞
+Heavy contact	严重碰撞
+Clean laps to {0}	到 {0} 所需干净圈数
+Only 4.99 is above	上限仅剩 4.99
+To the penalty	距处罚
+To disqualification	距取消资格
+On the edge: {0} or {1}	临界：{0} 或 {1}
+This session counts {0} %	本节权重 {0} %
+Qualifying and warm-up are included	已计入排位和热身
+Dirt oval: less accurate	泥地椭圆：精度较低
+Safety Rating does not change here	此处 Safety Rating 不变
+iRacing sent no number of corners	iRacing 未提供弯道数
+Waiting for your licence from iRacing	等待 iRacing 的执照信息
+What happens at the finish	完赛时的结果
+The rating after a clean finish, a 1x off-track, a 2x spin and a 4x heavy contact.	干净完赛、冲出赛道 1x、打转 2x、严重碰撞 4x 之后的评分。
+Clean laps to the next whole number	到下一个整数所需的干净圈数
+Crossing a whole number moves the rating by about 0.40 more, up and down.	跨过整数时，评分会额外上下跳约 0.40。
+Points left to the penalty	距处罚的点数
+Incident points left to a drive-through or disqualification.	距通过维修区处罚或取消资格的事故点数。
+iRacing does not publish the formula, so this is an estimate. It was checked on 123 thousand official results: the usual error is 0.01, and on tarmac 95 % are within 0.05. The formula builds on the open Nishizumi SR research. The whole event counts: practice inside the race event, qualifying, warm-up and the race.	iRacing 不公布公式，因此这是估算值。我们用 12.3 万条官方成绩验证过：通常误差为 0.01，柏油赛道上 95 % 在 0.05 以内。公式基于公开研究 Nishizumi SR。整个赛事都计入：比赛内的练习、排位、热身和正赛。
+Checked on your races	用你的比赛验证
+After a race this shows what SlipStream calculated and what iRacing gave. The real value is known once you join the next race.	比赛后，这里会显示 SlipStream 的计算值和 iRacing 的实际值。进入下一场比赛时即可得知实际值。
+estimate {0}, real {1}	估算 {0}，实际 {1}
+Rating goes up	评分上升
+Rating goes down	评分下降
+Close to a whole number	接近整数
+Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	有三个组件仍在开发中：轮胎、弯道和 Safety Rating。在这里打开，它们会出现在组件列表底部。
+Radio	收音机
+Internet radio with buttons right in the game	直接在游戏里操作的网络收音机
+Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	显示在游戏上方的网络收音机。用鼠标点击按钮，滚轮调节音量。
+Volume	音量
+No stations	没有电台
+Tuning in…	正在调台…
+No signal	没有信号
+The station directory does not answer. Check your internet.	电台目录没有响应，请检查网络。
+Switched off	已关闭
+My stations	我的电台
+Add a station	添加电台
+A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	输入 Radio Browser 目录中的电台名称，或音频流的直接链接。留空搜索会显示你所在国家的热门电台。
+Find	查找
+Searching…	正在搜索…
+Nothing found.	没有找到结果。
+Empty for now. When first switched on, the radio picks popular stations of your country by itself.	目前是空的。首次打开时，收音机会自动选取你所在国家的热门电台。
+Get popular ones	获取热门电台
+Move up	上移
+Remove	移除
+Switch off	关闭
+Listen	收听
+Add to my stations	添加到我的电台
+Mouse clicks in the game	在游戏中用鼠标点击
+Switch off if the radio gets in the way of clicking in the game. Then only the hotkeys control it.	如果收音机妨碍你在游戏中点击，请关闭此项。之后只能用快捷键控制。
+Start together with iRacing	随 iRacing 一起打开
+Play without iRacing too	没有 iRacing 时也播放
+The radio stays on the desktop when iRacing is closed.	关闭 iRacing 后，收音机仍留在桌面上。
+Bars that follow the music	随音乐跳动的条形
+Radio: on or off	收音机：开或关
+Radio: next station	收音机：下一个电台
+Radio: previous station	收音机：上一个电台
+Radio: louder	收音机：调大音量
+Radio: quieter	收音机：调小音量
+Display	显示屏
+Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	显示在游戏上方的网络收音机，就像卡车模拟游戏里那样。用滚轮调音量，用鼠标或快捷键换台。在小组件列表中打开，按名称查找电台。
+SR	SR

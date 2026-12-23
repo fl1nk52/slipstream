@@ -803,3 +803,154 @@ Steering	Stuur
 Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: het stuur loopt als lijn mee in de pedaalgrafiek, en er is een stuurbalk. Beide zet je aan of uit in de instellingen van de widget.
 Steering in the trace	Stuur in de grafiek
 A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Een lijn in de pedaalgrafiek: rechtuit is het midden, links gaat omhoog, rechts omlaag, met de graden
+Tyres	Banden
+TYRES	BANDEN
+Temperature, pressure and wear of every tyre while you drive in practice and test drive.	Temperatuur, druk en slijtage van elke band terwijl je rijdt in training en testrit.
+Temperature shown	Getoonde temperatuur
+Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Oppervlak: dezelfde waarde als op het display van de auto, verandert in elke bocht. Het kleine getal op de band is de temperatuur binnenin, die heeft 5 tot 7 minuten nodig om op te warmen. Binnenin: andersom, het oppervlak is de strook aan de voorkant van de band.
+inside	binnenin
+surface	oppervlak
+Degrees	Graden
+Pressure units	Drukeenheid
+Temperature of the three zones	Temperatuur van de drie zones
+Pressure	Druk
+Tread left	Resterend profiel
+The crew's last reading of this set. iRacing does not send wear while you drive.	De laatste meting van de crew op deze set. iRacing stuurt geen slijtage terwijl je rijdt.
+Show in qualifying and races	Tonen in kwalificatie en race
+Off: only practice, test drive and warm-up.	Uit: alleen training, testrit en warm-up.
+Adjust to my car	Aanpassen aan mijn auto
+SlipStream reads finished iRacing recordings from Documents, iRacing, telemetry and checks its numbers against them. Only while you are not driving. The files are not sent anywhere.	SlipStream leest afgeronde iRacing-opnames uit Documenten, iRacing, telemetry en vergelijkt zijn waarden ermee. Alleen als je niet rijdt. De bestanden worden nergens naartoe gestuurd.
+{0}: recordings checked {1}, usual surface error {2} °C	{0}: {1} opnames vergeleken, gebruikelijke afwijking van het oppervlak {2} °C
+iRacing does not send tyre temperatures and pressures to other programs while you drive. SlipStream calculates them from speed, g-forces and sliding. This is a calculation, not a measurement, and it can be off. iRacing recordings are switched on in the game with Alt+L. Green: the usual temperature for this car.	iRacing stuurt geen bandentemperatuur en bandendruk naar andere programma's terwijl je rijdt. SlipStream berekent ze uit snelheid, g-krachten en glijden. Dit is een berekening, geen meting, en die kan ernaast zitten. iRacing-opnames zet je in het spel aan met Alt+L. Groen: de gebruikelijke temperatuur voor deze auto.
+Cold tyre	Koude band
+Usual temperature	Gebruikelijke temperatuur
+Hotter than usual	Heter dan gebruikelijk
+Overheated tyre	Oververhitte band
+Corner speed	Bochtsnelheid
+Corners	Bochten
+Your speed in the corner and your record there	Je snelheid in de bocht en je record daar
+Your speed in every corner and your record: the highest speed you have ever carried through it.	Je snelheid in elke bocht en je record: de hoogste snelheid waarmee je er ooit doorheen reed.
+CORNER {0}	BOCHT {0}
+CORNERS	BOCHTEN
+speed	snelheid
+record	record
+difference	verschil
+not counted	telt niet
+Learning the track: {0} %	Circuit leren: {0} %
+Previous corners listed	Vorige bochten in de lijst
+Useful in sequences where corners follow one another. 0 hides the list.	Handig bij bochten vlak na elkaar. 0 verbergt de lijst.
+What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	De laagste snelheid in de bocht telt, op de apex: bij het insturen is die altijd hoger en zegt niets. In de eerste ronde op een nieuw circuit leert SlipStream waar de bochten liggen, want iRacing stuurt dat niet. De nummers kunnen daarom iets afwijken van de officiële. Records worden per circuit en auto bewaard. Een bocht met een uitstapje naast de baan of een incident is geen record.
+Reset the records of this track	Records van dit circuit wissen
+Reset all records	Alle records wissen
+Sure? Click again	Zeker? Klik nog eens
+Who to show	Wie tonen
+Driver	Rijder
+Driver and team	Rijder en team
+In a team race: the driver at the wheel, the team name, or both. Other races always show the driver.	In een teamrace: de rijder achter het stuur, de teamnaam of allebei. In andere races staat er altijd de rijder.
+Team and driver in the tables	Team en rijder in de tabellen
+In a team race Standings and Relative show the driver, the team, or both. Choose it on the page of the widget: Who to show.	In een teamrace tonen het klassement en Relative de rijder, het team of allebei. Kies het op de pagina van de widget: Wie tonen.
+Places in long races	Posities in lange races
+A rival's car disappears from the track: a driver swap, a lost connection, repairs. It used to drop to the bottom of the table and you "gained" places that were not yours. Now it keeps its place, as in iRacing.	De auto van een tegenstander verdwijnt van de baan: rijderswissel, verbroken verbinding, reparatie. Vroeger viel hij naar de onderkant van de tabel en 'won' jij plaatsen die niet van jou waren. Nu houdt hij zijn plaats, net als in iRacing.
+Your teammate is driving: the team's car stays yours, even when the camera shows another one.	Je teamgenoot rijdt: de auto van het team blijft de jouwe, ook als de camera een andere toont.
+A towed car no longer gets part of a lap for free.	Een weggesleepte auto krijgt geen deel van de ronde meer cadeau.
+The order was checked in a simulated 24 hour race.	De volgorde is gecontroleerd in een gesimuleerde 24-uursrace.
+Experimental	Experimenteel
+Experimental features	Experimentele functies
+Experimental widgets	Experimentele widgets
+Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	Nog niet af: ze kunnen ernaast zitten of helemaal niet werken. Ze staan in een eigen groep onderaan de widgetlijst.
+warm-up {0} %	opwarmen {0} %
+There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	Er zijn nieuwe widgets waar nog aan gewerkt wordt. Je kunt ze nu al proberen: zet ze hier aan en ze verschijnen onderaan de widgetlijst.
+They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	Ze kunnen onnauwkeurige waarden tonen of fouten bevatten. Uitzetten kan hier of in de instellingen: Algemeen, helemaal onderaan.
+Recent races	Laatste races
+Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	Hier verschijnen je races: plaats, snelste ronde, winnaar, iRating en Safety Rating. SlipStream legt de races vast die je rijdt terwijl het open is.
+The exact iRating and Safety Rating come from iRacing when you join your next online session of this category. If it has not counted the race yet, then with the one after that.	De exacte iRating en Safety Rating komen van iRacing zodra je aan je volgende online sessie in deze categorie begint. Is de race dan nog niet verwerkt, dan komen ze met de sessie daarna.
+waiting for iRacing	wachten op iRacing
+with the next race	met de volgende race
+races: {0}	races: {0}
+Winner: {0}	Winnaar: {0}
+You won!	Gewonnen!
+Left before the finish	Voor de finish vertrokken
+Race in progress	Race bezig
+{0} of {1}	{0} van {1}
+not rated	telt niet mee
+iRacing updated the ratings only after the next race, so the change is shown there.	iRacing heeft de ratings pas na de volgende race bijgewerkt, de verandering staat daar.
+The change covers several races in a row.	De verandering omvat meerdere races achter elkaar.
+The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	Het tabblad Reeks toont links nu je laatste races: plaats, snelste ronde, winnaar, iRating en Safety Rating. De eerste drie plaatsen zijn goud, zilver en brons. SlipStream legt de races vast die je rijdt terwijl het open is.
+Safety Rating calculator	Safety Rating-calculator
+Safety Rating	Safety Rating
+How much Safety Rating this session gives or takes	Hoeveel Safety Rating deze sessie oplevert of kost
+Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	Je Safety Rating nu en bij de finish: na een schone race, een uitstap, een spin of een contact.
+estimate	schatting
+if you stop now, was {0}	als je nu stopt, was {0}
+your rating	jouw rating
+corners	bochten
+incidents	incidenten
+can still take	speling
+AT THE FINISH	BIJ DE FINISH
+IF RIGHT NOW	ALS NU
+Clean from here	Vanaf nu schoon
+Off track	Van de baan
+Spin, wall	Spin, muur
+Spin, contact	Spin, contact
+Heavy contact	Hard contact
+Clean laps to {0}	Schone ronden tot {0}
+Only 4.99 is above	Alleen 4.99 is hoger
+To the penalty	Tot de straf
+To disqualification	Tot diskwalificatie
+On the edge: {0} or {1}	Op het randje: {0} of {1}
+This session counts {0} %	Deze sessie telt voor {0} %
+Qualifying and warm-up are included	Kwalificatie en warm-up tellen mee
+Dirt oval: less accurate	Dirt oval: minder nauwkeurig
+Safety Rating does not change here	Safety Rating verandert hier niet
+iRacing sent no number of corners	iRacing gaf geen aantal bochten
+Waiting for your licence from iRacing	Wachten op je licentie van iRacing
+What happens at the finish	Wat er bij de finish gebeurt
+The rating after a clean finish, a 1x off-track, a 2x spin and a 4x heavy contact.	De rating na een schone finish, 1x van de baan, een 2x spin en een 4x hard contact.
+Clean laps to the next whole number	Schone ronden tot het volgende hele getal
+Crossing a whole number moves the rating by about 0.40 more, up and down.	Bij het passeren van een heel getal springt de rating zo'n 0.40 extra, omhoog en omlaag.
+Points left to the penalty	Punten tot de straf
+Incident points left to a drive-through or disqualification.	Incidentpunten tot een drive-through of diskwalificatie.
+iRacing does not publish the formula, so this is an estimate. It was checked on 123 thousand official results: the usual error is 0.01, and on tarmac 95 % are within 0.05. The formula builds on the open Nishizumi SR research. The whole event counts: practice inside the race event, qualifying, warm-up and the race.	iRacing publiceert de formule niet, dus dit is een schatting. Gecontroleerd met 123 duizend officiële uitslagen: meestal zit het er 0.01 naast en op asfalt valt 95 % binnen 0.05. De formule bouwt op het open onderzoek Nishizumi SR. Het hele evenement telt: training binnen het race-event, kwalificatie, warm-up en race.
+Checked on your races	Gecontroleerd met jouw races
+After a race this shows what SlipStream calculated and what iRacing gave. The real value is known once you join the next race.	Na een race zie je hier wat SlipStream berekende en wat iRacing gaf. De echte waarde is bekend zodra je aan de volgende race meedoet.
+estimate {0}, real {1}	geschat {0}, echt {1}
+Rating goes up	Rating stijgt
+Rating goes down	Rating daalt
+Close to a whole number	Dicht bij een heel getal
+Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	Aan drie widgets wordt nog gewerkt: Banden, Bochten en Safety Rating. Zet ze hier aan en ze verschijnen onderaan de widgetlijst.
+Radio	Radio
+Internet radio with buttons right in the game	Internetradio met knoppen direct in het spel
+Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	Internetradio over het spel heen. Klik met de muis op de knoppen, het muiswiel regelt het volume.
+Volume	Volume
+No stations	Geen zenders
+Tuning in…	Zender zoeken…
+No signal	Geen signaal
+The station directory does not answer. Check your internet.	De zendergids reageert niet. Controleer je internetverbinding.
+Switched off	Uitgeschakeld
+My stations	Mijn zenders
+Add a station	Zender toevoegen
+A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	Een zendernaam uit de gids Radio Browser of een directe link naar een stream. Een lege zoekopdracht toont populaire zenders uit je land.
+Find	Zoeken
+Searching…	Bezig met zoeken…
+Nothing found.	Niets gevonden.
+Empty for now. When first switched on, the radio picks popular stations of your country by itself.	Nog leeg. Als je de radio voor het eerst aanzet, kiest hij zelf populaire zenders uit je land.
+Get popular ones	Populaire ophalen
+Move up	Omhoog
+Remove	Verwijderen
+Switch off	Uitzetten
+Listen	Luisteren
+Add to my stations	Aan mijn zenders toevoegen
+Mouse clicks in the game	Muisklikken in het spel
+Switch off if the radio gets in the way of clicking in the game. Then only the hotkeys control it.	Zet uit als de radio in de weg zit bij het klikken in het spel. Dan bedien je hem alleen met sneltoetsen.
+Start together with iRacing	Samen met iRacing starten
+Play without iRacing too	Ook zonder iRacing spelen
+The radio stays on the desktop when iRacing is closed.	De radio blijft op het bureaublad als iRacing gesloten is.
+Bars that follow the music	Balkjes op de muziek
+Radio: on or off	Radio: aan of uit
+Radio: next station	Radio: volgende zender
+Radio: previous station	Radio: vorige zender
+Radio: louder	Radio: harder
+Radio: quieter	Radio: zachter
+Display	Display
+Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Internetradio over het spel heen, zoals in een trucksimulator. Regel het volume met het muiswiel en wissel van zender met de muis of sneltoetsen. Zet hem aan in de widgetlijst en zoek zenders op naam.
+SR	SR

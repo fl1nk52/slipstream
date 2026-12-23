@@ -803,3 +803,154 @@ Steering	Volante
 Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: el volante es una línea en la gráfica de pedales, y hay una barra de giro. Ambas se activan en los ajustes del widget.
 Steering in the trace	Volante en la gráfica
 A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Una línea en la gráfica de pedales: recto es el centro, izquierda sube, derecha baja, con los grados
+Tyres	Neumáticos
+TYRES	NEUMÁTICOS
+Temperature, pressure and wear of every tyre while you drive in practice and test drive.	Temperatura, presión y desgaste de cada neumático mientras conduces en práctica y en prueba.
+Temperature shown	Temperatura mostrada
+Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Superficie: el mismo valor que en la pantalla del coche, cambia en cada curva. El número pequeño sobre el neumático es la temperatura interior, tarda de 5 a 7 minutos en subir. Interior: al revés, la superficie es la franja delantera del neumático.
+inside	interior
+surface	superficie
+Degrees	Grados
+Pressure units	Unidad de presión
+Temperature of the three zones	Temperatura de las tres zonas
+Pressure	Presión
+Tread left	Goma restante
+The crew's last reading of this set. iRacing does not send wear while you drive.	Última medición de los mecánicos en este juego. iRacing no envía el desgaste mientras conduces.
+Show in qualifying and races	Mostrar en clasificación y carrera
+Off: only practice, test drive and warm-up.	Apagado: solo práctica, prueba y warm-up.
+Adjust to my car	Adaptarse a mi coche
+SlipStream reads finished iRacing recordings from Documents, iRacing, telemetry and checks its numbers against them. Only while you are not driving. The files are not sent anywhere.	SlipStream lee las grabaciones terminadas de iRacing en Documentos, iRacing, telemetry y compara con ellas sus valores. Solo cuando no conduces. Los archivos no se envían a ningún sitio.
+{0}: recordings checked {1}, usual surface error {2} °C	{0}: {1} grabaciones comparadas, error habitual en superficie {2} °C
+iRacing does not send tyre temperatures and pressures to other programs while you drive. SlipStream calculates them from speed, g-forces and sliding. This is a calculation, not a measurement, and it can be off. iRacing recordings are switched on in the game with Alt+L. Green: the usual temperature for this car.	iRacing no envía la temperatura ni la presión de los neumáticos a otros programas mientras conduces. SlipStream las calcula a partir de la velocidad, las fuerzas g y el deslizamiento. Es un cálculo, no una medición, y puede fallar. Las grabaciones de iRacing se activan en el juego con Alt+L. Verde: la temperatura habitual de este coche.
+Cold tyre	Neumático frío
+Usual temperature	Temperatura habitual
+Hotter than usual	Más caliente de lo habitual
+Overheated tyre	Neumático sobrecalentado
+Corner speed	Velocidad en curva
+Corners	Curvas
+Your speed in the corner and your record there	Tu velocidad en la curva y tu récord en ella
+Your speed in every corner and your record: the highest speed you have ever carried through it.	Tu velocidad en cada curva y tu récord: la mayor velocidad con la que la has pasado.
+CORNER {0}	CURVA {0}
+CORNERS	CURVAS
+speed	velocidad
+record	récord
+difference	diferencia
+not counted	no cuenta
+Learning the track: {0} %	Aprendiendo la pista: {0} %
+Previous corners listed	Curvas anteriores en la lista
+Useful in sequences where corners follow one another. 0 hides the list.	Útil en las curvas enlazadas. 0 oculta la lista.
+What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	Cuenta la velocidad más baja de la curva, en el vértice: en la entrada siempre es mayor y no dice nada. En la primera vuelta a una pista nueva, SlipStream aprende dónde están las curvas, porque iRacing no lo envía. Por eso los números pueden variar un poco respecto a los oficiales. Los récords se guardan por pista y coche. Una curva con salida de pista o incidente no es récord.
+Reset the records of this track	Borrar los récords de esta pista
+Reset all records	Borrar todos los récords
+Sure? Click again	¿Seguro? Haz clic otra vez
+Who to show	A quién mostrar
+Driver	Piloto
+Driver and team	Piloto y equipo
+In a team race: the driver at the wheel, the team name, or both. Other races always show the driver.	En una carrera por equipos: el piloto al volante, el nombre del equipo o ambos. En las demás siempre se muestra el piloto.
+Team and driver in the tables	Equipo y piloto en las tablas
+In a team race Standings and Relative show the driver, the team, or both. Choose it on the page of the widget: Who to show.	En una carrera por equipos, la clasificación y el relativo muestran el piloto, el equipo o ambos. Se elige en la página del widget: A quién mostrar.
+Places in long races	Posiciones en carreras largas
+A rival's car disappears from the track: a driver swap, a lost connection, repairs. It used to drop to the bottom of the table and you "gained" places that were not yours. Now it keeps its place, as in iRacing.	El coche de un rival desaparece de la pista: cambio de piloto, desconexión, reparaciones. Antes caía al final de la tabla y tú «ganabas» puestos que no eran tuyos. Ahora conserva su puesto, como en iRacing.
+Your teammate is driving: the team's car stays yours, even when the camera shows another one.	Conduce tu compañero: el coche del equipo sigue siendo el tuyo, aunque la cámara muestre otro.
+A towed car no longer gets part of a lap for free.	Un coche remolcado ya no recibe gratis parte de la vuelta.
+The order was checked in a simulated 24 hour race.	El orden se comprobó en una carrera simulada de 24 horas.
+Experimental	Experimentales
+Experimental features	Funciones experimentales
+Experimental widgets	Widgets experimentales
+Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	Aún sin terminar: pueden equivocarse o no funcionar. Aparecen en su propio grupo al final de la lista de widgets.
+warm-up {0} %	calentando {0} %
+There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	Hay widgets nuevos en los que aún trabajamos. Ya puedes probarlos: actívalos aquí y aparecerán al final de la lista de widgets.
+They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	Pueden mostrar valores inexactos o tener errores. Puedes desactivarlos aquí o en los ajustes: General, abajo del todo.
+Recent races	Últimas carreras
+Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	Aquí aparecerán tus carreras: puesto, mejor vuelta, ganador, iRating y Safety Rating. SlipStream registra las que corres mientras está abierto.
+The exact iRating and Safety Rating come from iRacing when you join your next online session of this category. If it has not counted the race yet, then with the one after that.	El iRating y el Safety Rating exactos llegan de iRacing cuando entras en tu siguiente sesión en línea de esta categoría. Si aún no ha contado la carrera, llegarán con la posterior.
+waiting for iRacing	esperando a iRacing
+with the next race	con la siguiente carrera
+races: {0}	carreras: {0}
+Winner: {0}	Ganador: {0}
+You won!	¡Victoria!
+Left before the finish	Salió antes de la meta
+Race in progress	Carrera en curso
+{0} of {1}	{0} de {1}
+not rated	sin puntuar
+iRacing updated the ratings only after the next race, so the change is shown there.	iRacing actualizó las puntuaciones solo después de la siguiente carrera, el cambio se muestra allí.
+The change covers several races in a row.	El cambio abarca varias carreras seguidas.
+The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	La pestaña Racha muestra ahora a la izquierda tus últimas carreras: puesto, mejor vuelta, ganador, iRating y Safety Rating. Los tres primeros puestos son de oro, plata y bronce. SlipStream registra las carreras que corres mientras está abierto.
+Safety Rating calculator	Calculadora de Safety Rating
+Safety Rating	Safety Rating
+How much Safety Rating this session gives or takes	Cuánto Safety Rating te da o te quita esta sesión
+Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	Tu Safety Rating ahora y en la meta: si terminas limpio, te sales, haces un trompo o chocas.
+estimate	estimación
+if you stop now, was {0}	si paras ahora, antes {0}
+your rating	tu rating
+corners	curvas
+incidents	incidentes
+can still take	margen
+AT THE FINISH	EN LA META
+IF RIGHT NOW	SI AHORA
+Clean from here	Limpio desde aquí
+Off track	Salida de pista
+Spin, wall	Trompo, muro
+Spin, contact	Trompo, contacto
+Heavy contact	Contacto fuerte
+Clean laps to {0}	Vueltas limpias hasta {0}
+Only 4.99 is above	Por encima solo 4.99
+To the penalty	Hasta la sanción
+To disqualification	Hasta la descalificación
+On the edge: {0} or {1}	En el límite: {0} o {1}
+This session counts {0} %	Esta sesión cuenta un {0} %
+Qualifying and warm-up are included	Incluye clasificación y calentamiento
+Dirt oval: less accurate	Óvalo de tierra: menos preciso
+Safety Rating does not change here	Aquí el Safety Rating no cambia
+iRacing sent no number of corners	iRacing no envió el número de curvas
+Waiting for your licence from iRacing	Esperando tu licencia de iRacing
+What happens at the finish	Qué pasará en la meta
+The rating after a clean finish, a 1x off-track, a 2x spin and a 4x heavy contact.	El rating tras terminar limpio, una salida 1x, un trompo 2x y un contacto fuerte 4x.
+Clean laps to the next whole number	Vueltas limpias hasta el siguiente entero
+Crossing a whole number moves the rating by about 0.40 more, up and down.	Al cruzar un entero, el rating salta unos 0.40 más, hacia arriba o hacia abajo.
+Points left to the penalty	Puntos hasta la sanción
+Incident points left to a drive-through or disqualification.	Puntos de incidente hasta el drive-through o la descalificación.
+iRacing does not publish the formula, so this is an estimate. It was checked on 123 thousand official results: the usual error is 0.01, and on tarmac 95 % are within 0.05. The formula builds on the open Nishizumi SR research. The whole event counts: practice inside the race event, qualifying, warm-up and the race.	iRacing no publica la fórmula, así que es una estimación. Se comprobó con 123 mil resultados oficiales: el error habitual es 0.01 y en asfalto el 95 % queda dentro de 0.05. La fórmula se basa en la investigación abierta Nishizumi SR. Cuenta todo el evento: práctica dentro de la carrera, clasificación, calentamiento y carrera.
+Checked on your races	Comprobado en tus carreras
+After a race this shows what SlipStream calculated and what iRacing gave. The real value is known once you join the next race.	Tras una carrera verás aquí lo que calculó SlipStream y lo que dio iRacing. El valor real se conoce al entrar en la siguiente carrera.
+estimate {0}, real {1}	estimado {0}, real {1}
+Rating goes up	El rating sube
+Rating goes down	El rating baja
+Close to a whole number	Cerca de un entero
+Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	Aún trabajamos en tres widgets: Neumáticos, Curvas y Safety Rating. Actívalos aquí y aparecerán al final de la lista de widgets.
+Radio	Radio
+Internet radio with buttons right in the game	Radio por internet con botones dentro del juego
+Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	Radio por internet sobre el juego. Pulsa los botones con el ratón, la rueda cambia el volumen.
+Volume	Volumen
+No stations	Sin emisoras
+Tuning in…	Sintonizando…
+No signal	Sin señal
+The station directory does not answer. Check your internet.	El directorio de emisoras no responde. Comprueba tu conexión a internet.
+Switched off	Apagada
+My stations	Mis emisoras
+Add a station	Añadir una emisora
+A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	El nombre de una emisora del directorio Radio Browser o un enlace directo al stream. Una búsqueda vacía muestra las emisoras populares de tu país.
+Find	Buscar
+Searching…	Buscando…
+Nothing found.	No se ha encontrado nada.
+Empty for now. When first switched on, the radio picks popular stations of your country by itself.	De momento está vacío. Al encenderla por primera vez, la radio elige sola emisoras populares de tu país.
+Get popular ones	Coger las populares
+Move up	Subir
+Remove	Quitar
+Switch off	Apagar
+Listen	Escuchar
+Add to my stations	Añadir a mis emisoras
+Mouse clicks in the game	Clics del ratón en el juego
+Switch off if the radio gets in the way of clicking in the game. Then only the hotkeys control it.	Desactívalo si la radio estorba al hacer clic en el juego. Entonces solo se controla con atajos de teclado.
+Start together with iRacing	Encender junto con iRacing
+Play without iRacing too	Sonar también sin iRacing
+The radio stays on the desktop when iRacing is closed.	La radio se queda en el escritorio cuando iRacing está cerrado.
+Bars that follow the music	Barras al ritmo de la música
+Radio: on or off	Radio: encender o apagar
+Radio: next station	Radio: emisora siguiente
+Radio: previous station	Radio: emisora anterior
+Radio: louder	Radio: subir volumen
+Radio: quieter	Radio: bajar volumen
+Display	Pantalla
+Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Radio por internet sobre el juego, como en un simulador de camiones. Cambia el volumen con la rueda y las emisoras con el ratón o con atajos. Actívala en la lista de widgets y busca emisoras por nombre.
+SR	SR

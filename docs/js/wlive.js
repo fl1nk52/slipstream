@@ -1303,6 +1303,107 @@
     };
   };
 
+
+  /* radio (UI/RadioWidget.cs): the site has no sound, so it plays made-up stations; the buttons and the knob work with the mouse */
+  const RADIO = { on: true, idx: 0, vol: 0.6, volAt: -9, hover: -1, held: -1,
+    st: [['Slipstream FM', 'Night Stint - Slipstream Sound'], ['Pit Lane Radio', 'Green Flag - The Apexes'], ['Le Mans Night', 'Hunaudières - Midnight Drive'],
+      ['Eau Rouge FM', 'Raidillon - Belgian Waffle Club'], ['Lo-Fi Garage', 'Cold Tyres - Out Lap'], ['Classic Rock 24/7', 'Long Stint - The Pit Crew']] };
+  W.radio = function () {
+    const band = new Array(11).fill(0), bar = new Array(11).fill(0);
+    let last = 0, runFrom = 0, runText = '';
+    const Dir = v => { const a = (135 + 270 * v) * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; };
+    function arc(cx, cy, r, from, to, col, t) {
+      if (P.dry) return; const c = P.c; c.strokeStyle = col; c.lineWidth = t; c.lineCap = 'round'; c.beginPath();
+      c.arc(cx, cy, r, (135 + 270 * from) * Math.PI / 180, (135 + 270 * to) * Math.PI / 180); c.stroke();
+    }
+    function draw() {
+      const all = SS(), rs = all.radio, cs = EF(rs, all.Colors), fs = clamp(rs.FontSize, 8, 32), now = NOW;
+      const dt = last > 0 ? clamp(now - last, 0, 0.2) : 0; last = now;
+      const on = RADIO.on, st = RADIO.st[RADIO.idx];
+      const pad = Math.round(fs * 0.7), knob = Math.round(fs * 6.1), dispW = Math.round(fs * 19.5);
+      const dispH = Math.round(fs * 4.1), keyH = Math.round(fs * 1.75), gap = Math.round(fs * 0.45);
+      const Wd = pad * 3 + knob + dispW, H = pad * 2 + dispH + gap + keyH, dx = pad * 2 + knob, dy = pad;
+      const body = hex(cs.HeaderBg), text = hex(cs.Text), dim = hex(cs.DimText), acc = hex(cs.Accent);
+      const key = mix(body, inkC(), 0.10), keyHot = mix(body, inkC(), 0.20);
+      const R_ = this._r = { W: Wd, H, keys: [], prev: null, next: null, knob: null };
+      P.rect(css(cs.HeaderBg, clamp(rs.BgOpacity, 0, 1)), 0, 0, Wd, H, 7);
+      /* knob: middle = on / off, the ring = volume */
+      const cx = pad + knob / 2, cy = H / 2, r = knob / 2, t = Math.max(3, r * 0.10), rr = r - t / 2, vol = RADIO.vol;
+      R_.knob = [cx, cy, r];
+      arc(cx, cy, rr, 0, 1, css(key), t);
+      if (vol > 0.004) arc(cx, cy, rr, 0, vol, css(on ? acc : dim), t);
+      const inner = r - t * 2.1;
+      P.ell(css(RADIO.hover === 100 || RADIO.hover === 101 ? keyHot : key), cx, cy, inner, inner);
+      if (!P.dry) {
+        const c = P.c, a = Dir(vol); c.lineCap = 'round';
+        c.strokeStyle = css(text); c.lineWidth = Math.max(2, t * 0.7); c.beginPath();
+        c.moveTo(cx + a[0] * inner * 0.72, cy + a[1] * inner * 0.72); c.lineTo(cx + a[0] * inner * 0.9, cy + a[1] * inner * 0.9); c.stroke();
+        const q = r * 0.24; c.strokeStyle = css(on ? acc : RADIO.hover === 100 ? text : dim); c.lineWidth = Math.max(1.6, r * 0.07);
+        c.beginPath(); c.arc(cx, cy, q, -Math.PI / 2 + 0.88, -Math.PI / 2 - 0.88 + Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(cx, cy - q * 1.25); c.lineTo(cx, cy - q * 0.2); c.stroke();
+      }
+      /* display */
+      P.rect(css(cs.RowBg), dx, dy, dispW, dispH, 4);
+      const ip = Math.round(fs * 0.65), barsW = rs.Bars ? Math.round(fs * 4.4) : 0, tw_ = dispW - ip * 2 - (barsW > 0 ? barsW + ip : 0);
+      const l1 = Math.round(dispH * 0.52), l2 = dispH - l1, showVol = now - RADIO.volAt < 1.5 && now >= RADIO.volAt;
+      const name = showVol ? L('rd.volume') + '  ' + Math.round(vol * 100) + '%' : st[0];
+      P.text(name, dx + ip, dy + fs * 0.15, tw_, l1, fs * 1.18, css(on || showVol ? text : dim), AL, true, true);
+      const low = on ? st[1] : L('rd.off'), size = fs * 0.92, ly = dy + l1 - fs * 0.15;
+      if (low !== runText) { runText = low; runFrom = now; }
+      const w0 = P.width(low, size);
+      if (w0 <= tw_ || P.dry) P.text(low, dx + ip, ly, tw_, l2, size, css(on ? acc : dim), AL, false, true);
+      else {
+        const lap = w0 + size * 3; let off = Math.max(0, (now - runFrom) - 2) * size * 2.6; if (off >= lap) { runFrom = now; off = 0; }
+        const c = P.c; c.save(); c.beginPath(); c.rect(dx + ip, ly, tw_, l2); c.clip();
+        P.text(low, dx + ip - off, ly, w0 + 4, l2, size, css(acc), AL); P.text(low, dx + ip - off + lap, ly, w0 + 4, l2, size, css(acc), AL);
+        c.restore();
+      }
+      if (barsW > 0) {
+        const bx = dx + dispW - ip - barsW, by = dy + ip, bh = dispH - ip * 2, n = bar.length, step = barsW / n, bw = Math.max(1.5, step * 0.62);
+        for (let i = 0; i < n; i++) {
+          band[i] = on ? 0.35 + 0.3 * Math.sin(now * 5 + i * 1.3) + 0.25 * Math.sin(now * 3.1 + i * 2.7) : 0;
+          const v = clamp(band[i], 0, 1);
+          bar[i] = v > bar[i] ? bar[i] + (v - bar[i]) * Math.min(1, dt * 22) : Math.max(v, bar[i] - dt * 1.7);
+          const h = Math.max(2, bh * bar[i]);
+          P.rect(css(on ? acc : mix(hex(cs.RowBg), dim, 0.5)), bx + i * step, by + bh - h, bw, h);
+        }
+      }
+      /* buttons: previous, stations 1 to 6, next */
+      const ky = dy + dispH + gap, cellW = (dispW - gap * 7) / 8;
+      for (let i = 0; i < 8; i++) {
+        const x = Math.round(dx + i * (cellW + gap)), w = Math.round(cellW), id = i === 0 ? 102 : i === 7 ? 103 : i - 1;
+        const cur = id < 6 && id === RADIO.idx, hot = RADIO.hover === id;
+        const back = cur ? (on ? acc : mix(body, acc, 0.45)) : hot ? keyHot : key;
+        P.rect(css(back), x, ky, w, keyH, 4);
+        const ink = cur ? (luma(back) > 0.5 ? 0xFF0B0E13 : 0xFFFFFFFF) : text;
+        if (id >= 102) {
+          const d = id === 102 ? -1 : 1; (id === 102 ? (R_.prev = [x, ky, w, keyH]) : (R_.next = [x, ky, w, keyH]));
+          if (!P.dry) {
+            const c = P.c, h = fs * 0.72, ww = h * 0.72, mx = x + w / 2, my = ky + keyH / 2; c.fillStyle = css(ink);
+            c.beginPath(); c.moveTo(mx - d * ww * 0.65, my - h / 2); c.lineTo(mx + d * ww * 0.45, my); c.lineTo(mx - d * ww * 0.65, my + h / 2); c.closePath(); c.fill();
+            const b = Math.max(2, fs * 0.14); c.fillRect(mx + d * ww * 0.62 - b / 2, my - h / 2, b, h);
+          }
+        } else { R_.keys[id] = [x, ky, w, keyH]; P.text(String(id + 1), x, ky, w, keyH, fs * 0.95, css(ink), AC, true); }
+      }
+      return [Wd, H];
+    }
+    return { draw };
+  };
+  /* the mouse on the radio: x, y in the widget's own units */
+  function radioAt(r, x, y) {
+    if (!r) return -1;
+    const inR = b => b && x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3];
+    for (let i = 0; i < 6; i++) if (inR(r.keys[i])) return i;
+    if (inR(r.prev)) return 102; if (inR(r.next)) return 103;
+    const [cx, cy, rad] = r.knob, d = Math.hypot(x - cx, y - cy);
+    return d < rad * 0.5 ? 100 : d < rad * 1.1 ? 101 : -1;
+  }
+  function radioTurn(r, x, y) {
+    let a = Math.atan2(y - r.knob[1], x - r.knob[0]) * 180 / Math.PI - 135; if (a < 0) a += 360;
+    const v = a <= 270 ? a / 270 : a < 315 ? 1 : 0;
+    if (RADIO.held === 101 && Math.abs(v - RADIO.vol) > 0.6) return;
+    RADIO.vol = v; RADIO.volAt = NOW;
+  }
   /* safety rating estimate (UI/SafetyWidget.cs) */
   W.safety = function () {
     const Sr = v => v.toFixed(2), Signed = v => (v >= 0.005 ? '+' : v <= -0.005 ? '-' : '') + Math.abs(v).toFixed(2);
@@ -1670,7 +1771,7 @@
     P.dry = true; P.px = 1;
     if (o.mode === 'ov') {
       const k = clamp(ws.Scale, 0.4, 3) * fitK(); P.px = k * Math.min(3, window.devicePixelRatio || 1);
-      const sz = o.w.draw(); paint(o, sz, k, sz[1] * k);
+      const sz = o.w.draw(); o.k = k; paint(o, sz, k, sz[1] * k);
     } else {
       const sz = o.w.draw(), par = o.cv.parentNode;
       if (o.kf) { const k = o.kf(); paint(o, sz, k, sz[1] * k); return; }
@@ -1678,7 +1779,7 @@
         /* site cards: the whole widget, as big as the card allows (up to fit x), never cropped */
         const st = getComputedStyle(par), Wc = par.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
         const Hc = o.maxH || 1e9, k = Math.max(0.1, Math.min(o.fit, Wc / Math.max(1, sz[0]), Hc / Math.max(1, sz[1])));
-        paint(o, sz, k, sz[1] * k); return;
+        o.k = k; paint(o, sz, k, sz[1] * k); return;
       }
       const W_ = par.clientWidth - 20;
       const k = Math.min(1, W_ / Math.max(1, sz[0])), vis = Math.min(sz[1] * k, o.maxH);
@@ -1702,7 +1803,7 @@
     R.step(dt);
     for (const o of vis) { try { render(o); } catch (e) { P.dry = true; console.error(e); } }
   }
-  function add(o) { o.w = o.key ? W[o.key]() : null; live.push(o); if (!raf) raf = requestAnimationFrame(frame); return o; }
+  function add(o) { o.w = o.key ? W[o.key]() : null; if (o.w && o.w.draw) o.w.draw = o.w.draw.bind(o.w); live.push(o); if (!raf) raf = requestAnimationFrame(frame); return o; }
   window.SSW = {
     has: k => !!W[k],
     overlay: (cv, key) => add({ cv, key, mode: 'ov' }),
@@ -1711,5 +1812,30 @@
     scaled: (cv, key, kf) => add({ cv, key, mode: 'prev', kf }),
     card: (cv, key, maxH, fit, over) => add({ cv, key, mode: 'prev', maxH, fit: fit || 1.6, over }),
     race: R,
+    /* mouse on a radio canvas: down, move, up, wheel, as in RadioWidget.MouseDownAt and friends */
+    radio(cv) {
+      const o = live.find(x => x.cv === cv); if (!o) return;
+      const at = e => { const b = cv.getBoundingClientRect(), k = o.k || 1; return [(e.clientX - b.left) / k, (e.clientY - b.top) / k]; };
+      const ok = () => cv.dataset.w !== 'radio' || !cv.closest('#demo') || SS().radio.Mouse || !SS().Locked;
+      cv.addEventListener('pointerdown', e => {
+        if (!ok() || (cv.closest('#demo.move'))) return;
+        const [x, y] = at(e), id = radioAt(o.w._r, x, y); RADIO.held = id; if (id < 0) return;
+        e.preventDefault(); e.stopPropagation();
+        if (id === 100) RADIO.on = !RADIO.on;
+        else if (id === 102) { RADIO.idx = (RADIO.idx + 5) % 6; RADIO.on = true; }
+        else if (id === 103) { RADIO.idx = (RADIO.idx + 1) % 6; RADIO.on = true; }
+        else if (id === 101) { RADIO.held = -1; radioTurn(o.w._r, x, y); RADIO.held = 101; cv.setPointerCapture(e.pointerId); }
+        else { RADIO.idx = id; RADIO.on = true; }
+      });
+      cv.addEventListener('pointermove', e => {
+        const [x, y] = at(e);
+        if (RADIO.held === 101) { radioTurn(o.w._r, x, y); return; }
+        RADIO.hover = ok() ? radioAt(o.w._r, x, y) : -1; cv.style.cursor = RADIO.hover >= 0 ? 'pointer' : '';
+      });
+      cv.addEventListener('pointerup', () => { RADIO.held = -1; });
+      cv.addEventListener('pointerleave', () => { if (RADIO.held !== 101) RADIO.hover = -1; });
+      cv.addEventListener('wheel', e => { if (!ok()) return; e.preventDefault(); RADIO.vol = clamp(RADIO.vol - Math.sign(e.deltaY) * 0.04, 0, 1); RADIO.volAt = NOW; }, { passive: false });
+    },
+    radioState: RADIO,
   };
 })();

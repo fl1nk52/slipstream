@@ -803,3 +803,154 @@ Steering	ステアリング
 Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	インプット: ステアリングがペダルグラフの線として表示され、角度バーもあります。どちらもウィジェットの設定で切り替えます。
 Steering in the trace	グラフにステアリング
 A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	ペダルグラフ内の線: 直進は中央、左は上、右は下。角度も表示
+Tyres	タイヤ
+TYRES	タイヤ
+Temperature, pressure and wear of every tyre while you drive in practice and test drive.	プラクティスとテストドライブの走行中に、各タイヤの温度、空気圧、摩耗を表示します。
+Temperature shown	表示する温度
+Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	表面：車のダッシュ表示と同じ値で、コーナーごとに変化します。タイヤ上の小さな数字は内部温度で、温まるまで5〜7分かかります。内部：逆に、表面はタイヤ前側の帯で示します。
+inside	内部
+surface	表面
+Degrees	温度の単位
+Pressure units	空気圧の単位
+Temperature of the three zones	3つのゾーンの温度
+Pressure	空気圧
+Tread left	残りトレッド
+The crew's last reading of this set. iRacing does not send wear while you drive.	このセットに対するクルーの最新の計測値です。走行中、iRacing は摩耗を送信しません。
+Show in qualifying and races	予選とレースでも表示
+Off: only practice, test drive and warm-up.	オフ：プラクティス、テストドライブ、ウォームアップのみ。
+Adjust to my car	自分の車に合わせる
+SlipStream reads finished iRacing recordings from Documents, iRacing, telemetry and checks its numbers against them. Only while you are not driving. The files are not sent anywhere.	SlipStream は「ドキュメント」、iRacing、telemetry にある完了した iRacing の記録を読み、計算値と照合します。運転していないときだけ行います。ファイルはどこにも送信されません。
+{0}: recordings checked {1}, usual surface error {2} °C	{0}：照合した記録 {1} 件、表面温度の通常の誤差 {2} °C
+iRacing does not send tyre temperatures and pressures to other programs while you drive. SlipStream calculates them from speed, g-forces and sliding. This is a calculation, not a measurement, and it can be off. iRacing recordings are switched on in the game with Alt+L. Green: the usual temperature for this car.	走行中、iRacing はタイヤの温度と空気圧をほかのプログラムに送信しません。SlipStream は速度、G、滑りから計算します。これは計測値ではなく計算値なので、ずれることがあります。iRacing の記録はゲーム内で Alt+L を押すと始まります。緑：この車の普段の温度。
+Cold tyre	冷えたタイヤ
+Usual temperature	普段の温度
+Hotter than usual	普段より高温
+Overheated tyre	過熱したタイヤ
+Corner speed	コーナー速度
+Corners	コーナー
+Your speed in the corner and your record there	コーナーでの速度と、そこでの自己記録
+Your speed in every corner and your record: the highest speed you have ever carried through it.	各コーナーでの速度と自己記録。記録は、そのコーナーを通過した中で最も高い速度です。
+CORNER {0}	コーナー {0}
+CORNERS	コーナー一覧
+speed	速度
+record	自己記録
+difference	差
+not counted	対象外
+Learning the track: {0} %	コースを学習中：{0} %
+Previous corners listed	一覧に出す直前のコーナー数
+Useful in sequences where corners follow one another. 0 hides the list.	連続コーナーで便利です。0 で一覧を隠します。
+What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	基準はコーナー内の最低速度、つまりクリッピングポイントの速度です。進入時は必ずもっと速く、参考になりません。新しいコースの最初の1周で、SlipStream がコーナーの位置を覚えます。iRacing がその情報を送らないためです。そのため番号は公式と少し違うことがあります。記録はコースと車ごとに保存されます。コースアウトやインシデントのあったコーナーは記録になりません。
+Reset the records of this track	このコースの記録を消す
+Reset all records	すべての記録を消す
+Sure? Click again	本当に？もう一度クリック
+Who to show	表示する名前
+Driver	ドライバー
+Driver and team	ドライバーとチーム
+In a team race: the driver at the wheel, the team name, or both. Other races always show the driver.	チームレースでは、運転中のドライバー、チーム名、またはその両方を表示します。その他のレースでは常にドライバーを表示します。
+Team and driver in the tables	表にチームとドライバーを表示
+In a team race Standings and Relative show the driver, the team, or both. Choose it on the page of the widget: Who to show.	チームレースでは、順位表とリラティブにドライバー、チーム、またはその両方を表示できます。ウィジェットのページの「表示する名前」で選びます。
+Places in long races	長いレースでの順位
+A rival's car disappears from the track: a driver swap, a lost connection, repairs. It used to drop to the bottom of the table and you "gained" places that were not yours. Now it keeps its place, as in iRacing.	ドライバー交代、切断、修理でライバルの車がコースから消えることがあります。以前はその車が表の一番下に落ち、自分の順位が実際より上がって見えました。今は iRacing と同じ順位を保ちます。
+Your teammate is driving: the team's car stays yours, even when the camera shows another one.	チームメイトの運転中も、カメラが別の車を映していても、チームの車が自分の車のままです。
+A towed car no longer gets part of a lap for free.	レッカーで戻された車が、走っていない距離を得ることはなくなりました。
+The order was checked in a simulated 24 hour race.	順位は 24 時間レースのシミュレーションで確認しました。
+Experimental	試験中
+Experimental features	試験的な機能
+Experimental widgets	試験的なウィジェット
+Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	まだ未完成です。表示が正しくないことや、まったく動かないことがあります。ウィジェット一覧の一番下に別グループで表示されます。
+warm-up {0} %	加温 {0} %
+There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	まだ開発中の新しいウィジェットがあります。ここでオンにすると、ウィジェット一覧の一番下に表示され、すぐに試せます。
+They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	表示される値が正確でないことや、不具合が起きることがあります。オフにするには、ここか、設定の「全般」の一番下で切り替えてください。
+Recent races	最近のレース
+Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	ここにレースが表示されます：順位、ベストラップ、優勝者、iRating、Safety Rating。SlipStream を開いている間に走ったレースが記録されます。
+The exact iRating and Safety Rating come from iRacing when you join your next online session of this category. If it has not counted the race yet, then with the one after that.	正確な iRating と Safety Rating は、同じカテゴリーの次のオンラインセッションに参加すると iRacing から届きます。その時点でレースが未集計なら、さらに次のセッションで届きます。
+waiting for iRacing	iRacing を待機中
+with the next race	次のレースと合算
+races: {0}	レース数：{0}
+Winner: {0}	優勝：{0}
+You won!	優勝しました！
+Left before the finish	ゴール前に退出
+Race in progress	レース中
+{0} of {1}	{1} 台中 {0} 位
+not rated	レート対象外
+iRacing updated the ratings only after the next race, so the change is shown there.	iRacing のレート更新が次のレースの後だったため、変動はそちらに表示されます。
+The change covers several races in a row.	連続した複数レース分の変動です。
+The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	「連続記録」タブの左側に最近のレースが表示されます：順位、ベストラップ、優勝者、iRating、Safety Rating。上位 3 位は金、銀、銅になります。SlipStream を開いている間に走ったレースが記録されます。
+Safety Rating calculator	Safety Rating 計算
+Safety Rating	Safety Rating
+How much Safety Rating this session gives or takes	このセッションでの Safety Rating の増減
+Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	今とフィニッシュ時の Safety Rating。クリーン走行、コースオフ、スピン、接触の場合を表示します。
+estimate	推定値
+if you stop now, was {0}	今終えた場合、開始時 {0}
+your rating	現在のレーティング
+corners	コーナー
+incidents	インシデント
+can still take	残り余裕
+AT THE FINISH	フィニッシュ時
+IF RIGHT NOW	今もし
+Clean from here	以後クリーン
+Off track	コースオフ
+Spin, wall	スピン、壁
+Spin, contact	スピン、接触
+Heavy contact	激しい接触
+Clean laps to {0}	{0} までのクリーンラップ
+Only 4.99 is above	上は 4.99 のみ
+To the penalty	ペナルティまで
+To disqualification	失格まで
+On the edge: {0} or {1}	境目です: {0} か {1}
+This session counts {0} %	このセッションの比重は {0} %
+Qualifying and warm-up are included	予選とウォームアップ込み
+Dirt oval: less accurate	ダートオーバル: 精度低め
+Safety Rating does not change here	ここでは Safety Rating は変わりません
+iRacing sent no number of corners	コーナー数が届いていません
+Waiting for your licence from iRacing	iRacing のライセンス待ち
+What happens at the finish	フィニッシュ時の見込み
+The rating after a clean finish, a 1x off-track, a 2x spin and a 4x heavy contact.	クリーン、コースオフ 1x、スピン 2x、激しい接触 4x の後のレーティング。
+Clean laps to the next whole number	次の整数までのクリーンラップ
+Crossing a whole number moves the rating by about 0.40 more, up and down.	整数をまたぐと、上下どちらでも約 0.40 余分に動きます。
+Points left to the penalty	ペナルティまでのポイント
+Incident points left to a drive-through or disqualification.	ドライブスルーまたは失格までのインシデントポイント。
+iRacing does not publish the formula, so this is an estimate. It was checked on 123 thousand official results: the usual error is 0.01, and on tarmac 95 % are within 0.05. The formula builds on the open Nishizumi SR research. The whole event counts: practice inside the race event, qualifying, warm-up and the race.	iRacing は計算式を公開していないため、これは推定値です。12 万 3 千件の公式結果で検証し、誤差は通常 0.01、舗装路では 95 % が 0.05 以内でした。計算式は公開研究 Nishizumi SR に基づきます。レースイベント内の練習、予選、ウォームアップ、決勝のすべてが対象です。
+Checked on your races	自分のレースでの検証
+After a race this shows what SlipStream calculated and what iRacing gave. The real value is known once you join the next race.	レース後、SlipStream の計算と iRacing の結果がここに並びます。実際の値は次のレースに参加すると分かります。
+estimate {0}, real {1}	推定 {0}、実際 {1}
+Rating goes up	レーティング上昇
+Rating goes down	レーティング低下
+Close to a whole number	整数の境目
+Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	開発中のウィジェットが3つあります：タイヤ、コーナー、Safety Rating。ここでオンにすると、ウィジェット一覧の一番下に表示されます。
+Radio	ラジオ
+Internet radio with buttons right in the game	ゲーム内で操作できるインターネットラジオ
+Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	ゲームの上に表示されるインターネットラジオです。ボタンはマウスでクリック、ホイールで音量を変えます。
+Volume	音量
+No stations	放送局がありません
+Tuning in…	受信中…
+No signal	信号がありません
+The station directory does not answer. Check your internet.	放送局リストが応答しません。インターネット接続を確認してください。
+Switched off	オフ
+My stations	マイ放送局
+Add a station	放送局を追加
+A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	Radio Browser に登録された放送局名、またはストリームの直接リンクを入力します。空のまま検索すると、お住まいの国の人気局が表示されます。
+Find	検索
+Searching…	検索中…
+Nothing found.	見つかりませんでした。
+Empty for now. When first switched on, the radio picks popular stations of your country by itself.	まだ空です。初めてオンにすると、お住まいの国の人気局が自動で選ばれます。
+Get popular ones	人気局を取得
+Move up	上へ
+Remove	削除
+Switch off	オフにする
+Listen	聴く
+Add to my stations	マイ放送局に追加
+Mouse clicks in the game	ゲーム中のマウスクリック
+Switch off if the radio gets in the way of clicking in the game. Then only the hotkeys control it.	ラジオがゲーム内のクリックの邪魔になる場合はオフにしてください。その場合はホットキーだけで操作します。
+Start together with iRacing	iRacing と同時にオンにする
+Play without iRacing too	iRacing なしでも再生
+The radio stays on the desktop when iRacing is closed.	iRacing を閉じても、ラジオはデスクトップに残ります。
+Bars that follow the music	音楽に合わせて動くバー
+Radio: on or off	ラジオ：オン／オフ
+Radio: next station	ラジオ：次の放送局
+Radio: previous station	ラジオ：前の放送局
+Radio: louder	ラジオ：音量を上げる
+Radio: quieter	ラジオ：音量を下げる
+Display	ディスプレイ
+Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	トラックシミュレーターのように、ゲームの上で聴けるインターネットラジオです。音量はホイール、選局はマウスかホットキーで。ウィジェット一覧でオンにして、放送局は名前で検索できます。
+SR	SR
