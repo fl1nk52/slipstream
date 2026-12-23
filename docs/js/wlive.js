@@ -1644,7 +1644,14 @@
     o.w.draw();
     P.dry = true;
   }
+  /* a card can show another look of a widget (the spotter's radar) without touching the settings */
   function render(o) {
+    if (!o.over) return render0(o);
+    const ws = SS()[o.key], sv = {};
+    for (const k in o.over) { sv[k] = ws[k]; ws[k] = o.over[k]; }
+    try { render0(o); } finally { Object.assign(ws, sv); }
+  }
+  function render0(o) {
     const s = SS(); setup(s);
     if (o.mode === 'tach') {
       const W_ = o.cv.parentNode.clientWidth, dpr = Math.min(3, window.devicePixelRatio || 1), H = 56;
@@ -1701,7 +1708,7 @@
     preview: (cv, key, maxH) => add({ cv, key, mode: 'prev', maxH: maxH || 230 }),
     tach: cv => add({ cv, mode: 'tach' }),
     scaled: (cv, key, kf) => add({ cv, key, mode: 'prev', kf }),
-    card: (cv, key, maxH, fit) => add({ cv, key, mode: 'prev', maxH, fit: fit || 1.6 }),
+    card: (cv, key, maxH, fit, over) => add({ cv, key, mode: 'prev', maxH, fit: fit || 1.6, over }),
     race: R,
   };
 })();

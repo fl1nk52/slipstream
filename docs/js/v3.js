@@ -72,7 +72,16 @@
       d.textContent = em ? em.textContent : ''; d.classList.remove('sw'); void d.offsetWidth; d.classList.add('sw');
       // the new picture wipes in only once it is decoded, the old one stays under it until then
       const pv = document.createElement('div'); pv.className = 'pv wait';
-      const im = document.createElement('img'); im.className = 'rec'; im.alt = ''; im.dataset.rec = 'rec/' + li.dataset.w; recSet(im); pv.appendChild(im); panel.appendChild(pv);
+      const im = document.createElement('img'); im.className = 'rec'; im.alt = ''; im.dataset.rec = 'rec/' + li.dataset.w; recSet(im);
+      if (li.dataset.w === 'spotter' && window.SSW) {
+        /* both looks of the spotter: capsules (recording) and the radar (live) */
+        pv.classList.add('two');
+        const fig = (el, ru, en) => { const f = document.createElement('figure'); f.appendChild(el); const c = document.createElement('figcaption'); c.textContent = lang() === 'en' ? en : ru; f.appendChild(c); pv.appendChild(f); };
+        fig(im, 'Капсулы', 'Capsules');
+        const cv = document.createElement('canvas'); fig(cv, 'Радар', 'Radar');
+        SSW.card(cv, 'spotter', 300, 1.6, { Style: 4, ShowGuides: true });
+      } else pv.appendChild(im);
+      panel.appendChild(pv);
       const me = ++turn;
       const go = () => {
         if (me !== turn) { pv.remove(); return; }

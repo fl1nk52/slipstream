@@ -202,3 +202,8 @@ html.no-snow #snow { opacity: .45; }
 .hero-w .rec { width: 100%; }
 .try-pic .rec { width: 100%; }
 .panel .pv.wait { visibility: hidden; }
+
+.panel .pv.two { grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px); }
+.panel .pv.two figure { margin: 0; height: 100%; min-height: 0; display: grid; grid-template-rows: 1fr auto; place-items: center; gap: 10px; min-width: 0; width: 100%; }
+.panel .pv.two .rec { max-width: 100%; }
+.panel .pv.two figcaption { font: 600 15px/1 var(--ui, inherit); opacity: .6; letter-spacing: .02em; }
