@@ -13,7 +13,7 @@ URL = 'https://slipstream-overlay.com/'
 META = {
     'ru': dict(
         title='SlipStream: оверлей для iRacing, альтернатива RaceLab. Релатив, топливо, споттер',
-        kw='оверлей iRacing, оверлей для iRacing, оверлеи iRacing, альтернатива RaceLab, аналог RaceLab, RaceLab, релатив iRacing, таблица iRacing, калькулятор топлива iRacing, топливо iRacing, споттер iRacing, радар iRacing, инпуты iRacing, педали iRacing, оверлей для стрима iRacing, OBS iRacing, Trading Paints, айрейсинг оверлей, SlipStream',
+        kw='оверлей iRacing, iRacing три монитора, iRacing без NVIDIA Surround, оверлей для iRacing, оверлеи iRacing, альтернатива RaceLab, аналог RaceLab, RaceLab, релатив iRacing, таблица iRacing, калькулятор топлива iRacing, топливо iRacing, споттер iRacing, радар iRacing, инпуты iRacing, педали iRacing, оверлей для стрима iRacing, OBS iRacing, Trading Paints, айрейсинг оверлей, SlipStream',
         desc='SlipStream: лёгкий оверлей для iRacing на Windows и альтернатива RaceLab. Таблица, релатив, топливо, '
              'споттер, инпуты, пит-лимитер, ветер, Push-to-Pass, темп, профили раскладок, '
              'чат Twitch, YouTube и VK для стримеров. Один небольшой .exe.',
@@ -23,7 +23,7 @@ META = {
         locale='ru_RU', alt_locale='en_US'),
     'en': dict(
         title='SlipStream: iRacing overlay, a RaceLab alternative. Relative, fuel, spotter',
-        kw='iRacing overlay, iRacing overlays, RaceLab alternative, alternative to RaceLab, RaceLab, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing radar, iRacing inputs, iRacing input telemetry, iRacing stream overlay, iRacing OBS overlay, Trading Paints, SlipStream',
+        kw='iRacing overlay, iRacing triple screen overlay, iRacing triple monitor without NVIDIA Surround, iRacing overlays, RaceLab alternative, alternative to RaceLab, RaceLab, iRacing relative, iRacing standings, iRacing fuel calculator, iRacing spotter, iRacing radar, iRacing inputs, iRacing input telemetry, iRacing stream overlay, iRacing OBS overlay, Trading Paints, SlipStream',
         desc='SlipStream is a lightweight iRacing overlay for Windows and a RaceLab alternative: standings, relative, fuel '
              'calculator, spotter, inputs, pit limiter, wind, Push-to-Pass, pace, layout profiles '
              'and a Twitch, YouTube and VK stream chat in one small exe.',
