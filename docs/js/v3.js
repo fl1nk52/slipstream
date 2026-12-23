@@ -40,7 +40,7 @@
 
   /* ---------- reveal, download toast ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.hero .wrap, .tour .wrap > h2, .step, .more, .window .wrap, .dl .wrap').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  $$('.hero .wrap, .tour .wrap > h2, .step, .more, .window .wrap, .dl .wrap, .rl').forEach(el => { el.classList.add('rv'); io.observe(el); });
   const toast = $('#toast'); let toastT;
   $$('[data-dl]').forEach(a => a.addEventListener('click', () => { toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 4200); }));
 

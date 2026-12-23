@@ -143,3 +143,4 @@ html.demo-on body { overflow: hidden; }
 html.touch #demo, html.touch #tryYes { display: none !important; }
 @media (max-width: 999px) { #demo { display: none !important; } }
 .d-win.max { left: 0 !important; top: 0 !important; right: 0; width: 100vw; height: 100vh; translate: none; border-radius: 0; }
+.rl { padding-top: 72px; padding-bottom: 40px; } .rl p { color: var(--tx2); font-size: 19px; line-height: 1.55; margin: 14px 0 0; max-width: 760px; }
