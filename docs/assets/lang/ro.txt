@@ -954,3 +954,13 @@ Radio: quieter	Radio: mai încet
 Display	Afișaj
 Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Radio pe internet peste joc, ca într-un simulator de camioane. Schimbă volumul cu rotița și posturile cu mouse-ul sau cu tastele rapide. Se activează în lista de widgeturi, iar posturile se caută după nume.
 SR	SR
+Incidents	Incidente
+team	echipă
+to DT	până la DT
+to DQ	până la DQ
+in the race	în cursă
+no limit	fără limită
+My incidents	Incidentele mele
+Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Punctele tale de incident și câte mai sunt până la un drive-through (DT) și până la descalificare (DQ), dacă în cursă există astfel de limite. În cursele pe echipe se numără toată echipa. Numărul devine roșu la 4 sau mai puțin.
+Incidents in the relative	Incidente în relativ
+One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Un rând arată incidentele tale și câte mai sunt până la un drive-through și până la descalificare. În cursele pe echipe apare și totalul echipei. Se activează în setările relativului: Incidentele mele, sus sau jos.

@@ -954,3 +954,13 @@ Radio: quieter	ラジオ：音量を下げる
 Display	ディスプレイ
 Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	トラックシミュレーターのように、ゲームの上で聴けるインターネットラジオです。音量はホイール、選局はマウスかホットキーで。ウィジェット一覧でオンにして、放送局は名前で検索できます。
 SR	SR
+Incidents	インシデント
+team	チーム
+to DT	DTまで
+to DQ	DQまで
+in the race	レースでは
+no limit	上限なし
+My incidents	自分のインシデント
+Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	自分のインシデントポイントと、ドライブスルー（DT）と失格（DQ）までの残りを表示します（レースに上限がある場合）。チームレースではチーム全体で数えます。残り4以下で数字が赤くなります。
+Incidents in the relative	「前後の車」にインシデント
+One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	1行で自分のインシデントと、ドライブスルーと失格までの残りがわかります。チームレースではチームの合計も表示します。「前後の車」の設定の「自分のインシデント」で、上か下を選んでオンにします。

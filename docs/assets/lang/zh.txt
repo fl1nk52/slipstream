@@ -954,3 +954,13 @@ Radio: quieter	收音机：调小音量
 Display	显示屏
 Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	显示在游戏上方的网络收音机，就像卡车模拟游戏里那样。用滚轮调音量，用鼠标或快捷键换台。在小组件列表中打开，按名称查找电台。
 SR	SR
+Incidents	事故点
+team	车队
+to DT	距 DT
+to DQ	距 DQ
+in the race	正赛
+no limit	无上限
+My incidents	我的事故点
+Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	显示你的事故点，以及距离通过维修区处罚（DT）和取消资格（DQ）还剩多少点（如果比赛设有这些上限）。车队赛按整个车队计算。剩余 4 点或更少时数字变红。
+Incidents in the relative	相对差距中的事故点
+One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	一行显示你的事故点，以及距离通过维修区处罚和取消资格还剩多少点。车队赛还会显示车队总点数。在相对差距的设置中开启：我的事故点，顶部或底部。

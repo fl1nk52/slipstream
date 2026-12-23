@@ -451,6 +451,7 @@
         c.appendChild(Check(L('col.tometrend'), () => s.ColToMeTrend, v => s.ColToMeTrend = v));
         MyIr(c, s);
         c.appendChild(Check(L('ir.track'), () => s.IrTrack, v => s.IrTrack = v, L('ir.trackd')));
+        if (s === S.relative) c.appendChild(Row(L('inc.row'), Segment([L('ir.off'), L('ir.top'), L('ir.bottom')], cl(s.Incidents, 0, 2), i => s.Incidents = i), L('inc.rowd')));
         const a = group(L('c.anim'));
         a.appendChild(Row(L('c.animdur'), Number_(() => s.AnimDuration, v => s.AnimDuration = v, 0, 2, .05)));
         a.appendChild(Check(L('c.flash'), () => s.PosFlash, v => s.PosFlash = v));
@@ -477,6 +478,7 @@
           ['Flags', 'col.flags', 'ColFlags'], ['Pace', 'col.pace', 'ColPace'], ['Delta', 'col.delta']], 'ColOrder', s));
         MyIr(c, s);
         c.appendChild(Check(L('ir.track'), () => s.IrTrack, v => s.IrTrack = v, L('ir.trackd')));
+        if (s === S.relative) c.appendChild(Row(L('inc.row'), Segment([L('ir.off'), L('ir.top'), L('ir.bottom')], cl(s.Incidents, 0, 2), i => s.Incidents = i), L('inc.rowd')));
         const a = group(L('c.anim'));
         a.appendChild(Row(L('c.animdur'), Number_(() => s.AnimDuration, v => s.AnimDuration = v, 0, 2, .05)));
         a.appendChild(Row(L('c.decimals'), Segment(DECS, cl(s.Decimals, 1, 3) - 1, i => s.Decimals = i + 1)));

@@ -587,6 +587,31 @@
     }
     return h;
   }
+
+  /* "Incidents 5x   to DT 12   to DQ 20" (UI/IncidentLine.cs, Core/IncidentRules.cs); the demo race: DT at 17x, then every 8x, DQ at 25x */
+  function IncidentLine(y, width, fs, bg, st) {
+    const cs = colsOf(SS()), h = Math.round(fs * 1.7), inc = [0, 0, 2, 2, 4, 4, 5, 9, 9, 11, 13, 13][Math.floor(R.time / 25) % 12];
+    TS.panel(st, cs, bg, y, width, h, 3);
+    const first = 17, every = 8, lim = 25;
+    const next = inc < first ? first : first + (Math.floor((inc - first) / every) + 1) * every;
+    const toDt = next < lim ? next - inc : -1, toDq = Math.max(0, lim - inc);
+    const parts = (f, name) => {
+      const l = [], r = [];
+      if (name) l.push([L('inc.label'), f * 0.85, cs.DimText, false, f * 0.4]);
+      l.push([inc + 'x', f, cs.Text, true, 0]);
+      if (toDt >= 0) { r.push([L('inc.todt'), f * 0.85, cs.DimText, false, f * 0.4]); r.push([String(toDt), f, toDt <= 4 ? cs.Negative : cs.Text, true, f * 0.9]); }
+      r.push([L('inc.todq'), f * 0.85, cs.DimText, false, f * 0.4]); r.push([String(toDq), f, toDq <= 4 ? cs.Negative : cs.Text, true, 0]);
+      return [l, r];
+    };
+    const wOf = a => a.reduce((n, [t, sz, , b, g]) => n + P.width(t, sz, b) + g, 0);
+    const inner = width - 16; let name = true, [l, r] = parts(fs, true);
+    if (wOf(l) + wOf(r) + fs > inner) { name = false; [l, r] = parts(fs, false); }
+    const need = wOf(l) + wOf(r) + fs, k = need > inner ? inner / need : 1;
+    [l, r] = parts(fs * k, name);
+    const put = (a, x) => a.forEach(([t, sz, col, b, g]) => { const w = P.width(t, sz, b); P.text(t, x, y, w + 2, h, sz, css(col), AL, b); x += w + g; });
+    put(l, 8); put(r, width - 8 - wOf(r));
+    return h;
+  }
   const paceDiff = r => { const s = SS().pace, me = M.player; if (!r || r === me) return NaN; if (s.SameClass && r.d.classId !== me.d.classId) return NaN; return r.pace - me.pace + Math.sin(R.time * 0.03 + r.i) * 0.08; };
   function paceCell(diff, dec, cs, alpha = 1) {
     if (isNaN(diff)) return ['N/A', css(cs.DimText, alpha * 0.8)];
@@ -811,6 +836,7 @@
         if (trackRow) { P.text(R.track + ', ' + R.config, 8, y - 3, width - 16, th, hs * 0.9, dim, AL, false, true); y += th; }
         y += rg;
       }
+      if (s.Incidents === 1) y += IncidentLine(y, width, fs, bg, st) + rg;
       if (s.MyIr === 1) y += MyIrLine(y, width, fs, bg, st, s.IrTrack) + rg;
       const rel = M.rel, n = rel.length, pi = rel.findIndex(r => r.car === M.player), ahead = [], behind = [], view = [];
       for (let k = 1; k < n && ahead.length < s.Ahead; k++) { const r = rel[(pi - k + n) % n]; if (r.dist < 0) break; if (!s.ShowPitCars && r.car.inPit) continue; ahead.push(r); }
@@ -824,6 +850,7 @@
         view.forEach((r, i) => { if (!r || (pass === 1) !== (r.car === M.player)) return; row(r, y + Math.round(anim.y(r.car.i, i * pitch, 0)), rowH, width, fs, dec, s, cs, st, cols, bg); });
       P.pop();
       y += view.length * pitch;
+      if (s.Incidents === 2) y += IncidentLine(y, width, fs, bg, st) + rg;
       if (s.MyIr === 2) y += MyIrLine(y, width, fs, bg, st, s.IrTrack); else y -= rg;
       return [Math.ceil(width), Math.ceil(y), anim.active];
     }

@@ -954,3 +954,13 @@ Radio: quieter	Radio: zachter
 Display	Display
 Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Internetradio over het spel heen, zoals in een trucksimulator. Regel het volume met het muiswiel en wissel van zender met de muis of sneltoetsen. Zet hem aan in de widgetlijst en zoek zenders op naam.
 SR	SR
+Incidents	Incidenten
+team	team
+to DT	tot DT
+to DQ	tot DQ
+in the race	in de race
+no limit	geen limiet
+My incidents	Mijn incidenten
+Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Je incidentpunten en hoeveel er nog over zijn tot een drive-through (DT) en tot diskwalificatie (DQ), als de race zulke limieten heeft. In een teamrace telt het hele team. Het getal wordt rood bij 4 of minder.
+Incidents in the relative	Incidenten in het relatief
+One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Eén regel toont je incidenten en hoeveel er nog over zijn tot een drive-through en tot diskwalificatie. In een teamrace staat ook het teamtotaal erbij. Zet het aan in de instellingen van het relatief: Mijn incidenten, boven of onder.

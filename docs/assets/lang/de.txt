@@ -954,3 +954,13 @@ Radio: quieter	Radio: leiser
 Display	Display
 Internet radio right over the game, like in a truck simulator. Turn the volume with the mouse wheel, change stations with the mouse or hotkeys. Switch it on in the widget list and find stations by name.	Internetradio direkt über dem Spiel, wie in einem Truck-Simulator. Lautstärke mit dem Mausrad, Sender mit der Maus oder Tastenkürzeln wechseln. Einschalten in der Widget-Liste, Sender nach Namen suchen.
 SR	SR
+Incidents	Incidents
+team	Team
+to DT	bis DT
+to DQ	bis DQ
+in the race	im Rennen
+no limit	kein Limit
+My incidents	Meine Incidents
+Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Deine Incident-Punkte und wie viele noch bis zur Durchfahrtsstrafe (DT) und bis zur Disqualifikation (DQ) fehlen, falls das Rennen solche Limits hat. In Teamrennen zählt das ganze Team. Ab 4 oder weniger wird die Zahl rot.
+Incidents in the relative	Incidents im Relative
+One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Eine Zeile zeigt deine Incidents und wie viele noch bis zur Durchfahrtsstrafe und bis zur Disqualifikation fehlen. In Teamrennen steht auch der Teamwert dabei. Einschalten in den Einstellungen des Relative: Meine Incidents, oben oder unten.
