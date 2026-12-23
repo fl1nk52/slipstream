@@ -219,10 +219,11 @@
     if (im) {
       const ar = im.naturalWidth / Math.max(1, im.naturalHeight);
       let iw = w, ih = w / ar; if (ih > h) { ih = h; iw = h * ar; }
+      if (onLight() && !P.dry) { P.c.save(); P.c.filter = 'invert(1)'; P.img(im, snap(x + (w - iw) / 2), snap(y + (h - ih) / 2), iw, ih); P.c.restore(); return; }
       P.img(im, snap(x + (w - iw) / 2), snap(y + (h - ih) / 2), iw, ih); return;
     }
     if (!P.dry && b[2]) return; /* logo still loading */
-    P.text(b[1], x, y, w, h, h * 0.6, css(0xFFE6E6E6), AC, true);
+    P.text(b[1], x, y, w, h, h * 0.6, css(onLight() ? 0xFF2A2B2E : 0xFFE6E6E6), AC, true);
   }
   function licenseBadge(d, x, y, w, h, outline) {
     let c = d.licColor; const t = Fmt.license(d.lic);
@@ -230,7 +231,7 @@
     const cls = d.lic[0];
     if (cls === 'P') c = 0xFF1B1B1B; else if (cls === 'A') c = 0xFF1957C2; else if (cls === 'B') c = 0xFF1E8A3C; else if (cls === 'R') c = 0xFFC2303A;
     if (outline) {
-      const lc = cls === 'P' ? 0xFFB8B8B8 : readable(c);
+      const lc = cls === 'P' ? (onLight() ? 0xFF2A2B2E : 0xFFB8B8B8) : readable(c);
       P.srect(css(lc, 0.75), 1, x + 0.5, y + 2.5, w - 1, h - 5, 3 * P.cs);
       P.text(t, x, y, w, h, h * 0.52, css(lc), AC, true); return;
     }
@@ -256,7 +257,7 @@
   const tclamp = s => s < 0 || s > 3 ? 0 : s | 0;
   const rowGap = (st, fs) => st === CARDS ? Math.max(2, Math.round(fs * 0.22)) : st === BROADCAST ? 1 : 0;
   const on = c => luma(c) > 0.55 ? css(0xFF0B0E13) : css(WHITE);
-  const readable = c => luma(c) < 0.45 ? mix(c, WHITE, 0.45) : hex(c);
+  const readable = c => onLight() ? vivid(hex(c)) : luma(c) < 0.45 ? mix(c, WHITE, 0.45) : hex(c);
   function slab(col, x, y, w, h, left, right) { P.poly(col, [x + left, y, x + w, y, x + w - right, y + h, x, y + h]); }
   const TS = {
     panel(st, cs, bg, y, w, h, cr) {
@@ -348,6 +349,13 @@
       o.active = true; return [1 - k, s.sign];
     };
     return o;
+  }
+  const onLight = () => luma(hex(SS().Colors.RowBg)) > 0.5;
+  const inkC = () => onLight() ? 0xFF000000 : 0xFFFFFFFF;
+  function vivid(c) {
+    if (!onLight()) return c;
+    const l = luma(c);
+    return l > 0.38 ? mix(c, 0xFF0A0A0B, Math.min(0.72, 1 - 0.38 / l)) : c;
   }
   function Smoother() {
     const m = new Map(); const o = { tau: 0.5, hold: 0.2 };
@@ -829,7 +837,7 @@
           case 'Number': P.text('#' + r.d.number, x, ry, w - 4, rowH, fs * 0.9, css(cs.DimText, alpha), AL); break;
           case 'Country': flag(r.d.country, x, ry + (rowH - fs * 0.95) / 2, fs * 1.42, fs * 0.95); break;
           case 'Name': {
-            const nb = me || !rr.lapDiff ? txt : css(rr.lapDiff < 0 ? 0xFFFF8A80 : 0xFF8FD3FF, alpha);
+            const nb = me || !rr.lapDiff ? txt : css(vivid(rr.lapDiff < 0 ? 0xFFFF8A80 : 0xFF8FD3FF), alpha);
             P.text(Fmt.name(r.d, s.NameFormat), x + 2, ry, w - 6, rowH, fs, nb, AL, me, true);
             if (r.inPit) P.text(L('pit'), x, ry, w - 4, rowH, fs * 0.75, css(cs.PitText), AR, true);
             break;
@@ -844,7 +852,7 @@
           case 'Pace': if (!me) { const pd = paceDiff(r); let [pt, pb] = paceCell(pd, 3, cs, alpha); if (isNaN(pd)) pt = ''; P.text(pt, x, ry, w - 4, rowH, fs * 0.8, pb, AR, !isNaN(pd)); } break;
           case 'Delta':
             if (!me) {
-              const d = sm.get(r.i, 0, rr.delta, 3), db = rr.lapDiff < 0 ? css(0xFFFF8A80) : rr.lapDiff > 0 ? css(0xFF8FD3FF) : css(cs.Text);
+              const d = sm.get(r.i, 0, rr.delta, 3), db = rr.lapDiff < 0 ? css(vivid(0xFFFF8A80)) : rr.lapDiff > 0 ? css(vivid(0xFF8FD3FF)) : css(cs.Text);
               P.text(Fmt.delta(d, dec), x, ry, w - 2, rowH, fs, db, AR, true);
             }
             break;
@@ -880,9 +888,9 @@
       P.text(L('f.title'), pad, 0, colW, headH, fs * 0.85, txt, AL, true);
       P.text(V(fuel) + ' ' + unit, width - pad - colW, 0, colW, headH, fs * 1.4, txt, AR, true);
       const by = headH + pad * 0.6, bx = pad, bw = width - pad * 2;
-      P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), bx, by, bw, barH, barH / 2);
+      P.rect(css(mix(cs.RowAltBg, inkC(), 0.08)), bx, by, bw, barH, barH / 2);
       P.rect(delta >= 0 ? pos : inTank < 2 ? neg : acc, bx, by, bw * clamp(fuel / tank, 0, 1), barH, barH / 2);
-      if (toFinish > 0 && toFinish < tank) P.rect(css(WHITE), bx + bw * (toFinish / tank) - 1, by - 2, 2, barH + 4);
+      if (toFinish > 0 && toFinish < tank) P.rect(css(inkC()), bx + bw * (toFinish / tank) - 1, by - 2, 2, barH + 4);
       let y = by + barH + pad * 0.6; const xl = pad, xr = pad + colW;
       cell(xl, y, colW, cellH, L('f.avg'), V2(avg), txt, fs, cs);
       if (s.ShowLastLap) cell(xr, y, colW, cellH, L('f.last'), V2(last), txt, fs, cs);
@@ -992,6 +1000,10 @@
     if (dt <= 0 || dt > 0.3) m.rpm = rpm; else m.rpm += (rpm - m.rpm) * (1 - Math.exp(-dt / 0.045));
     return m.rpm;
   }
+  function tachWidth(h, w) {
+    let lamp = Math.min(h, w / (TL + (TL - 1) * 0.5)); const gap = Math.max(1, Math.round(lamp * 0.5));
+    lamp = Math.min(lamp, (w - gap * (TL - 1)) / TL); return lamp * TL + gap * (TL - 1);
+  }
   function drawTach(t, x, y, w, h, mo) {
     if (w < 24 || h < 1) return;
     const all = SS(), cs = all.Colors, s = all.inputs;
@@ -1001,7 +1013,7 @@
     if (blink <= 0 && red > shift) hi = Math.min(hi, red);
     const lo = Math.min(first - (shift - first) * 0.5, hi * 0.75), mid = (first + shift) / 2;
     const blinkAll = blink > 0 && t.rpm >= blink, off = blinkAll && (Math.floor(NOW * 8) & 1) === 1, own = s.TachCustom;
-    const dark = own ? css(s.TachOffColor) : css(0x33FFFFFF), green = own ? css(s.TachGreenColor) : css(cs.Positive), low = own ? css(s.TachLowColor) : green;
+    const dark = own ? css(s.TachOffColor) : css(onLight() ? 0x26000000 : 0x33FFFFFF), green = own ? css(s.TachGreenColor) : css(cs.Positive), low = own ? css(s.TachLowColor) : green;
     const amber = own ? css(s.TachAmberColor) : css(cs.PitText), rd = own ? css(s.TachRedColor) : css(cs.Negative), bl = own ? css(s.TachBlinkColor) : rd;
     const rpm = P.dry ? t.rpm : tachStep(mo, t.rpm);
     const fill = off || t.rpm <= 1 ? 0 : blinkAll ? 1 : clamp((rpm - lo) / (hi - lo), 0, 1), style = s.TachStyle == null ? 1 : s.TachStyle | 0;
@@ -1067,15 +1079,15 @@
     }
     function bar(x, y, w, h, v, b, fs, s, cs) {
       v = clamp(v, 0, 1);
-      P.rect(css(0x55000000), x, y, w, h, 2);
+      P.rect(css(onLight() ? 0x1C000000 : 0x55000000), x, y, w, h, 2);
       P.rect(b, x, y + h - h * v, w, h * v, 2);
       P.text(String(Math.round(v * 100)), x - 6, s.BarLabelsTop ? y - fs * 1.1 : y + h, w + 12, fs * 1.1, fs * 0.7, css(cs.DimText), AC);
     }
     function wheel(cx, cy, r, ang, style) {
       P.push(0, 0, ang, cx, cy);
       const im = style >= 1 && img('assets/brands/wheel-gtneo.png');
-      if (im) { const w = r * 1.8, h = w / (im.naturalWidth / im.naturalHeight); P.img(im, cx - w / 2, cy - h / 2, w, h); P.pop(); return; }
-      const ink = css(0xFFE6E9EF);
+      if (im) { const w = r * 1.8, h = w / (im.naturalWidth / im.naturalHeight); if (onLight() && !P.dry) P.c.filter = 'invert(1) brightness(0.35)'; P.img(im, cx - w / 2, cy - h / 2, w, h); if (!P.dry) P.c.filter = 'none'; P.pop(); return; }
+      const ink = css(onLight() ? 0xFF2A2B2E : 0xFFE6E9EF);
       P.ell(null, cx, cy, r * 0.85, r * 0.85, ink, Math.max(2, r * 0.15));
       P.line(ink, Math.max(2, r * 0.14), cx - r * 0.8, cy, cx + r * 0.8, cy); P.line(ink, Math.max(2, r * 0.14), cx, cy, cx, cy + r * 0.8);
       P.rect(css(0xFFE5484D), cx - r * 0.07, cy - r * 0.95, r * 0.14, r * 0.28, 1);
@@ -1093,22 +1105,78 @@
       P.srect(css(glowColor, 0.35 * a), 5, rx + 2.5, ry + 2.5, rw - 5, rh - 5, 5);
       P.srect(css(glowColor, 0.95 * a), 2, rx + 1, ry + 1, rw - 2, rh - 2, 6);
     }
+    const gapsSm = Smoother(); gapsSm.tau = 0.4; gapsSm.hold = 0.2;
+    const WET = ['', 'i.w1', 'i.w2', 'i.w3', 'i.w4', 'i.w5', 'i.w6', 'i.w7'];
+    let left = [], right = [];
+    function cells(s, cs, fs) {
+      left = []; right = [];
+      const txt = css(cs.Text);
+      const add = (to, label, value, widest, b) => to.push({ label, value, b: value === '-' ? css(cs.DimText) : b, w: Math.ceil(Math.max(P.width(label, fs * 0.68), P.width(widest, fs, true))) + 2 });
+      if (s.ShowBrakeBias) add(left, 'BB', R.bb.toFixed(1), '88.8', txt);
+      if (s.ShowWater) add(left, L('i.c.water'), Math.round(91 + Math.sin(R.time * 0.05) * 3) + '°', '188°', txt);
+      if (s.ShowOil) add(left, L('i.c.oil'), Math.round(104 + Math.sin(R.time * 0.04) * 4) + '°', '188°', txt);
+      if (s.ShowWetness) add(left, L('i.c.track'), L(WET[1]), L(SS().Language === 'en' ? 'i.w7' : 'i.w2'), txt);
+      if (!s.ShowGaps) return;
+      let ah = null, be = null;
+      for (const rr of M.rel) {
+        if (rr.car === M.player || rr.car.inPit) continue;
+        if (rr.dist > 0) { if (!ah || rr.dist < ah.dist) ah = rr; } else if (!be || rr.dist > be.dist) be = rr;
+      }
+      const m = s.GapUnit === 1;
+      [[ 'i.c.ahead', ah, 0 ], [ 'i.c.behind', be, 1 ]].forEach(([key, rr, f]) => {
+        let v = '-', b = txt;
+        if (rr) {
+          let d = m ? Math.abs(rr.dist) * R.len : Math.abs(rr.delta);
+          d = gapsSm.get(rr.car.i, f + (m ? 2 : 0), d, m ? 150 : 3);
+          v = m ? Math.round(d) + ' ' + L('i.c.m') : d.toFixed(d >= 100 ? 1 : 2);
+          b = rr.lapDiff < 0 ? css(vivid(0xFFFF8A80)) : rr.lapDiff > 0 ? css(vivid(0xFF8FD3FF)) : txt;
+        }
+        add(right, L(key), v, m ? '8888 ' + L('i.c.m') : '188.88', b);
+      });
+    }
+    const cellsW = (c, gap) => c.length ? c.reduce((a, x) => a + x.w, 0) + gap * (c.length - 1) : 0;
+    function drawCells(c, x, room, y, h, fs, gap, k, cs) {
+      if (!c.length) return;
+      const dim = css(cs.DimText); let cx = x + (room - cellsW(c, gap) * k) / 2;
+      const f = Math.floor(fs * k * 4) / 4, lh = f * 0.75; y = Math.round(y + (h - lh - f) / 2);
+      for (const e of c) { const w = e.w * k; P.text(e.label, cx, y, w, lh, f * 0.68, dim, AC); P.text(e.value, cx, y + lh, w, f, f, e.b, AC, true); cx += w + gap * k; }
+    }
     function draw() {
       sample();
       const all = SS(), s = all.inputs, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
       const h = Math.max(40, s.Height), pad = 6, traceW = s.ShowTrace ? Math.max(60, s.TraceWidth) : 0, barW = Math.max(8, fs * 0.95);
       const nBars = s.ShowBars ? (s.ShowClutch ? 3 : 2) : 0, barsW = nBars ? nBars * (barW + 5) + 4 : 0, wheelD = s.ShowSteering ? h - pad * 2 : 0;
-      const gearW = s.ShowGearSpeed ? fs * 4.2 : 0, bbW = s.ShowBrakeBias ? Math.max(P.width('88.8', fs * 1.25, true), P.width('BB', fs * 0.75)) + fs * 0.9 : 0;
-      let totalW = pad + (traceW ? traceW + pad : 0) + (barsW ? barsW + pad : 0) + (wheelD ? wheelD + pad : 0) + (bbW ? bbW + pad : 0) + (gearW ? gearW + pad : 0);
+      const gearW = s.ShowGearSpeed ? fs * 4.2 : 0, bbW = 0;
+      let totalW = pad + (traceW ? traceW + pad : 0) + (barsW ? barsW + pad : 0) + (wheelD ? wheelD + pad : 0) + (gearW ? gearW + pad : 0), shiftX = 0;
       if (totalW < 40) totalW = 40;
-      const tachH = s.ShowTach ? tachHeight(fs) + pad : 0;
+      cells(s, cs, fs);
+      let barH = s.ShowTach ? tachHeight(fs) : 0;
+      const barLen = s.ShowTach ? tachWidth(barH, 1e9) : 0, cellGap = fs * 0.9;
+      const leftW = cellsW(left, cellGap), rightW = cellsW(right, cellGap), side = Math.max(leftW, rightW), hasCells = side > 0;
+      let two = false, k = 1;
+      if (hasCells) {
+        k = (totalW - pad * 2) / (barLen + 2 * (side + cellGap));
+        two = barLen > 0 && k < 0.75;
+        if (two || barLen <= 0) k = (totalW - pad * 2) / (leftW + rightW + (leftW > 0 && rightW > 0 ? cellGap : 0));
+        if (k < 0.6) { const wide = Math.ceil((totalW - pad * 2) * 0.6 / k) + pad * 2; shiftX = Math.round((wide - totalW) / 2); totalW = wide; k = 0.6; }
+        k = Math.min(1, k);
+      }
+      if (!two) barH = Math.round(barH * k);
+      const cellH = hasCells ? Math.round(fs * k * 1.75) : 0, lineH = two ? barH + 4 + cellH : Math.max(barH, cellH), tachH = lineH > 0 ? lineH + pad : 0;
       P.rect(css(cs.RowBg, bg), 0, 0, totalW, h + tachH, 6);
-      if (tachH) { drawTach(CAR_TACH(), pad, pad, totalW - pad * 2, tachH - pad, tachMo); P.push(0, tachH); }
-      let x = pad;
+      if (tachH) {
+        const inner = totalW - pad * 2;
+        if (barH > 0) drawTach(CAR_TACH(), pad, two ? pad : pad + Math.round((lineH - barH) / 2), inner, barH, tachMo);
+        const cy = two ? pad + barH + 4 : pad, ch = two ? cellH : lineH;
+        if (two || barLen <= 0) { drawCells(left, pad, leftW * k, cy, ch, fs, cellGap, k, cs); drawCells(right, totalW - pad - rightW * k, rightW * k, cy, ch, fs, cellGap, k, cs); }
+        else { const room = (inner - barLen * k) / 2; drawCells(left, pad, room, cy, ch, fs, cellGap, k, cs); drawCells(right, totalW - pad - room, room, cy, ch, fs, cellGap, k, cs); }
+        P.push(0, tachH);
+      }
+      let x = pad + shiftX;
       if (traceW) {
         const ty = pad, th = h - pad * 2, now = NOW, win = clamp(s.TraceSeconds, 1, 30);
-        P.rect(css(0x40000000), x, ty, traceW, th, 3);
-        for (let i = 1; i < 4; i++) P.rect(css(0x22FFFFFF), x, ty + th * i / 4 - 0.5, traceW, 1);
+        P.rect(css(onLight() ? 0x12000000 : 0x40000000), x, ty, traceW, th, 3);
+        for (let i = 1; i < 4; i++) P.rect(css(onLight() ? 0x1A000000 : 0x22FFFFFF), x, ty + th * i / 4 - 0.5, traceW, 1);
         if (count > 1) {
           P.clip(x, ty, traceW, th);
           if (s.ShowClutch) line(clu, now, win, x, ty, traceW, th, css(s.ClutchColor), 1.5);
@@ -1120,7 +1188,7 @@
           if (s.ShowTc && s.TcStyle !== 0) marks(tc, now, win, x, ty, traceW, 4, css(s.TcColor));
           P.pop();
         }
-        if (s.ShowFps || EDIT) P.text('60 fps', x + 4, ty + 2, traceW - 8, fs, fs * 0.7, css(0xAAFFFFFF), AR);
+        if (s.ShowFps || EDIT) P.text('60 fps', x + 4, ty + 2, traceW - 8, fs, fs * 0.7, css(inkC(), 0.66), AR);
         x += traceW + pad;
       }
       if (nBars) {
@@ -1168,7 +1236,7 @@
         y += rowH;
         const dh = Math.round(fs * 2.4), bw = width - pad * 2, bh = Math.max(4, Math.round(fs * 0.35)), by = y + dh * 0.6;
         P.text(`${L('p.line')}: ${dist} m`, pad, y, width - pad * 2, dh * 0.55, fs * 0.85, css(cs.Text), AL, true);
-        P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, by, bw, bh, bh / 2);
+        P.rect(css(mix(cs.RowAltBg, inkC(), 0.08)), pad, by, bw, bh, bh / 2);
         P.rect(css(accC), pad, by, Math.round(bw * clamp(dist / 300, 0, 1)), bh, bh / 2);
         y += dh;
         return [width, Math.ceil(y)];
@@ -1221,7 +1289,7 @@
         if (ss.ShowDetails) {
           y += pad * 0.4;
           const bw2 = width - pad * 2;
-          P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, y, bw2, barH, barH / 2);
+          P.rect(css(mix(cs.RowAltBg, inkC(), 0.08)), pad, y, bw2, barH, barH / 2);
           const frac = clamp(corners / atEnd, 0, 1); if (frac > 0) P.rect(acc, pad, y, Math.max(barH, Math.round(bw2 * frac)), barH, barH / 2);
           y += barH + pad * 0.5;
           cell(pad, y, colW, cellH, L('sr.corners'), String(Math.floor(corners)), txt, fs, cs);
@@ -1320,7 +1388,7 @@
         P.text(Sec(left), pad + chipW + fs * 0.5, y, width - pad * 2 - chipW - fs * 0.5, mainH, fs * 1.9, css(sc), AR, true);
         y += mainH;
         const bw = width - pad * 2;
-        P.rect(css(mix(cs.RowAltBg, WHITE, 0.08)), pad, y, bw, barH, barH / 2);
+        P.rect(css(mix(cs.RowAltBg, inkC(), 0.08)), pad, y, bw, barH, barH / 2);
         const frac = clamp(left / 200, 0, 1); if (frac > 0) P.rect(css(sc), pad, y, Math.max(barH, Math.round(bw * frac)), barH, barH / 2);
         y += barH + pad * 0.6;
         P.text(fmt(L('p2p.of'), Sec(200)), pad, y, bw / 2, infoH, fs * 0.75, dim, AL, false, true);
@@ -1351,7 +1419,7 @@
         const all = SS(), ss = all.stopped, cs = all.Colors, fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
         const pad = Math.round(fs * 0.7), width = Math.round(fs * 15), headH = Math.round(fs * 1.7), mainH = Math.round(fs * 2.4), subH = ss.ShowName ? Math.round(fs * 1.25) : 0, noteH = Math.round(fs * 1.0);
         const height = headH + mainH + subH + noteH + pad * 0.4, ph = (NOW % 7.5) / 7.5, sec = 11 - ph * 10.5, dist = sec * 40;
-        const band = sec > 10 ? 0 : sec > 5 ? 1 : sec > 2 ? 2 : 3, col = [hex(cs.Text), 0xFFFFD23F, 0xFFFF8A3D, hex(cs.Negative)][band];
+        const band = sec > 10 ? 0 : sec > 5 ? 1 : sec > 2 ? 2 : 3, col = [hex(cs.Text), vivid(0xFFFFD23F), vivid(0xFF8A3D | 0xFF000000), hex(cs.Negative)][band];
         P.part(css(cs.HeaderBg, bg), 0, 0, width, headH, 6, true);
         P.part(css(cs.RowBg, bg), 0, headH, width, height - headH, 6, false);
         P.rect(css(col), 0, headH - 2, width, 2);
@@ -1536,7 +1604,15 @@
       const k = clamp(ws.Scale, 0.4, 3) * fitK(); P.px = k * Math.min(3, window.devicePixelRatio || 1);
       const sz = o.w.draw(); paint(o, sz, k, sz[1] * k);
     } else {
-      const sz = o.w.draw(), W_ = o.cv.parentNode.clientWidth - 20;
+      const sz = o.w.draw(), par = o.cv.parentNode;
+      if (o.kf) { const k = o.kf(); paint(o, sz, k, sz[1] * k); return; }
+      if (o.fit) {
+        /* site cards: the whole widget, as big as the card allows (up to fit x), never cropped */
+        const st = getComputedStyle(par), Wc = par.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+        const Hc = o.maxH || 1e9, k = Math.max(0.1, Math.min(o.fit, Wc / Math.max(1, sz[0]), Hc / Math.max(1, sz[1])));
+        paint(o, sz, k, sz[1] * k); return;
+      }
+      const W_ = par.clientWidth - 20;
       const k = Math.min(1, W_ / Math.max(1, sz[0])), vis = Math.min(sz[1] * k, o.maxH);
       o.cv.parentNode.classList.toggle('cut', sz[1] * k > o.maxH + 0.5);
       paint(o, sz, k, vis);
@@ -1564,6 +1640,8 @@
     overlay: (cv, key) => add({ cv, key, mode: 'ov' }),
     preview: (cv, key, maxH) => add({ cv, key, mode: 'prev', maxH: maxH || 230 }),
     tach: cv => add({ cv, mode: 'tach' }),
+    scaled: (cv, key, kf) => add({ cv, key, mode: 'prev', kf }),
+    card: (cv, key, maxH, fit) => add({ cv, key, mode: 'prev', maxH, fit: fit || 1.6 }),
     race: R,
   };
 })();

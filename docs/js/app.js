@@ -13,7 +13,7 @@
   }
   const S = cls('AppSettings');
   const W = { standings: 'StandingsSettings', relative: 'RelativeSettings', fuel: 'FuelSettings', spotter: 'SpotterSettings', inputs: 'InputsSettings',
-    pit: 'PitSettings', safety: 'SafetySettings', wind: 'WindSettings', chat: 'ChatSettings', p2p: 'P2PSettings', stopped: 'StoppedCarSettings', pace: 'PaceSettings', meme: 'MemeSettings' };
+    pit: 'PitSettings', wind: 'WindSettings', chat: 'ChatSettings', p2p: 'P2PSettings', stopped: 'StoppedCarSettings', pace: 'PaceSettings', meme: 'MemeSettings' };
   Object.keys(W).forEach(k => S[k] = cls(W[k]));
   S.Obs = cls('ObsSettings'); S.Paints = cls('PaintsSettings');
   S.Colors = Object.assign({}, D.pal[2]);
@@ -35,18 +35,21 @@
   const h6 = n => '#' + (n & 0xffffff).toString(16).padStart(6, '0').toUpperCase();
   const mix = (a, b, t) => { let r = 0; for (const sh of [16, 8, 0]) r |= Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t) << sh; return r; };
   const luma = a => (0.299 * ((a >> 16) & 255) + 0.587 * ((a >> 8) & 255) + 0.114 * (a & 255)) / 255;
-  function ui() { return S.AppPalette >= 0 && S.AppPalette <= 5 ? D.pal[S.AppPalette] : S.Colors; }
+  const LT = { bg: 0xDFE0E2, nav: 0xF4F4F5, btn: 0xCFD0D3, line: 0xBCBDC1, k4: 0xB4B5B9, k5: 0x9B9CA0, off: 0x8B8C90, ink: 0x0A0A0B, tx: 0x0A0A0B, acc2: 0x3A3B3F, tx2: 0x2A2B2E, tx3: 0x4B4C50, dim: 0x66676B, pos: 0x22763A, oni: 0xFFFFFF, offi: 0x9C9DA2 };
+  const DT = { bg: 0x0E0E10, nav: 0x1C1C1F, btn: 0x29292D, line: 0x35353A, k4: 0x414147, k5: 0x55565C, off: 0x606168, ink: 0xFFFFFF, tx: 0xFFFFFF, acc2: 0xD0D1D4, tx2: 0xDADBDE, tx3: 0xB9BABF, dim: 0x96979D, pos: 0x3DD68C, oni: 0x0A0A0B, offi: 0x96979D };
+  /* T() in SettingsWindow.cs: the light and dark looks have their own tables, the other palettes are mixed from the overlay colours */
   function theme(el) {
-    const c = ui(), row = hex(c.RowBg), head = hex(c.HeaderBg), text = hex(c.Text), dim = hex(c.DimText), raw = hex(c.Accent), Wt = 0xffffff;
-    const acc = luma(raw) > 0.62 ? 0x4A4A4E : raw;
-    let la = raw; if (luma(la) < 0.35) la = mix(la, Wt, 0.35);
-    const v = {
-      bg: mix(row, Wt, .03), nav: mix(head, row, .6), card: mix(row, Wt, .08), hov: mix(row, Wt, .13), line: mix(row, Wt, .15),
-      k4: mix(row, Wt, .21), k5: mix(row, Wt, .28), k6: mix(row, Wt, .35), acc, acc2: mix(acc, Wt, .3), tx: text, tx2: mix(text, dim, .3),
-      tx3: mix(text, dim, .55), dim, pos: hex(c.Positive), swon: raw, knob: luma(raw) > 0.62 ? mix(head, row, .6) : Wt, lacc: la,
-    };
+    let v;
+    if (S.AppPalette === 6) v = LT;
+    else if (S.AppPalette === 2 || !(S.AppPalette >= 0 && D.pal[S.AppPalette])) v = DT;
+    else {
+      const c = D.pal[S.AppPalette], row = hex(c.RowBg), head = hex(c.HeaderBg), text = hex(c.Text), dim = hex(c.DimText), raw = hex(c.Accent), Wt = 0xffffff;
+      const acc = luma(raw) > 0.62 ? 0x4A4A4E : raw;
+      v = { bg: mix(row, Wt, .03), nav: mix(head, row, .6), btn: mix(row, Wt, .13), line: mix(row, Wt, .15), k4: mix(row, Wt, .21), k5: mix(row, Wt, .28), off: mix(row, Wt, .35),
+        ink: raw, tx: text, acc2: mix(acc, Wt, .3), tx2: mix(text, dim, .3), tx3: mix(text, dim, .55), dim, pos: hex(c.Positive), oni: luma(raw) > 0.62 ? mix(head, row, .6) : Wt, offi: dim };
+    }
     for (const k in v) el.style.setProperty('--' + k, h6(v[k]));
-    el.style.setProperty('--font', `"${S.Font}", ${S.Font === 'Bahnschrift' ? '"Barlow Semi Condensed", ' : ''}"Segoe UI", sans-serif`);
+    el.classList.toggle('light', luma(v.bg) > 0.5);
   }
 
   /* ---------- tiny DOM helpers ---------- */
@@ -74,16 +77,30 @@
   }
 
   function glyph(d) { ICON._g = d; const s = icon('_g'); return s; }
-  const PAGES = ['widgets', 'look', 'colors', '#nav.tools', 'paints', 'obs', '#nav.app', 'hotkeys', 'behaviour', 'updates'];
-  const WPAGES = ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'safety', 'wind', 'chat', 'p2p', 'stopped', 'pace'];
+  const TABS = ['widgets', 'profiles', 'look', 'colors', 'paints', 'obs', 'behaviour'];
+  const WPAGES = ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'wind', 'pace', 'chat', 'pit', 'p2p', 'stopped'];
+  const FLAME = 'M8,1.5 C8.6,4 11.5,5.2 11.5,9 A3.5,3.5 0 0 1 4.5,9 C4.5,7.2 5.6,6.1 6.2,4.9 C6.4,6.1 7,6.8 7.6,6.8 C7.6,5 7,3.6 8,1.5 Z';
+  const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=202';
-    const root = E('div', 'ssapp'); host.appendChild(root);
-    const nav = E('div', 'sa-nav'), main = E('div', 'sa-main'), top = E('div', 'sa-top'), page = E('div', 'sa-page');
-    main.appendChild(page); root.append(nav, main, top);
-    let cur = 'widgets', hidden = false;
+    const B = window.SS_BASE || '', V = '?v=300';
+    const root = E('div', 'ssapp w2'); host.appendChild(root);
+    const head = E('div', 'w2-head'), body = E('div', 'w2-body'), bar = E('div', 'w2-bar');
+    root.append(head, body, bar);
+    let cur = 'standings', lastW = 'standings', hidden = false, page = E('div'), scroll = null, live = null, list = null;
     const back = [], fwd = [];
+    const SETP = () => ru() ? ['behaviour', 'hotkeys', 'updates', 'meme'] : ['behaviour', 'hotkeys', 'updates'];
+    const view = p => WPAGES.includes(p) ? 'w' : p === 'profiles' ? 'p' : 'g';
+    /* the contents grow and shrink with the window, like UpdateContentScale: base 1280 x 800, the spare side goes right */
+    let K = 1;
+    function fit() {
+      const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+      const k = Math.max(0.5, Math.min(2.2, Math.floor(Math.min(w / 1280, h / 800) * 100) / 100));
+      const nw = Math.round(w / k), nh = Math.round(h / k), was = root.offsetHeight;
+      K = k; root.style.transform = 'scale(' + k + ')'; root.style.width = nw + 'px'; root.style.height = nh + 'px';
+      if (Math.abs(was - nh) > 1 && view(cur) !== 'g') rebuildView();
+    }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(host);
 
     /* building blocks, same names as in SettingsWindow.cs */
     const changed = () => hooks.changed && hooks.changed(S);
@@ -213,14 +230,14 @@
       c.append(t, g); return c;
     }
     function Common(w) {
-      const g = group(L('c.common'));
-      g.appendChild(Check(L('c.enabled'), () => w.Enabled, v => { w.Enabled = v; widgetChanged(); }));
+      const g = group(null);
+      g.appendChild(Check(L('c.enabled'), () => w.Enabled, v => { w.Enabled = v; widgetChanged(); if (list) list.refresh(); }));
       g.appendChild(Row(L('c.scale'), Slider(() => w.Scale, v => w.Scale = v, 0.4, 3, '0.00')));
       if (w !== S.meme) g.appendChild(Row(L('c.bgopacity'), Slider(() => w.BgOpacity, v => w.BgOpacity = v, 0, 1, '0%', true)));
+      if (w !== S.meme) g.appendChild(Row(L('mon.row'), Segment([L('mon.free'), L('mon.left'), L('mon.center'), L('mon.right')], Math.max(-1, Math.min(2, w.Monitor)) + 1, i => w.Monitor = i - 1), L('mon.rowd')));
       if (w !== S.spotter && w !== S.meme) g.appendChild(Row(L('c.fontsize'), Number_(() => w.FontSize, v => w.FontSize = v, 8, 28, 1)));
       const al = E('div', 'sa-wrap'); ['al.left', 'al.hcenter', 'al.right', 'al.top', 'al.vcenter', 'al.bottom'].forEach(k => al.appendChild(Btn(L(k), () => hooks.align && hooks.align(cur, k))));
       g.appendChild(Row(L('c.align'), al));
-      if (w !== S.meme) g.appendChild(Row(L('mon.row'), Segment([L('mon.free'), L('mon.left'), L('mon.center'), L('mon.right')], Math.max(-1, Math.min(2, w.Monitor)) + 1, i => w.Monitor = i - 1), L('mon.rowd')));
       g.appendChild(Row(L('c.position'), E('div', 'sa-val', 'X ' + Math.round(w.X) + '  Y ' + Math.round(w.Y) + '  ·  ' + Math.round(w.Scale * 100) + '%')));
       g.appendChild(Btn(L('c.resetpos'), () => hooks.reset && hooks.reset(cur)));
       g.appendChild(note(L('c.edithint')));
@@ -230,10 +247,21 @@
     const RN = () => [L('c.refresh.live'), '0.1 s', '0.2 s', '0.5 s', '1 s'];
     const ri = v => RS.reduce((b, x, i) => Math.abs(x - v) < Math.abs(RS[b] - v) ? i : b, 0);
     const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    function Pictures(items, sel, pick, cls) {
+      const w = E('div', 'sa-pics ' + (cls || ''));
+      items.forEach(([v, name, src], i) => {
+        const b = E('button', 'sa-pic' + (v === sel ? ' on' : '')); b.type = 'button';
+        const f = E('div', 'pf');
+        if (src) { const im = E('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; f.appendChild(im); }
+        b.append(f, E('span', null, name));
+        b.onclick = () => { [...w.children].forEach(x => x.classList.toggle('on', x === b)); pick(v); changed(); };
+        w.appendChild(b);
+      });
+      return w;
+    }
     function TableStyle(w, set) {
       const g = group(L('ts.title'));
-      g.appendChild(Segment([L('ts.0'), L('ts.1'), L('ts.2'), L('ts.3')], cl(w.Style, 0, 3), i => { w.Style = i; }));
-      g.appendChild(livePrev(set, 230));
+      g.appendChild(Pictures([0, 1, 2, 3].map(i => [i, L('ts.' + i), B + 'assets/styles/' + set + '-' + i + '.webp' + V]), cl(w.Style, 0, 3), i => { w.Style = i; }, 'two'));
     }
     function Rating(s) {
       const rf = group(L('lk.rating')), nf = ['', 'ru', 'by'];
@@ -246,29 +274,18 @@
       c.appendChild(Check(L('ir.onlyme'), () => s.IrDeltaOnlyMe, v => s.IrDeltaOnlyMe = v, L('ir.onlymed')));
     }
     const P = {
-      widgets() {
-        const st = E('div', 'sa-status', ru() ? 'Демо: iRacing не запущен, оверлеи показывают пример гонки' : 'Demo: iRacing is not running, overlays show a sample race');
-        page.appendChild(st);
-        group(L('st.title')).appendChild(streak());
-        const g = group(null);
-        ['standings', 'relative', 'fuel', 'pit', 'spotter', 'inputs', 'safety', 'wind', 'stopped', 'p2p', 'pace', 'chat'].forEach(k => {
-          const w = S[k];
-          const s = sw(() => w.Enabled, v => { w.Enabled = v; widgetChanged(k); });
-          const ctl = E('div', 'sa-ctl'); ctl.append(Btn(L('w.setup'), e => { e.stopPropagation(); open(k); }), s);
-          const lb = E('div', 'sa-wl'); lb.append(icon(k), label(L('w.' + k), L('wdesc.' + k)));
-          const r = E('div', 'sa-row sa-click'); r.append(lb, ctl); r.addEventListener('click', () => s.click());
-          g.appendChild(r);
-        });
-      },
       look() {
         const pg = group(L('lk.app')), pw = E('div', 'sa-wrap');
-        pw.appendChild(tile(S.Colors, L('lk.follow'), () => { S.AppPalette = -1; retheme(); }, S.AppPalette < 0));
-        [2, 4, 1, 0, 5, 3].forEach(k => pw.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.AppPalette = k; retheme(); }, S.AppPalette === k)));
+        pw.appendChild(tile(D.pal[6], L('theme.6'), () => { S.AppPalette = 6; retheme(); }, S.AppPalette === 6));
+        pw.appendChild(tile(D.pal[2], L('theme.dark'), () => { S.AppPalette = 2; retheme(); }, S.AppPalette === 2));
+        [4, 1, 0, 5, 3].forEach(k => pw.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.AppPalette = k; retheme(); }, S.AppPalette === k)));
         pg.append(pw, note(L('lk.appd')));
+        pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
         const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
-        t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; retheme(); }), L('lkd.font')));
+        t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
         t.appendChild(Row(L('g.language'), Segment(['Русский', 'English'], ru() ? 0 : 1, i => setLang(i ? 'en' : 'ru'))));
       },
+      streak() { group(null).appendChild(streak()); },
       colors() {
         const th = group(L('c.theme')), tp = E('div', 'sa-wrap');
         [2, 4, 1, 0, 5, 3].forEach(k => tp.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); retheme(); })));
@@ -300,7 +317,7 @@
         g.appendChild(Row(L('obs.opacity'), Slider(() => o.Opacity, v => o.Opacity = v, .1, 1, '0%', true)));
         const st = E('div', 'sa-status' + (o.Enabled ? '' : ' off'), o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')); g.appendChild(st);
         const u = group(L('obs.urls'));
-        ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'safety', 'chat'].forEach(k => {
+        ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'chat'].forEach(k => {
           const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap sa-url'), tb = E('input'); tb.value = url; tb.readOnly = true;
           const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); cp.textContent = '✓ ' + L('obs.copy'); });
           const op = Btn(L('obs.open')); op.disabled = !o.Enabled;
@@ -326,8 +343,6 @@
         const g = group(L('bh.show'));
         g.appendChild(Check(L('g.locked'), () => S.Locked, v => { S.Locked = v; rebuild(); hooks.lock && hooks.lock(!v); }, L('bhd.locked')));
         g.appendChild(Check(L('g.incar'), () => S.OnlyWhenInCar, v => S.OnlyWhenInCar = v, L('bhd.incar')));
-        g.appendChild(Check(L('g.demo'), () => S.DemoWhenDisconnected, v => S.DemoWhenDisconnected = v, L('bhd.demo')));
-        g.appendChild(Check(L('g.demoalways'), () => S.DemoAlways, v => S.DemoAlways = v, L('bhd.demoalways')));
         const mg = group(L('mon.title')), sw_ = screen.width, sh = screen.height;
         mg.appendChild(E('div', 'sa-val sa-txt', ru() ? `Один монитор ${sw_}×${sh}` : `One display ${sw_}×${sh}`));
         [['mon.left', 0], ['mon.center', 1], ['mon.right', 0]].forEach(([k, real]) => mg.appendChild(Row(L(k), E('div', 'sa-val', real ? `X 0, Y 0, ${sw_}×${sh}` : L('mon.none')))));
@@ -371,7 +386,6 @@
         r.appendChild(Row(L('c.namewidth'), Number_(() => s.NameWidth, v => s.NameWidth = v, 60, 400, 10)));
         Rating(s);
         const c = group(L('c.columns'));
-        c.appendChild(livePrev('standings', 230));
         c.appendChild(Order([['Pos', 'col.pos', 'ColPos'], ['Gained', 'col.gained', 'ColGained'], ['Number', 'col.number', 'ColNumber'], ['Country', 'col.country', 'ColCountry'], ['Name', 'col.name', 'ColName'],
           ['Brand', 'col.brand', 'ColBrand'], ['License', 'col.license', 'ColLicense'], ['IRating', 'col.irating', 'ColIRating'], ['IrDelta', 'col.irdelta', 'ColIrDelta'], ['Gap', 'col.gap', 'ColGap'],
           ['Interval', 'col.interval', 'ColInterval'], ['Pace', 'col.pace', 'ColPace'], ['ToMe', 'col.tome', 'ColToMe'], ['Best', 'col.best', 'ColBest'], ['Last', 'col.last', 'ColLast'], ['Laps', 'col.laps', 'ColLaps'],
@@ -387,7 +401,6 @@
         a.appendChild(Row(L('c.refresh'), Segment(RN(), ri(s.TimeRefresh), i => s.TimeRefresh = RS[i])));
         const h = group(L('c.header'));
         h.appendChild(Check(L('c.showheader'), () => s.ShowHeader, v => s.ShowHeader = v));
-        h.appendChild(livePrev(cur, 120));
         h.appendChild(Order([['Session', 'h.session', 'HdrSession'], ['Time', 'h.time', 'HdrTime'], ['LapsLeft', 'h.lapsleft', 'HdrLapsLeft'], ['TimeOfDay', 'h.tod', 'HdrTimeOfDay'], ['Temp', 'h.temp', 'HdrTemp'],
           ['Humidity', 'h.humidity', 'HdrHumidity'], ['BrakeBias', 'h.bb', 'HdrBrakeBias'], ['Sof', 'h.sof', 'HdrSof'], ['Drivers', 'h.drivers', 'HdrDrivers'], ['Rubber', 'h.rubber', 'HdrRubber'], ['Track', 'h.track', 'HdrTrack']], 'HdrOrder', s));
       },
@@ -401,7 +414,6 @@
         r.appendChild(Row(L('c.namewidth'), Number_(() => s.NameWidth, v => s.NameWidth = v, 60, 400, 10)));
         Rating(s);
         const c = group(L('c.columns'));
-        c.appendChild(livePrev('relative', 230));
         c.appendChild(Order([['Pos', 'col.pos', 'ColPos'], ['Number', 'col.number', 'ColNumber'], ['Country', 'col.country', 'ColCountry'], ['Name', 'col.name'], ['Brand', 'col.brand', 'ColBrand'],
           ['License', 'col.license', 'ColLicense'], ['IRating', 'col.irating', 'ColIRating'], ['IrDelta', 'col.irdelta', 'ColIrDelta'], ['Stint', 'col.stint', 'ColStint'], ['Tyre', 'col.tyre', 'ColTyre'],
           ['Flags', 'col.flags', 'ColFlags'], ['Pace', 'col.pace', 'ColPace'], ['Delta', 'col.delta']], 'ColOrder', s));
@@ -414,7 +426,6 @@
         a.appendChild(Row(L('c.refresh'), Segment(RN(), ri(s.TimeRefresh), i => s.TimeRefresh = RS[i])));
         const h = group(L('c.header'));
         h.appendChild(Check(L('c.showheader'), () => s.ShowHeader, v => s.ShowHeader = v));
-        h.appendChild(livePrev(cur, 120));
         h.appendChild(Order([['Time', 'h.time', 'HdrTimeRemain'], ['LapsLeft', 'h.lapsleft', 'HdrLapsLeft'], ['TimeOfDay', 'h.tod', 'HdrTimeOfDay'], ['Laps', 'h.laps', 'HdrLaps'], ['AirTemp', 'h.airtemp', 'HdrAirTemp'],
           ['TrackTemp', 'h.tracktemp', 'HdrTrackTemp'], ['Humidity', 'h.humidity', 'HdrHumidity'], ['BrakeBias', 'h.bb', 'HdrBrakeBias'], ['Rubber', 'h.rubber', 'HdrRubber']], 'HdrOrder', s));
         h.appendChild(Check(L('h.trackrow'), () => s.HdrTrack, v => s.HdrTrack = v, L('h.trackrowd')));
@@ -430,7 +441,8 @@
       spotter() {
         const s = S.spotter; Common(s); const radar = s.Style === 4;
         const sg = group(L('sp.style'));
-        sg.appendChild(Segment([L('sp.style.3'), L('sp.style.4')], radar ? 1 : 0, i => { s.Style = i ? 4 : 3; hooks.spotter && hooks.spotter(i === 1); rebuild(); }));
+        sg.appendChild(note(L('sp.quali')));
+        sg.appendChild(Pictures([[3, L('sp.style.3'), B + 'assets/anim/spotter.webp' + V], [4, L('sp.style.4'), B + 'assets/styles/radar.webp' + V]], radar ? 4 : 3, v => { s.Style = v; setTimeout(fillPage, 0); }, 'two'));
         if (radar) sg.appendChild(note(L('sp.radard')));
         const g = group(L('tab.spotter'));
         g.appendChild(Row(L(radar ? 'sp.radar' : 'sp.height'), Number_(() => s.BarHeight, v => s.BarHeight = v, 60, 800, 10)));
@@ -449,6 +461,11 @@
         g.appendChild(Check(L('i.replay'), () => s.ShowInReplay, v => s.ShowInReplay = v, L('i.replayd')));
         g.appendChild(Check(L('i.tach'), () => s.ShowTach, v => s.ShowTach = v, L('i.tachd')));
         g.appendChild(Check(L('i.bb'), () => s.ShowBrakeBias, v => s.ShowBrakeBias = v, L('i.bbd')));
+        g.appendChild(Check(L('i.water'), () => s.ShowWater, v => s.ShowWater = v, L('i.waterd')));
+        g.appendChild(Check(L('i.oil'), () => s.ShowOil, v => s.ShowOil = v, L('i.oild')));
+        g.appendChild(Check(L('i.wet'), () => s.ShowWetness, v => s.ShowWetness = v, L('i.wetd')));
+        g.appendChild(Check(L('i.gaps'), () => s.ShowGaps, v => s.ShowGaps = v, L('i.gapsd')));
+        g.appendChild(Row(L('i.gapunit'), Segment([L('i.gu.sec'), L('i.gu.m')], cl(s.GapUnit, 0, 1), i => s.GapUnit = i)));
         const wp = E('div', 'sa-wrap sa-boxes');
         [['i.trace', 'ShowTrace'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch'], ['i.steering', 'ShowSteering'], ['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
         g.appendChild(wp);
@@ -483,12 +500,6 @@
         g.appendChild(Check(L('p.anywhere'), () => s.LimiterAnywhere, v => s.LimiterAnywhere = v));
         g.appendChild(Check(L('i.kmh'), () => s.Kmh, v => s.Kmh = v));
         g.appendChild(note(L('p.help')));
-      },
-      safety() {
-        const s = S.safety; Common(s); const g = group(L('w.safety'));
-        g.appendChild(Check(L('sr.details'), () => s.ShowDetails, v => s.ShowDetails = v));
-        g.appendChild(Check(L('sr.showfinish'), () => s.ShowFinish, v => s.ShowFinish = v));
-        g.appendChild(note(L('sr.help')));
       },
       wind() {
         const s = S.wind; Common(s); const g = group(L('tab.wind'));
@@ -554,45 +565,251 @@
     }
     let noteT; const toast = E('div', 'sa-toast'); root.appendChild(toast);
     function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => toast.classList.remove('show'), 2400); }
-    function widgetChanged(k) { if (k) hooks.widget && hooks.widget(k, S[k].Enabled); else if (WPAGES.includes(cur)) hooks.widget && hooks.widget(cur, S[cur].Enabled); }
+    function widgetChanged(k) { if (list && list.refresh) list.refresh(); if (k) hooks.widget && hooks.widget(k, S[k].Enabled); else if (WPAGES.includes(cur)) hooks.widget && hooks.widget(cur, S[cur].Enabled); }
 
-    /* ---------- sidebar, top bar, page switching ---------- */
-    function rebuild() {
-      const y = main.scrollTop;
-      theme(root);
-      nav.innerHTML = '';
-      const logo = E('div', 'sa-logo'); logo.append(E('span', null, 'Slip'), E('b', null, 'Stream')); nav.appendChild(logo);
-      const pages = ru() ? PAGES.concat('meme') : PAGES;
-      pages.forEach(p => {
-        if (p[0] === '#') { nav.appendChild(E('div', 'sa-sec', L(p.slice(1)).toUpperCase())); return; }
-        const on = p === cur || (p === 'widgets' && WPAGES.includes(cur));
-        const b = E('button', 'sa-nb' + (on ? ' on' : '')); b.type = 'button'; b.title = L('tab.' + p);
-        b.append(icon(p), E('span', null, L('tab.' + p))); b.onclick = () => open(p); nav.appendChild(b);
-      });
-      const lock = Btn(S.Locked ? L('unlock') : L('lock'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); rebuild(); });
-      lock.classList.add('sa-big'); if (!S.Locked) lock.classList.add('acc');
-      const hide = Btn(L(hidden ? 'showov' : 'hideov'), () => { hidden = !hidden; hooks.hide && hooks.hide(hidden); rebuild(); });
-      hide.classList.add('sa-big'); if (hidden) hide.classList.add('acc');
-      lock.prepend(glyph(S.Locked ? 'M4.5,7.5 H11.5 V13.5 H4.5 Z M6,7.5 V5 A2.5,2.5 0 0 1 11,4.5' : 'M4.5,7.5 H11.5 V13.5 H4.5 Z M6,7.5 V5 A2,2 0 0 1 10,5 V7.5'));
-      hide.prepend(glyph('M1.5,8 C3.5,4.5 12.5,4.5 14.5,8 C12.5,11.5 3.5,11.5 1.5,8 Z M8,6 A2,2 0 1 0 8,10 A2,2 0 1 0 8,6 Z'));
-      nav.append(lock, hide);
-      top.innerHTML = '';
-      top.appendChild(Segment(['RU', 'EN'], ru() ? 0 : 1, i => setLang(i ? 'en' : 'ru')));
-      const snow = Btn('❄'); snow.classList.add('sa-snow'); snow.classList.toggle('off', !S.Snow);
-      snow.onclick = () => { S.Snow = !S.Snow; snow.classList.toggle('off', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; };
-      top.appendChild(snow);
-      page.innerHTML = '';
-      header(cur);
-      (P[cur] || P.widgets)();
-      main.scrollTop = y;
+    /* ---------- the 2.0 shell (UI/SettingsShell.cs): header, big lists, live widget, profiles ---------- */
+    function svg(d, cls) { const s = glyph(d); if (cls) s.classList.add(cls); return s; }
+    function buildHead() {
+      head.innerHTML = '';
+      const logo = E('div', 'w2-logo');
+      logo.innerHTML = '<svg viewBox="0 0 24 22"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>';
+      logo.appendChild(E('span', null, 'SlipStream'));
+      const nav = E('div', 'w2-nav');
+      const on = WPAGES.includes(cur) ? 'widgets' : SETP().includes(cur) ? 'behaviour' : cur;
+      TABS.forEach(t => { const b = E('button', t === on ? 'on' : '', L('tab.' + t)); b.type = 'button'; b.onclick = () => go(t === 'widgets' ? lastW : t); nav.appendChild(b); });
+      const st = E('button', 'w2-streak'); st.type = 'button'; st.title = L('tab.streak') + ': 0';
+      st.append(svg(FLAME, 'fl'), E('b', null, '0')); st.onclick = () => go('streak'); nav.appendChild(st);
+      const lg = E('button', 'w2-lang'); lg.type = 'button'; lg.title = 'Язык / Language';
+      lg.append(E('b', ru() ? 'on' : '', 'RU'), E('b', ru() ? '' : 'on', 'EN')); lg.onclick = () => setLang(ru() ? 'en' : 'ru'); nav.appendChild(lg);
+      const sn = E('button', 'w2-ib' + (S.Snow ? '' : ' dim')); sn.type = 'button'; sn.title = ru() ? 'Снег' : 'Snow';
+      sn.appendChild(svg(SNOW)); sn.onclick = () => { S.Snow = !S.Snow; sn.classList.toggle('dim', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; }; nav.appendChild(sn);
+      const wb = E('div', 'w2-win');
+      [['M3,8 H13', 'min'], ['M3,3 H13 V13 H3 Z', 'max'], ['M3,3 L13,13 M13,3 L3,13', 'close']].forEach(([d, h]) => { const b = E('button', 'w2-ib'); b.type = 'button'; b.appendChild(svg(d)); b.onclick = () => hooks[h] && hooks[h](); wb.appendChild(b); });
+      head.append(logo, nav, wb);
     }
-    function open(p) { if (p === cur) return; back.push(cur); fwd.length = 0; cur = p; rebuild(); main.scrollTop = 0; }
+    function buildBar() {
+      bar.innerHTML = ''; bar.className = 'w2-bar' + (cur === 'profiles' ? ' pf' : '');
+      const st = E('div', 'w2-status'); st.append(E('i'), E('span', null, L('g.demoon'))); bar.appendChild(st);
+      const row = E('div', 'w2-row');
+      if (cur === 'profiles') {
+        const ex = Btn(L('pf.export'), () => say(ru() ? 'В программе все профили и настройки сохранятся в один файл' : 'In the app all profiles and settings go to one file'));
+        const im = Btn(L('pf.import'), () => say(ru() ? 'В программе здесь выбирается файл SlipStream' : 'In the app you pick a SlipStream file here'));
+        ex.title = L('pf.exporth'); im.title = L('pf.importh'); row.append(ex, im);
+      } else {
+        const demoOn = S.DemoWhenDisconnected !== false;
+        const d = E('button', 'sa-btn w2-demo' + (demoOn ? ' acc' : '')); d.type = 'button'; d.title = L(demoOn ? 'win.demooff' : 'win.demoon');
+        d.appendChild(svg(demoOn ? 'M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5' : 'M1.5,2.5 H14.5 V11.5 H1.5 Z M5.5,14 H10.5 M2.5,14.5 L13.5,0.5'));
+        d.onclick = () => { S.DemoWhenDisconnected = !demoOn; buildBar(); if (view(cur) === 'w') livePanel(); };
+        const moving = !S.Locked;
+        const mv = Btn(L(moving ? 'win.moved' : 'win.move'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); buildBar(); }, moving);
+        const hd = Btn(L(hidden ? 'win.show' : 'win.hide'), () => { hidden = !hidden; hooks.hide && hooks.hide(hidden); buildBar(); }, hidden);
+        mv.title = L('win.moveh') + ' (' + S.Hotkeys[0] + ')'; hd.title = L('win.hideh') + ' (' + S.Hotkeys[1] + ')';
+        row.append(d, mv, hd);
+      }
+      bar.appendChild(row);
+    }
+    /* BigList: names in the display font, the picked one on an ink bar, a dot to switch a widget on or off */
+    function bigList(items, sel, rowH, font, pick, cls) {
+      const l = E('div', 'bl ' + (cls || '')); l.style.setProperty('--rh', rowH + 'px'); l.style.setProperty('--fs', font + 'px');
+      const bar_ = E('i', 'bl-bar'); l.appendChild(bar_);
+      items.forEach((it, i) => {
+        const r = E('div', 'bl-it'); r.dataset.k = it.key; r.appendChild(E('span', null, it.text.toUpperCase()));
+        if (it.on) { const dot = E('button', 'bl-dot'); dot.type = 'button'; dot.title = L('win.dot'); dot.onclick = e => { e.stopPropagation(); it.toggle(); l.refresh(); }; r.appendChild(dot); }
+        r.onclick = () => pick(it.key);
+        l.appendChild(r);
+      });
+      l.refresh = () => [...l.querySelectorAll('.bl-it')].forEach((r, i) => { const it = items[i]; r.classList.toggle('off', !!it.on && !it.on()); });
+      l.select = (k, anim) => {
+        const i = items.findIndex(x => x.key === k);
+        [...l.querySelectorAll('.bl-it')].forEach((r, j) => r.classList.toggle('sel', j === i));
+        bar_.style.transition = anim ? '' : 'none'; bar_.style.transform = 'translateY(' + (i * rowH) + 'px)'; bar_.style.opacity = i < 0 ? 0 : 1;
+        if (!anim) { void bar_.offsetWidth; bar_.style.transition = ''; }
+      };
+      l.select(sel, false); l.refresh();
+      return l;
+    }
+    function newScroll(right) {
+      scroll = E('div', 'w2-scroll'); page = E('div', 'w2-page'); scroll.appendChild(page); right.appendChild(scroll);
+      return scroll;
+    }
+    function fillPage() {
+      if (!page) return;
+      page.innerHTML = '';
+      const about = L('pg.' + cur);
+      if ((WPAGES.includes(cur) || SETP().includes(cur)) && about !== 'pg.' + cur) page.appendChild(E('div', 'w2-about', about));
+      (P[cur] || (() => {}))();
+    }
+    let panel = null, panelFull = 0, panelMin = 0;
+    function livePanel(wipe) {
+      if (!panel) return;
+      const old = panel.querySelector('.w2-live');
+      const box = E('div', 'w2-live');
+      if (S.DemoWhenDisconnected === false) {
+        box.classList.add('none'); box.appendChild(E('div', 'w2-nodata', L('win.nodata')));
+        const b = Btn(L('win.demoask'), () => { S.DemoWhenDisconnected = true; buildBar(); livePanel(); }, true); box.appendChild(b);
+      } else {
+        const cv = E('canvas'); box.appendChild(cv);
+        if (window.SSW && SSW.has(cur)) live = SSW.card(cv, cur, Math.max(60, panel.clientHeight - 56), 2);
+      }
+      panel.appendChild(box);
+      if (old) {
+        if (wipe) { box.classList.add('wipe' + (wipe > 0 ? 'd' : 'u')); setTimeout(() => old.remove(), 430); }
+        else old.remove();
+      }
+    }
+    function fitPanel() {
+      if (!panel || !scroll) return;
+      const h = Math.round(Math.max(panelMin, panelFull - Math.max(0, scroll.scrollTop)));
+      if (panel._h !== h) { panel._h = h; panel.style.height = h + 'px'; if (live) live.maxH = Math.max(60, h - 56); }
+    }
+    function buildWidgets() {
+      lastW = cur;
+      list = bigList(WPAGES.map(k => ({ key: k, text: L('big.' + k), on: () => S[k].Enabled, toggle: () => { S[k].Enabled = !S[k].Enabled; widgetChanged(k); if (k === cur) fillPage(); } })), cur, 48, 40, k => go(k), 'w2-list');
+      body.appendChild(list);
+      const right = E('div', 'w2-right'); body.appendChild(right);
+      const bh = Math.max(800 - 76, body.clientHeight || (root.offsetHeight - 76));
+      panelFull = Math.round(bh * 0.594); panelMin = Math.round(bh * 0.33);
+      newScroll(right);
+      const room = E('div', 'w2-room'); room.style.height = (panelFull + 6) + 'px'; scroll.insertBefore(room, page);
+      const under = E('div', 'w2-under'); under.style.height = (panelFull + 7) + 'px';
+      panel = E('div', 'w2-panel'); panel.style.height = panelFull + 'px'; panel._h = panelFull;
+      right.append(under, panel);
+      scroll.addEventListener('scroll', () => { fitPanel(); under.style.height = (panel._h + 7) + 'px'; }, { passive: true });
+      panel.addEventListener('wheel', e => { scroll.scrollTop += e.deltaY; e.preventDefault(); }, { passive: false });
+      livePanel();
+      fillPage();
+    }
+    function switchWidget(old) {
+      const i = WPAGES.indexOf(cur), was = WPAGES.indexOf(old);
+      list.select(cur, true);
+      livePanel(i > was ? 1 : -1);
+      fillPage();
+      scroll.scrollTo({ top: 0, behavior: 'smooth' });
+      page.classList.remove('fade'); void page.offsetWidth; page.classList.add('fade');
+    }
+    function buildPages() {
+      list = null; panel = null; live = null;
+      const sp = SETP();
+      if (sp.includes(cur)) body.appendChild(bigList(sp.map(k => ({ key: k, text: L('big.' + k) })), cur, 50, 42, k => go(k), 'w2-list'));
+      else {
+        const t = E('div', 'w2-title'); t.appendChild(E('h2', null, L('tab.' + cur).toUpperCase()));
+        const d = L('pg.' + cur); if (d !== 'pg.' + cur) t.appendChild(E('p', null, d));
+        body.appendChild(t);
+      }
+      const right = E('div', 'w2-right'); body.appendChild(right);
+      newScroll(right); fillPage();
+    }
+
+    /* ---------- profiles (ProfileScreen.cs): the screen with the widgets, a dock to switch them, save and load ---------- */
+    const profiles = [];
+    let picked = null;
+    function snapshot() { const o = {}; WPAGES.forEach(k => { const w = S[k]; o[k] = { Enabled: w.Enabled, X: w.X, Y: w.Y, Scale: w.Scale }; }); return o; }
+    function buildProfiles() {
+      list = null; panel = null; live = null;
+      const left = E('div', 'w2-pleft');
+      const nw = E('button', 'w2-new', L('pf.new').toUpperCase()); nw.type = 'button';
+      nw.onclick = () => saveProfile(true);
+      left.appendChild(nw);
+      profiles.forEach((p, i) => {
+        const b = E('button', 'w2-prof' + (p === picked ? ' on' : ''), p.name.toUpperCase()); b.type = 'button';
+        b.onclick = () => { picked = p; Object.keys(p.data).forEach(k => { Object.assign(S[k], p.data[k]); widgetChanged(k); }); rebuildView(); };
+        left.appendChild(b);
+      });
+      body.appendChild(left);
+      const right = E('div', 'w2-pright'); body.appendChild(right);
+      const scr = E('div', 'w2-screen'), road = E('canvas', 'w2-road'), layer = E('div', 'w2-layer');
+      scr.append(road, layer); right.appendChild(scr);
+      const dock = E('div', 'w2-dock');
+      WPAGES.forEach(k => {
+        const b = E('button', 'w2-dk' + (S[k].Enabled ? ' on' : '')); b.type = 'button'; b.title = L('pf.drag');
+        const lab = L('dock.' + k); b.append(icon(k), E('span', null, lab !== 'dock.' + k ? lab : L('big.' + k)));
+        b.onclick = () => { S[k].Enabled = !S[k].Enabled; widgetChanged(k); rebuildView(); };
+        dock.appendChild(b);
+      });
+      right.appendChild(dock);
+      const foot = E('div', 'w2-foot');
+      const txt = E('div', 'w2-ftxt', picked ? L('pf.s.saved').replace('{0}', picked.name) : profiles.length ? L('pf.s.free') : L('pf.s.none'));
+      const sv = Btn(L('pf.save'), () => saveProfile(false), true); sv.classList.add('w2-save');
+      foot.append(txt, sv); right.appendChild(foot);
+      requestAnimationFrame(() => placeScreen(scr, road, layer));
+    }
+    function saveProfile(asNew) {
+      if (!asNew && picked) { picked.data = snapshot(); say(L('pf.saved')); rebuildView(); return; }
+      const p = { name: L('pf.default') + ' ' + (profiles.length + 1), data: snapshot() };
+      profiles.push(p); picked = p; say(L('pf.saved')); rebuildView();
+    }
+    function placeScreen(scr, road, layer) {
+      const W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_ || !H_) return;
+      const sw = Math.min(W_, H_ * 16 / 9), sh = sw * 9 / 16, ox = (W_ - sw) / 2, oy = (H_ - sh) / 2, k = sw / 1920;
+      layer.style.cssText = 'left:' + ox + 'px;top:' + oy + 'px;width:' + sw + 'px;height:' + sh + 'px';
+      road.style.cssText = layer.style.cssText; drawRoad(road, sw, sh);
+      WPAGES.filter(key => S[key].Enabled).forEach(key => {
+        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '')); cv.dataset.k = key;
+        const pos = () => { cv.style.left = Math.max(0, Math.min(1880, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1060, w.Y)) * k + 'px'; };
+        pos(); layer.appendChild(cv);
+        if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
+        cv.addEventListener('pointerdown', e => {
+          e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, X0 = w.X, Y0 = w.Y; let moved = false;
+          select(layer, key, cv);
+          const mv = ev => { const dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); pos(); hooks.moved && hooks.moved(key); select(layer, key, cv); };
+          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+          addEventListener('pointermove', mv); addEventListener('pointerup', up);
+        });
+      });
+    }
+    function select(layer, key, cv) {
+      layer.querySelectorAll('.w2-pw').forEach(c => c.classList.toggle('sel', c === cv));
+      let pop = layer.querySelector('.w2-pop');
+      if (!pop) { pop = E('div', 'w2-pop'); layer.appendChild(pop); }
+      pop.innerHTML = '';
+      pop.append(E('b', null, S[key].Scale.toFixed(2) + 'x'), Btn(L('pf.setup'), () => go(key), true));
+      const x = Btn('×', () => { S[key].Enabled = false; widgetChanged(key); rebuildView(); }); x.title = L('pf.remove'); x.classList.add('x'); pop.appendChild(x);
+      const r = cv.offsetLeft, t = cv.offsetTop + cv.offsetHeight + 8;
+      pop.style.left = Math.min(layer.clientWidth - 240, r) + 'px'; pop.style.top = Math.min(layer.clientHeight - 50, t) + 'px';
+    }
+    /* RoadView: an empty road to put the widgets on, in the window's greys */
+    function drawRoad(cv, w, h) {
+      const d = Math.min(2, devicePixelRatio || 1) * K; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+      const cs = getComputedStyle(root), c = n => cs.getPropertyValue('--' + n).trim();
+      const light = root.classList.contains('light');
+      const sky = g.createLinearGradient(0, 0, 0, h * 0.5); sky.addColorStop(0, light ? '#C9CACD' : '#17171A'); sky.addColorStop(1, light ? '#B4B5B9' : '#222226');
+      g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.5);
+      g.fillStyle = light ? '#A9AAAE' : '#2A2A2F'; g.fillRect(0, h * 0.5, w, h * 0.5);
+      const hx = w * 0.62, hy = h * 0.5;
+      g.fillStyle = light ? '#7E7F84' : '#3A3A40';
+      g.beginPath(); g.moveTo(hx - 4, hy); g.lineTo(hx + 4, hy); g.lineTo(w * 1.05, h); g.lineTo(w * 0.05, h); g.closePath(); g.fill();
+      g.strokeStyle = light ? '#F4F4F5' : '#9B9CA0'; g.lineWidth = 1.5;
+      g.setLineDash([]); g.beginPath(); g.moveTo(hx - 3, hy); g.lineTo(w * 0.09, h); g.moveTo(hx + 3, hy); g.lineTo(w * 1.01, h); g.stroke();
+      for (let i = 0; i < 9; i++) {
+        const a = Math.pow(i / 9, 2), b = Math.pow((i + 0.45) / 9, 2);
+        g.lineWidth = 1 + 5 * b; g.beginPath(); g.moveTo(hx + (w * 0.58 - hx) * a, hy + (h - hy) * a); g.lineTo(hx + (w * 0.58 - hx) * b, hy + (h - hy) * b); g.stroke();
+      }
+    }
+
+    function rebuildView() {
+      body.innerHTML = ''; page = E('div'); scroll = null;
+      const v = view(cur);
+      if (v === 'w') buildWidgets(); else if (v === 'p') buildProfiles(); else buildPages();
+    }
+    function rebuild() { theme(root); buildHead(); buildBar(); rebuildView(); }
+    function go(p) {
+      if (p === 'widgets') p = lastW;
+      if (p === cur) return;
+      const old = cur, same = view(p) === 'w' && view(old) === 'w' && list;
+      back.push(old); fwd.length = 0;
+      cur = p; if (WPAGES.includes(p)) lastW = p;
+      if (same) { buildHead(); switchWidget(old); return; }
+      buildHead(); buildBar(); rebuildView();
+      body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+    }
+    function open(p) { go(p); }
     function retheme() { rebuild(); }
     function setLang(l) { S.Language = l; rebuild(); hooks.lang && hooks.lang(l); }
     /* mouse back / forward buttons, like in the app */
     root.addEventListener('mouseup', e => {
-      if (e.button === 3 && back.length) { fwd.push(cur); cur = back.pop(); rebuild(); }
-      if (e.button === 4 && fwd.length) { back.push(cur); cur = fwd.pop(); rebuild(); }
+      if (e.button === 3 && back.length) { fwd.push(cur); go(back.pop()); }
+      if (e.button === 4 && fwd.length) { back.push(cur); go(fwd.pop()); }
     });
 
     /* snow over the window, like the app's SnowLayer: a few slow flakes, never takes clicks */
@@ -613,7 +830,7 @@
       frame();
     })();
 
-    rebuild();
+    fit(); rebuild();
     return { S, open, rebuild, setLang, say };
   }
   window.SSApp = { mount, S };

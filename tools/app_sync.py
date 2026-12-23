@@ -3,7 +3,7 @@ so the web copy of the app on the site follows every new version.
 
 Usage: python3 tools/app_sync.py <path to unpacked SlipStream source (folder with src/)> [version]
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 
 src = sys.argv[1]
 ver = sys.argv[2] if len(sys.argv) > 2 else ''
@@ -15,7 +15,7 @@ def dec(x):
 
 
 loc, tips = {}, {}
-for f in ('Core/Loc.cs', 'Core/Loc2.cs'):
+for f in sorted(os.path.relpath(p, root) for p in glob.glob(os.path.join(root, 'Core', 'Loc*.cs'))):
     p = os.path.join(root, f)
     if not os.path.exists(p):
         continue

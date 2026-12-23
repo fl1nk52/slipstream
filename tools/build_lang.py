@@ -12,22 +12,22 @@ URL = 'https://slipstream-overlay.com/'
 
 META = {
     'ru': dict(
-        title='SlipStream: оверлей для iRacing. Релатив, топливо, споттер, калькулятор Safety Rating',
+        title='SlipStream: оверлей для iRacing. Релатив, топливо, споттер, инпуты',
         desc='SlipStream: лёгкий оверлей для iRacing на Windows. Таблица, релатив, топливо, '
-             'споттер, инпуты, пит-лимитер, калькулятор Safety Rating, ветер, Push-to-Pass, '
-             'темп, чат Twitch, YouTube и VK для стримеров. Один небольшой .exe.',
+             'споттер, инпуты, пит-лимитер, ветер, Push-to-Pass, темп, профили раскладок, '
+             'чат Twitch, YouTube и VK для стримеров. Один небольшой .exe.',
         og_title='SlipStream: оверлей для iRacing',
-        og_desc='Таблица, релатив, топливо, споттер, инпуты, пит-лимитер, калькулятор Safety '
-                'Rating и ветер в одном небольшом .exe для Windows. Плавно до 240 Гц.',
+        og_desc='Таблица, релатив, топливо, споттер, инпуты, пит-лимитер и ветер в одном '
+                'небольшом .exe для Windows. Плавно до 240 Гц.',
         locale='ru_RU', alt_locale='en_US'),
     'en': dict(
-        title='SlipStream: iRacing overlay. Relative, fuel calculator, spotter, Safety Rating calculator',
+        title='SlipStream: iRacing overlay. Relative, fuel calculator, spotter, inputs',
         desc='SlipStream is a lightweight iRacing overlay for Windows: standings, relative, fuel '
-             'calculator, spotter, inputs, pit limiter, live Safety Rating calculator, wind, '
-             'Push-to-Pass, pace and a Twitch, YouTube and VK stream chat in one small exe.',
+             'calculator, spotter, inputs, pit limiter, wind, Push-to-Pass, pace, layout profiles '
+             'and a Twitch, YouTube and VK stream chat in one small exe.',
         og_title='SlipStream, an overlay for iRacing',
-        og_desc='Standings, relative, fuel, spotter, inputs, pit limiter, a live Safety Rating '
-                'calculator and wind in one small Windows exe. Smooth at 240 Hz.',
+        og_desc='Standings, relative, fuel, spotter, inputs, pit limiter and wind in one small '
+                'Windows exe. Smooth at 240 Hz.',
         locale='en_US', alt_locale='ru_RU'),
 }
 
