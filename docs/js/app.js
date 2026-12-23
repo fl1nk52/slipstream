@@ -521,7 +521,7 @@
         g.appendChild(Check(L('i.gaps'), () => s.ShowGaps, v => s.ShowGaps = v, L('i.gapsd')));
         g.appendChild(Row(L('i.gapunit'), Segment([L('i.gu.sec'), L('i.gu.m')], cl(s.GapUnit, 0, 1), i => s.GapUnit = i)));
         const wp = E('div', 'sa-wrap sa-boxes');
-        [['i.trace', 'ShowTrace'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch'], ['i.steering', 'ShowSteering'], ['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
+        [['i.trace', 'ShowTrace'], ['i.steerline', 'ShowSteerLine'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch'], ['i.steering', 'ShowSteering'], ['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
         g.appendChild(wp);
         g.appendChild(Row(L('i.wheel'), Segment([L('i.wh.round'), L('i.wh.gt')], cl(s.WheelStyle, 0, 1), i => s.WheelStyle = i)));
         g.appendChild(Row(L('i.smooth'), Segment([L('i.sm.0'), L('i.sm.1'), L('i.sm.2'), L('i.sm.3')], cl(s.Smoothing || 0, 0, 3), i => s.Smoothing = i)));

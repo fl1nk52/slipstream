@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	Motywy
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Jasny, ciemny i inne kolory. Nakładki też mają jasną paletę. Kolory okna i nakładek ustawia się osobno.
 Streak car	Auto za serię
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	Auto zamiast płomienia: Mazda, BMW, Toyota, GT4, GT3 i GTP. Im dłuższa seria, tym wyższa klasa. Są tam też twoje godziny w iRacing.
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	Auto zamiast płomienia: Mazda, BMW, Toyota, GT4, GT3 i GTP. Im dłuższa seria, tym wyższa klasa. Są tam też twoje godziny w iRacing. Z wydechu bucha ogień, większy z każdym dniem. Auto podskakuje na wybojach, hamuje i zmienia biegi. Koła kręcą się szybciej wraz z serią, a w deszczu opony mają niebieską obwódkę, a zamiast ognia ciągnie się smuga wody.
 And more	I jeszcze
 The preview always shows a demo race, the button next to Move shows it on the screen.	Podgląd zawsze pokazuje wyścig demo, przycisk obok Przesuń pokazuje go na ekranie.
 The app icon takes the theme colours, with a Santa hat around New Year.	Ikona programu ma kolory motywu, a około Nowego Roku czapkę Mikołaja.
@@ -797,3 +797,9 @@ Recharging	Ładowanie
 Water or oil too hot	Przegrzana woda lub olej
 Own colours for every widget	Własne kolory każdego widżetu
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Otwórz stronę widżetu i kliknij kolor: zmieni się tylko on. Jednym przyciskiem to samo dostaną wszystkie pozostałe. Gotowe zestawy są teraz na stronie Wygląd.
+Steering angle bar	Pasek skrętu kierownicy
+How far the wheel is turned: from the middle to full lock, with the degrees	Jak mocno skręcona jest kierownica: od środka do oporu, obok stopnie
+Steering	Kierownica
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputy: kierownica jest linią na wykresie pedałów, jest też pasek skrętu. Oba włączysz w ustawieniach widżetu.
+Steering in the trace	Kierownica na wykresie
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Linia na wykresie pedałów: prosto to środek, w lewo idzie w górę, w prawo w dół, obok stopnie

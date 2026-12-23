@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	Thema's
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Licht, donker en andere kleuren. De overlays hebben ook een licht palet. Venster en overlays kleur je apart.
 Streak car	Reeksauto
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	Een auto in plaats van de vlam: Mazda, BMW, Toyota, GT4, GT3 en GTP. Hoe langer je reeks, hoe hoger de klasse. Je iRacing-uren staan er ook.
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	Een auto in plaats van de vlam: Mazda, BMW, Toyota, GT4, GT3 en GTP. Hoe langer je reeks, hoe hoger de klasse. Je iRacing-uren staan er ook. Er komt vuur uit de uitlaat, en het groeit elke dag. De auto springt over hobbels, remt en schakelt. De wielen draaien sneller naarmate je reeks groeit, en in de regen krijgen de banden een blauwe rand en komt er een waterspoor in plaats van vuur.
 And more	En verder
 The preview always shows a demo race, the button next to Move shows it on the screen.	Het voorbeeld toont altijd een demorace, de knop naast Verplaats zet hem op het scherm.
 The app icon takes the theme colours, with a Santa hat around New Year.	Het programmapictogram krijgt de kleuren van het thema, rond Nieuwjaar met kerstmuts.
@@ -797,3 +797,9 @@ Recharging	Laadt op
 Water or oil too hot	Water of olie te heet
 Own colours for every widget	Eigen kleuren voor elke widget
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Open de pagina van een widget en klik op een kleur: alleen die widget verandert. Met één knop krijgen alle andere hetzelfde. De presets staan nu op de pagina Uiterlijk.
+Steering angle bar	Balk voor stuurhoek
+How far the wheel is turned: from the middle to full lock, with the degrees	Hoe ver het stuur gedraaid is: van het midden tot de aanslag, met de graden
+Steering	Stuur
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: het stuur loopt als lijn mee in de pedaalgrafiek, en er is een stuurbalk. Beide zet je aan of uit in de instellingen van de widget.
+Steering in the trace	Stuur in de grafiek
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Een lijn in de pedaalgrafiek: rechtuit is het midden, links gaat omhoog, rechts omlaag, met de graden

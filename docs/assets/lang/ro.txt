@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	Teme
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Luminos, întunecat și alte culori. Și overlay-urile au o paletă luminoasă. Fereastra și overlay-urile se colorează separat.
 Streak car	Mașina seriei
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	O mașină în locul flăcării: Mazda, BMW, Toyota, GT4, GT3 și GTP. Cu cât seria e mai lungă, cu atât clasa e mai înaltă. Tot acolo sunt și orele tale din iRacing.
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	O mașină în locul flăcării: Mazda, BMW, Toyota, GT4, GT3 și GTP. Cu cât seria e mai lungă, cu atât clasa e mai înaltă. Tot acolo sunt și orele tale din iRacing. Din eșapament iese foc, mai mare cu fiecare zi. Mașina sare peste denivelări, frânează și schimbă treptele. Roțile se învârt mai repede pe măsură ce seria crește, iar pe ploaie anvelopele au inel albastru, iar în locul focului rămâne o dâră de apă.
 And more	Și altele
 The preview always shows a demo race, the button next to Move shows it on the screen.	Previzualizarea arată mereu o cursă demo, butonul de lângă Mută o arată pe ecran.
 The app icon takes the theme colours, with a Santa hat around New Year.	Pictograma programului ia culorile temei, cu căciulă de Crăciun în preajma Anului Nou.
@@ -797,3 +797,9 @@ Recharging	Se reîncarcă
 Water or oil too hot	Apă sau ulei prea fierbinte
 Own colours for every widget	Culori proprii pentru fiecare widget
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Deschide pagina unui widget și apasă pe o culoare: se schimbă doar el. Cu un buton, la fel devin și toate celelalte. Presetările sunt acum pe pagina Aspect.
+Steering angle bar	Bara unghiului volanului
+How far the wheel is turned: from the middle to full lock, with the degrees	Cât de mult e rotit volanul: de la mijloc până la capăt, cu gradele alături
+Steering	Volan
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: volanul e o linie în graficul pedalelor și există o bară de unghi. Ambele se schimbă din setările widgetului.
+Steering in the trace	Volanul în grafic
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	O linie în graficul pedalelor: drept e la mijloc, stânga urcă, dreapta coboară, cu gradele alături

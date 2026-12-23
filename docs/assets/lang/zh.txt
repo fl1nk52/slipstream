@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	主题
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	浅色、深色和其他颜色。悬浮窗也有了浅色配色。窗口和悬浮窗分开上色。
 Streak car	连续天数赛车
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	火焰换成了赛车：Mazda、BMW、Toyota、GT4、GT3 和 GTP。连续越久，级别越高。你的 iRacing 时长也在那里。
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	火焰换成了赛车：Mazda、BMW、Toyota、GT4、GT3 和 GTP。连续越久，级别越高。你的 iRacing 时长也在那里。排气管会喷火，火焰每天都会变大。赛车会在颠簸处跳起、刹车和换挡。连续越久，车轮转得越快；下雨时轮胎会有蓝色圈，火焰也会换成水雾尾迹。
 And more	还有
 The preview always shows a demo race, the button next to Move shows it on the screen.	预览始终播放演示比赛，“移动”旁边的按钮可把它显示到屏幕上。
 The app icon takes the theme colours, with a Santa hat around New Year.	程序图标使用主题颜色，新年前后戴圣诞帽。
@@ -797,3 +797,9 @@ Recharging	充能中
 Water or oil too hot	水温或油温过高
 Own colours for every widget	每个组件都有自己的颜色
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	打开组件页面，点一下颜色：只有这个组件会变。一个按钮就能让其他组件也一样。现成的预设现在在“外观”页。
+Steering angle bar	方向盘转角条
+How far the wheel is turned: from the middle to full lock, with the degrees	方向盘转了多少：从中间到打满，旁边显示度数
+Steering	方向盘
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	输入组件：方向盘作为一条线显示在踏板曲线中，另有转角条。两者都在组件设置中开关。
+Steering in the trace	曲线中的方向盘
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	踏板曲线中的一条线：直行在中间，左转向上，右转向下，旁边显示度数

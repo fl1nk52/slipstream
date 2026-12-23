@@ -1059,12 +1059,12 @@
   }
   const CAR_TACH = () => ({ rpm: R.rpm, first: 6400, shift: 7500, blink: 7800, red: 8200 });
   W.inputs = function () {
-    const N = 2400, ts = new Float64Array(N), thr = new Float32Array(N), brk = new Float32Array(N), clu = new Float32Array(N), abs = new Uint8Array(N), tc = new Uint8Array(N);
+    const N = 2400, ts = new Float64Array(N), thr = new Float32Array(N), brk = new Float32Array(N), clu = new Float32Array(N), str = new Float32Array(N), abs = new Uint8Array(N), tc = new Uint8Array(N);
     const tachMo = tachMotion(); let head = 0, count = 0, tick = -1, lastGear = null, glowStart = -10, glowColor = null;
     const idx = back => (head - 1 - back + N * 2) % N;
     function sample() {
       if (R.tick === tick) return; tick = R.tick;
-      ts[head] = NOW; thr[head] = R.thr; brk[head] = R.brk; clu[head] = R.clu; abs[head] = R.abs ? 1 : 0; tc[head] = R.tc ? 1 : 0;
+      ts[head] = NOW; thr[head] = R.thr; brk[head] = R.brk; clu[head] = R.clu; str[head] = R.steer || 0; abs[head] = R.abs ? 1 : 0; tc[head] = R.tc ? 1 : 0;
       head = (head + 1) % N; if (count < N) count++;
     }
     function line(buf, now, win, x, y, w, h, col, lw) {
@@ -1073,6 +1073,25 @@
       c.moveTo(x + w, y + h - 1 - buf[idx(0)] * (h - 2));
       for (let k = 0; k < count; k++) { const i = idx(k), px = x + w - (now - ts[i]) / win * w; c.lineTo(px, y + h - 1 - buf[i] * (h - 2)); if (px < x) break; }
       c.stroke();
+    }
+    /* SteerLine: the wheel over time, middle = straight, up = left; the scale stretches for hairpins */
+    let steerRange = Math.PI;
+    function steerLine(now, win, x, y, w, h, col) {
+      if (P.dry) return;
+      let peak = 0; for (let k = 0; k < count; k++) { const i = idx(k); if (now - ts[i] > win) break; peak = Math.max(peak, Math.abs(str[i])); }
+      steerRange += (Math.max(Math.PI, peak * 1.08) - steerRange) * 0.12; steerRange = Math.max(steerRange, peak);
+      const c = P.c, k0 = (h / 2 - 2) / steerRange; c.strokeStyle = col; c.lineWidth = 1.5; c.lineJoin = 'round'; c.beginPath();
+      c.moveTo(x + w, y + h / 2 - str[idx(0)] * k0);
+      for (let k = 0; k < count; k++) { const i = idx(k), px = x + w - (now - ts[i]) / win * w; c.lineTo(px, y + h / 2 - str[i] * k0); if (px < x) break; }
+      c.stroke();
+    }
+    function steerDegrees(x, y, w, h, fs, col) {
+      const a = count ? str[idx(0)] : 0, f = Math.max(8, fs * 0.8), th = f * 1.3, tw = f * 2.6;
+      if (h < th * 2 || w < tw * 2) return;
+      const ly = y + h / 2 - a / steerRange * (h / 2 - 2); let ty = a >= 0 ? ly + 2 : ly - 2 - th; ty = clamp(ty, y, y + h - th);
+      const deg = Math.round(Math.abs(a) * 180 / Math.PI) + '°', dw = f * 0.6 * deg.length + 6;
+      P.rect(css(onLight() ? 0xB0FFFFFF : 0xB0000000), x + w - dw, ty, dw, th, 2);
+      P.text(deg, x + w - tw - 3, ty, tw, th, f, col, AR, true);
     }
     function highlight(buf, flag, now, win, x, y, w, h, col) {
       if (P.dry) return;
@@ -1190,6 +1209,7 @@
         for (let i = 1; i < 4; i++) P.rect(css(onLight() ? 0x1A000000 : 0x22FFFFFF), x, ty + th * i / 4 - 0.5, traceW, 1);
         if (count > 1) {
           P.clip(x, ty, traceW, th);
+          if (s.ShowSteerLine !== false) steerLine(now, win, x, ty, traceW, th, css(cs.Accent));
           if (s.ShowClutch) line(clu, now, win, x, ty, traceW, th, css(s.ClutchColor), 1.5);
           line(thr, now, win, x, ty, traceW, th, css(s.ThrottleColor), 2);
           if (s.ShowTc && s.TcStyle !== 1) highlight(thr, tc, now, win, x, ty, traceW, th, css(s.TcColor));
@@ -1197,6 +1217,7 @@
           if (s.AbsStyle !== 1) highlight(brk, abs, now, win, x, ty, traceW, th, css(s.AbsColor));
           if (s.AbsStyle !== 0) marks(abs, now, win, x, ty + th - 4, traceW, 4, css(s.AbsColor));
           if (s.ShowTc && s.TcStyle !== 0) marks(tc, now, win, x, ty, traceW, 4, css(s.TcColor));
+          if (s.ShowSteerLine !== false) steerDegrees(x, ty, traceW, th, fs, css(cs.Accent));
           P.pop();
         }
         if (s.ShowFps || EDIT) P.text('60 fps', x + 4, ty + 2, traceW - 8, fs, fs * 0.7, css(inkC(), 0.66), AR);

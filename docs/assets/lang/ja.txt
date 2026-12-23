@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	テーマ
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	ライト、ダーク、その他の色。オーバーレイにも明るい配色が加わりました。ウィンドウとオーバーレイの色は別々に選べます。
 Streak car	連続記録の車
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	炎の代わりに車が登場: Mazda、BMW、Toyota、GT4、GT3、GTP。連続記録が長いほど上のクラスになります。iRacing の走行時間もここにあります。
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	炎の代わりに車が登場: Mazda、BMW、Toyota、GT4、GT3、GTP。連続記録が長いほど上のクラスになります。iRacing の走行時間もここにあります。マフラーから炎が出て、日ごとに大きくなります。車は段差で跳ね、ブレーキをかけ、シフトチェンジもします。記録が伸びるほどホイールが速く回り、雨の日はタイヤのラインが青になり、炎の代わりに水しぶきが上がります。
 And more	その他
 The preview always shows a demo race, the button next to Move shows it on the screen.	プレビューには常にデモレースが流れ、「移動」の横のボタンで画面にも表示できます。
 The app icon takes the theme colours, with a Santa hat around New Year.	アプリのアイコンがテーマの色になり、年末年始はサンタ帽をかぶります。
@@ -797,3 +797,9 @@ Recharging	回復中
 Water or oil too hot	水温か油温が高すぎる
 Own colours for every widget	ウィジェットごとの色
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	ウィジェットのページで色をクリックすると、そのウィジェットだけが変わります。ボタン1つでほかのすべてにも同じ色を使えます。プリセットは「外観」に移りました。
+Steering angle bar	ステアリング角度バー
+How far the wheel is turned: from the middle to full lock, with the degrees	ステアリングをどれだけ切っているか: 中央からフルロックまで、角度も表示
+Steering	ステアリング
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	インプット: ステアリングがペダルグラフの線として表示され、角度バーもあります。どちらもウィジェットの設定で切り替えます。
+Steering in the trace	グラフにステアリング
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	ペダルグラフ内の線: 直進は中央、左は上、右は下。角度も表示

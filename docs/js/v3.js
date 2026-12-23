@@ -10,15 +10,13 @@
   let app = null;
 
   /* ---------- theme: the site and the overlays take the app's light or dark look ---------- */
+  /* recordings from the real app (assets/rec): light or dark, Russian or English, loaded only when shown */
+  const recSrc = k => (window.SS_BASE || '') + 'assets/' + k + '-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + (lang() === 'en' ? '-en' : '') + '.webp';
+  function recSet(im) { const v = recSrc(im.dataset.rec); if (im.getAttribute('src') !== v) im.src = v; }
   function applyTheme() {
     const light = root.dataset.theme === 'light';
     if (A && D) { const S = A.S; S.AppPalette = light ? 6 : 2; S.Colors = Object.assign({}, D.pal[light ? 6 : 2]); if (app) app.rebuild(); }
-    /* pictures with a light and a dark version follow the theme; a missing version keeps the other one */
-    $$('img[data-dark]').forEach(im => {
-      const want = (window.SS_BASE || '') + (light ? im.dataset.light : im.dataset.dark), base = (window.SS_BASE || '') + im.dataset.light;
-      if (im.getAttribute('src') === want) return;
-      im.onerror = () => { im.onerror = null; im.src = base; }; im.src = want;
-    });
+    $$('img.rec[data-rec]').forEach(recSet);
     const m = $('meta[name="theme-color"]'); if (m) m.content = light ? '#DFE0E2' : '#0E0E10';
   }
   $('#theme').addEventListener('click', () => {
@@ -56,12 +54,12 @@
     const S = A.S;
     ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'wind', 'chat', 'p2p', 'stopped', 'pace'].forEach(k => S[k] && (S[k].Enabled = false));
     if (S.spotter) S.spotter.Style = 4;
-    $$('.lw').forEach(box => { const cv = $('canvas', box); SSW.card(cv, box.dataset.w, +box.dataset.h || 300, box.closest('.hero') ? 1.5 : 1.25); });
+    $$('.lw').forEach(box => { const cv = $('canvas', box); if (!cv) return; SSW.card(cv, box.dataset.w, +box.dataset.h || 300, box.closest('.hero') ? 1.5 : 1.25); });
   }
 
   /* ---------- tour: the app's big list, driven by scrolling ---------- */
   const tour = $('#tour'), items = $$('#blist li'), panel = $('#panel');
-  if (tour && window.SSW && A) {
+  if (tour) {
     let cur = -1;
     const show = i => {
       if (i === cur) return;
@@ -73,8 +71,7 @@
       const d = $('#pdesc'), em = li.querySelector('em[data-' + lang() + ']') || li.querySelector('em');
       d.textContent = em ? em.textContent : ''; d.classList.remove('sw'); void d.offsetWidth; d.classList.add('sw');
       const pv = document.createElement('div'); pv.className = 'pv ' + (reduce ? '' : dir);
-      const cv = document.createElement('canvas'); pv.appendChild(cv); panel.appendChild(pv);
-      SSW.card(cv, li.dataset.w, Math.max(80, Math.min(+li.dataset.h || 300, panel.clientHeight - 40)), 1.6);
+      const im = document.createElement('img'); im.className = 'rec'; im.alt = ''; im.dataset.rec = 'rec/' + li.dataset.w; recSet(im); pv.appendChild(im); panel.appendChild(pv);
       const olds = $$('.pv', panel).slice(0, -1);
       setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
     };

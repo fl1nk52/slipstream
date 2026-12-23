@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	Designs
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Hell, dunkel und andere Farben. Auch für die Overlays gibt es eine helle Palette. Fenster und Overlays werden getrennt gefärbt.
 Streak car	Auto für die Serie
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	Ein Auto statt der Flamme: Mazda, BMW, Toyota, GT4, GT3 und GTP. Je länger die Serie, desto höher die Klasse. Auch deine Stunden in iRacing stehen dort.
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	Ein Auto statt der Flamme: Mazda, BMW, Toyota, GT4, GT3 und GTP. Je länger die Serie, desto höher die Klasse. Auch deine Stunden in iRacing stehen dort. Aus dem Auspuff schlägt Feuer, und es wächst mit jedem Tag. Das Auto springt über Bodenwellen, bremst und schaltet. Die Räder drehen sich mit der Serie schneller, und bei Regen haben die Reifen einen blauen Ring, und statt Feuer zieht das Auto eine Wasserfahne hinter sich her.
 And more	Und mehr
 The preview always shows a demo race, the button next to Move shows it on the screen.	Die Vorschau zeigt immer ein Demo-Rennen, der Knopf neben „Verschieben“ zeigt es auch auf dem Bildschirm.
 The app icon takes the theme colours, with a Santa hat around New Year.	Das Programmsymbol nimmt die Farben des Designs an, rund um Neujahr mit Weihnachtsmütze.
@@ -797,3 +797,9 @@ Recharging	Lädt auf
 Water or oil too hot	Wasser oder Öl zu heiß
 Own colours for every widget	Eigene Farben für jedes Widget
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Öffne die Seite eines Widgets und klicke auf eine Farbe: Nur dieses Widget ändert sich. Mit einem Knopf bekommen alle anderen dasselbe. Die fertigen Vorlagen findest du jetzt unter Aussehen.
+Steering angle bar	Lenkwinkel-Balken
+How far the wheel is turned: from the middle to full lock, with the degrees	Wie weit das Lenkrad gedreht ist: von der Mitte bis zum Anschlag, daneben die Grad
+Steering	Lenkung
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: die Lenkung läuft als Linie im Pedalverlauf mit, dazu gibt es einen Lenkbalken. Beides schaltest du in den Einstellungen des Widgets.
+Steering in the trace	Lenkung im Verlauf
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Eine Linie im Pedalverlauf: geradeaus ist die Mitte, links geht nach oben, rechts nach unten, mit Gradzahl

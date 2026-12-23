@@ -750,7 +750,7 @@ Place the widgets on your screen right in the window and save the layout, for ex
 Themes	Temas
 Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Claro, oscuro y otros colores. Los overlays también tienen una paleta clara. La ventana y los overlays se colorean por separado.
 Streak car	Coche de la racha
-A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	Un coche en lugar de la llama: Mazda, BMW, Toyota, GT4, GT3 y GTP. Cuanto más larga la racha, más alta la clase. También están tus horas en iRacing.
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too. Fire comes out of the exhaust and grows every day. The car hops over bumps, brakes and shifts. The wheels spin faster as the streak grows, and in the rain the tyres get a blue ring and water flies behind instead of the fire.	Un coche en lugar de la llama: Mazda, BMW, Toyota, GT4, GT3 y GTP. Cuanto más larga la racha, más alta la clase. También están tus horas en iRacing. Del escape sale fuego, y crece cada día. El coche salta en los baches, frena y cambia de marcha. Las ruedas giran más rápido con la racha, y con lluvia los neumáticos llevan el borde azul y en vez de fuego sale una estela de agua.
 And more	Y más
 The preview always shows a demo race, the button next to Move shows it on the screen.	La vista previa siempre muestra una carrera de demo, el botón junto a Mover la muestra en pantalla.
 The app icon takes the theme colours, with a Santa hat around New Year.	El icono del programa toma los colores del tema, con gorro navideño en Año Nuevo.
@@ -797,3 +797,9 @@ Recharging	Recargando
 Water or oil too hot	Agua o aceite muy calientes
 Own colours for every widget	Colores propios para cada widget
 Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Abre la página de un widget y pulsa un color: solo cambia ese widget. Con un botón, los demás quedan igual. Los colores listos ahora están en Apariencia.
+Steering angle bar	Barra de giro del volante
+How far the wheel is turned: from the middle to full lock, with the degrees	Cuánto está girado el volante: del centro al tope, con los grados
+Steering	Volante
+Inputs: the steering wheel is a line in the pedal trace, and there is a steering bar. Both are switched in the widget's settings.	Inputs: el volante es una línea en la gráfica de pedales, y hay una barra de giro. Ambas se activan en los ajustes del widget.
+Steering in the trace	Volante en la gráfica
+A line in the pedal trace: straight is the middle, left goes up, right goes down, with the degrees	Una línea en la gráfica de pedales: recto es el centro, izquierda sube, derecha baja, con los grados
