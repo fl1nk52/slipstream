@@ -100,6 +100,7 @@
       setTimeout(() => { demo.hidden = true; demo.classList.remove('out'); root.classList.remove('demo-on'); }, 450);
     }
     $('#tryYes').addEventListener('click', open);
+    $$('[data-demo]').forEach(b => b.addEventListener('click', e => { if (root.classList.contains('touch') || innerWidth < 1000) return; e.preventDefault(); open(); }));
     const still = $('#still'); if (still) still.addEventListener('click', () => { if (!root.classList.contains('touch') && innerWidth >= 1000) open(); });
     $('#dExit').addEventListener('click', () => close(true));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) close(false); });

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SlipStreamDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/v3.css?v=320">
+<link rel="stylesheet" href="css/v3.css?v=323">
 <link rel="stylesheet" href="css/app.css?v=320">
 <script>
   (function () {
@@ -55,7 +55,7 @@
   </a>
   <nav class="links">
     <a href="#tour"><span data-ru>Обзор</span><span data-en>Tour</span></a>
-    <a href="#window" class="pc"><span data-ru>Попробовать</span><span data-en>Try it</span></a>
+    <a href="#window" class="pc" data-demo><span data-ru>Открыть демо</span><span data-en>Open the demo</span></a>
     <a href="#download"><span data-ru>Скачать</span><span data-en>Download</span></a>
   </nav>
   <div class="right">
@@ -78,8 +78,9 @@
         <p class="lead"><span data-ru>Одиннадцать живых виджетов в одном небольшом exe для Windows. Плавно даже на 240 Гц.</span><span data-en>Eleven live widgets in one small Windows exe. Smooth even at 240 Hz.</span></p>
         <div class="cta">
           <a class="btn ink" href="#download"><span data-ru>Скачать</span><span data-en>Download</span></a>
-          <a class="btn ghost pc" href="#window"><span data-ru>Попробовать в браузере</span><span data-en>Try it in the browser</span></a>
+          <a class="btn ghost pc demo-btn" href="#window" data-demo><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5"/></svg><span data-ru>Открыть демо приложения</span><span data-en>Open the app demo</span></a>
         </div>
+        <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v1.5.7</b> · <b data-size>70</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
       </div>
       <div class="lw hero-w wipe-in" data-w="standings" data-h="620"><canvas></canvas></div>
     </div>
@@ -176,7 +177,7 @@
 <script src="js/app-data.js?v=304"></script>
 <script src="js/wlive.js?v=312"></script>
 <script src="js/app.js?v=320"></script>
-<script src="js/v3.js?v=320"></script>
+<script src="js/v3.js?v=322"></script>
 <script src="js/snow3.js?v=321" defer></script>
 </body>
 </html>
