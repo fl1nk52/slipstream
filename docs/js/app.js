@@ -801,14 +801,16 @@
       road.style.cssText = layer.style.cssText; drawRoad(road, sw, sh);
       WPAGES.filter(key => S[key].Enabled).forEach(key => {
         const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '')); cv.dataset.k = key;
-        const pos = () => { cv.style.left = Math.max(0, Math.min(1880, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1060, w.Y)) * k + 'px'; };
+        /* the widget never leaves the screen, same as an overlay window */
+        const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
+        const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };
         cv._pos = pos; layer._k = k;
         pos(); layer.appendChild(cv);
         if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
         cv.addEventListener('pointerdown', e => {
           e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, X0 = w.X, Y0 = w.Y; let moved = false;
           select(layer, key, cv);
-          const mv = ev => { const dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); pos(); hooks.moved && hooks.moved(key); select(layer, key, cv); };
+          const mv = ev => { const dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); fitIn(); pos(); hooks.moved && hooks.moved(key); select(layer, key, cv); };
           const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
           addEventListener('pointermove', mv); addEventListener('pointerup', up);
         });

@@ -208,7 +208,7 @@
     };
     $$('.dw', demo).forEach(w => drag(w, w, {
       start: () => ({ l: parseFloat(w.style.left), t: parseFloat(w.style.top), W: scr.offsetWidth, H: scr.offsetHeight }),
-      move: (s, dx, dy) => { if (!demo.classList.contains('move')) return; w.style.left = (s.l + dx / s.W * 100) + '%'; w.style.top = (s.t + dy / s.H * 100) + '%'; w.dataset.moved = '1'; remember(w); }
+      move: (s, dx, dy) => { if (!demo.classList.contains('move')) return; w.style.left = Math.max(0, Math.min(100 - w.offsetWidth / s.W * 100, s.l + dx / s.W * 100)) + '%'; w.style.top = Math.max(0, Math.min(100 - w.offsetHeight / s.H * 100, s.t + dy / s.H * 100)) + '%'; w.dataset.moved = '1'; remember(w); }
     }));
   }
 

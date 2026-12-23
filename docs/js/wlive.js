@@ -1630,7 +1630,8 @@
   /* ---------- hosting: overlays on the demo screen, previews in the settings window ---------- */
   const live = [];
   let last = 0, raf = 0;
-  const fitK = () => Math.min(1, innerWidth / 2100);
+  /* the demo desktop stands for a 1920 px wide screen, same as the Profiles screen, so sizes match there */
+  const fitK = () => { const d = document.getElementById('dScreen'); return Math.min(1, ((d && d.offsetWidth) || innerWidth) / 1920); };
   function setup(s) { P.fam = FAM[s.Font] || FAM.Bahnschrift; P.cs = clamp(s.Colors.Corners == null ? 1 : s.Colors.Corners, 0, 1.5); EDIT = !s.Locked; }
   function paint(o, sz, k, visH) {
     const cv = o.cv, dpr = Math.min(3, window.devicePixelRatio || 1), cw = Math.max(1, Math.ceil(sz[0] * k)), chh = Math.max(1, Math.ceil(visH));
