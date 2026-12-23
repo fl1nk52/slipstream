@@ -768,7 +768,7 @@
       left.appendChild(nw);
       profiles.forEach((p, i) => {
         const b = E('button', 'w2-prof' + (p === picked ? ' on' : ''), p.name.toUpperCase()); b.type = 'button';
-        b.onclick = () => { picked = p; Object.keys(p.data).forEach(k => { Object.assign(S[k], p.data[k]); widgetChanged(k); }); rebuildView(); };
+        b.onclick = () => { picked = p; Object.keys(p.data).forEach(k => { Object.assign(S[k], p.data[k]); hooks.moved && hooks.moved(k); widgetChanged(k); }); rebuildView(); };
         left.appendChild(b);
       });
       body.appendChild(left);

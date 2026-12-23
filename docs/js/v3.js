@@ -141,7 +141,7 @@
       const at = (x, y) => ({ l: S.left + x, t: S.top + y, r: S.left + x + ww, b: S.top + y + wh });
       const inside = a => a.r <= S.right - 4 && a.b <= S.bottom - 4 && !hard.some(o => hit(a, o, 8));
       const over = a => busy.reduce((n, o) => n + Math.max(0, Math.min(a.r, o.r + 8) - Math.max(a.l, o.l - 8)) * Math.max(0, Math.min(a.b, o.b + 8) - Math.max(a.t, o.t - 8)), 0);
-      const set = (x, y) => { w.style.left = (x / S.width * 100) + '%'; w.style.top = (y / S.height * 100) + '%'; };
+      const set = (x, y) => { w.style.left = (x / S.width * 100) + '%'; w.style.top = (y / S.height * 100) + '%'; remember(w); };
       const dx = parseFloat(w.dataset.l) / 100 * S.width, dy = parseFloat(w.dataset.t) / 100 * S.height;
       if (inside(at(dx, dy)) && !over(at(dx, dy))) return set(dx, dy);
       /* the first free spot, column by column; with a full screen the spot that covers the least of the others */
@@ -158,7 +158,7 @@
       const w = $('.dw[data-w="' + k + '"]', demo); if (!w) return;
       if (on && !w.dataset.live && window.SSW) { SSW.overlay(w, k); w.dataset.live = '1'; }
       w.classList.toggle('off', !on);
-      if (on) requestAnimationFrame(() => requestAnimationFrame(() => place(w)));
+      if (on) { if (w.dataset.moved) fromS(w); else requestAnimationFrame(() => requestAnimationFrame(() => place(w))); }
     }
     function align(k, how) {
       const w = $('.dw[data-w="' + k + '"]', demo); if (!w || w.classList.contains('off')) return;
@@ -167,7 +167,9 @@
       if (how === 'al.top') y = 0; if (how === 'al.vcenter') y = (S.height - r.height) / 2; if (how === 'al.bottom') y = S.height - r.height;
       w.style.left = (x / S.width * 100) + '%'; w.style.top = (y / S.height * 100) + '%'; w.dataset.moved = '1'; remember(w);
     }
-    function remember(w) { const S = window.SSApp && window.SSApp.S, s = S && S[w.dataset.w]; if (s) { s.X = Math.round(parseFloat(w.style.left) * 19.2); s.Y = Math.round(parseFloat(w.style.top) * 10.8); } }
+    /* the Profiles screen and the desktop share one position (S.X, S.Y on a 1920x1080 screen) */
+    function fromS(w) { const s = window.SSApp && window.SSApp.S && window.SSApp.S[w.dataset.w]; if (!s) return; w.style.left = (s.X / 19.2) + '%'; w.style.top = (s.Y / 10.8) + '%'; w.dataset.moved = '1'; }
+    function remember(w) { const S = window.SSApp && window.SSApp.S, s = S && S[w.dataset.w]; if (s) { s.X = Math.round(parseFloat(w.style.left) * 19.2); s.Y = Math.round(parseFloat(w.style.top) * 10.8); $$('.w2-pw[data-k="' + w.dataset.w + '"]', demo).forEach(c => c._pos && c._pos()); } }
     function startApp() {
       if (app || !window.SSApp) return;
       const S = window.SSApp.S;
@@ -176,6 +178,7 @@
       app = window.SSApp.mount($('#dApp'), {
         widget: showW,
         align,
+        moved: k => { const w = $('.dw[data-w="' + k + '"]', demo); if (w) fromS(w); },
         lock: moving => { demo.classList.toggle('move', moving); if (moving) say('Тяни виджеты мышкой', 'Drag the widgets with the mouse'); },
         hide: h => demo.classList.toggle('hidden-ov', h),
         reset: k => { const w = $('.dw[data-w="' + k + '"]', demo); if (w) { w.style.left = w.dataset.l; w.style.top = w.dataset.t; delete w.dataset.moved; remember(w); } },
