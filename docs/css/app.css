@@ -61,7 +61,7 @@
 .w2-about { color: var(--dim); font-size: 16px; margin: 4px 0; }
 .w2-under { position: absolute; left: 0; right: 0; top: 0; background: var(--bg); pointer-events: none; }
 .w2-panel { position: absolute; left: 0; right: 0; top: 0; background: var(--nav); border-radius: 4px; overflow: hidden; }
-.w2-live { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; }
+.w2-live { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; background: var(--nav); }
 .w2-live canvas { display: block; }
 .w2-live.wiped { clip-path: inset(0 0 0 0); }
 .w2-live.wiped, .w2-live.wipeu { animation: wipeU .42s cubic-bezier(.2,.8,.2,1); }
@@ -209,3 +209,5 @@
 .ssapp .w2-langs button:hover { background: var(--btn); color: var(--tx); }
 .ssapp .w2-langs button.on { color: var(--tx); font-weight: 700; }
 .ssapp .sa-langs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 520px; }
+.ssapp .w2-hd { position: absolute; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--ink); border: 2px solid var(--nav); border-radius: 3px; }
+.ssapp .w2-hd.c0, .ssapp .w2-hd.c3 { cursor: nwse-resize; } .ssapp .w2-hd.c1, .ssapp .w2-hd.c2 { cursor: nesw-resize; }

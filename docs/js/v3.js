@@ -36,6 +36,7 @@
       if (!Array.isArray(list)) return;
       const j = list.find(x => !x.draft && !x.prerelease); if (!j) return;
       $$('[data-version]').forEach(e => e.textContent = j.tag_name.startsWith('v') ? j.tag_name : 'v' + j.tag_name);
+      const ex = (j.assets || []).find(x => x.name === 'SlipStream.exe'); if (ex) $$('[data-size]').forEach(e => e.textContent = Math.round(ex.size / 1048576));
     }).catch(() => {});
 
   /* ---------- reveal, download toast ---------- */

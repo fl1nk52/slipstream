@@ -663,17 +663,18 @@
     let panel = null, panelFull = 0, panelMin = 0;
     function livePanel(wipe) {
       if (!panel) return;
-      const old = panel.querySelector('.w2-live');
+      const olds = [...panel.querySelectorAll('.w2-live')];
       const box = E('div', 'w2-live');
       {
         const cv = E('canvas'); box.appendChild(cv);
         if (window.SSW && SSW.has(cur)) live = SSW.card(cv, cur, Math.max(60, panel.clientHeight - 56), 2);
       }
       panel.appendChild(box);
-      if (old) {
-        if (wipe) { box.classList.add('wipe' + (wipe > 0 ? 'd' : 'u')); setTimeout(() => old.remove(), 430); }
-        else old.remove();
-      }
+      if (wipe && olds.length) {
+        box.classList.add('wipe' + (wipe > 0 ? 'd' : 'u'));
+        olds.slice(0, -1).forEach(o => o.remove());
+        const last = olds[olds.length - 1]; setTimeout(() => last.remove(), 430);
+      } else olds.forEach(o => o.remove());
     }
     function fitPanel() {
       if (!panel || !scroll) return;
@@ -764,6 +765,7 @@
       WPAGES.filter(key => S[key].Enabled).forEach(key => {
         const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '')); cv.dataset.k = key;
         const pos = () => { cv.style.left = Math.max(0, Math.min(1880, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1060, w.Y)) * k + 'px'; };
+        cv._pos = pos; layer._k = k;
         pos(); layer.appendChild(cv);
         if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
         cv.addEventListener('pointerdown', e => {
@@ -784,6 +786,34 @@
       const x = Btn('×', () => { S[key].Enabled = false; widgetChanged(key); rebuildView(); }); x.title = L('pf.remove'); x.classList.add('x'); pop.appendChild(x);
       const r = cv.offsetLeft, t = cv.offsetTop + cv.offsetHeight + 8;
       pop.style.left = Math.min(layer.clientWidth - 240, r) + 'px'; pop.style.top = Math.min(layer.clientHeight - 50, t) + 'px';
+      handles(layer, key, cv);
+    }
+    /* ProfileScreen: drag a corner of the selected widget to scale it, the opposite corner stays */
+    function handles(layer, key, cv) {
+      let hs = [...layer.querySelectorAll('.w2-hd')];
+      if (hs.length !== 4 || hs[0]._cv !== cv) {
+        hs.forEach(h => h.remove()); hs = [];
+        for (let i = 0; i < 4; i++) {
+          const h = E('div', 'w2-hd c' + i); h._cv = cv; layer.appendChild(h); hs.push(h);
+          h.addEventListener('pointerdown', e => {
+            e.preventDefault(); e.stopPropagation();
+            const w = S[key], k = layer._k, x0 = e.clientX, y0 = e.clientY, s0 = Math.max(0.4, Math.min(3, w.Scale));
+            const wd = cv.offsetWidth / k, hd = cv.offsetHeight / k, X0 = w.X, Y0 = w.Y, left = i % 2 === 0, top = i < 2;
+            const ax = left ? X0 + wd : X0, ay = top ? Y0 + hd : Y0, bw = wd / s0, bh = hd / s0;
+            const mv = ev => {
+              const cx = (left ? X0 : X0 + wd) + (ev.clientX - x0) / K / k, cy = (top ? Y0 : Y0 + hd) + (ev.clientY - y0) / K / k;
+              const sc = Math.max(0.4, Math.min(3, Math.round(s0 * (Math.abs(cx - ax) / wd + Math.abs(cy - ay) / hd) / 2 * 100) / 100));
+              w.Scale = sc; w.X = Math.round(left ? ax - bw * sc : ax); w.Y = Math.round(top ? ay - bh * sc : ay);
+              cv._pos(); hooks.moved && hooks.moved(key);
+              requestAnimationFrame(() => requestAnimationFrame(() => select(layer, key, cv)));
+            };
+            const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); changed(); };
+            addEventListener('pointermove', mv); addEventListener('pointerup', up);
+          });
+        }
+      }
+      const L0 = cv.offsetLeft, T0 = cv.offsetTop, W0 = cv.offsetWidth, H0 = cv.offsetHeight;
+      hs.forEach((h, i) => { h.style.left = (i % 2 ? L0 + W0 : L0) + 'px'; h.style.top = (i < 2 ? T0 : T0 + H0) + 'px'; });
     }
     /* RoadView: an empty road to put the widgets on, in the window's greys */
     function drawRoad(cv, w, h) {
