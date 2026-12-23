@@ -40,7 +40,7 @@
 
   /* ---------- reveal, download toast ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  $$('.hero .wrap, .tour .wrap > h2, .step, .more, .window .wrap, .dl .wrap, .rl').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  $$('.window h2, .window .lead, .window .cta, .window .still, .dl h2, .dl .steps, .dl .btn.xl, .rl').forEach(el => { el.classList.add('rv'); io.observe(el); });
   const toast = $('#toast'); let toastT;
   $$('[data-dl]').forEach(a => a.addEventListener('click', () => { toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 4200); }));
 
@@ -50,6 +50,38 @@
     ['standings', 'relative', 'fuel', 'spotter', 'inputs', 'pit', 'wind', 'chat', 'p2p', 'stopped', 'pace'].forEach(k => S[k] && (S[k].Enabled = false));
     if (S.spotter) S.spotter.Style = 4;
     $$('.lw').forEach(box => { const cv = $('canvas', box); SSW.card(cv, box.dataset.w, +box.dataset.h || 300, box.closest('.hero') ? 1.5 : 1.25); });
+  }
+
+  /* ---------- tour: the app's big list, driven by scrolling ---------- */
+  const tour = $('#tour'), items = $$('#blist li'), panel = $('#panel');
+  if (tour && window.SSW && A) {
+    let cur = -1;
+    const show = i => {
+      if (i === cur) return;
+      const dir = i > cur ? 'u' : 'd'; cur = i;
+      const li = items[i];
+      items.forEach((x, k) => { x.classList.toggle('on', k === i); if (k < i) x.classList.add('seen'); });
+      $('#blist').style.setProperty('--i', i);
+      $('#pnum').textContent = String(i + 1).padStart(2, '0');
+      const d = $('#pdesc'), em = li.querySelector('em[data-' + lang() + ']') || li.querySelector('em');
+      d.textContent = em ? em.textContent : ''; d.classList.remove('sw'); void d.offsetWidth; d.classList.add('sw');
+      const pv = document.createElement('div'); pv.className = 'pv ' + (reduce ? '' : dir);
+      const cv = document.createElement('canvas'); pv.appendChild(cv); panel.appendChild(pv);
+      SSW.card(cv, li.dataset.w, Math.max(80, Math.min(+li.dataset.h || 300, panel.clientHeight - 40)), 1.6);
+      const olds = $$('.pv', panel).slice(0, -1);
+      setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
+    };
+    const step = () => {
+      const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight;
+      const p = Math.min(0.9999, Math.max(0, -r.top / Math.max(1, span)));
+      show(Math.floor(p * items.length));
+    };
+    addEventListener('scroll', step, { passive: true }); addEventListener('resize', step);
+    items.forEach((li, k) => li.addEventListener('click', () => {
+      const span = tour.offsetHeight - innerHeight;
+      scrollTo({ top: tour.offsetTop + span * (k + 0.5) / items.length, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    step();
   }
 
   /* ---------- try it: the 2.0 window over an empty screen ---------- */
@@ -67,6 +99,7 @@
       setTimeout(() => { demo.hidden = true; demo.classList.remove('out'); root.classList.remove('demo-on'); }, 450);
     }
     $('#tryYes').addEventListener('click', open);
+    const still = $('#still'); if (still) still.addEventListener('click', () => { if (!root.classList.contains('touch') && innerWidth >= 1000) open(); });
     $('#dExit').addEventListener('click', () => close(true));
     addEventListener('keydown', e => { if (e.key === 'Escape' && !demo.hidden) close(false); });
 

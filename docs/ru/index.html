@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
-<link href="../css/v3.css?v=303" rel="stylesheet"/>
+<link href="../css/v3.css?v=314" rel="stylesheet"/>
 <link href="../css/app.css?v=301" rel="stylesheet"/>
 <script>
   (function () {
@@ -68,48 +68,43 @@
 </header>
 <main id="top">
 <section class="hero">
-<div class="wrap">
+<div class="wrap hero-in">
+<div class="hero-t">
 <p class="kick"><span>Оверлей для iRacing</span></p>
-<h1><span>Только то,<br/>что нужно в гонке</span></h1>
-<p class="lead"><span>Таблица, релатив, топливо, споттер, инпуты и ещё семь виджетов. Один небольшой exe для Windows, плавно даже на 240 Гц.</span></p>
+<h1 class="rise"><span><b><i>Только</i></b><b><i>то, что</i></b><b><i>нужно</i></b><b><i>в гонке</i></b></span></h1>
+<p class="lead"><span>Одиннадцать живых виджетов в одном небольшом exe для Windows. Плавно даже на 240 Гц.</span></p>
 <div class="cta">
 <a class="btn ink" href="#download"><span>Скачать</span></a>
 <a class="btn ghost pc" href="#window"><span>Попробовать в браузере</span></a>
 </div>
 </div>
-<div class="wrap hero-w"><div class="lw" data-h="560" data-w="standings"><canvas></canvas></div></div>
+<div class="lw hero-w wipe-in" data-h="620" data-w="standings"><canvas></canvas></div>
+</div>
 </section>
-<section class="tour" id="tour">
-<div class="wrap">
-<h2 class="big"><span>Коротко об оверлее</span></h2>
+<section class="tour" id="tour" style="--n:11">
+<div class="tour-pin">
+<div class="wrap tour-in">
+<div class="tl">
+<p class="kick"><span>Коротко об оверлее</span></p>
+<ol class="blist" id="blist">
+<li data-h="560" data-w="standings"><span>Таблица</span><em>Все машины по классам: отставания, iRating, лицензия, лучший круг. Четыре стиля таблицы.</em></li>
+<li data-h="420" data-w="relative"><span>Релатив</span><em>Машины рядом по трассе и отрыв до сотых. Обогнанные на круг красные, обогнавшие тебя синие.</em></li>
+<li data-h="380" data-w="fuel"><span>Топливо</span><em>Расход за круг, на сколько кругов хватит и сколько залить, чтобы доехать до финиша.</em></li>
+<li data-h="260" data-w="inputs"><span>Инпуты</span><em>Газ, тормоз, руль, передача и 12 ламп оборотов. Сверху вода, масло и отрыв до соседей.</em></li>
+<li data-h="320" data-w="spotter"><span>Споттер</span><em>Радар без фона или капсулы у центра экрана: сразу видно, где соседняя машина.</em></li>
+<li data-h="300" data-w="wind"><span>Ветер</span><em>Откуда дует относительно машины и с какой силой.</em></li>
+<li data-h="320" data-w="pace"><span>Темп</span><em>Твой темп против соседей по кругам: кто быстрее и насколько.</em></li>
+<li data-h="360" data-w="chat"><span>Чат</span><em>Чат Twitch, YouTube и VK прямо поверх игры, для стримеров.</em></li>
+<li data-h="300" data-w="pit"><span>Пит-лимитер</span><em>Где начинается пит-лейн и когда можно выключить лимитер.</em></li>
+<li data-h="280" data-w="p2p"><span>Push to Pass</span><em>Сколько осталось P2P или Overtake и когда можно жать снова.</em></li>
+<li data-h="280" data-w="stopped"><span>Стоячая машина</span><em>Предупреждает о машине, которая стоит или едет медленно впереди.</em></li>
+</ol>
 </div>
-<article class="step wrap">
-<div class="txt"><i>01</i><h3><span>Релатив</span></h3><p><span>Машины рядом с тобой по трассе и отрыв до сотых. Кого ты обогнал на круг, видно красным, кто обогнал тебя, синим.</span></p></div>
-<div class="lw" data-h="420" data-w="relative"><canvas></canvas></div>
-</article>
-<article class="step wrap flip">
-<div class="txt"><i>02</i><h3><span>Инпуты</span></h3><p><span>Газ, тормоз, руль и передача. Сверху 12 ламп оборотов, как в настоящей машине, вода, масло и отрыв до соседей.</span></p></div>
-<div class="lw" data-h="260" data-w="inputs"><canvas></canvas></div>
-</article>
-<article class="step wrap">
-<div class="txt"><i>03</i><h3><span>Топливо</span></h3><p><span>Расход за круг, на сколько кругов хватит и сколько залить на пит-стопе, чтобы доехать до финиша.</span></p></div>
-<div class="lw sm" data-h="360" data-w="fuel"><canvas></canvas></div>
-</article>
-<article class="step wrap flip">
-<div class="txt"><i>04</i><h3><span>Споттер</span></h3><p><span>Капсулы у центра экрана или радар без фона: сразу видно, где соседняя машина.</span></p></div>
-<div class="lw sm" data-h="300" data-w="spotter"><canvas></canvas></div>
-</article>
-<div class="wrap more">
-<h3 class="mid"><span>И ещё</span></h3>
-<div class="grid">
-<figure><div class="lw" data-h="230" data-w="wind"><canvas></canvas></div><figcaption><span>Ветер</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="pace"><canvas></canvas></div><figcaption><span>Темп</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="p2p"><canvas></canvas></div><figcaption>Push to Pass</figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="stopped"><canvas></canvas></div><figcaption><span>Стоячая машина</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="pit"><canvas></canvas></div><figcaption><span>Пит-лимитер</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="chat"><canvas></canvas></div><figcaption><span>Чат Twitch, YouTube, VK</span></figcaption></figure>
+<div class="tr">
+<div class="panel" id="panel"></div>
+<div class="pcap"><b id="pnum">01</b><span>/ 11</span><p id="pdesc"></p></div>
 </div>
-<p class="also"><span>Плюс профили раскладок, источники для OBS и ливреи Trading Paints прямо в программе.</span></p>
+</div>
 </div>
 </section>
 <section class="window" id="window">
@@ -117,7 +112,7 @@
 <h2 class="big"><span>Всё в одном окне</span></h2>
 <p class="lead"><span>Слева виджеты, справа живое превью: любая настройка сразу видна. Светлая и тёмная тема, профили раскладок.</span></p>
 <div class="cta pc"><button class="btn ink" id="tryYes"><span>Открыть демо</span></button></div>
-<img alt="" class="still" height="900" loading="lazy" src="../assets/w2/widgets.webp" width="1440"/>
+<img alt="" class="still" height="900" id="still" loading="lazy" src="../assets/w2/widgets.webp" width="1440"/>
 </div>
 </section>
 <section class="wrap rl rv" id="racelab">
@@ -168,8 +163,8 @@
 </div>
 <div class="toast" id="toast"><span>Загрузка началась. Запусти SlipStream.exe из своей папки.</span></div>
 <script src="../js/app-data.js?v=302"></script>
-<script src="../js/wlive.js?v=301"></script>
+<script src="../js/wlive.js?v=311"></script>
 <script src="../js/app.js?v=302"></script>
-<script src="../js/v3.js?v=302"></script>
+<script src="../js/v3.js?v=312"></script>
 </body>
 </html>

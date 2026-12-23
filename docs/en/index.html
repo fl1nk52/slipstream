@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
-<link href="../css/v3.css?v=303" rel="stylesheet"/>
+<link href="../css/v3.css?v=314" rel="stylesheet"/>
 <link href="../css/app.css?v=301" rel="stylesheet"/>
 <script>
   (function () {
@@ -68,48 +68,43 @@
 </header>
 <main id="top">
 <section class="hero">
-<div class="wrap">
+<div class="wrap hero-in">
+<div class="hero-t">
 <p class="kick"><span>Overlay for iRacing</span></p>
-<h1><span>Only what you<br/>need in a race</span></h1>
-<p class="lead"><span>Standings, relative, fuel, spotter, inputs and seven more widgets. One small Windows exe, smooth even at 240 Hz.</span></p>
+<h1 class="rise"><span><b><i>Only</i></b><b><i>what you</i></b><b><i>need in</i></b><b><i>a race</i></b></span></h1>
+<p class="lead"><span>Eleven live widgets in one small Windows exe. Smooth even at 240 Hz.</span></p>
 <div class="cta">
 <a class="btn ink" href="#download"><span>Download</span></a>
 <a class="btn ghost pc" href="#window"><span>Try it in the browser</span></a>
 </div>
 </div>
-<div class="wrap hero-w"><div class="lw" data-h="560" data-w="standings"><canvas></canvas></div></div>
+<div class="lw hero-w wipe-in" data-h="620" data-w="standings"><canvas></canvas></div>
+</div>
 </section>
-<section class="tour" id="tour">
-<div class="wrap">
-<h2 class="big"><span>The overlay in short</span></h2>
+<section class="tour" id="tour" style="--n:11">
+<div class="tour-pin">
+<div class="wrap tour-in">
+<div class="tl">
+<p class="kick"><span>The overlay in short</span></p>
+<ol class="blist" id="blist">
+<li data-h="560" data-w="standings"><span>Standings</span><em>Every car by class: gaps, iRating, licence, best lap. Four table styles.</em></li>
+<li data-h="420" data-w="relative"><span>Relative</span><em>The cars around you on track, gaps in hundredths. Lapped cars are red, cars a lap up are blue.</em></li>
+<li data-h="380" data-w="fuel"><span>Fuel</span><em>Use per lap, laps left in the tank and how much to add to reach the finish.</em></li>
+<li data-h="260" data-w="inputs"><span>Inputs</span><em>Throttle, brake, wheel, gear and 12 rev lamps. On top: water, oil and the gaps around you.</em></li>
+<li data-h="320" data-w="spotter"><span>Spotter</span><em>A radar with no background or capsules near the centre: you see at once where the next car is.</em></li>
+<li data-h="300" data-w="wind"><span>Wind</span><em>Where the wind blows from relative to your car, and how hard.</em></li>
+<li data-h="320" data-w="pace"><span>Pace</span><em>Your pace against the cars around you, lap by lap.</em></li>
+<li data-h="360" data-w="chat"><span>Chat</span><em>Twitch, YouTube and VK chat over the game, for streamers.</em></li>
+<li data-h="300" data-w="pit"><span>Pit limiter</span><em>Where pit road starts and when you can turn the limiter off.</em></li>
+<li data-h="280" data-w="p2p"><span>Push to Pass</span><em>How much P2P or Overtake is left and when you can press it again.</em></li>
+<li data-h="280" data-w="stopped"><span>Stopped car</span><em>Warns you about a car stopped or crawling ahead.</em></li>
+</ol>
 </div>
-<article class="step wrap">
-<div class="txt"><i>01</i><h3><span>Relative</span></h3><p><span>The cars around you on track and the gap in hundredths. Cars you lapped are red, cars that lapped you are blue.</span></p></div>
-<div class="lw" data-h="420" data-w="relative"><canvas></canvas></div>
-</article>
-<article class="step wrap flip">
-<div class="txt"><i>02</i><h3><span>Inputs</span></h3><p><span>Throttle, brake, wheel and gear. On top, 12 rev lamps like in a real car, water, oil and the gaps to the cars around you.</span></p></div>
-<div class="lw" data-h="260" data-w="inputs"><canvas></canvas></div>
-</article>
-<article class="step wrap">
-<div class="txt"><i>03</i><h3><span>Fuel</span></h3><p><span>Use per lap, how many laps are left in the tank and how much to add at the stop to reach the finish.</span></p></div>
-<div class="lw sm" data-h="360" data-w="fuel"><canvas></canvas></div>
-</article>
-<article class="step wrap flip">
-<div class="txt"><i>04</i><h3><span>Spotter</span></h3><p><span>Capsules near the screen centre or a radar with no background: you see at once where the car next to you is.</span></p></div>
-<div class="lw sm" data-h="300" data-w="spotter"><canvas></canvas></div>
-</article>
-<div class="wrap more">
-<h3 class="mid"><span>And more</span></h3>
-<div class="grid">
-<figure><div class="lw" data-h="230" data-w="wind"><canvas></canvas></div><figcaption><span>Wind</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="pace"><canvas></canvas></div><figcaption><span>Pace</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="p2p"><canvas></canvas></div><figcaption>Push to Pass</figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="stopped"><canvas></canvas></div><figcaption><span>Stopped car</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="pit"><canvas></canvas></div><figcaption><span>Pit limiter</span></figcaption></figure>
-<figure><div class="lw" data-h="230" data-w="chat"><canvas></canvas></div><figcaption><span>Twitch, YouTube, VK chat</span></figcaption></figure>
+<div class="tr">
+<div class="panel" id="panel"></div>
+<div class="pcap"><b id="pnum">01</b><span>/ 11</span><p id="pdesc"></p></div>
 </div>
-<p class="also"><span>Plus layout profiles, OBS sources and Trading Paints liveries right in the app.</span></p>
+</div>
 </div>
 </section>
 <section class="window" id="window">
@@ -117,7 +112,7 @@
 <h2 class="big"><span>All in one window</span></h2>
 <p class="lead"><span>Widgets on the left, a live preview on the right: every setting shows at once. Light and dark theme, layout profiles.</span></p>
 <div class="cta pc"><button class="btn ink" id="tryYes"><span>Open the demo</span></button></div>
-<img alt="" class="still" height="900" loading="lazy" src="../assets/w2/widgets.webp" width="1440"/>
+<img alt="" class="still" height="900" id="still" loading="lazy" src="../assets/w2/widgets.webp" width="1440"/>
 </div>
 </section>
 <section class="wrap rl rv" id="racelab">
@@ -168,8 +163,8 @@
 </div>
 <div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
 <script src="../js/app-data.js?v=302"></script>
-<script src="../js/wlive.js?v=301"></script>
+<script src="../js/wlive.js?v=311"></script>
 <script src="../js/app.js?v=302"></script>
-<script src="../js/v3.js?v=302"></script>
+<script src="../js/v3.js?v=312"></script>
 </body>
 </html>

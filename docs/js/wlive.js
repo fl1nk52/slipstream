@@ -1489,6 +1489,7 @@
       if (s.NickColors === 1) return hex(cs.Accent); if (s.NickColors === 2) return hex(cs.Text);
       let c = m[2];
       if (!c) { let h = 0; for (const x of m[1]) h = (h * 31 + x.charCodeAt(0)) | 0; c = NP[(h & 0x7FFFFFFF) % NP.length]; }
+      if (onLight()) return vivid(c);
       const l = luma(c); if (l < 0.5) c = mix(c, WHITE, Math.min(0.6, (0.5 - l) * 1.6 + 0.15));
       return c;
     }
