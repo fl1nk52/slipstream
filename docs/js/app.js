@@ -280,6 +280,7 @@
         pw.appendChild(tile(D.pal[2], L('theme.dark'), () => { S.AppPalette = 2; retheme(); }, S.AppPalette === 2));
         [4, 1, 0, 5, 3].forEach(k => pw.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.AppPalette = k; retheme(); }, S.AppPalette === k)));
         pg.append(pw, note(L('lk.appd')));
+        pg.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
         pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
         const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
@@ -470,6 +471,8 @@
         [['i.trace', 'ShowTrace'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch'], ['i.steering', 'ShowSteering'], ['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
         g.appendChild(wp);
         g.appendChild(Row(L('i.wheel'), Segment([L('i.wh.round'), L('i.wh.gt')], cl(s.WheelStyle, 0, 1), i => s.WheelStyle = i)));
+        g.appendChild(Row(L('i.smooth'), Segment([L('i.sm.0'), L('i.sm.1'), L('i.sm.2'), L('i.sm.3')], cl(s.Smoothing || 0, 0, 3), i => s.Smoothing = i)));
+        g.appendChild(note(L('i.smoothd')));
         g.appendChild(Row(L('i.seconds'), Number_(() => s.TraceSeconds, v => s.TraceSeconds = v, 2, 30, 1)));
         g.appendChild(Row(L('i.tracewidth'), Number_(() => s.TraceWidth, v => s.TraceWidth = v, 60, 1200, 20)));
         g.appendChild(Row(L('i.height'), Number_(() => s.Height, v => s.Height = v, 40, 400, 5)));
@@ -599,7 +602,7 @@
         const demoOn = S.DemoWhenDisconnected !== false;
         const d = E('button', 'sa-btn w2-demo' + (demoOn ? ' acc' : '')); d.type = 'button'; d.title = L(demoOn ? 'win.demooff' : 'win.demoon');
         d.appendChild(svg(demoOn ? 'M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5' : 'M1.5,2.5 H14.5 V11.5 H1.5 Z M5.5,14 H10.5 M2.5,14.5 L13.5,0.5'));
-        d.onclick = () => { S.DemoWhenDisconnected = !demoOn; buildBar(); if (view(cur) === 'w') livePanel(); };
+        d.onclick = () => { S.DemoWhenDisconnected = !demoOn; buildBar(); };
         const moving = !S.Locked;
         const mv = Btn(L(moving ? 'win.moved' : 'win.move'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); buildBar(); }, moving);
         const hd = Btn(L(hidden ? 'win.show' : 'win.hide'), () => { hidden = !hidden; hooks.hide && hooks.hide(hidden); buildBar(); }, hidden);
@@ -644,10 +647,7 @@
       if (!panel) return;
       const old = panel.querySelector('.w2-live');
       const box = E('div', 'w2-live');
-      if (S.DemoWhenDisconnected === false) {
-        box.classList.add('none'); box.appendChild(E('div', 'w2-nodata', L('win.nodata')));
-        const b = Btn(L('win.demoask'), () => { S.DemoWhenDisconnected = true; buildBar(); livePanel(); }, true); box.appendChild(b);
-      } else {
+      {
         const cv = E('canvas'); box.appendChild(cv);
         if (window.SSW && SSW.has(cur)) live = SSW.card(cv, cur, Math.max(60, panel.clientHeight - 56), 2);
       }
