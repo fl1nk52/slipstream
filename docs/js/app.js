@@ -86,7 +86,29 @@
   }
 
   function glyph(d) { ICON._g = d; const s = icon('_g'); return s; }
-  const TABS = ['widgets', 'profiles', 'look', 'colors', 'paints', 'obs', 'behaviour'];
+  const SLOT = { accent: 'Accent', rowbg: 'RowBg', rowalt: 'RowAltBg', header: 'HeaderBg', player: 'PlayerBg', lapahead: 'LapAheadBg', lapbehind: 'LapBehindBg', lapaheadt: 'LapAheadText', lapbehindt: 'LapBehindText', pit: 'PitText', text: 'Text', dim: 'DimText', pos: 'Positive', neg: 'Negative', purple: 'Purple', warn1: 'Warn1', warn2: 'Warn2', active: 'Active', recharge: 'Recharge' };
+  const WCL = (...a) => a.map(i => { const p = i.indexOf('='); return p < 0 ? [i, 'col.c.' + i] : [i.slice(0, p), 'col.c.' + i.slice(p + 1)]; });
+  const WCOL = {
+    standings: WCL('text', 'dim', 'accent', 'header', 'rowbg', 'rowalt', 'player', 'pos', 'neg', 'purple', 'pit'),
+    relative: WCL('text', 'dim', 'accent', 'header', 'rowbg', 'rowalt', 'player', 'lapahead', 'lapaheadt', 'lapbehind', 'lapbehindt', 'pit', 'pos', 'neg'),
+    fuel: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=track', 'pos=enough', 'neg=short'),
+    pace: WCL('text', 'dim', 'accent', 'header', 'rowbg', 'rowalt', 'player', 'pos=faster', 'neg=slower'),
+    stopped: WCL('text', 'dim', 'header', 'rowbg=bg', 'warn1', 'warn2', 'neg=now'),
+    chat: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'neg=offline'),
+    pit: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=track', 'pos=speedok', 'neg=toofast'),
+    p2p: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=track', 'pos=ready', 'active', 'recharge'),
+    wind: WCL('text', 'dim', 'accent', 'header', 'rowbg=bg', 'rowalt=dial'),
+    inputs: WCL('text', 'dim', 'rowbg=bg', 'neg=hot', 'lapaheadt', 'lapbehindt'),
+    spotter: WCL('text=lines', 'rowalt=track'),
+  };
+  const WEXTRA = {
+    spotter: [['sp.car', 'CarColor'], ['sp.danger', 'DangerColor']],
+    inputs: [['i.throttle', 'ThrottleColor'], ['i.brake', 'BrakeColor'], ['i.clutch', 'ClutchColor'], ['i.abs', 'AbsColor'], ['i.tc', 'TcColor'], ['i.shiftup', 'ShiftUpColor'], ['i.shiftdown', 'ShiftDownColor'], ['i.shiftfail', 'ShiftFailColor']],
+  };
+  const sameC = (a, b) => String(a || '').toUpperCase() === String(b || '').toUpperCase();
+  const wGet = (w, k) => w.Own && w.Own[k] ? w.Own[k] : S.Colors[SLOT[k]];
+  function wSet(w, k, v) { const o = Object.assign({}, w.Own || {}); if (v == null || sameC(v, S.Colors[SLOT[k]])) delete o[k]; else o[k] = v; w.Own = Object.keys(o).length ? o : null; }
+  const TABS = ['widgets', 'profiles', 'look', 'paints', 'obs', 'behaviour'];
   const WPAGES = ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'wind', 'pace', 'chat', 'pit', 'p2p', 'stopped'];
   const FLAME = 'M8,1.5 C8.6,4 11.5,5.2 11.5,9 A3.5,3.5 0 0 1 4.5,9 C4.5,7.2 5.6,6.1 6.2,4.9 C6.4,6.1 7,6.8 7.6,6.8 C7.6,5 7,3.6 8,1.5 Z';
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
@@ -238,7 +260,34 @@
       const g = E('div', 'grid'); for (let i = 0; i < 7 * 20; i++) g.appendChild(E('i'));
       c.append(t, g); return c;
     }
-    function Common(w) {
+    /* Colours(): every colour of one widget as tiles, a per-colour undo, back to the preset, same for all */
+    function Colours(w) {
+      const key = WPAGES.find(k => S[k] === w); if (!key || (!WCOL[key] && !WEXTRA[key])) return;
+      const g = group(L('tab.colors')), grid = E('div', 'sa-ctiles'), refresh = [];
+      const def = D.def[{ inputs: 'InputsSettings', spotter: 'SpotterSettings' }[key]];
+      const stock = p => def && def.p[p];
+      const back = Btn(L('col.reset')), all = Btn(L('col.all')); all.title = L('col.alld');
+      const look = () => { const own = !!w.Own, more = (WEXTRA[key] || []).some(([, p]) => !sameC(w[p], stock(p))); back.disabled = !(own || more); all.disabled = !own; };
+      const edited = () => { changed(); look(); };
+      const tileC = (label, get, set, isOwn) => {
+        const t = E('div', 'sa-ctile'), sw = E('button', 'sw'), inp = E('input', 'sa-hidden'), code = E('input', 'code'), undo = E('button', 'undo', '↺');
+        sw.type = undo.type = 'button'; inp.type = 'color'; undo.title = L('col.back'); sw.title = L('pick');
+        const sync = () => { const v = get(); sw.style.background = '#' + v.slice(-6); code.value = v; inp.value = '#' + v.slice(-6).toLowerCase(); undo.style.visibility = isOwn() ? 'visible' : 'hidden'; };
+        const apply = h => { h = h.trim(); if (h[0] !== '#') h = '#' + h; if (h.length === 7) h = '#FF' + h.slice(1); if (/^#[0-9a-f]{8}$/i.test(h) && !sameC(h, get())) { set(h.toUpperCase()); edited(); } sync(); };
+        sw.onclick = () => inp.click(); inp.oninput = () => apply(get().slice(0, 3) + inp.value.slice(1)); code.onchange = () => apply(code.value);
+        undo.onclick = () => { set(null); edited(); sync(); };
+        const tx = E('div'); tx.append(E('span', null, L(label)), E('div', 'ln')); tx.lastChild.append(code, undo);
+        t.append(sw, tx, inp); refresh.push(sync); sync(); return t;
+      };
+      (WEXTRA[key] || []).forEach(([l, p]) => grid.appendChild(tileC(l, () => w[p], v => w[p] = v == null ? stock(p) : v, () => !sameC(w[p], stock(p)))));
+      (WCOL[key] || []).forEach(([k, l]) => grid.appendChild(tileC(l, () => wGet(w, k), v => wSet(w, k, v), () => !!(w.Own && w.Own[k]))));
+      back.onclick = () => { w.Own = null; (WEXTRA[key] || []).forEach(([, p]) => w[p] = stock(p)); refresh.forEach(f => f()); edited(); };
+      all.onclick = () => { if (!w.Own) return; const keys = Object.keys(w.Own), c = Object.assign({}, S.Colors); keys.forEach(k => c[SLOT[k]] = w.Own[k]); S.Colors = c; WPAGES.forEach(n => { const x = S[n]; if (x && x.Own) { keys.forEach(k => { if (x.Own) wSet(x, k, null); }); } }); refresh.forEach(f => f()); edited(); };
+      const bt = E('div', 'sa-wrap'); bt.appendChild(back); if (WCOL[key]) bt.appendChild(all);
+      g.append(grid, bt, note(L('col.note'))); look();
+    }
+    function Common(w) { Common0(w); Colours(w); }
+    function Common0(w) {
       const g = group(null);
       g.appendChild(Check(L('c.enabled'), () => w.Enabled, v => { w.Enabled = v; widgetChanged(); if (list) list.refresh(); }));
       g.appendChild(Row(L('c.scale'), Slider(() => w.Scale, v => w.Scale = v, 0.4, 3, '0.00')));
@@ -291,23 +340,19 @@
         pg.append(pw, note(L('lk.appd')));
         pg.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
         pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
+        const pr = group(L('lk.presets')), pt = E('div', 'sa-wrap');
+        [6, 2, 4, 1, 0, 5, 3].forEach(k => pt.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); changed(); rebuildView(); })));
+        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
+        save.append(nm, Btn(L('my.save'), () => say(ru() ? 'В программе пресет сохранится под этим именем' : 'In the app the preset is saved under this name')));
+        pt.appendChild(save); pr.append(pt, note(L('lk.presetsd')));
+        const own = WPAGES.filter(k => S[k] && S[k].Own);
+        if (own.length) pr.appendChild(Row(L('lk.own'), Btn(L('lk.ownreset'), () => { own.forEach(k => S[k].Own = null); changed(); rebuildView(); }), own.map(k => L('w.' + k)).join(', ')));
         const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
         const lw = E('div', 'sa-langs'); LANGS.forEach(([c, n]) => { const b = Btn(n, () => setLang(c), S.Language === c); lw.appendChild(b); });
         t.appendChild(Row(L('g.language'), lw));
       },
       streak() { group(null).appendChild(streak()); },
-      colors() {
-        const th = group(L('c.theme')), tp = E('div', 'sa-wrap');
-        [2, 4, 1, 0, 5, 3].forEach(k => tp.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); retheme(); })));
-        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
-        save.append(nm, Btn(L('my.save'), () => say(ru() ? 'В программе палитра сохранится под этим именем' : 'In the app the palette is saved under this name')));
-        tp.appendChild(save); th.appendChild(tp);
-        const g = group(L('tab.colors')), c = S.Colors;
-        [['accent', 'Accent'], ['rowbg', 'RowBg'], ['rowalt', 'RowAltBg'], ['header', 'HeaderBg'], ['player', 'PlayerBg'], ['lapahead', 'LapAheadBg'], ['lapbehind', 'LapBehindBg'],
-          ['text', 'Text'], ['dim', 'DimText'], ['pos', 'Positive'], ['neg', 'Negative'], ['purple', 'Purple'], ['pit', 'PitText']]
-          .forEach(([k, p]) => g.appendChild(Row(L('col.c.' + k), ColorCtl(() => c[p], v => { c[p] = v; if (S.AppPalette < 0) theme(root); }))));
-      },
       paints() {
         const s = S.Paints, g = group(L('tp.title'));
         g.appendChild(Check(L('tp.on'), () => s.Enabled, v => s.Enabled = v, L('tp.ond')));
@@ -464,8 +509,6 @@
         }
         g.appendChild(Row(L('sp.carlen'), Number_(() => s.CarLengthM, v => s.CarLengthM = v, 3, 6, .1)));
         g.appendChild(Check(L('sp.guides'), () => s.ShowGuides, v => s.ShowGuides = v));
-        g.appendChild(Row(L('sp.car'), ColorCtl(() => s.CarColor, v => s.CarColor = v)));
-        g.appendChild(Row(L('sp.danger'), ColorCtl(() => s.DangerColor, v => s.DangerColor = v)));
       },
       inputs() {
         const s = S.inputs; Common(s); const g = group(L('tab.inputs'));
@@ -486,15 +529,10 @@
         g.appendChild(Row(L('i.seconds'), Number_(() => s.TraceSeconds, v => s.TraceSeconds = v, 2, 30, 1)));
         g.appendChild(Row(L('i.tracewidth'), Number_(() => s.TraceWidth, v => s.TraceWidth = v, 60, 1200, 20)));
         g.appendChild(Row(L('i.height'), Number_(() => s.Height, v => s.Height = v, 40, 400, 5)));
-        g.appendChild(Row(L('i.throttle'), ColorCtl(() => s.ThrottleColor, v => s.ThrottleColor = v)));
-        g.appendChild(Row(L('i.brake'), ColorCtl(() => s.BrakeColor, v => s.BrakeColor = v)));
-        g.appendChild(Row(L('i.abs'), ColorCtl(() => s.AbsColor, v => s.AbsColor = v)));
         const sty = [L('i.st.line'), L('i.st.marks'), L('i.st.both')];
         g.appendChild(Row(L('i.absstyle'), Segment(sty, cl(s.AbsStyle, 0, 2), i => s.AbsStyle = i)));
         g.appendChild(Check(L('i.showtc'), () => s.ShowTc, v => s.ShowTc = v));
-        g.appendChild(Row(L('i.tc'), ColorCtl(() => s.TcColor, v => s.TcColor = v)));
         g.appendChild(Row(L('i.tcstyle'), Segment(sty, cl(s.TcStyle, 0, 2), i => s.TcStyle = i)));
-        g.appendChild(Row(L('i.clutch'), ColorCtl(() => s.ClutchColor, v => s.ClutchColor = v)));
         g.appendChild(Row(L('i.labels'), Segment([L('i.top'), L('i.bottom')], s.BarLabelsTop ? 0 : 1, i => s.BarLabelsTop = i === 0)));
         g.appendChild(Check(L('i.fps'), () => s.ShowFps, v => s.ShowFps = v));
         const tg = group(L('i.tachgroup'));
@@ -506,7 +544,6 @@
           .forEach(([k, p]) => tg.appendChild(Row(L('i.tl.' + k), ColorCtl(() => s[p], v => s[p] = v))));
         const sg = group(L('i.shift'));
         sg.appendChild(Check(L('i.shiftglow'), () => s.ShiftGlow, v => s.ShiftGlow = v));
-        [['up', 'ShiftUpColor'], ['down', 'ShiftDownColor'], ['fail', 'ShiftFailColor']].forEach(([k, p]) => sg.appendChild(Row(L('i.shift' + k), ColorCtl(() => s[p], v => s[p] = v))));
       },
       pit() {
         const s = S.pit; Common(s); const g = group(L('tab.pit'));

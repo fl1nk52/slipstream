@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Tes anciens réglages et la pla
 #i.sm.1	Léger
 12 languages	12 langues
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tout le programme existe aussi en allemand, français, espagnol, italien, portugais, néerlandais, polonais, roumain, chinois et japonais. Choisis la tienne en haut de la fenêtre ou dans Apparence.
+This window only. Overlays are coloured below, in the presets.	Seulement cette fenêtre. Les overlays se colorent plus bas, avec les préréglages.
+Main colour	Couleur principale
+Save as my preset	Enregistrer comme mon préréglage
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Le thème de cette fenêtre, les préréglages des overlays, la police et la langue. Chaque widget a aussi ses propres couleurs sur sa page.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Thème de cette fenêtre, préréglages des overlays, police et langue. Pour tout agrandir dans la fenêtre, étire-la simplement.
+Overlay presets	Préréglages des overlays
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Un préréglage colore tous les widgets d'un coup. Chaque couleur se change séparément sur la page du widget.
+Widgets with their own colours	Widgets avec leurs propres couleurs
+Reset them	Réinitialiser
+Back to the preset colours	Revenir aux couleurs du préréglage
+Same for all widgets	Pareil pour tous les widgets
+The colours you changed here go to the other widgets too.	Les couleurs changées ici s'appliquent aussi aux autres widgets.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Seul ce widget change. Le reste vient du préréglage de la page Apparence.
+Undo this colour	Annuler cette couleur
+Bar background	Fond de la barre
+Dial	Cadran
+Lines and road	Lignes et route
+Name of a lapped car	Nom d'un pilote à un tour
+Name of a car a lap up	Nom d'un pilote avec un tour d'avance
+Enough fuel	Assez de carburant
+Not enough fuel	Pas assez de carburant
+You are faster	Tu es plus rapide
+You are slower	Tu es plus lent
+5 to 10 seconds	De 5 à 10 secondes
+2 to 5 seconds	De 2 à 5 secondes
+Under 2 seconds	Moins de 2 secondes
+Channel not connected	Chaîne non connectée
+Speed is fine	Vitesse correcte
+Too fast	Trop vite
+Recharging	En recharge
+Water or oil too hot	Eau ou huile trop chaude
+Own colours for every widget	Des couleurs propres à chaque widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Ouvre la page d'un widget et clique sur une couleur : seul ce widget change. Un bouton donne la même chose à tous les autres. Les préréglages sont maintenant sur la page Apparence.

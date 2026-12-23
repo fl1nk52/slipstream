@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Twoje dawne ustawienia i miejsc
 #i.sm.1	Lekkie
 12 languages	12 języków
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Cały program także po niemiecku, francusku, hiszpańsku, włosku, portugalsku, niderlandzku, polsku, rumuńsku, chińsku i japońsku. Język wybierzesz u góry okna lub w Wyglądzie.
+This window only. Overlays are coloured below, in the presets.	Tylko to okno. Nakładki pokolorujesz niżej, gotowymi zestawami.
+Main colour	Kolor główny
+Save as my preset	Zapisz jako mój zestaw
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Motyw tego okna, gotowe zestawy kolorów nakładek, czcionka i język. Każdy widżet ma też własne kolory na swojej stronie.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Motyw tego okna, zestawy kolorów nakładek, czcionka i język. Aby powiększyć wszystko w oknie, po prostu je rozciągnij.
+Overlay presets	Gotowe zestawy kolorów nakładek
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Zestaw koloruje wszystkie widżety naraz. Pojedyncze kolory zmienisz na stronie każdego widżetu.
+Widgets with their own colours	Widżety z własnymi kolorami
+Reset them	Przywróć
+Back to the preset colours	Wróć do kolorów zestawu
+Same for all widgets	Tak samo we wszystkich
+The colours you changed here go to the other widgets too.	Kolory zmienione tutaj dostaną też pozostałe widżety.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Zmienia się tylko ten widżet. Reszta pochodzi z zestawu na stronie Wygląd.
+Undo this colour	Cofnij ten kolor
+Bar background	Tło paska
+Dial	Tarcza
+Lines and road	Linie i droga
+Name of a lapped car	Nazwisko zdublowanego
+Name of a car a lap up	Nazwisko kierowcy o okrążenie z przodu
+Enough fuel	Paliwa wystarczy
+Not enough fuel	Za mało paliwa
+You are faster	Jesteś szybszy
+You are slower	Jesteś wolniejszy
+5 to 10 seconds	Od 5 do 10 sekund
+2 to 5 seconds	Od 2 do 5 sekund
+Under 2 seconds	Poniżej 2 sekund
+Channel not connected	Kanał niepołączony
+Speed is fine	Prędkość w normie
+Too fast	Za szybko
+Recharging	Ładowanie
+Water or oil too hot	Przegrzana woda lub olej
+Own colours for every widget	Własne kolory każdego widżetu
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Otwórz stronę widżetu i kliknij kolor: zmieni się tylko on. Jednym przyciskiem to samo dostaną wszystkie pozostałe. Gotowe zestawy są teraz na stronie Wygląd.

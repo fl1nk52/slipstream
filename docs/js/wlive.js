@@ -352,6 +352,15 @@
     };
     return o;
   }
+  const SLOT = { accent: 'Accent', rowbg: 'RowBg', rowalt: 'RowAltBg', header: 'HeaderBg', player: 'PlayerBg', lapahead: 'LapAheadBg', lapbehind: 'LapBehindBg', lapaheadt: 'LapAheadText', lapbehindt: 'LapBehindText', pit: 'PitText', text: 'Text', dim: 'DimText', pos: 'Positive', neg: 'Negative', purple: 'Purple', warn1: 'Warn1', warn2: 'Warn2', active: 'Active', recharge: 'Recharge' };
+  /* WidgetColors.Effective: the palette with this widget's own colours on top, cached per (own, palette) */
+  function EF(w, c) {
+    const o = w && w.Own; if (!o) return c;
+    if (w._pc && w._po === o && w._pf === c) return w._pc;
+    const d = Object.assign({}, c); for (const k in o) if (SLOT[k]) d[SLOT[k]] = o[k];
+    Object.defineProperty(w, '_pc', { value: d, writable: true, configurable: true }); Object.defineProperty(w, '_po', { value: o, writable: true, configurable: true }); Object.defineProperty(w, '_pf', { value: c, writable: true, configurable: true });
+    return d;
+  }
   const onLight = () => luma(hex(SS().Colors.RowBg)) > 0.5;
   const inkC = () => onLight() ? 0xFF000000 : 0xFFFFFFFF;
   function vivid(c) {
@@ -603,7 +612,7 @@
       return x + w + size * 1.1;
     }
     function draw() {
-      const all = SS(), s = all.standings, cs = all.Colors;
+      const all = SS(), s = all.standings, cs = EF(s, all.Colors);
       Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
       const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
       const rowH = Math.round(fs * (s.Condensed ? 1.55 : 1.9)), gp = Math.max(2, Math.round(fs * 0.3)), st = tclamp(s.Style), rg = rowGap(st, fs);
@@ -766,7 +775,7 @@
       return x + w + size;
     }
     function draw() {
-      const all = SS(), s = all.relative, cs = all.Colors;
+      const all = SS(), s = all.relative, cs = EF(s, all.Colors);
       Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
       const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1), rowH = Math.round(fs * 1.9), st = tclamp(s.Style), rg = rowGap(st, fs), pitch = rowH + rg;
       const dec = clamp(s.Decimals, 1, 3), cols = [];
@@ -873,7 +882,7 @@
       P.text(value, x, y + lh, w - 6, h - lh, fs * 1.15, vb, AL, true, true);
     }
     function draw() {
-      const all = SS(), s = all.fuel, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+      const all = SS(), s = all.fuel, cs = EF(s, all.Colors), fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
       const g = s.Gallons, V = l => (g ? l * 0.264172 : l).toFixed(1), V2 = l => (g ? l * 0.264172 : l).toFixed(2), unit = L(g ? 'f.u.gal' : 'f.u.l');
       const n = clamp(s.AvgLaps | 0, 1, 20), b = R.burns.slice(-n), avg = b.reduce((a, v) => a + v, 0) / b.length, last = R.burns[R.burns.length - 1];
       const me = M.player, fuel = R.fuel, tank = 100;
@@ -929,7 +938,7 @@
       return out.sort((a, b) => Math.abs(a) - Math.abs(b));
     }
     function draw() {
-      const all = SS(), sp = all.spotter, cs = all.Colors, H = Math.max(40, sp.BarHeight), bw = Math.max(3, sp.BarWidth);
+      const all = SS(), sp = all.spotter, cs = EF(sp, all.Colors), H = Math.max(40, sp.BarHeight), bw = Math.max(3, sp.BarWidth);
       const carLen = clamp(sp.CarLengthM, 2, 10), lr = R.lr;
       const dt = last > 0 ? clamp(NOW - last, 0, 0.1) : 0; last = NOW;
       const ease = (si, target) => { if (isNaN(shown[si])) shown[si] = target; else shown[si] += (target - shown[si]) * (1 - Math.exp(-dt / 0.05)); return shown[si]; };
@@ -1008,7 +1017,7 @@
   }
   function drawTach(t, x, y, w, h, mo) {
     if (w < 24 || h < 1) return;
-    const all = SS(), cs = all.Colors, s = all.inputs;
+    const all = SS(), s = all.inputs, cs = EF(s, all.Colors);
     const red = t.red, shift = t.shift > 0 ? t.shift : red > 0 ? red * 0.93 : 7000;
     const first = t.first > 0 && t.first < shift ? t.first : shift * 0.82, blink = t.blink > 0 ? t.blink : 0;
     let hi = blink > shift ? blink : shift + Math.max(100, (shift - first) * 0.25);
@@ -1145,7 +1154,7 @@
     }
     function draw() {
       sample();
-      const all = SS(), s = all.inputs, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+      const all = SS(), s = all.inputs, cs = EF(s, all.Colors), fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
       const h = Math.max(40, s.Height), pad = 6, traceW = s.ShowTrace ? Math.max(60, s.TraceWidth) : 0, barW = Math.max(8, fs * 0.95);
       const nBars = s.ShowBars ? (s.ShowClutch ? 3 : 2) : 0, barsW = nBars ? nBars * (barW + 5) + 4 : 0, wheelD = s.ShowSteering ? h - pad * 2 : 0;
       const gearW = s.ShowGearSpeed ? fs * 4.2 : 0, bbW = 0;
@@ -1226,7 +1235,7 @@
   W.pit = function () {
     return {
       draw() {
-        const all = SS(), ps = all.pit, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const all = SS(), ps = all.pit, cs = EF(ps, all.Colors), fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
         const speed = 78, limit = 80, dist = 120, width = Math.round(fs * 15), pad = Math.round(fs * 0.7), bannerH = Math.round(fs * 2.6);
         const okC = hex(cs.Positive), badC = hex(cs.Negative), accC = hex(cs.Accent), bodyH = Math.round(fs * 3.0) + Math.round(fs * 2.4);
         P.part(css(cs.RowBg, bg), 0, bannerH, width, bodyH, 6, false);
@@ -1256,7 +1265,7 @@
     }
     return {
       draw() {
-        const all = SS(), ss = all.safety, cs = all.Colors, fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
+        const all = SS(), ss = all.safety, cs = EF(ss, all.Colors), fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
         const me = M.player, turns = 19, corners = Math.max(0, me.prog) * turns, inc = 2, atEnd = (Math.max(0, me.prog) + Math.ceil(R.remain / me.pace) + 1 - me.pct) * turns;
         const start = 1.89, delta = corners * 0.00125 - inc * 0.04, proj = start + delta, clean = start + atEnd * 0.00125 - inc * 0.04;
         const safeLeft = Math.max(0, Math.floor(corners * 0.00125 / 0.04) - inc);
@@ -1319,7 +1328,7 @@
     const wrap = a => { a %= Math.PI * 2; if (a > Math.PI) a -= Math.PI * 2; if (a <= -Math.PI) a += Math.PI * 2; return a; };
     return {
       draw() {
-        const all = SS(), ws = all.wind, cs = all.Colors, fs = clamp(ws.FontSize, 8, 32), bg = clamp(ws.BgOpacity, 0, 1);
+        const all = SS(), ws = all.wind, cs = EF(ws, all.Colors), fs = clamp(ws.FontSize, 8, 32), bg = clamp(ws.BgOpacity, 0, 1);
         const pad = Math.round(fs * 0.8), width = Math.round(fs * 12), headH = Math.round(fs * 2.3), dial = width - pad * 2, labelH = ws.ShowLabel ? Math.round(fs * 2.0) : 0;
         const height = headH + pad * 0.7 + dial + (labelH > 0 ? labelH : pad * 0.7), txt = css(cs.Text);
         const target = wrap(R.windDir - R.yaw), v = Math.max(0, R.windVel), dt = last > 0 ? clamp(NOW - last, 0, 0.2) : 0; last = NOW;
@@ -1366,7 +1375,7 @@
     const Sec = s => s < 0 ? '—' : s >= 100 ? Math.round(s) + 's' : s.toFixed(1) + 's';
     return {
       draw() {
-        const all = SS(), ps = all.p2p, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const all = SS(), ps = all.p2p, cs = EF(ps, all.Colors), fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
         const pad = Math.round(fs * 0.75), width = Math.round(fs * 17), headH = Math.round(fs * 2.2), txt = css(cs.Text), dim = css(cs.DimText);
         const active = R.p2pActive, sc = active ? 0xFF3D8BF2 : hex(cs.Positive), left = R.p2pLeft;
         const rows = [];
@@ -1418,7 +1427,7 @@
   W.stopped = function () {
     return {
       draw() {
-        const all = SS(), ss = all.stopped, cs = all.Colors, fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
+        const all = SS(), ss = all.stopped, cs = EF(ss, all.Colors), fs = clamp(ss.FontSize, 8, 32), bg = clamp(ss.BgOpacity, 0, 1);
         const pad = Math.round(fs * 0.7), width = Math.round(fs * 15), headH = Math.round(fs * 1.7), mainH = Math.round(fs * 2.4), subH = ss.ShowName ? Math.round(fs * 1.25) : 0, noteH = Math.round(fs * 1.0);
         const height = headH + mainH + subH + noteH + pad * 0.4, ph = (NOW % 7.5) / 7.5, sec = 11 - ph * 10.5, dist = sec * 40;
         const band = sec > 10 ? 0 : sec > 5 ? 1 : sec > 2 ? 2 : 3, col = [hex(cs.Text), vivid(0xFFFFD23F), vivid(0xFF8A3D | 0xFF000000), hex(cs.Negative)][band];
@@ -1445,7 +1454,7 @@
   W.pace = function () {
     return {
       draw() {
-        const all = SS(), ps = all.pace, cs = all.Colors, fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
+        const all = SS(), ps = all.pace, cs = EF(ps, all.Colors), fs = clamp(ps.FontSize, 8, 32), bg = clamp(ps.BgOpacity, 0, 1);
         const pad = Math.round(fs * 0.7), rowH = Math.round(fs * 1.75), headH = Math.round(fs * 2.0), dec = clamp(ps.Decimals, 1, 3);
         const wNum = fs * 2.8, wVal = fs * (3.4 + 0.5 * dec), wName = fs * 8.5, width = Math.round(pad + wNum + wName + wVal + pad), n = [5, 10].includes(ps.Laps) ? ps.Laps : 3;
         const me = M.player, src = ps.SameClass ? M.pg.rows : M.rows, pi = src.indexOf(me), want = clamp(ps.Rows, 2, 12), list = [];
@@ -1530,7 +1539,7 @@
     }
     return {
       draw() {
-        const all = SS(), s = all.chat, cs = all.Colors, fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
+        const all = SS(), s = all.chat, cs = EF(s, all.Colors), fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
         const Wd = Math.round(clamp(s.Width, 160, 1600)), H = Math.round(clamp(s.Height, 80, 1600)), bub = s.Style === 1, pad = Math.round(fs * 0.7), headH = s.ShowHeader ? Math.round(fs * 2.2) : 0;
         if (!bub) {
           if (headH) { P.part(css(cs.HeaderBg, bg), 0, 0, Wd, headH, 6, true); P.part(css(cs.RowBg, bg), 0, headH, Wd, H - headH, 6, false); P.rect(css(cs.Accent), 0, headH - 2, Wd, 2); }

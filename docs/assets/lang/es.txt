@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Tus ajustes y la posición de l
 #i.sm.1	Ligero
 12 languages	12 idiomas
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Todo el programa también en alemán, francés, español, italiano, portugués, neerlandés, polaco, rumano, chino y japonés. Elige el tuyo arriba en la ventana o en Apariencia.
+This window only. Overlays are coloured below, in the presets.	Solo esta ventana. Los overlays se colorean más abajo, con los ajustes listos.
+Main colour	Color principal
+Save as my preset	Guardar como mío
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	El tema de esta ventana, colores listos para los overlays, fuente e idioma. Cada widget tiene además sus propios colores en su página.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Tema de esta ventana, colores listos para overlays, fuente e idioma. Para ver todo más grande, estira la ventana.
+Overlay presets	Colores listos para overlays
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Colorea todos los widgets de una vez. Los colores sueltos se cambian en la página de cada widget.
+Widgets with their own colours	Widgets con colores propios
+Reset them	Restablecer
+Back to the preset colours	Volver a los colores base
+Same for all widgets	Igual en todos los widgets
+The colours you changed here go to the other widgets too.	Los colores que cambiaste aquí pasan también a los demás widgets.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Solo cambia este widget. Lo demás viene de los colores elegidos en Apariencia.
+Undo this colour	Deshacer este color
+Bar background	Fondo de la barra
+Dial	Esfera
+Lines and road	Líneas y pista
+Name of a lapped car	Nombre de un doblado
+Name of a car a lap up	Nombre de quien te saca una vuelta
+Enough fuel	Combustible suficiente
+Not enough fuel	Combustible insuficiente
+You are faster	Eres más rápido
+You are slower	Eres más lento
+5 to 10 seconds	De 5 a 10 segundos
+2 to 5 seconds	De 2 a 5 segundos
+Under 2 seconds	Menos de 2 segundos
+Channel not connected	Canal sin conexión
+Speed is fine	Velocidad correcta
+Too fast	Demasiado rápido
+Recharging	Recargando
+Water or oil too hot	Agua o aceite muy calientes
+Own colours for every widget	Colores propios para cada widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Abre la página de un widget y pulsa un color: solo cambia ese widget. Con un botón, los demás quedan igual. Los colores listos ahora están en Apariencia.

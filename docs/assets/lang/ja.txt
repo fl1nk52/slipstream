@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	これまでの設定とウィ�
 #i.sm.1	弱
 12 languages	12の言語
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	アプリ全体がドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、ルーマニア語、中国語、日本語にも対応しました。ウィンドウ上部か「外観」で選べます。
+This window only. Overlays are coloured below, in the presets.	このウィンドウだけの色です。オーバーレイの色は下のプリセットで変えられます。
+Main colour	メインの色
+Save as my preset	自分のプリセットとして保存
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	このウィンドウのテーマ、オーバーレイのプリセット、フォント、言語。各ウィジェットの色はそれぞれのページで変えられます。
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	このウィンドウのテーマ、オーバーレイのプリセット、フォント、言語。全体を大きくしたいときはウィンドウを広げてください。
+Overlay presets	オーバーレイのプリセット
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	プリセットはすべてのウィジェットの色を一度に変えます。個別の色は各ウィジェットのページで変えられます。
+Widgets with their own colours	個別の色があるウィジェット
+Reset them	リセット
+Back to the preset colours	プリセットの色に戻す
+Same for all widgets	すべてのウィジェットに適用
+The colours you changed here go to the other widgets too.	ここで変えた色をほかのウィジェットにも使います。
+Only this widget changes. The rest comes from the preset on the Appearance page.	変わるのはこのウィジェットだけです。ほかの色は「外観」のプリセットのままです。
+Undo this colour	この色を元に戻す
+Bar background	バーの背景
+Dial	文字盤
+Lines and road	線と路面
+Name of a lapped car	周回遅れの名前
+Name of a car a lap up	1周先行する車の名前
+Enough fuel	燃料が足りる
+Not enough fuel	燃料が足りない
+You are faster	自分が速い
+You are slower	自分が遅い
+5 to 10 seconds	5〜10秒
+2 to 5 seconds	2〜5秒
+Under 2 seconds	2秒未満
+Channel not connected	チャンネル未接続
+Speed is fine	速度は問題なし
+Too fast	速すぎる
+Recharging	回復中
+Water or oil too hot	水温か油温が高すぎる
+Own colours for every widget	ウィジェットごとの色
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	ウィジェットのページで色をクリックすると、そのウィジェットだけが変わります。ボタン1つでほかのすべてにも同じ色を使えます。プリセットは「外観」に移りました。

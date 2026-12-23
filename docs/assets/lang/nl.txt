@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Je oude instellingen en de plek
 #i.sm.1	Licht
 12 languages	12 talen
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Het hele programma nu ook in het Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Pools, Roemeens, Chinees en Japans. Kies je taal bovenin het venster of bij Uiterlijk.
+This window only. Overlays are coloured below, in the presets.	Alleen dit venster. De overlays kleur je hieronder met de presets.
+Main colour	Hoofdkleur
+Save as my preset	Opslaan als mijn preset
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Het thema van dit venster, presets voor de overlays, lettertype en taal. Elke widget heeft ook eigen kleuren op zijn pagina.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Thema van dit venster, presets voor overlays, lettertype en taal. Alles groter? Rek het venster gewoon uit.
+Overlay presets	Presets voor overlays
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Een preset kleurt alle widgets in één keer. Losse kleuren wijzig je op de pagina van elke widget.
+Widgets with their own colours	Widgets met eigen kleuren
+Reset them	Herstellen
+Back to the preset colours	Terug naar de presetkleuren
+Same for all widgets	Ook voor alle widgets
+The colours you changed here go to the other widgets too.	De kleuren die je hier hebt gewijzigd, krijgen de andere widgets ook.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Alleen deze widget verandert. De rest komt uit de preset op de pagina Uiterlijk.
+Undo this colour	Deze kleur ongedaan maken
+Bar background	Achtergrond van de balk
+Dial	Wijzerplaat
+Lines and road	Lijnen en weg
+Name of a lapped car	Naam van een gelapte auto
+Name of a car a lap up	Naam van wie een ronde voorligt
+Enough fuel	Genoeg brandstof
+Not enough fuel	Te weinig brandstof
+You are faster	Jij bent sneller
+You are slower	Jij bent langzamer
+5 to 10 seconds	5 tot 10 seconden
+2 to 5 seconds	2 tot 5 seconden
+Under 2 seconds	Minder dan 2 seconden
+Channel not connected	Kanaal niet verbonden
+Speed is fine	Snelheid is goed
+Too fast	Te snel
+Recharging	Laadt op
+Water or oil too hot	Water of olie te heet
+Own colours for every widget	Eigen kleuren voor elke widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Open de pagina van een widget en klik op een kleur: alleen die widget verandert. Met één knop krijgen alle andere hetzelfde. De presets staan nu op de pagina Uiterlijk.

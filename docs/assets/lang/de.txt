@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Deine alten Einstellungen und W
 #i.sm.1	Leicht
 12 languages	12 Sprachen
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Das ganze Programm gibt es jetzt auch auf Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Rumänisch, Chinesisch und Japanisch. Auswählen kannst du oben im Fenster oder unter Aussehen.
+This window only. Overlays are coloured below, in the presets.	Nur dieses Fenster. Die Overlays färbst du unten mit den Vorlagen.
+Main colour	Hauptfarbe
+Save as my preset	Als meine Vorlage speichern
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Das Design dieses Fensters, Vorlagen für die Overlays, Schrift und Sprache. Eigene Farben hat auch jedes Widget auf seiner Seite.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Design dieses Fensters, Vorlagen für Overlays, Schrift und Sprache. Soll alles im Fenster größer werden, zieh es einfach auf.
+Overlay presets	Vorlagen für Overlays
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Eine Vorlage färbt alle Widgets auf einmal. Einzelne Farben änderst du auf der Seite des jeweiligen Widgets.
+Widgets with their own colours	Widgets mit eigenen Farben
+Reset them	Zurücksetzen
+Back to the preset colours	Zurück zu den Farben der Vorlage
+Same for all widgets	Für alle Widgets übernehmen
+The colours you changed here go to the other widgets too.	Die hier geänderten Farben bekommen auch die anderen Widgets.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Geändert wird nur dieses Widget. Alles andere kommt aus der Vorlage unter Aussehen.
+Undo this colour	Diese Farbe zurücksetzen
+Bar background	Balkenhintergrund
+Dial	Zifferblatt
+Lines and road	Linien und Straße
+Name of a lapped car	Name eines Überrundeten
+Name of a car a lap up	Name eines Fahrers mit einer Runde Vorsprung
+Enough fuel	Kraftstoff reicht
+Not enough fuel	Kraftstoff reicht nicht
+You are faster	Du bist schneller
+You are slower	Du bist langsamer
+5 to 10 seconds	5 bis 10 Sekunden
+2 to 5 seconds	2 bis 5 Sekunden
+Under 2 seconds	Unter 2 Sekunden
+Channel not connected	Kanal nicht verbunden
+Speed is fine	Geschwindigkeit passt
+Too fast	Zu schnell
+Recharging	Lädt auf
+Water or oil too hot	Wasser oder Öl zu heiß
+Own colours for every widget	Eigene Farben für jedes Widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Öffne die Seite eines Widgets und klicke auf eine Farbe: Nur dieses Widget ändert sich. Mit einem Knopf bekommen alle anderen dasselbe. Die fertigen Vorlagen findest du jetzt unter Aussehen.

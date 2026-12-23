@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	你原来的设置和组件位�
 #i.sm.1	弱
 12 languages	12 种语言
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	整个程序现在还支持德语、法语、西班牙语、意大利语、葡萄牙语、荷兰语、波兰语、罗马尼亚语、中文和日语。可在窗口顶部或“外观”里选择。
+This window only. Overlays are coloured below, in the presets.	只影响本窗口。悬浮窗的颜色在下方的预设里选。
+Main colour	主色
+Save as my preset	保存为我的预设
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	本窗口的主题、悬浮窗预设、字体和语言。每个组件也可以在自己的页面里单独改颜色。
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	本窗口的主题、悬浮窗预设、字体和语言。想让窗口里的内容变大，直接拉大窗口即可。
+Overlay presets	悬浮窗预设
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	一个预设会同时改变所有组件。单独的颜色在每个组件的页面里修改。
+Widgets with their own colours	有单独颜色的组件
+Reset them	全部重置
+Back to the preset colours	恢复预设颜色
+Same for all widgets	应用到所有组件
+The colours you changed here go to the other widgets too.	你在这里改过的颜色也会用到其他组件上。
+Only this widget changes. The rest comes from the preset on the Appearance page.	只改变这个组件。其余颜色来自“外观”页的预设。
+Undo this colour	还原此颜色
+Bar background	进度条背景
+Dial	表盘
+Lines and road	线条和路面
+Name of a lapped car	被套圈车手的名字
+Name of a car a lap up	领先一圈车手的名字
+Enough fuel	燃油足够
+Not enough fuel	燃油不足
+You are faster	你更快
+You are slower	你更慢
+5 to 10 seconds	5 到 10 秒
+2 to 5 seconds	2 到 5 秒
+Under 2 seconds	不到 2 秒
+Channel not connected	频道未连接
+Speed is fine	速度正常
+Too fast	速度过快
+Recharging	充能中
+Water or oil too hot	水温或油温过高
+Own colours for every widget	每个组件都有自己的颜色
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	打开组件页面，点一下颜色：只有这个组件会变。一个按钮就能让其他组件也一样。现成的预设现在在“外观”页。

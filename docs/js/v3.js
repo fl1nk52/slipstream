@@ -180,7 +180,7 @@
       });
     }
     const winMove = {
-      start: () => { const r = win.getBoundingClientRect(); win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.translate = 'none'; return r; },
+      start: () => { const r = win.getBoundingClientRect(); if (!win.classList.contains('max')) { win.style.left = r.left + 'px'; win.style.top = r.top + 'px'; win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.translate = 'none'; } return r; },
       move: (r, dx, dy) => { if (win.classList.contains('max')) return; win.style.left = Math.max(-r.width + 80, Math.min(innerWidth - 80, r.left + dx)) + 'px'; win.style.top = Math.max(0, Math.min(innerHeight - 40, r.top + dy)) + 'px'; }
     };
     $$('.dw', demo).forEach(w => drag(w, w, {

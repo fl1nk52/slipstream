@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Le tue vecchie impostazioni e l
 #i.sm.1	Leggero
 12 languages	12 lingue
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tutto il programma anche in tedesco, francese, spagnolo, italiano, portoghese, olandese, polacco, rumeno, cinese e giapponese. Scegli la tua in alto nella finestra o in Aspetto.
+This window only. Overlays are coloured below, in the presets.	Solo questa finestra. Gli overlay si colorano più in basso, con i preset.
+Main colour	Colore principale
+Save as my preset	Salva come mio preset
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Il tema di questa finestra, i preset per gli overlay, il font e la lingua. Ogni widget ha anche i suoi colori nella propria pagina.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Tema di questa finestra, preset degli overlay, font e lingua. Per ingrandire tutto, basta allargare la finestra.
+Overlay presets	Preset per gli overlay
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Un preset colora tutti i widget in una volta. I singoli colori si cambiano nella pagina di ogni widget.
+Widgets with their own colours	Widget con colori propri
+Reset them	Ripristina
+Back to the preset colours	Torna ai colori del preset
+Same for all widgets	Uguale per tutti i widget
+The colours you changed here go to the other widgets too.	I colori cambiati qui passano anche agli altri widget.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Cambia solo questo widget. Il resto viene dal preset nella pagina Aspetto.
+Undo this colour	Annulla questo colore
+Bar background	Sfondo della barra
+Dial	Quadrante
+Lines and road	Linee e strada
+Name of a lapped car	Nome di un doppiato
+Name of a car a lap up	Nome di chi è un giro avanti
+Enough fuel	Carburante sufficiente
+Not enough fuel	Carburante insufficiente
+You are faster	Sei più veloce
+You are slower	Sei più lento
+5 to 10 seconds	Da 5 a 10 secondi
+2 to 5 seconds	Da 2 a 5 secondi
+Under 2 seconds	Meno di 2 secondi
+Channel not connected	Canale non collegato
+Speed is fine	Velocità corretta
+Too fast	Troppo veloce
+Recharging	In ricarica
+Water or oil too hot	Acqua o olio troppo caldi
+Own colours for every widget	Colori propri per ogni widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Apri la pagina di un widget e clicca un colore: cambia solo quel widget. Con un pulsante lo stesso vale per tutti gli altri. I preset ora sono nella pagina Aspetto.

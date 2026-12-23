@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Seus ajustes antigos e as posi�
 #i.sm.1	Leve
 12 languages	12 idiomas
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	O programa inteiro também em alemão, francês, espanhol, italiano, português, holandês, polonês, romeno, chinês e japonês. Escolha o seu no alto da janela ou em Aparência.
+This window only. Overlays are coloured below, in the presets.	Só esta janela. Os overlays são coloridos abaixo, com os presets.
+Main colour	Cor principal
+Save as my preset	Salvar como meu preset
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	O tema desta janela, presets para os overlays, fonte e idioma. Cada widget também tem as próprias cores na página dele.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Tema desta janela, presets dos overlays, fonte e idioma. Para deixar tudo maior, é só esticar a janela.
+Overlay presets	Presets dos overlays
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	Um preset pinta todos os widgets de uma vez. As cores separadas são alteradas na página de cada widget.
+Widgets with their own colours	Widgets com cores próprias
+Reset them	Redefinir
+Back to the preset colours	Voltar às cores do preset
+Same for all widgets	Igual em todos os widgets
+The colours you changed here go to the other widgets too.	As cores que você mudou aqui vão também para os outros widgets.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Só este widget muda. O resto vem do preset na página Aparência.
+Undo this colour	Desfazer esta cor
+Bar background	Fundo da barra
+Dial	Mostrador
+Lines and road	Linhas e pista
+Name of a lapped car	Nome de um retardatário
+Name of a car a lap up	Nome de quem está uma volta à frente
+Enough fuel	Combustível suficiente
+Not enough fuel	Combustível insuficiente
+You are faster	Você é mais rápido
+You are slower	Você é mais lento
+5 to 10 seconds	De 5 a 10 segundos
+2 to 5 seconds	De 2 a 5 segundos
+Under 2 seconds	Menos de 2 segundos
+Channel not connected	Canal não conectado
+Speed is fine	Velocidade certa
+Too fast	Rápido demais
+Recharging	Recarregando
+Water or oil too hot	Água ou óleo quentes demais
+Own colours for every widget	Cores próprias para cada widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Abra a página de um widget e clique em uma cor: só ele muda. Um botão passa o mesmo para todos os outros. Os presets agora ficam na página Aparência.

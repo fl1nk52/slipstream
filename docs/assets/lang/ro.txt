@@ -764,3 +764,36 @@ Your old settings and widget positions are kept.	Setările tale vechi și locuri
 #i.sm.1	Ușor
 12 languages	12 limbi
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tot programul și în germană, franceză, spaniolă, italiană, portugheză, neerlandeză, poloneză, română, chineză și japoneză. Alege limba sus în fereastră sau la Aspect.
+This window only. Overlays are coloured below, in the presets.	Doar această fereastră. Overlay-urile se colorează mai jos, din presetări.
+Main colour	Culoarea principală
+Save as my preset	Salvează ca presetarea mea
+The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Tema acestei ferestre, presetări pentru overlay-uri, fontul și limba. Fiecare widget are și culorile lui, pe pagina sa.
+Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Tema acestei ferestre, presetări pentru overlay-uri, font și limbă. Ca totul să fie mai mare, întinde fereastra.
+Overlay presets	Presetări pentru overlay-uri
+A preset colours all widgets at once. Single colours are changed on the page of each widget.	O presetare colorează toate widgeturile deodată. Culorile separate se schimbă pe pagina fiecărui widget.
+Widgets with their own colours	Widgeturi cu culori proprii
+Reset them	Resetează
+Back to the preset colours	Înapoi la culorile presetării
+Same for all widgets	La fel la toate widgeturile
+The colours you changed here go to the other widgets too.	Culorile schimbate aici ajung și la celelalte widgeturi.
+Only this widget changes. The rest comes from the preset on the Appearance page.	Se schimbă doar acest widget. Restul vine din presetarea de pe pagina Aspect.
+Undo this colour	Anulează această culoare
+Bar background	Fundalul barei
+Dial	Cadran
+Lines and road	Linii și drum
+Name of a lapped car	Numele unui pilot depășit cu un tur
+Name of a car a lap up	Numele celui cu un tur în față
+Enough fuel	Combustibil suficient
+Not enough fuel	Combustibil insuficient
+You are faster	Ești mai rapid
+You are slower	Ești mai lent
+5 to 10 seconds	Între 5 și 10 secunde
+2 to 5 seconds	Între 2 și 5 secunde
+Under 2 seconds	Sub 2 secunde
+Channel not connected	Canal neconectat
+Speed is fine	Viteză în regulă
+Too fast	Prea repede
+Recharging	Se reîncarcă
+Water or oil too hot	Apă sau ulei prea fierbinte
+Own colours for every widget	Culori proprii pentru fiecare widget
+Open the page of a widget and click a colour: only this widget changes. One button gives the same to all the others. The ready presets are now on the Appearance page.	Deschide pagina unui widget și apasă pe o culoare: se schimbă doar el. Cu un buton, la fel devin și toate celelalte. Presetările sunt acum pe pagina Aspect.
