@@ -1,0 +1,766 @@
+SlipStream	SlipStream
+Settings	Setări
+Exit	Ieșire
+Lock overlays	Blochează overlay-urile
+Move overlays	Mută overlay-urile
+Hide overlays	Ascunde overlay-urile
+Show overlays	Arată overlay-urile
+Hide / show all	Ascunde / arată tot
+General	General
+Standings	Clasament
+Relative	Relativ
+Fuel	Combustibil
+Spotter	Spotter
+Inputs	Pedale
+Colors	Culori
+Widgets	Widgeturi
+Appearance	Aspect
+Hotkeys	Scurtături
+Updates	Actualizări
+Widget settings	Setările widgeturilor
+Program	Program
+Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	Vopsirile Trading Paints ale adversarilor direct în SlipStream, fără altă aplicație.
+Trading Paints	Trading Paints
+Download paints	Descarcă vopsirile
+While you're in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. Close the official Trading Paints app so the two don't clash.	Cât ești într-o sesiune, SlipStream descarcă vopsirea fiecărui pilot și o actualizează în iRacing. Închide aplicația oficială Trading Paints ca să nu se încurce una pe alta.
+Helmets	Căști
+Helmets and suits take more disk space	Căștile și combinezoanele ocupă mai mult spațiu pe disc
+Suits	Combinezoane
+Delete old paints	Șterge vopsirile vechi
+Files of drivers who are not in the new session are removed. Your own files are never touched.	Fișierele piloților care nu sunt în sesiunea nouă se șterg. Fișierele tale nu sunt atinse niciodată.
+Status	Stare
+Update my paints	Actualizează vopsirile mele
+Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	Descarcă din nou vopsirile tale pentru toate mașinile de pe Trading Paints, iar într-o sesiune și pe cele ale adversarilor. Apasă după ce schimbi o vopsire pe site.
+Downloading your paints…	Se descarcă vopsirile tale…
+Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	Vopsirile tale sunt la zi. Mașini: {0}, fișiere: {1}, eșuate: {2}
+Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints nu a trimis nicio vopsire de-a ta. Verifică pe site dacă ai una aleasă pentru mașina asta.
+Couldn't reach Trading Paints. Try again.	Nu se poate face legătura cu Trading Paints. Încearcă din nou.
+Open folder	Deschide dosarul
+Delete rivals' paints	Șterge vopsirile adversarilor
+Deleted: {0}	Șterse: {0}
+Only you see the paints, same as with Trading Paints. To use your own paint, upload it on the Trading Paints site as usual. This is an unofficial integration; Trading Paints may change their service.	Vopsirile le vezi doar tu, ca la Trading Paints. Ca să o folosești pe a ta, încarc-o ca de obicei pe site-ul Trading Paints. Este o integrare neoficială, Trading Paints își poate schimba serviciul.
+Off	Oprit
+Waiting for an iRacing session	Se așteaptă o sesiune iRacing
+Ready	Gata
+Downloading paints…	Se descarcă vopsirile…
+Files downloaded: {0}, drivers checked: {1} ({2})	Fișiere descărcate: {0}, piloți verificați: {1} ({2})
+Couldn't reach Trading Paints. Retrying in a minute.	Nu se poate face legătura cu Trading Paints. Se reîncearcă într-un minut.
+Open the Trading Paints site	Deschide site-ul Trading Paints
+Paints on this PC	Vopsirile de pe acest PC
+This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Așa arată fișierul vopsirii desfășurat, iRacing îl înfășoară pe mașină. Pe a ta o schimbi pe site-ul Trading Paints.
+Paints show up once you join an iRacing session.	Vopsirile apar când intri într-o sesiune iRacing.
+No paints downloaded for this session yet.	Încă nu s-au descărcat vopsiri pentru sesiunea asta.
+Mine	Ale mele
+This session	Sesiunea asta
+All	Toate
+Newest	Cele mai noi
+By car	După mașină
+Search: car or driver	Caută: mașină sau pilot
+My paint	Vopsirea mea
+Team	Echipă
+Show more ({0})	Arată mai multe ({0})
+Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	Vopsirile tale apar după prima sesiune cu SlipStream: așa află numărul tău de membru iRacing.
+Tools	Instrumente
+Set up	Setează
+Paints	Vopsiri
+Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	Pornește doar ce ai nevoie pe ecran. Widgeturile se pot muta cât timp overlay-urile sunt deblocate.
+Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	Culorile acestei ferestre, fontul și limba. Pentru text mai mare, mărește fereastra.
+The overlay palette and every one of its colours.	Paleta overlay-urilor și fiecare culoare din ea.
+Click a combination and press a new one. If it is taken, you will be told.	Apasă pe o combinație și introdu una nouă. Dacă e deja folosită, afli imediat.
+When the overlays show and how the program runs.	Când se văd overlay-urile și cum funcționează programul.
+New versions come from GitHub.	Versiunile noi vin de pe GitHub.
+Race	Cursă
+Car	Mașină
+Info and stream	Informații și live
+Positions, gaps, best laps	Poziții, distanțe, cele mai bune tururi
+Cars around you on track	Mașinile din jurul tău pe circuit
+Fuel left and what you need to finish	Cât combustibil a rămas și cât îți trebuie până la final
+Limiter and the speed limit line	Limitatorul și linia limitei de viteză
+Side bars when a car is next to you	Bare laterale când e o mașină lângă tine
+Pedals, wheel, gear and speed	Pedale, volan, treaptă și viteză
+Where the wind comes from and how strong	De unde bate vântul și cât de tare
+Twitch, YouTube and VK	Twitch, YouTube și VK
+Text	Text
+For the overlays and this window	Pentru overlay-uri și această fereastră
+Rating and licence	Rating și licență
+When you click the close button	Când apeși pe butonul de închidere
+When to show	Când se arată
+Startup	Pornire
+Start with Windows	Pornește odată cu Windows
+SlipStream starts quietly in the tray when you sign in to Windows	SlipStream pornește discret lângă ceas când intri în Windows
+Could not change autostart, see error.log	Pornirea automată nu a putut fi schimbată, vezi error.log
+SlipStream is running straight from the zip. Extract it to a folder and start it from there, then autostart turns on	SlipStream rulează direct din zip. Extrage-l într-un dosar și pornește-l de acolo, apoi pornirea automată va merge
+Opening…	Se deschide…
+Performance	Performanță
+Files and reset	Fișiere și resetare
+Clicks go through to the game. Turn off to move widgets	Clicurile trec în joc. Oprește ca să muți widgeturile
+Hide the overlays in menus and the garage	Ascunde overlay-urile în meniuri și garaj
+Higher is smoother but uses more CPU	Mai mult e mai fluid, dar consumă mai mult CPU
+Usually worse for overlays, needs a restart	De obicei mai rău pentru overlay-uri, cere repornire
+Reset all settings? Positions, colours and widgets go back to defaults. Your streak is kept.	Resetezi toate setările? Pozițiile, culorile și widgeturile revin la cele inițiale. Seria ta rămâne.
+Downloads in the background, installs when you're not in the car	Descarcă în fundal și instalează când nu ești în mașină
+Pit limiter	Limitator la boxe
+Wind	Vânt
+WIND	VÂNT
+km/h	km/h
+Calm	Fără vânt
+Headwind	Vânt din față
+Head, from the right	Din față, dreapta
+From the right	Din dreapta
+Tail, from the right	Din spate, dreapta
+Tailwind	Vânt din spate
+Tail, from the left	Din spate, stânga
+From the left	Din stânga
+Head, from the left	Din față, stânga
+No wind data	Fără date despre vânt
+Speed units	Unitate de viteză
+Moving air streaks	Dâre de aer în mișcare
+Direction label	Direcția în cuvinte
+The arrow shows where the wind comes from relative to your car's nose and turns with the car around the track. The stronger the wind, the faster the air streaks move. iRacing measures wind at the start/finish line.	Săgeata arată de unde bate vântul față de botul mașinii tale și se rotește odată cu ea. Cu cât vântul e mai tare, cu atât dârele sunt mai rapide. iRacing măsoară vântul la linia de start și sosire.
+Stream chat	Chatul transmisiunii
+CHAT	CHAT
+add channels in settings	adaugă canale în setări
+Channels	Canale
+Enter your channel on one, two or all three platforms: the messages merge into one chat. A channel name or a link works: twitch.tv/name, youtube.com/@name (or a stream link), live.vkvideo.ru/name. No login or keys: the chat is read like a normal viewer. YouTube connects by itself as soon as the stream starts.	Scrie canalul tău pe una, două sau toate cele trei platforme: mesajele se adună într-un singur chat. Merge un nume sau un link: twitch.tv/nume, youtube.com/@nume (sau linkul transmisiunii), live.vkvideo.ru/nume. Fără cont și fără chei: chatul e citit ca de un spectator obișnuit. YouTube se conectează singur când începe transmisiunea.
+Disconnect	Deconectează
+not connected	neconectat
+connecting…	se conectează…
+connected	conectat
+waiting for the stream to start	se așteaptă începutul transmisiunii
+error, retrying	eroare, se reîncearcă
+stream ended	transmisiune încheiată
+channel not found	canal negăsit
+Look	Aspect
+Width	Lățime
+Height	Înălțime
+Background	Fundal
+One panel	Un singur panou
+Behind each message	În spatele fiecărui mesaj
+Platform mark	Semnul platformei
+Icon	Pictogramă
+Colour edge	Margine colorată
+None	Fără
+Nick colours	Culorile numelor
+Viewers' own	Ale spectatorului
+Palette accent	Accentul paletei
+Same as text	Ca textul
+Hide a message after, s (0 = never)	Ascunde mesajul după, s (0 = niciodată)
+Show platform emotes	Arată emoticoanele platformei
+Header with title and platform status	Antet cu titlu și starea platformelor
+Work without iRacing	Funcționează fără iRacing
+The chat stays on the screen as soon as a channel is connected, even with the game closed. SlipStream has to be running.	Chatul rămâne pe ecran imediat ce un canal e conectat, chiar dacă jocul e închis. SlipStream trebuie să fie pornit.
+Clear chat	Golește chatul
+iRating format	Formatul iRating
+Licence format	Formatul licenței
+Close SlipStream?	Închizi SlipStream?
+In the tray the overlays keep running and the settings window closes, so it uses no resources. Quit closes the program completely.	Lângă ceas overlay-urile merg mai departe, iar fereastra de setări se închide, deci nu consumă nimic. Ieșire oprește programul de tot.
+Minimize to tray	Micșorează lângă ceas
+Quit the program	Ieși din program
+Cancel	Anulează
+Remember my choice	Ține minte alegerea
+You can change it in the Hotkeys section.	Poți schimba asta la Scurtături.
+Window close button	Butonul de închidere al ferestrei
+Ask every time	Întreabă de fiecare dată
+What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	Ce face X-ul ferestrei de setări. O redeschizi cu dublu clic pe pictograma de lângă ceas sau cu {0}.
+Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	Apasă pe un buton, apoi introdu combinația. Esc anulează, Backspace sau Delete oprește scurtătura.
+Lock or move overlays	Blochează sau mută overlay-urile
+Hide or show all overlays	Ascunde sau arată toate overlay-urile
+Open settings	Deschide setările
+Press a combination…	Introdu o combinație…
+For example Ctrl+Shift+letter. A single F1 to F24 key works too.	De exemplu Ctrl+Shift+literă. Merge și o singură tastă de la F1 la F24.
+Add Ctrl, Shift or Alt so the key doesn't get in the way in the game.	Adaugă Ctrl, Shift sau Alt, ca tasta să nu încurce în joc.
+This combination is already used: "{0}".	Combinația asta e deja folosită: «{0}».
+Another program already uses this combination, pick another.	Alt program folosește deja combinația asta, alege alta.
+This key can't be assigned, pick another.	Tasta asta nu poate fi folosită, alege alta.
+off	nu
+Restore default hotkeys	Restabilește scurtăturile inițiale
+Turn snow off	Oprește ninsoarea
+Turn snow on	Să ningă
+Streak	Serie
+No car yet	Încă fără mașină
+Lose the streak and you drop two classes.	Dacă pierzi seria, cobori două clase.
+Your car	Mașina ta
+New car	Mașină nouă
+One more race	Încă o cursă
+and you get the {0}!	și primești: {0}!
+Drive it tomorrow to keep the streak.	Condu mâine ca să păstrezi seria.
+{0}. Next: {1}.	{0}. Urmează: {1}.
+{0}. This is the top class.	{0}. Este cea mai înaltă clasă.
+Great	Super
+{1} to go to {0}	{1} până la {0}
+This is the top class. Keep the streak!	Este cea mai înaltă clasă. Păstrează seria!
+in iRacing in total	în iRacing în total
+this month	luna asta
+in 7 days	în 7 zile
+All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	Se numără tot timpul din simulator: antrenamente, calificări, curse, garaj și reluări. Înregistrat din {0}, iRacing nu spune orele de dinainte.
+All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	Se numără tot timpul din simulator: antrenamente, calificări, curse, garaj și reluări. Începe cu prima ta ieșire.
+Best streak: {0} · this month: {1} days	Cea mai bună serie: {0} · luna asta: {1} zile
+Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	Condu în iRacing ca să primești Mazda. Cu cât seria e mai lungă, cu atât mașina e mai rapidă.
+You haven't driven today yet: take a run to keep the streak.	Azi nu ai condus încă: fă o ieșire ca să păstrezi seria.
+Freezes {0}/{1}	Jokere {0}/{1}
+next in {0} days	următorul în {0} zile
+A freeze saves your streak when you miss a day: it is used automatically. Up to three are kept. You earn a new one by driving: 7 days at first, 5 from a 10-day streak, 3 from 21, 2 from 40.	Un joker salvează seria când sari o zi și se folosește singur. Poți păstra până la trei. Le câștigi conducând: 7 zile la început, 5 de la o serie de 10 zile, 3 de la 21, 2 de la 40.
+missed, saved by a freeze	zi sărită, salvată de un joker
+no driving	nu ai condus
+under a minute	mai puțin de un minut
+{0} in iRacing	{0} în iRacing
+Version {0}	Versiunea {0}
+Update automatically	Actualizează automat
+Check for updates	Caută actualizări
+Install and restart	Instalează și repornește
+Checking…	Se caută…
+You have the latest version	Ai cea mai nouă versiune
+Downloading {0}: {1}%	Se descarcă {0}: {1}%
+Version {0} downloaded. Installs when you leave the car, or press the button.	Versiunea {0} e descărcată. Se instalează când ieși din mașină sau apasă butonul.
+Could not check for updates.	Nu s-au putut căuta actualizări.
+Cannot reach GitHub. Check your internet or VPN and try again.	Nu se poate face legătura cu GitHub. Verifică internetul sau VPN-ul și încearcă din nou.
+GitHub is limiting checks for now, try again in an hour.	GitHub limitează acum verificările, încearcă peste o oră.
+No permission to replace the file. Move SlipStream.exe to a normal folder, e.g. C:\Games\SlipStream, and run it from there.	Fără permisiune de a înlocui fișierul. Mută SlipStream.exe într-un dosar obișnuit, de exemplu C:\Games\SlipStream, și pornește-l de acolo.
+You can always download the new version by hand at github.com/fl1nk52/slipstream/releases	Poți oricând descărca versiunea nouă manual: github.com/fl1nk52/slipstream/releases
+Extract SlipStream.exe from the zip to a folder and run it from there.	Extrage SlipStream.exe din zip într-un dosar și pornește-l de acolo.
+Version {0} downloaded. It will install when you leave the car.	Versiunea {0} e descărcată. Se va instala când ieși din mașină.
+Update time numbers	Actualizarea timpilor
+Instantly	Imediat
+PIT LIMITER ON	LIMITATOR PORNIT
+PIT LIMITER OFF	LIMITATOR OPRIT
+limit	limită
+To pit line	Până la linia boxelor
+To limit end	Până la sfârșitul limitei
+LIMIT ENDED, LIMITER OFF	SFÂRȘIT LIMITĂ, LIMITATOR OPRIT
+Pit line: learning…	Linia boxelor: se învață…
+Show "limiter on" anywhere on track	Arată «limitator pornit» peste tot pe circuit
+Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	Bandă albastră: limitator pornit. Roșu intermitent: intrarea la boxe sau zona cu limită fără limitator. Verde: ai trecut de linia de ieșire, îl poți opri. Viteza e verde până la limită și roșie peste ea. iRacing nu spune unde începe limita: linia se învață când o mașină intră la boxe și se păstrează pentru fiecare circuit.
+Application	Aplicație
+Language	Limbă
+Overlays locked	Overlay-uri blocate
+Show iRacing's neutral flag as	Steagul neutru iRacing apare ca
+Neutral	Neutru
+Russia	Rusia
+Belarus	Belarus
+GPU rendering	Desenare cu GPU
+Show only when I'm in the car	Arată doar când sunt în mașină
+Table refresh rate, Hz	Actualizarea tabelelor, Hz
+Inputs refresh rate, Hz	Actualizarea pedalelor, Hz
+Font	Font
+iRacing connected	iRacing conectat
+iRacing not found, showing demo	iRacing nu a fost găsit, se arată demo
+Waiting for iRacing…	Se așteaptă iRacing…
+Hotkeys: {0} lock/move, {1} hide all, {2} settings. In move mode: drag to move, drag an edge to scale.	Scurtături: {0} blochează/mută, {1} ascunde tot, {2} setări. În modul mutare: trage ca să muți, trage de o margine pentru scară.
+Reset all settings	Resetează toate setările
+Open settings folder	Deschide dosarul cu setări
+Enabled	Pornit
+Scale	Scară
+Background opacity	Opacitatea fundalului
+Font size	Mărimea textului
+Align on screen	Aliniază pe ecran
+Position and scale	Poziție și scară
+In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	În modul mutare: trage overlay-ul (se prinde de margini și de centru, cu Alt nu se prinde), trage de o margine sau de un colț pentru scară. Butoanele de aliniere apar și pe overlay când treci peste el.
+Left	Stânga
+Centre ↔	Centru ↔
+Right	Dreapta
+Top	Sus
+Centre ↕	Centru ↕
+Bottom	Jos
+Desktop shortcut	Scurtătură pe desktop
+Could not create shortcut	Scurtătura nu a putut fi creată
+Reset position	Resetează poziția
+Rows	Rânduri
+Columns	Coloane
+Header	Antet
+Show header	Arată antetul
+Name format	Formatul numelui
+Name width	Lățimea numelui
+First Last	Prenume Nume
+F. Last	P. Nume
+First L.	Prenume N.
+Last	Nume
+Position order	Ordinea pozițiilor
+Live (by distance)	În direct (după distanță)
+At timing line	La linia de cronometrare
+Animations and timing	Animații și timpi
+Position change animation, s (0 = off)	Animație la schimbarea poziției, s (0 = fără)
+Flash row on pass (green / red)	Luminează rândul la depășire (verde / roșu)
+Time precision	Precizia timpilor
+Smooth numbers (no flicker)	Cifre stabile (fără pâlpâit)
+Pedal % labels	% la pedale
+Gear shift glow	Strălucire la schimbarea treptei
+Enable glow	Pornește strălucirea
+Upshift	Treaptă sus
+Downshift	Treaptă jos
+Missed shift	Schimbare târzie
+Live positions (by distance, not by timing line)	Poziții în direct (după distanță, nu la linie)
+Class headers	Titlurile claselor
+Show other classes (multiclass)	Arată celelalte clase (multiclasă)
+Leaders in my class	Fruntașii clasei mele
+Cars around me (ahead and behind)	Mașini în jurul meu (față și spate)
+Rows for other classes	Rânduri pentru alte clase
+Condensed rows	Rânduri compacte
+Position	Poziție
+Positions gained/lost	Poziții câștigate/pierdute
+Car number	Numărul mașinii
+Country flag	Steagul țării
+Name	Nume
+Car brand	Marca mașinii
+License / SR	Licență / SR
+iRating	iRating
+Projected iRating (+/-)	iRating estimat (+/-)
+Gap to leader	Distanța până la lider
+Interval to car ahead	Distanța până la mașina din față
+Best lap	Cel mai bun tur
+Last lap	Ultimul tur
+Laps completed	Tururi parcurse
+Stint laps	Tururi în stint
+Pit (timer / lap)	Boxe (timp / tur)
+Tyres (dry / wet)	Pneuri (uscat / ploaie)
+Flags (black, repair, warning, blue)	Steaguri (negru, reparație, avertisment, albastru)
+Time delta	Diferență de timp
+Session type	Tipul sesiunii
+Time / laps remaining	Timp / tururi rămase
+In-game time of day	Ora din joc
+Air / track temperature	Temperatură aer / pistă
+Air temperature	Temperatura aerului
+Track temperature	Temperatura pistei
+Humidity	Umiditate
+SOF	SOF
+Driver count	Numărul de piloți
+Track	Circuit
+Laps	Tururi
+Laps left in session	Tururi rămase în sesiune
+{0} laps left	încă {0} tururi
+Gap to me (+ ahead / − behind)	Distanța până la mine (+ în față / − în spate)
+Gaining/losing per lap (green ▲ = I'm gaining)	Câștig/pierdere pe tur (verde ▲ = câștig)
+ME	EU
+App colours	Culorile programului
+This window only. Overlays are coloured on the Colours page.	Doar fereastra asta. Overlay-urile se colorează în pagina Culori.
+Same as overlays	Ca overlay-urile
+Palette · ★ your saved ones	Paletă · ★ salvate de tine
+Table style	Stilul tabelului
+Classic	Clasic
+Cards	Carduri
+Broadcast	TV
+Lines	Linii
+Spotter style	Stilul spotterului
+Capsule	Capsulă
+Radar	Radar
+The spotter stays quiet in qualifying and on the pace lap, until the green flag.	Spotterul tace în calificări și în turul de formare, până la steagul verde.
+Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	Mașina ta e în centru, celelalte în jur, iar o bară laterală se aprinde când e cineva lângă tine. iRacing dă doar partea și distanța de-a lungul pistei: distanța laterală e aproximativă, iar mașinile din față și din spate sunt desenate pe centru.
+Radar size, px	Mărimea radarului, px
+Save current colours	Salvează culorile actuale
+Palette name, e.g. "Night" or "Day". Same name overwrites.	Numele paletei, de exemplu «Noapte» sau «Zi». Același nume o înlocuiește.
+Delete palette	Șterge paleta
+Delete palette "{0}"?	Ștergi paleta «{0}»?
+Brown	Maro
+Blue	Albastru
+Black	Negru
+Green	Verde
+iRacing	iRacing
+Red	Roșu
+Settings look	Aspectul setărilor
+Warm	Cald
+Accent (session, fuel, frames)	Accent (sesiune, combustibil, rame)
+Car size on the bar	Mărimea mașinii pe bară
+Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	Mai mare: marcajele și cealaltă mașină se întind pe bară și distanța se citește mai ușor
+Car length, m	Lungimea mașinii, m
+Cars ahead	Mașini în față
+Cars behind	Mașini în spate
+Show cars in pits	Arată mașinile de la boxe
+Average over last N laps	Media ultimelor N tururi
+Safety margin, laps	Rezervă de siguranță, tururi
+Fuel units	Unitate de combustibil
+Litres	Litri
+Gallons (US)	Galoane (SUA)
+gal	gal
+Show last lap usage	Arată consumul din ultimul tur
+Show fuel-save target	Arată ținta de economie
+FUEL	COMBUSTIBIL
+Avg/lap	Medie/tur
+Laps left	Ajunge pentru
+Laps to go	De parcurs
+To finish	Până la final
+Left at finish	Rămâne la final
+Short to finish	Lipsă la final
+Add at stop	De adăugat
+Stops	Opriri
+Save to	Economisește la
+drive 1 lap	fă 1 tur
+/lap	/tur
+Bar length, px	Lungimea barelor, px
+Bar width	Lățimea barelor
+Distance between bars	Distanța dintre bare
+Range, m	Rază, m
+Car alongside color	Culoare: mașină alături
+Overlap color	Culoare: suprapunere
+Show my car frame even when nobody is alongside	Arată rama mașinii mele chiar dacă nu e nimeni alături
+Pedal trace	Graficul pedalelor
+Pedal bars	Barele pedalelor
+Steering wheel	Volan
+Gear and speed	Treaptă și viteză
+Clutch	Ambreiaj
+Trace length, s	Durata graficului, s
+Trace width	Lățimea graficului
+km/h (otherwise mph)	km/h (altfel mph)
+Throttle	Accelerație
+Brake	Frână
+ABS colour	Culoare ABS
+TC colour	Culoare TC
+Steering wheel icon	Pictograma volanului
+Round	Rotund
+Formula	Formulă
+ABS display	Cum se arată ABS
+TC display	Cum se arată TC
+Show TC intervention (pedal vs engine throttle)	Arată intervenția TC (pedală și motor)
+On the line	Pe linie
+Marks	Marcaje
+Both	Ambele
+Show inputs FPS	Arată FPS-ul widgetului
+iRacing doesn't send this car's pedals	iRacing nu trimite pedalele acestei mașini
+No pedal recording for this moment	Nu există înregistrarea pedalelor pentru acest moment
+Wheel, gear and speed are shown	Se văd volanul, treapta și viteza
+Row background	Fundalul rândurilor
+Alternate row background	Fundalul rândurilor alternative
+Header background	Fundalul antetului
+My row	Rândul meu
+Lapped car (a lap down on me)	Mașină cu un tur în urma mea
+Car a lap up on me	Mașină cu un tur în fața mea
+PIT label (car in the pits)	Marcaj BOXE (mașină la boxe)
+Dim text	Text estompat
+Positive (green)	Pozitiv (verde)
+Negative (red)	Negativ (roșu)
+Session fastest lap	Cel mai rapid tur al sesiunii
+Pick…	Alege…
+RACE	CURSĂ
+PRACTICE	ANTREN.
+QUALI	CALIF.
+WARMUP	WARM-UP
+Air	Aer
+Hum	Umid.
+Lap	Tur
+drv	pil.
+PIT	BOXE
+GAP	DIST
+INT	INT
+DEMO	DEMO
+Moves the widget to a screen edge or the centre in one click.	Duce widgetul la o margine sau în centrul ecranului cu un clic.
+How many seconds a row glides to its new place when positions change. 0: it jumps at once.	În câte secunde alunecă un rând la locul nou. 0: sare imediat.
+How much of the game shows through the widget background. 100%: solid.	Cât se vede jocul prin fundal. 100%: plin.
+Digits after the point for gaps and lap times.	Zecimale la distanțe și timpii pe tur.
+Show this widget on screen.	Arată acest widget pe ecran.
+The row flashes green when you pass and red when you are passed.	Rândul se luminează verde când depășești și roșu când ești depășit.
+Text size in this widget only.	Mărimea textului doar în acest widget.
+How driver names are written: full, surname, initial and so on.	Cum sunt scrise numele: complet, doar numele de familie, inițială și așa mai departe.
+Width of the name column. Long names are shortened, never cut mid-letter.	Lățimea coloanei cu nume. Cele lungi se prescurtează, nu sunt tăiate la jumătatea literei.
+Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	Unde stă widgetul și ce scară are. Cel mai ușor îl muți cu mouse-ul în modul mutare.
+How often gap numbers change. Less often is calmer to read.	Cât de des se schimbă distanțele. Mai rar se citește mai liniștit.
+Makes the whole widget bigger or smaller.	Mărește sau micșorează tot widgetul.
+The top bar with session, time and lap.	Bara de sus cu sesiunea, timpul și turul.
+Gap numbers are smoothed so they don't jump every frame.	Distanțele sunt netezite ca să nu sară la fiecare cadru.
+Seconds before a message disappears. 0: they stay.	Secunde până dispare un mesaj. 0: rămâne.
+SlipStream starts by itself when you log in to Windows, minimised to the tray.	SlipStream pornește singur când intri în Windows, micșorat lângă ceas.
+Font for all overlays and this window.	Fontul tuturor overlay-urilor și al acestei ferestre.
+Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others. If unsure, keep it off.	Desenează overlay-urile cu GPU. Mai fluid pe unele PC-uri, sacadări în joc pe altele. Dacă nu ești sigur, lasă oprit.
+Overlays hide in menus, garage and replays, and show only when you drive.	Overlay-urile se ascund în meniuri, garaj și reluări și se văd doar când conduci.
+How iRating is written: 2.4k or 2400.	Cum se scrie iRating: 2.4k sau 2400.
+How the licence is written: letter, letter with SR and so on.	Cum se scrie licența: literă, literă cu SR și așa mai departe.
+When off you can drag widgets with the mouse and resize them.	Când e oprit, poți trage widgeturile cu mouse-ul și le poți schimba mărimea.
+Which flag to show for drivers with iRacing's neutral flag.	Ce steag se arată la piloții cu steagul neutru iRacing.
+How many times per second standings and relative update. Lower is lighter on the PC.	De câte ori pe secundă se actualizează clasamentul și relativul. Mai rar e mai ușor pentru PC.
+Fuel use is the average of the last N laps.	Consumul e media ultimelor N tururi.
+Extra laps of fuel to add, just in case.	Tururi de combustibil în plus, pentru siguranță.
+How much to save per lap to skip an extra pit stop.	Cât să economisești pe tur ca să scapi de o oprire.
+How ABS activity is shown: brake line colour, marks or both.	Cum se vede ABS-ul: culoarea liniei de frână, marcaje sau ambele.
+How traction control activity is shown: throttle line colour, marks or both.	Cum se vede controlul tracțiunii: culoarea liniei de accelerație, marcaje sau ambele.
+Shows when the engine gets less throttle than you press: traction control kicked in.	Arată când motorul primește mai puțină accelerație decât apeși: a intervenit controlul tracțiunii.
+A small number: frames per second of the inputs widget. To check smoothness.	Un număr mic: cadre pe secundă ale widgetului. Pentru verificarea fluidității.
+How many last seconds the pedal trace shows.	Câte secunde arată graficul pedalelor.
+The widget glows when it's time to shift.	Widgetul strălucește când e timpul să schimbi treapta.
+The "limiter on" warning shows on track too, not only on pit road.	Mesajul «limitator pornit» apare și pe circuit, nu doar la boxe.
+Show cars sitting in the pits in the relative.	Arată în relativ și mașinile oprite la boxe.
+How many cars above and below you the standings show.	Câte mașini din fața și din spatele tău arată clasamentul.
+How many top places of your class are always shown.	Câte locuri fruntașe din clasa ta se văd mereu.
+In multiclass also show the other classes, not only yours.	La multiclasă arată și celelalte clase, nu doar pe a ta.
+How many rows to show for each other class.	Câte rânduri se arată din fiecare altă clasă.
+Lower, tighter rows: more cars fit.	Rânduri mai joase și mai strânse: încap mai multe mașini.
+A strip with the class name above its cars.	O bandă cu numele clasei deasupra mașinilor ei.
+Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	Lungimea mașinii pentru calculul suprapunerii. Schimb-o dacă spotterul avertizează prea devreme sau prea târziu.
+Your car frame always shows, not only when someone is alongside.	Rama mașinii tale se vede mereu, nu doar când e cineva alături.
+Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	Descarcă vopsirile Trading Paints ale adversarilor direct în SlipStream, fără altă aplicație.
+Deletes downloaded liveries that haven't been needed for a while, to save disk space.	Șterge vopsirile nefolosite de mult, ca să economisească spațiu.
+A new version downloads and installs itself at start.	O versiune nouă se descarcă și se instalează singură la pornire.
+Moving air streaks on the wind dial. Turn off if distracting.	Dâre de aer în mișcare pe cadranul vântului. Oprește-le dacă îți distrag atenția.
+Main colour: frames, fuel bar, highlights.	Culoarea principală: rame, bara de combustibil, evidențieri.
+Background of normal rows in standings and relative.	Fundalul rândurilor obișnuite din clasament și relativ.
+Background of every other row, so rows are easier to tell apart.	Fundalul fiecărui al doilea rând, ca să se deosebească mai ușor.
+Background of the widgets' top bar.	Fundalul barei de sus a widgeturilor.
+Background of your own row.	Fundalul rândului tău.
+Row background of a car you have lapped.	Fundalul unei mașini căreia i-ai luat un tur.
+Row background of a car a lap up on you.	Fundalul unei mașini care ți-a luat un tur.
+Colour of the PIT label for cars in the pits or on pit road: next to the name in the relative, and the PIT timer with its backing in the standings.	Culoarea marcajului BOXE pentru mașinile de la boxe: lângă nume în relativ și cu timpul de staționare în clasament.
+Main text: names, places, times.	Textul principal: nume, poziții, timpi.
+Less important text: captions, units, numbers.	Textul secundar: etichete, unități, numere.
+Good numbers: gaining time, rating going up.	Valori bune: câștigi timp, ratingul crește.
+Bad numbers: losing time, rating going down.	Valori rele: pierzi timp, ratingul scade.
+Colour of the session's fastest lap.	Culoarea celui mai rapid tur al sesiunii.
+Monitor	Monitor
+Which monitor the widget belongs to. Its spot inside that monitor is kept, also on another resolution.	De ce monitor ține widgetul. Locul lui pe acel monitor rămâne, și la altă rezoluție.
+Free	Liber
+Centre	Centru
+no such monitor, the centre one is used	nu există acest monitor, se folosește cel din centru
+Monitors	Monitoare
+Monitors found: {0}, in a row with the main one: {1}.	Monitoare găsite: {0}, în rând cu cel principal: {1}.
+One wide display ({0}): Surround, Eyefinity or 32:9. Split into three.	Un singur ecran lat ({0}): Surround, Eyefinity sau 32:9. Împărțit în trei.
+iRacing window from rendererDX11Monitor.ini: {0}.	Fereastra iRacing din rendererDX11Monitor.ini: {0}.
+not found (iRacing on one monitor, or the file is elsewhere)	negăsită (iRacing pe un monitor sau fișierul e în alt loc)
+could not read the window size	mărimea ferestrei nu a putut fi citită
+Detect again	Detectează din nou
+Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	Trei monitoare merg și fără NVIDIA Surround: tot ce e în stânga celui principal are coordonate negative (de exemplu X -1920), e normal. În pagina widgetului alege Stânga, Centru sau Dreapta și va rămâne pe acel monitor. În modul mutare poți trage widgeturile între monitoare, monitorul se schimbă singur.
+Push-to-Pass / OTS	Push-to-Pass / OTS
+P2P or Overtake System: state, seconds left, cooldown	P2P sau Overtake System: stare, secunde rămase, reîncărcare
+Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	Apare doar la mașinile pentru care iRacing publică date P2P / OTS (IndyCar, Super Formula SF23 și altele asemănătoare).
+PUSH TO PASS	PUSH TO PASS
+OVERTAKE SYSTEM	OVERTAKE SYSTEM
+Available	Disponibil
+Active	Activ
+Cooldown	Reîncărcare
+Unavailable	Indisponibil
+iRacing publishes no P2P / OTS data in this session.	iRacing nu publică date P2P / OTS în sesiunea asta.
+This car has no P2P / OTS.	Mașina asta nu are P2P / OTS.
+of {0}	din {0}
+used: {0}x	folosit: {0}x
+activations left: {0}	activări rămase: {0}
+on for {0}	activ de {0}
+Only on cars with P2P / OTS	Doar la mașini cu P2P / OTS
+The widget hides itself when the car has no such system.	Widgetul se ascunde dacă mașina nu are sistemul.
+Nearby rivals	Adversari din apropiere
+State of the cars ahead and behind, when iRacing publishes it for them.	Starea mașinilor din față și din spate, când iRacing o publică.
+Known cars	Mașini cunoscute
+cooldown {0} s	reîncărcare {0} s
+A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	Se poate adăuga o mașină fără actualizarea programului: fișierul {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).
+Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	Culori: verde disponibil, albastru activ, portocaliu reîncărcare, gri indisponibil. Secundele vin de la iRacing (P2P_Count). Reîncărcarea se numără din momentul în care iRacing anunță sistemul oprit, după regula seriei (SF23 circa 100 s, 110 s pe unele circuite). iRacing nu publică activările rămase: widgetul arată de câte ori l-ai folosit.
+Stopped car	Mașină oprită
+How many seconds until you reach a stopped car	Secunde până la o mașină oprită
+Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	Apare doar când o mașină din față e oprită sau aproape oprită. Timpul e aproximativ: distanța pe circuit împărțită la diferența de viteză. Nu apare în calificări.
+STOPPED CAR AHEAD	MAȘINĂ OPRITĂ ÎN FAȚĂ
+off track	în afara pistei
+approximate, not a collision time	aproximativ, nu e timpul până la impact
+Slower than, km/h	Mai lent decât, km/h
+A car slower than this counts as stopped.	Sub viteza asta o mașină se consideră oprită.
+Or slower than normal, %	Sau mai lent decât normal, %
+A car slower than this share of its class's normal speed at that spot also counts (limping along the wall after a crash). 0 = off.	Contează și o mașină sub această parte din viteza normală a clasei ei în acel loc (se întoarce avariată pe lângă zid). 0 = fără.
+Look ahead, m	Privește înainte, m
+How far ahead to look.	Cât de departe în față se verifică.
+My speed from, km/h	Viteza mea de la, km/h
+No warning while you yourself are slower (pit exit, your own spin).	Fără avertisment cât timp tu însuți mergi mai încet (ieșirea de la boxe, propria piruetă).
+Include cars off track	Include mașinile din afara pistei
+A car in the gravel or on the grass next to the track is a hazard too.	O mașină în pietriș sau pe iarbă lângă pistă e tot un pericol.
+Show number and name	Arată numărul și numele
+Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	Culori: peste 10 s alb, 5-10 s galben, 2-5 s portocaliu, sub 2 s roșu. Niciodată pentru mașinile de la boxe sau de la intrarea în ele, pentru cele care nu s-au mișcat de la start, în tururile de formare, în reluări sau când nu conduci tu. Mașina trebuie să fie lentă cel puțin un sfert de secundă. Viteza normală din fiecare loc se învață de la mașini în timpul weekendului, nu sub steag galben.
+Pace	Ritm
+Average pace of the last laps against rivals	Ritmul mediu al ultimelor tururi față de adversari
+Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	Comparația ultimelor tururi curate. Aceleași setări sunt valabile pentru coloana Ritm din relativ și clasament.
+PACE, {0} LAPS	RITM, {0} TURURI
+own class	clasa mea
+all classes	toate clasele
+My average	Media mea
+Laps in the average	Tururi în medie
+Updates after every completed lap.	Se actualizează după fiecare tur terminat.
+Own class only	Doar clasa mea
+Comparing with other classes makes no sense: they show N/A.	Comparația cu alte clase nu are sens: ele arată N/A.
+Plus in green: you are faster than that driver by this much per lap, minus in red: slower. A lap does not count when the car was in the pit lane (in and out laps), off track or out of the world, when it is the first race lap, a full-course-caution lap, or slower than 107% of the best clean lap. Until there are enough clean laps it shows N/A. The iRacing SDK has no "lap invalid" flag, so this rule uses what iRacing does publish.	Plus cu verde: ești mai rapid decât acel pilot cu atât pe tur, minus cu roșu: mai lent. Un tur nu contează dacă mașina a fost la boxe, în afara pistei sau în afara lumii, dacă e primul tur al cursei, un tur sub neutralizare sau mai lent decât 107% din cel mai bun tur curat. Până sunt destule tururi curate apare N/A. SDK-ul iRacing nu are un semn pentru tur invalid, așa că regula folosește ce publică iRacing.
+projected	estimat
+projection after the start	estimare după start
+does not count	nu contează
+My iRating	iRating-ul meu
+An "iRating 2540 (+67)" line at the top or bottom, races only. A projection from the running order, not the official result.	Un rând «iRating 2540 (+67)» sus sau jos, doar în curse. O estimare din ordinea actuală, nu rezultatul oficial.
+iRating change only for me	Schimbarea iRating doar pentru mine
+The iRating change column hides everyone else's values.	Coloana cu schimbarea iRating ascunde valorile celorlalți.
+Show in replays	Arată în reluări
+The widget shows in replays and when you watch from outside the car, following the car on camera. SlipStream records your own pedals while you drive and shows them second by second in the replay. The last 6 events are kept on disk.	Widgetul apare în reluări și când privești din afară, pentru mașina urmărită de cameră. SlipStream îți înregistrează pedalele cât conduci și le arată secundă cu secundă în reluare. Ultimele 6 evenimente rămân pe disc.
+Rev bar with shift lights	Turometru cu lumini de schimbare
+A rev bar above the widget from the car's own iRacing shift lights: green, amber, red. When it's time to shift the gear turns red, and at the last light everything blinks.	O bară deasupra widgetului după luminile de schimbare ale mașinii în iRacing: verde, chihlimbar, roșu. Când e timpul să schimbi, treapta devine roșie, iar la ultima lumină clipește totul.
+Brake bias	Repartizarea frânei
+Left of the rev bar. Front brake bias of your car in percent (BB). A dash when the car has no adjustment or the replay shows someone else's car.	În stânga turometrului. Repartizarea pe față a mașinii tale în procente (BB). O liniuță dacă mașina nu are reglajul sau reluarea arată mașina altcuiva.
+Track rubber	Cauciuc pe pistă
+Usage	Cauciuc
+Track name in the iRating line	Numele circuitului în rândul iRating
+The track name in the free space of the iRating line, then it isn't repeated in the header. Outside races there's no such line, and the track stays in the header.	Numele circuitului în spațiul liber al rândului iRating, ca să nu se repete în antet. În afara curselor rândul nu există și numele rămâne în antet.
+Brake bias (BB)	Repartizarea frânei (BB)
+Track name on its own line	Numele circuitului pe rândul lui
+The track name under the header. Not repeated when the iRating line already shows it.	Numele circuitului sub antet. Nu se repetă dacă e deja în rândul iRating.
+Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	Trage etichetele ca să schimbi ordinea coloanelor. Un clic pornește sau oprește coloana. Previzualizarea și widgetul se schimbă imediat.
+Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	Trage etichetele ca să schimbi ordinea antetului. Un clic pornește sau oprește. Ce nu încape pe lățime e omis.
+Default order	Ordinea inițială
+This column is always shown, you can only move it.	Coloana asta se vede mereu, o poți doar muta.
+Water temperature	Temperatura apei
+Left of the rev bar, in °C. Turns red when the car itself warns about overheating.	În stânga turometrului, în °C. Devine roșie când mașina însăși anunță supraîncălzire.
+Oil temperature	Temperatura uleiului
+Track wetness	Apă pe pistă
+Left of the rev bar. iRacing gives it in steps, not as a percentage: Dry, Dryish, Damp, Moist, Wet, Soaked, Flooded.	În stânga turometrului. iRacing o dă în trepte, nu în procente: Uscat, Aproape uscat, Puțin umed, Umed, Ud, Foarte ud, Inundat.
+Cars ahead and behind	Mașini în față și în spate
+Right of the rev bar: the gap to the nearest car ahead and behind on track. Cars on pit road don't count.	În dreapta turometrului: distanța până la cea mai apropiată mașină din față și din spate pe circuit. Mașinile de la boxe nu contează.
+Show the gap in	Arată distanța în
+Seconds	Secunde
+Metres	Metri
+Water	Apă
+Oil	Ulei
+Ahead	Față
+Behind	Spate
+Dry	Uscat
+Dryish	Aproape uscat
+Damp	Puțin umed
+Moist	Umed
+Wet	Ud
+Soaked	Foarte ud
+Flooded	Inundat
+Rev bar	Turometru
+Bar style	Stilul barei
+Squares	Pătrate
+Solid	Continuă
+Dots	Puncte
+Size	Mărime
+Size of all 12 lamps and of the solid bar. The bar is as wide as the 12 lamps.	Mărimea celor 12 lumini și a barei continue, care e la fel de lată ca cele 12 lumini.
+Custom light colours	Culori proprii
+Only the colours change. When each light comes on is still up to the car in iRacing. Off: palette colours.	Se schimbă doar culorile. Când se aprinde fiecare lumină decide mașina din iRacing. Oprit: culorile paletei.
+Low revs	Turație mică
+First lights (green)	Primele lumini (verde)
+Middle (amber)	Mijloc (chihlimbar)
+Shift point (red)	Punct de schimbare (roșu)
+"Shift now" blink	Clipire «schimbă acum»
+Unlit light	Lumină stinsă
+OBS	OBS
+Widgets in OBS as a Browser Source: no window or display capture, transparent background.	Widgeturile în OBS ca sursă de browser: fără captură de fereastră sau de ecran, cu fundal transparent.
+Server for OBS	Server pentru OBS
+Enable	Pornește
+A small local server, reachable from this PC only (127.0.0.1).	Un mic server local, accesibil doar de pe acest PC (127.0.0.1).
+Port	Port
+Change it if another program uses the port.	Schimbă-l dacă alt program folosește portul.
+Frames per second	Cadre pe secundă
+15-30 is enough for tables. Inputs look best at 60.	Pentru tabele ajung 15-30. Pedalele arată mai bine la 60.
+Multiplies the widget's own scale. For a 1440p / 4K canvas use 1.5-2 for crisp text. You can also add ?scale=1.5 to the URL.	Înmulțește scara widgetului. Pentru o imagine de 1440p / 4K pune 1.5-2 și textul va fi clar. Poți adăuga și ?scale=1.5 la adresă.
+Opacity	Opacitate
+Off.	Oprit.
+Running on port {0}. Sources open: {1}.	Merge pe portul {0}. Surse deschise: {1}.
+Could not start:	Pornirea nu a reușit:
+the port is in use, pick another	portul e ocupat, alege altul
+Browser Source URLs	Adrese pentru sursa de browser
+Copy	Copiază
+Open	Deschide
+In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	În OBS: Surse, +, Browser, lipește adresa, pune lățimea și înălțimea cu rezervă (de exemplu 1200 × 900). Widgetul e desenat în stânga sus pe fundal transparent. Toate setările (paletă, font, coloane) sunt cele din program și se schimbă imediat. Widgetul nu trebuie să fie pe ecran. Fără nicio sursă OBS deschisă nu consumă nimic. Opțiuni în adresă: ?scale=1.5&opacity=0.8.
+Free: plain desktop coordinates, as before.	Liber: coordonate obișnuite de desktop, ca înainte.
+Chat	Chat
+Push to Pass	Push to Pass
+Limiter	Limitator
+Stopped	Oprită
+Profiles	Profiluri
+Days in a row you have been driving in iRacing.	Câte zile la rând ai condus în iRacing.
+Light	Luminos
+Dark	Întunecat
+Which theme do you like?	Ce temă îți place?
+Other colours	Alte culori
+Icon in the theme colours	Pictogramă în culorile temei
+Shortcuts on the desktop and in Start, the taskbar and the tray. White app, white icon. In a Santa hat around New Year.	Scurtăturile de pe desktop și din Start, bara de activități și pictograma de lângă ceas. Program luminos, pictogramă luminoasă. Cu căciulă de Crăciun în preajma Anului Nou.
+SlipStream cursor	Cursorul SlipStream
+Over this window only, the same size as in Windows.	Doar peste fereastra asta, la aceeași mărime ca în Windows.
+Move	Mută
+Lock	Blochează
+Drag the overlays with the mouse right on the screen	Trage overlay-urile cu mouse-ul direct pe ecran
+Hide	Ascunde
+Show	Arată
+Hide or show all overlays at once	Ascunde sau arată toate overlay-urile odată
+Show the demo race on the screen while iRacing is not running	Arată cursa demo pe ecran cât timp iRacing nu e pornit
+Take the demo race off the screen. The preview in this window stays	Scoate cursa demo de pe ecran. Previzualizarea din fereastra asta rămâne
+Pedal smoothing	Netezește pedalele
+For active pedals and vibration motors: takes the shake out of the trace and the bars. Quick stabs stay quick. It does not affect the game.	Pentru pedale active și motoare de vibrații: scoate tremuratul din grafic și din bare. Apăsările rapide rămân rapide. Nu afectează jocul.
+Medium	Mediu
+Strong	Puternic
+The browser did not open. The link is copied, paste it into your browser.	Browserul nu s-a deschis. Linkul e copiat, lipește-l în browser.
+What's new	Noutăți
+Before	Înainte
+After	După
+New	Nou
+Back	Înapoi
+Done	Gata
+Show the tour again	Arată din nou turul
+Next	Mai departe
+Skip the tour	Sari peste tur
+Click a name to open its settings on the right. The dot turns the widget on and off.	Apasă pe un nume ca să-i deschizi setările în dreapta. Punctul pornește și oprește widgetul.
+Live preview	Previzualizare live
+This is how the widget looks in the game. Change the settings below and see it at once.	Așa arată widgetul în joc. Schimbă setările de mai jos și vezi imediat.
+Demo on the screen	Demo pe ecran
+The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	Previzualizarea arată mereu o cursă inventată, nu ai nevoie de joc ca să setezi totul. Butonul acesta arată cursa și pe ecran.
+Move and hide	Mută și ascunde
+Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	Mută pune widgeturile pe ecran ca să le poți trage. Ascunde le scoate pe toate odată.
+This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	Acesta e ecranul tău. Trage widgeturile, trage de un colț pentru mărime, pornește-le și oprește-le mai jos.
+Save	Salvează
+Save the layout under your own name. Make as many profiles as you need.	Salvează aranjamentul cu orice nume vrei. Fă câte profiluri ai nevoie.
+Export and import	Export și import
+All settings and profiles in one file. Handy after reinstalling Windows.	Toate setările și profilurile într-un fișier. Util după reinstalarea Windows.
+The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	Tema acestei ferestre, cursorul, fontul și limba. Culorile widgeturilor sunt alături, la Culori.
+Turn on or off	Pornește sau oprește
+Profile	Profil
++ New	+ Nou
+New profile	Profil nou
+It starts from what is on the screen now. Change it as you like after that.	Pornește de la ce e acum pe ecran. Apoi schimbă-l cum vrei.
+Create	Creează
+Rename	Redenumește
+Delete	Șterge
+Delete the profile "{0}"?	Ștergi profilul «{0}»?
+It cannot be brought back. The widgets on the screen stay as they are.	Nu poate fi recuperat. Widgeturile de pe ecran rămân cum sunt.
+Save profile	Salvează profilul
+Saved ✓	Salvat ✓
+{0}: unsaved changes	{0}: nesalvat
+Profile "{0}" saved	Profilul «{0}» a fost salvat
+No profiles yet. Place the widgets and save.	Încă nu ai profiluri. Aranjează widgeturile și salvează.
+This layout is not saved as a profile	Aranjamentul nu e salvat ca profil
+Save this layout?	Salvezi aranjamentul?
+It is not saved as a profile and will be lost when another one takes over.	Nu e salvat ca profil și se pierde când altul îi ia locul.
+Load the settings from the file?	Încarci setările din fișier?
+There are no profiles in the file, only settings. They replace the current ones.	În fișier nu sunt profiluri, doar setări. Ele le înlocuiesc pe cele actuale.
+Load	Încarcă
+Save the changes to "{0}"?	Salvezi modificările în «{0}»?
+You changed something but did not save the profile.	Ai schimbat ceva, dar nu ai salvat profilul.
+Don't save	Nu salva
+Take off the screen	Scoate de pe ecran
+Click: on or off. You can also drag it onto the screen.	Clic: pornit sau oprit. Îl poți și trage pe ecran.
+Export	Exportă
+Save all profiles and settings to one file	Salvează toate profilurile și setările într-un fișier
+Import	Importă
+Take profiles or all settings from a file	Ia profiluri sau toate setările dintr-un fișier
+SlipStream file	Fișier SlipStream
+SlipStream profiles	Profiluri SlipStream
+Done: {0}	Gata: {0}
+The file could not be written. Try another folder.	Fișierul nu a putut fi scris. Încearcă alt dosar.
+This is not a SlipStream file, or it is damaged.	Nu e un fișier SlipStream sau e deteriorat.
+What to take from the file?	Ce iei din fișier?
+Profiles in the file: {0}. Profiles with the same names are replaced. "Everything" also brings back colours, font, hotkeys, chat and streak as they were on that PC.	Profiluri în fișier: {0}. Cele cu același nume sunt înlocuite. «Tot» aduce și culorile, fontul, scurtăturile, chatul și seria de pe acel PC.
+Everything	Tot
+Profiles only	Doar profilurile
+Profiles loaded: {0}	Profiluri încărcate: {0}
+Settings and profiles loaded	Setări și profiluri încărcate
+For the overlays. This window has its own font.	Pentru overlay-uri. Fereastra asta are fontul ei.
+Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	Culorile acestei ferestre, fontul overlay-urilor și limba. Ca să mărești tot, lărgește fereastra.
+You can change it in Settings, Hotkeys.	Poți schimba asta în Setări, Scurtături.
+New window	Fereastră nouă
+Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Widgeturile în stânga, widgetul live și setările lui în dreapta. Punctul de lângă nume îl pornește și îl oprește.
+The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	Radarul e rescris: mașinile de lângă tine stau mai aproape, ca pe circuit, și nu mai trec prin tine. Spotterul tace în calificări și în turul de formare.
+The grey half is gone, the bar lights up in the working revs. Temperatures, track state and gaps are next to it. Choose squares, a strip or dots, and any size.	Jumătatea gri a dispărut, bara se aprinde la turațiile care contează. Lângă ea sunt temperaturile, starea pistei și distanțele. Alege pătrate, bandă sau puncte, la orice mărime.
+Active pedals and vibration motors no longer shake the trace. Turn smoothing on in the Inputs settings and pick the strength. Quick stabs stay quick.	Pedalele active și motoarele de vibrații nu mai fac graficul să tremure. Pornește netezirea în setările pedalelor și alege puterea. Apăsările rapide rămân rapide.
+Styles as pictures	Stiluri în imagini
+You used to pick a style by its name. Now you see how it looks. This works for Standings, Relative, Spotter and Inputs.	Înainte alegeai un stil după nume. Acum vezi cum arată. Merge la clasament, relativ, spotter și pedale.
+Place the widgets on your screen right in the window and save the layout, for example for race and quali. All profiles and settings fit in one file.	Aranjează widgeturile pe ecranul tău direct în fereastră și salvează aranjamentul, de exemplu pentru cursă și calificări. Toate profilurile și setările încap într-un fișier.
+Themes	Teme
+Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Luminos, întunecat și alte culori. Și overlay-urile au o paletă luminoasă. Fereastra și overlay-urile se colorează separat.
+Streak car	Mașina seriei
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	O mașină în locul flăcării: Mazda, BMW, Toyota, GT4, GT3 și GTP. Cu cât seria e mai lungă, cu atât clasa e mai înaltă. Tot acolo sunt și orele tale din iRacing.
+And more	Și altele
+The preview always shows a demo race, the button next to Move shows it on the screen.	Previzualizarea arată mereu o cursă demo, butonul de lângă Mută o arată pe ecran.
+The app icon takes the theme colours, with a Santa hat around New Year.	Pictograma programului ia culorile temei, cu căciulă de Crăciun în preajma Anului Nou.
+The stream chat can work without iRacing: turn it on on the chat page.	Chatul transmisiunii poate merge fără iRacing, pornește asta în pagina chatului.
+The tables on the screen use less CPU.	Tabelele de pe ecran consumă mai puțin CPU.
+The stopped car warning is off in qualifying.	Avertismentul de mașină oprită e dezactivat în calificări.
+Our own cursor in the window, the same size as in Windows. Turn it off in Appearance.	Cursor propriu în fereastră, mare cât cel din Windows. Se oprește la Aspect.
+The Safety Rating calculator is gone: it was not accurate.	Calculatorul Safety Rating a dispărut: nu era precis.
+The Open button in the OBS tab starts the server by itself and opens the browser.	Butonul Deschide din pagina OBS pornește singur serverul și deschide browserul.
+Your old settings and widget positions are kept.	Setările tale vechi și locurile widgeturilor rămân.
+#i.sm.1	Ușor
+12 languages	12 limbi
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tot programul și în germană, franceză, spaniolă, italiană, portugheză, neerlandeză, poloneză, română, chineză și japoneză. Alege limba sus în fereastră sau la Aspect.

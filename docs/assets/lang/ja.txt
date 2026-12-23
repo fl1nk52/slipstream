@@ -1,0 +1,766 @@
+SlipStream	SlipStream
+Settings	設定
+Exit	終了
+Lock overlays	オーバーレイを固定
+Move overlays	オーバーレイを移動
+Hide overlays	オーバーレイを隠す
+Show overlays	オーバーレイを表示
+Hide / show all	すべて隠す / 表示
+General	全般
+Standings	順位表
+Relative	前後の車
+Fuel	燃料
+Spotter	スポッター
+Inputs	ペダル
+Colors	カラー
+Widgets	ウィジェット
+Appearance	外観
+Hotkeys	ショートカット
+Updates	アップデート
+Widget settings	ウィジェットの設定
+Program	アプリ
+Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	ライバルの Trading Paints リバリーを SlipStream だけで表示。別のアプリは不要です。
+Trading Paints	Trading Paints
+Download paints	リバリーをダウンロード
+While you're in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. Close the official Trading Paints app so the two don't clash.	セッション中、SlipStream が各ドライバーのリバリーをダウンロードして iRacing に反映します。競合を避けるため、公式の Trading Paints アプリは閉じてください。
+Helmets	ヘルメット
+Helmets and suits take more disk space	ヘルメットとスーツはディスク容量を多めに使います
+Suits	スーツ
+Delete old paints	古いリバリーを削除
+Files of drivers who are not in the new session are removed. Your own files are never touched.	新しいセッションにいないドライバーのファイルを削除します。自分のファイルには一切触れません。
+Status	状態
+Update my paints	自分のリバリーを更新
+Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	Trading Paints から全車種の自分のリバリーを再ダウンロードします。セッション中はライバルの分も更新します。サイトで変更したあとに押してください。
+Downloading your paints…	自分のリバリーをダウンロード中…
+Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	リバリーは最新です。車: {0}、ファイル: {1}、失敗: {2}
+Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints から自分のリバリーが届きませんでした。サイトでこの車のリバリーを選んでいるか確認してください。
+Couldn't reach Trading Paints. Try again.	Trading Paints に接続できません。もう一度お試しください。
+Open folder	フォルダーを開く
+Delete rivals' paints	ライバルのリバリーを削除
+Deleted: {0}	削除: {0}
+Only you see the paints, same as with Trading Paints. To use your own paint, upload it on the Trading Paints site as usual. This is an unofficial integration; Trading Paints may change their service.	リバリーは Trading Paints と同じく自分にだけ見えます。自分のものを使うには、いつもどおり Trading Paints のサイトにアップロードしてください。非公式の連携のため、Trading Paints 側の変更で使えなくなることがあります。
+Off	オフ
+Waiting for an iRacing session	iRacing のセッション待ち
+Ready	準備完了
+Downloading paints…	リバリーをダウンロード中…
+Files downloaded: {0}, drivers checked: {1} ({2})	ダウンロード: {0} 件、確認したドライバー: {1} ({2})
+Couldn't reach Trading Paints. Retrying in a minute.	Trading Paints に接続できません。1分後に再試行します。
+Open the Trading Paints site	Trading Paints のサイトを開く
+Paints on this PC	この PC のリバリー
+This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	これはリバリーの展開図で、iRacing が車に貼り付けます。自分のものは Trading Paints のサイトで変更できます。
+Paints show up once you join an iRacing session.	iRacing のセッションに入ると、ここにリバリーが表示されます。
+No paints downloaded for this session yet.	このセッションのリバリーはまだありません。
+Mine	自分
+This session	このセッション
+All	すべて
+Newest	新しい順
+By car	車種別
+Search: car or driver	検索: 車またはドライバー
+My paint	自分のリバリー
+Team	チーム
+Show more ({0})	もっと見る ({0})
+Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	SlipStream を使って最初のセッションに参加すると、自分のリバリーが表示されます。そのときに iRacing の会員番号がわかるためです。
+Tools	ツール
+Set up	設定する
+Paints	リバリー
+Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	画面に必要なものだけオンにしましょう。オーバーレイの固定を外すとウィジェットを動かせます。
+Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	このウィンドウの色、フォント、言語。文字を大きくするにはウィンドウを広げてください。
+The overlay palette and every one of its colours.	オーバーレイの配色と、それぞれの色。
+Click a combination and press a new one. If it is taken, you will be told.	キーをクリックして、新しい組み合わせを押します。使用中の場合はお知らせします。
+When the overlays show and how the program runs.	オーバーレイを表示するタイミングとアプリの動作。
+New versions come from GitHub.	新しいバージョンは GitHub から届きます。
+Race	レース
+Car	車
+Info and stream	情報と配信
+Positions, gaps, best laps	順位、タイム差、ベストラップ
+Cars around you on track	コース上で近くにいる車
+Fuel left and what you need to finish	残り燃料とゴールまでに必要な量
+Limiter and the speed limit line	リミッターと速度制限ライン
+Side bars when a car is next to you	横に車がいるとサイドバーを表示
+Pedals, wheel, gear and speed	ペダル、ステアリング、ギア、速度
+Where the wind comes from and how strong	風の向きと強さ
+Twitch, YouTube and VK	Twitch、YouTube、VK
+Text	文字
+For the overlays and this window	オーバーレイとこのウィンドウ用
+Rating and licence	レーティングとライセンス
+When you click the close button	閉じるボタンを押したとき
+When to show	表示するタイミング
+Startup	起動
+Start with Windows	Windows と同時に起動
+SlipStream starts quietly in the tray when you sign in to Windows	Windows にサインインすると、時計の横で静かに起動します
+Could not change autostart, see error.log	自動起動を変更できませんでした。error.log を確認してください
+SlipStream is running straight from the zip. Extract it to a folder and start it from there, then autostart turns on	SlipStream が zip の中から実行されています。フォルダーに展開して起動すると、自動起動が使えます
+Opening…	開いています…
+Performance	パフォーマンス
+Files and reset	ファイルとリセット
+Clicks go through to the game. Turn off to move widgets	クリックはゲームに届きます。オフにするとウィジェットを動かせます
+Hide the overlays in menus and the garage	メニューとガレージではオーバーレイを隠す
+Higher is smoother but uses more CPU	高いほど滑らかですが、CPU を多く使います
+Usually worse for overlays, needs a restart	オーバーレイでは遅くなることが多く、再起動が必要です
+Reset all settings? Positions, colours and widgets go back to defaults. Your streak is kept.	すべての設定をリセットしますか？ 位置、色、ウィジェットが初期状態に戻ります。連続記録は残ります。
+Downloads in the background, installs when you're not in the car	裏でダウンロードし、車に乗っていないときにインストールします
+Pit limiter	ピットリミッター
+Wind	風
+WIND	風
+km/h	km/h
+Calm	無風
+Headwind	向かい風
+Head, from the right	右前から
+From the right	右から
+Tail, from the right	右後ろから
+Tailwind	追い風
+Tail, from the left	左後ろから
+From the left	左から
+Head, from the left	左前から
+No wind data	風のデータなし
+Speed units	速度の単位
+Moving air streaks	動く風のライン
+Direction label	向きを文字で表示
+The arrow shows where the wind comes from relative to your car's nose and turns with the car around the track. The stronger the wind, the faster the air streaks move. iRacing measures wind at the start/finish line.	矢印は車の先端から見た風の向きを示し、車と一緒に回ります。風が強いほどラインが速く動きます。iRacing はスタート/フィニッシュラインで風を計測します。
+Stream chat	配信チャット
+CHAT	チャット
+add channels in settings	設定でチャンネルを追加してください
+Channels	チャンネル
+Enter your channel on one, two or all three platforms: the messages merge into one chat. A channel name or a link works: twitch.tv/name, youtube.com/@name (or a stream link), live.vkvideo.ru/name. No login or keys: the chat is read like a normal viewer. YouTube connects by itself as soon as the stream starts.	1つ、2つ、または3つすべての配信サイトのチャンネルを入力すると、メッセージが1つのチャットにまとまります。名前でもリンクでも使えます: twitch.tv/名前、youtube.com/@名前（または配信のリンク）、live.vkvideo.ru/名前。アカウントもキーも不要で、普通の視聴者としてチャットを読み取ります。YouTube は配信が始まると自動で接続します。
+Disconnect	切断
+not connected	未接続
+connecting…	接続中…
+connected	接続済み
+waiting for the stream to start	配信開始待ち
+error, retrying	エラー、再試行中
+stream ended	配信終了
+channel not found	チャンネルが見つかりません
+Look	見た目
+Width	幅
+Height	高さ
+Background	背景
+One panel	1枚のパネル
+Behind each message	メッセージごと
+Platform mark	サイトの印
+Icon	アイコン
+Colour edge	色付きの縁
+None	なし
+Nick colours	名前の色
+Viewers' own	視聴者の色
+Palette accent	配色のアクセント
+Same as text	文字と同じ
+Hide a message after, s (0 = never)	メッセージを消すまで、秒 (0 = 消さない)
+Show platform emotes	サイトのエモートを表示
+Header with title and platform status	タイトルと接続状態のヘッダー
+Work without iRacing	iRacing なしでも動かす
+The chat stays on the screen as soon as a channel is connected, even with the game closed. SlipStream has to be running.	チャンネルがつながっていれば、ゲームを閉じていてもチャットを画面に表示します。SlipStream は起動しておいてください。
+Clear chat	チャットを消去
+iRating format	iRating の表示形式
+Licence format	ライセンスの表示形式
+Close SlipStream?	SlipStream を閉じますか？
+In the tray the overlays keep running and the settings window closes, so it uses no resources. Quit closes the program completely.	時計の横に収めるとオーバーレイは動き続け、設定ウィンドウは閉じるので負荷はかかりません。「終了」でアプリを完全に閉じます。
+Minimize to tray	時計の横に収める
+Quit the program	アプリを終了
+Cancel	キャンセル
+Remember my choice	次回からこの選択を使う
+You can change it in the Hotkeys section.	「ショートカット」で変更できます。
+Window close button	ウィンドウの閉じるボタン
+Ask every time	毎回確認する
+What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	設定ウィンドウの X を押したときの動作。時計の横のアイコンをダブルクリックするか {0} で開き直せます。
+Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	ボタンをクリックして、キーの組み合わせを押します。Esc で取り消し、Backspace か Delete で無効になります。
+Lock or move overlays	オーバーレイの固定と移動
+Hide or show all overlays	すべてのオーバーレイを隠す / 表示
+Open settings	設定を開く
+Press a combination…	キーを押してください…
+For example Ctrl+Shift+letter. A single F1 to F24 key works too.	例: Ctrl+Shift+文字キー。F1 から F24 なら1つのキーでも使えます。
+Add Ctrl, Shift or Alt so the key doesn't get in the way in the game.	ゲームの邪魔にならないよう、Ctrl、Shift、Alt のどれかを加えてください。
+This combination is already used: "{0}".	この組み合わせは使用中です: 「{0}」。
+Another program already uses this combination, pick another.	他のアプリが使用中です。別の組み合わせを選んでください。
+This key can't be assigned, pick another.	このキーは使えません。別のキーを選んでください。
+off	なし
+Restore default hotkeys	ショートカットを初期設定に戻す
+Turn snow off	雪を止める
+Turn snow on	雪を降らせる
+Streak	連続記録
+No car yet	まだ車がありません
+Lose the streak and you drop two classes.	連続記録が途切れると、2クラス下がります。
+Your car	あなたの車
+New car	新しい車
+One more race	あと1レースで
+and you get the {0}!	{0} を獲得！
+Drive it tomorrow to keep the streak.	明日も走って連続記録を守りましょう。
+{0}. Next: {1}.	{0}。次は {1}。
+{0}. This is the top class.	{0}。最高クラスです。
+Great	いいね
+{1} to go to {0}	{0} まであと {1}
+This is the top class. Keep the streak!	最高クラスです。この調子で続けましょう！
+in iRacing in total	iRacing の合計時間
+this month	今月
+in 7 days	直近7日間
+All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	シム内のすべての時間を数えます: 練習、予選、レース、ガレージ、リプレイ。{0} から記録中です。それ以前の時間は iRacing から取得できません。
+All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	シム内のすべての時間を数えます: 練習、予選、レース、ガレージ、リプレイ。最初の走行から始まります。
+Best streak: {0} · this month: {1} days	最長記録: {0} · 今月: {1} 日
+Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	iRacing で走って Mazda を手に入れましょう。連続記録が長いほど、速い車になります。
+You haven't driven today yet: take a run to keep the streak.	今日はまだ走っていません。1回走って連続記録を守りましょう。
+Freezes {0}/{1}	お助け {0}/{1}
+next in {0} days	次まであと {0} 日
+A freeze saves your streak when you miss a day: it is used automatically. Up to three are kept. You earn a new one by driving: 7 days at first, 5 from a 10-day streak, 3 from 21, 2 from 40.	1日休んでしまっても「お助け」が自動で連続記録を守ります。3つまでためられます。走ると手に入ります: 最初は7日ごと、10日連続からは5日、21日からは3日、40日からは2日ごと。
+missed, saved by a freeze	休み、お助けで継続
+no driving	走行なし
+under a minute	1分未満
+{0} in iRacing	iRacing で {0}
+Version {0}	バージョン {0}
+Update automatically	自動でアップデート
+Check for updates	アップデートを確認
+Install and restart	インストールして再起動
+Checking…	確認中…
+You have the latest version	最新バージョンです
+Downloading {0}: {1}%	{0} をダウンロード中: {1}%
+Version {0} downloaded. Installs when you leave the car, or press the button.	バージョン {0} をダウンロードしました。車を降りるとインストールします。ボタンを押してもかまいません。
+Could not check for updates.	アップデートを確認できませんでした。
+Cannot reach GitHub. Check your internet or VPN and try again.	GitHub に接続できません。インターネットか VPN を確認して、もう一度お試しください。
+GitHub is limiting checks for now, try again in an hour.	GitHub が確認回数を制限しています。1時間後にお試しください。
+No permission to replace the file. Move SlipStream.exe to a normal folder, e.g. C:\Games\SlipStream, and run it from there.	ファイルを置き換える権限がありません。SlipStream.exe を C:\Games\SlipStream などの普通のフォルダーに移して、そこから起動してください。
+You can always download the new version by hand at github.com/fl1nk52/slipstream/releases	新しいバージョンは手動でもダウンロードできます: github.com/fl1nk52/slipstream/releases
+Extract SlipStream.exe from the zip to a folder and run it from there.	SlipStream.exe を zip からフォルダーに展開して、そこから起動してください。
+Version {0} downloaded. It will install when you leave the car.	バージョン {0} をダウンロードしました。車を降りるとインストールします。
+Update time numbers	タイムの更新間隔
+Instantly	すぐに
+PIT LIMITER ON	リミッター オン
+PIT LIMITER OFF	リミッター オフ
+limit	制限
+To pit line	ピットラインまで
+To limit end	制限終了まで
+LIMIT ENDED, LIMITER OFF	制限終了、リミッターを解除
+Pit line: learning…	ピットライン: 学習中…
+Show "limiter on" anywhere on track	コース全体で「リミッター オン」を表示
+Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	青い帯: リミッター オン。赤の点滅: リミッターなしでピット入口または制限区間。緑: 出口ラインを通過、解除できます。速度は制限以内なら緑、超えると赤です。iRacing は制限の開始位置を公開していないため、車がピットに入ったときにラインを学習し、コースごとに保存します。
+Application	アプリ
+Language	言語
+Overlays locked	オーバーレイを固定
+Show iRacing's neutral flag as	iRacing の中立旗の表示
+Neutral	中立
+Russia	ロシア
+Belarus	ベラルーシ
+GPU rendering	GPU で描画
+Show only when I'm in the car	車に乗っているときだけ表示
+Table refresh rate, Hz	表の更新頻度、Hz
+Inputs refresh rate, Hz	ペダルの更新頻度、Hz
+Font	フォント
+iRacing connected	iRacing 接続済み
+iRacing not found, showing demo	iRacing が見つかりません。デモを表示中
+Waiting for iRacing…	iRacing を待っています…
+Hotkeys: {0} lock/move, {1} hide all, {2} settings. In move mode: drag to move, drag an edge to scale.	ショートカット: {0} 固定/移動、{1} すべて隠す、{2} 設定。移動モードではドラッグで移動、端を引っ張ると大きさが変わります。
+Reset all settings	すべての設定をリセット
+Open settings folder	設定フォルダーを開く
+Enabled	オン
+Scale	大きさ
+Background opacity	背景の不透明度
+Font size	文字サイズ
+Align on screen	画面に合わせて配置
+Position and scale	位置と大きさ
+In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	移動モードでは、オーバーレイをドラッグで動かし（端と中央に吸着、Alt で吸着なし）、端か角を引っ張って大きさを変えます。マウスを重ねると、オーバーレイにも配置ボタンが出ます。
+Left	左
+Centre ↔	中央 ↔
+Right	右
+Top	上
+Centre ↕	中央 ↕
+Bottom	下
+Desktop shortcut	デスクトップにショートカット
+Could not create shortcut	ショートカットを作成できませんでした
+Reset position	位置をリセット
+Rows	行
+Columns	列
+Header	ヘッダー
+Show header	ヘッダーを表示
+Name format	名前の形式
+Name width	名前の幅
+First Last	名 姓
+F. Last	名の頭文字 姓
+First L.	名 姓の頭文字
+Last	姓のみ
+Position order	順位の決め方
+Live (by distance)	リアルタイム（距離順）
+At timing line	計測ラインで更新
+Animations and timing	アニメーションとタイム
+Position change animation, s (0 = off)	順位変動のアニメーション、秒 (0 = なし)
+Flash row on pass (green / red)	追い越しで行を光らせる (緑 / 赤)
+Time precision	タイムの精度
+Smooth numbers (no flicker)	数字を安定させる（ちらつきなし）
+Pedal % labels	ペダルの %
+Gear shift glow	シフト時に光る
+Enable glow	光らせる
+Upshift	シフトアップ
+Downshift	シフトダウン
+Missed shift	シフト遅れ
+Live positions (by distance, not by timing line)	リアルタイム順位（ラインではなく距離順）
+Class headers	クラス名の見出し
+Show other classes (multiclass)	他のクラスも表示（マルチクラス）
+Leaders in my class	自分のクラスの上位
+Cars around me (ahead and behind)	自分の前後の台数
+Rows for other classes	他のクラスの行数
+Condensed rows	行を詰める
+Position	順位
+Positions gained/lost	順位の変動
+Car number	カーナンバー
+Country flag	国旗
+Name	名前
+Car brand	車のメーカー
+License / SR	ライセンス / SR
+iRating	iRating
+Projected iRating (+/-)	予想 iRating (+/-)
+Gap to leader	トップとの差
+Interval to car ahead	前の車との差
+Best lap	ベストラップ
+Last lap	前のラップ
+Laps completed	周回数
+Stint laps	スティントの周回数
+Pit (timer / lap)	ピット (時間 / 周)
+Tyres (dry / wet)	タイヤ (ドライ / ウェット)
+Flags (black, repair, warning, blue)	フラッグ (黒、修理、警告、青)
+Time delta	タイム差
+Session type	セッションの種類
+Time / laps remaining	残り時間 / 周回
+In-game time of day	ゲーム内の時刻
+Air / track temperature	気温 / 路面温度
+Air temperature	気温
+Track temperature	路面温度
+Humidity	湿度
+SOF	SOF
+Driver count	ドライバー数
+Track	コース
+Laps	周回
+Laps left in session	セッションの残り周回
+{0} laps left	残り {0} 周
+Gap to me (+ ahead / − behind)	自分との差 (+ 前 / − 後ろ)
+Gaining/losing per lap (green ▲ = I'm gaining)	1周ごとの増減 (緑 ▲ = 縮めている)
+ME	自分
+App colours	アプリの色
+This window only. Overlays are coloured on the Colours page.	このウィンドウだけの色です。オーバーレイの色は「カラー」で変えられます。
+Same as overlays	オーバーレイと同じ
+Palette · ★ your saved ones	配色 · ★ は保存したもの
+Table style	表のスタイル
+Classic	クラシック
+Cards	カード
+Broadcast	テレビ中継
+Lines	ライン
+Spotter style	スポッターのスタイル
+Capsule	カプセル
+Radar	レーダー
+The spotter stays quiet in qualifying and on the pace lap, until the green flag.	スポッターは予選とフォーメーションラップでは、グリーンフラッグまで表示しません。
+Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	中央が自分の車、周りが他の車で、横に車が並ぶとサイドバーが光ります。iRacing がわかるのは左右とコースに沿った距離だけなので、横の間隔は目安です。前後の車は中央に描かれます。
+Radar size, px	レーダーの大きさ、px
+Save current colours	今の色を保存
+Palette name, e.g. "Night" or "Day". Same name overwrites.	配色の名前。例: 「夜」「昼」。同じ名前なら上書きします。
+Delete palette	配色を削除
+Delete palette "{0}"?	配色「{0}」を削除しますか？
+Brown	ブラウン
+Blue	ブルー
+Black	ブラック
+Green	グリーン
+iRacing	iRacing
+Red	レッド
+Settings look	設定画面の見た目
+Warm	ウォーム
+Accent (session, fuel, frames)	アクセント (セッション、燃料、枠)
+Car size on the bar	バー上の車の大きさ
+Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	大きくすると、目盛りと相手の車がバー上で伸びて間隔が読みやすくなります
+Car length, m	車の全長、m
+Cars ahead	前の台数
+Cars behind	後ろの台数
+Show cars in pits	ピットの車も表示
+Average over last N laps	直近 N 周の平均
+Safety margin, laps	予備の周回数
+Fuel units	燃料の単位
+Litres	リットル
+Gallons (US)	ガロン (米)
+gal	gal
+Show last lap usage	前の周の消費量を表示
+Show fuel-save target	節約の目標を表示
+FUEL	燃料
+Avg/lap	平均/周
+Laps left	走れる周
+Laps to go	残り周回
+To finish	必要量
+Left at finish	ゴール時の残り
+Short to finish	ゴール時の不足
+Add at stop	給油量
+Stops	ピット回数
+Save to	目標燃費
+drive 1 lap	1周走ると表示
+/lap	/周
+Bar length, px	バーの長さ、px
+Bar width	バーの幅
+Distance between bars	バーの間隔
+Range, m	範囲、m
+Car alongside color	色: 横に車
+Overlap color	色: オーバーラップ
+Show my car frame even when nobody is alongside	横に車がいなくても自分の車の枠を表示
+Pedal trace	ペダルのグラフ
+Pedal bars	ペダルのバー
+Steering wheel	ステアリング
+Gear and speed	ギアと速度
+Clutch	クラッチ
+Trace length, s	グラフの長さ、秒
+Trace width	グラフの幅
+km/h (otherwise mph)	km/h (オフなら mph)
+Throttle	アクセル
+Brake	ブレーキ
+ABS colour	ABS の色
+TC colour	TC の色
+Steering wheel icon	ステアリングのアイコン
+Round	丸型
+Formula	フォーミュラ
+ABS display	ABS の表示方法
+TC display	TC の表示方法
+Show TC intervention (pedal vs engine throttle)	TC の介入を表示 (ペダルとエンジン)
+On the line	線の色
+Marks	マーク
+Both	両方
+Show inputs FPS	ウィジェットの FPS を表示
+iRacing doesn't send this car's pedals	この車のペダルは iRacing から届きません
+No pedal recording for this moment	この場面のペダル記録はありません
+Wheel, gear and speed are shown	ステアリング、ギア、速度を表示中
+Row background	行の背景
+Alternate row background	1行おきの背景
+Header background	ヘッダーの背景
+My row	自分の行
+Lapped car (a lap down on me)	周回遅れの車 (自分より1周少ない)
+Car a lap up on me	自分より1周多い車
+PIT label (car in the pits)	PIT の印 (ピットの車)
+Dim text	控えめな文字
+Positive (green)	良い (緑)
+Negative (red)	悪い (赤)
+Session fastest lap	セッション最速ラップ
+Pick…	選択…
+RACE	レース
+PRACTICE	練習
+QUALI	予選
+WARMUP	ウォームアップ
+Air	気温
+Hum	湿度
+Lap	周
+drv	台
+PIT	PIT
+GAP	差
+INT	間隔
+DEMO	デモ
+Moves the widget to a screen edge or the centre in one click.	クリックひとつでウィジェットを画面の端か中央に移します。
+How many seconds a row glides to its new place when positions change. 0: it jumps at once.	行が新しい位置に移るまでの秒数。0 ならすぐに切り替わります。
+How much of the game shows through the widget background. 100%: solid.	背景越しにゲームがどれだけ見えるか。100% で完全に不透明です。
+Digits after the point for gaps and lap times.	タイム差とラップタイムの小数の桁数。
+Show this widget on screen.	このウィジェットを画面に表示します。
+The row flashes green when you pass and red when you are passed.	追い越すと行が緑に、追い越されると赤に光ります。
+Text size in this widget only.	このウィジェットだけの文字サイズ。
+How driver names are written: full, surname, initial and so on.	名前の書き方: フルネーム、姓のみ、頭文字など。
+Width of the name column. Long names are shortened, never cut mid-letter.	名前の列の幅。長い名前は省略され、文字の途中で切れることはありません。
+Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	ウィジェットの位置と大きさ。移動モードでマウスで動かすのが簡単です。
+How often gap numbers change. Less often is calmer to read.	タイム差が変わる頻度。少ないほど落ち着いて読めます。
+Makes the whole widget bigger or smaller.	ウィジェット全体を大きく、または小さくします。
+The top bar with session, time and lap.	セッション、時間、周回を表示する上のバー。
+Gap numbers are smoothed so they don't jump every frame.	タイム差をなめらかにして、毎フレーム変わらないようにします。
+Seconds before a message disappears. 0: they stay.	メッセージが消えるまでの秒数。0 なら消えません。
+SlipStream starts by itself when you log in to Windows, minimised to the tray.	Windows にサインインすると、SlipStream が時計の横で自動的に起動します。
+Font for all overlays and this window.	すべてのオーバーレイとこのウィンドウのフォント。
+Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others. If unsure, keep it off.	オーバーレイを GPU で描画します。滑らかになる PC もあれば、ゲームがカクつく PC もあります。迷ったらオフのままで。
+Overlays hide in menus, garage and replays, and show only when you drive.	メニュー、ガレージ、リプレイではオーバーレイを隠し、走行中だけ表示します。
+How iRating is written: 2.4k or 2400.	iRating の書き方: 2.4k または 2400。
+How the licence is written: letter, letter with SR and so on.	ライセンスの書き方: 文字のみ、文字と SR など。
+When off you can drag widgets with the mouse and resize them.	オフにすると、マウスでウィジェットを動かしたり大きさを変えたりできます。
+Which flag to show for drivers with iRacing's neutral flag.	iRacing の中立旗を使うドライバーに表示する旗。
+How many times per second standings and relative update. Lower is lighter on the PC.	順位表と前後の車を1秒に何回更新するか。少ないほど PC の負担が減ります。
+Fuel use is the average of the last N laps.	消費量は直近 N 周の平均です。
+Extra laps of fuel to add, just in case.	念のために多めに積む燃料の周回数。
+How much to save per lap to skip an extra pit stop.	ピットを1回減らすために1周で節約する量。
+How ABS activity is shown: brake line colour, marks or both.	ABS の表示方法: ブレーキの線の色、マーク、または両方。
+How traction control activity is shown: throttle line colour, marks or both.	トラクションコントロールの表示方法: アクセルの線の色、マーク、または両方。
+Shows when the engine gets less throttle than you press: traction control kicked in.	踏んだ量よりエンジンへのスロットルが少ないとき、つまりトラクションコントロールが介入したときを表示します。
+A small number: frames per second of the inputs widget. To check smoothness.	小さな数字: ウィジェットの1秒あたりのフレーム数。滑らかさの確認用です。
+How many last seconds the pedal trace shows.	ペダルのグラフに表示する秒数。
+The widget glows when it's time to shift.	シフトのタイミングでウィジェットが光ります。
+The "limiter on" warning shows on track too, not only on pit road.	「リミッター オン」の表示をピットだけでなくコース上でも出します。
+Show cars sitting in the pits in the relative.	ピットに止まっている車も「前後の車」に表示します。
+How many cars above and below you the standings show.	順位表に自分の前後を何台ずつ表示するか。
+How many top places of your class are always shown.	自分のクラスの上位を何台まで常に表示するか。
+In multiclass also show the other classes, not only yours.	マルチクラスで、自分のクラスだけでなく他のクラスも表示します。
+How many rows to show for each other class.	他の各クラスを何行表示するか。
+Lower, tighter rows: more cars fit.	行を低く詰めて、より多くの車を表示します。
+A strip with the class name above its cars.	各クラスの車の上にクラス名の帯を表示します。
+Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	オーバーラップの計算に使う車の全長。スポッターの警告が早すぎる、または遅すぎるときに調整してください。
+Your car frame always shows, not only when someone is alongside.	横に車がいるときだけでなく、自分の車の枠を常に表示します。
+Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	ライバルの Trading Paints リバリーを SlipStream がダウンロードします。別のアプリは不要です。
+Deletes downloaded liveries that haven't been needed for a while, to save disk space.	長く使っていないリバリーを削除して容量を節約します。
+A new version downloads and installs itself at start.	新しいバージョンを起動時に自動でダウンロードしてインストールします。
+Moving air streaks on the wind dial. Turn off if distracting.	風の表示に動くラインを出します。気になる場合はオフに。
+Main colour: frames, fuel bar, highlights.	メインの色: 枠、燃料バー、強調部分。
+Background of normal rows in standings and relative.	順位表と「前後の車」の通常の行の背景。
+Background of every other row, so rows are easier to tell apart.	見分けやすくするための1行おきの背景。
+Background of the widgets' top bar.	ウィジェットの上のバーの背景。
+Background of your own row.	自分の行の背景。
+Row background of a car you have lapped.	自分が周回遅れにした車の背景。
+Row background of a car a lap up on you.	自分を周回遅れにした車の背景。
+Colour of the PIT label for cars in the pits or on pit road: next to the name in the relative, and the PIT timer with its backing in the standings.	ピットにいる車の PIT の色。「前後の車」では名前の横、順位表では停止時間と一緒に表示します。
+Main text: names, places, times.	メインの文字: 名前、順位、タイム。
+Less important text: captions, units, numbers.	補助の文字: 見出し、単位、番号。
+Good numbers: gaining time, rating going up.	良い数値: タイムを縮めた、レーティングが上がった。
+Bad numbers: losing time, rating going down.	悪い数値: タイムを失った、レーティングが下がった。
+Colour of the session's fastest lap.	セッション最速ラップの色。
+Monitor	モニター
+Which monitor the widget belongs to. Its spot inside that monitor is kept, also on another resolution.	ウィジェットを置くモニター。そのモニター内の位置は、解像度が変わっても保たれます。
+Free	自由
+Centre	中央
+no such monitor, the centre one is used	そのモニターがないため、中央を使います
+Monitors	モニター
+Monitors found: {0}, in a row with the main one: {1}.	検出したモニター: {0}、メインと横並び: {1}。
+One wide display ({0}): Surround, Eyefinity or 32:9. Split into three.	1枚の横長画面 ({0}): Surround、Eyefinity、または 32:9。3つに分けています。
+iRacing window from rendererDX11Monitor.ini: {0}.	rendererDX11Monitor.ini の iRacing ウィンドウ: {0}。
+not found (iRacing on one monitor, or the file is elsewhere)	見つかりません (iRacing が1画面、またはファイルが別の場所)
+could not read the window size	ウィンドウの大きさを読み取れませんでした
+Detect again	もう一度検出
+Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	NVIDIA Surround なしでも3画面で使えます。メインより左はマイナスの座標 (例: X -1920) になりますが、正常です。ウィジェットのページで左、中央、右を選ぶと、そのモニターに固定されます。移動モードでは別のモニターへドラッグでき、所属も自動で変わります。
+Push-to-Pass / OTS	Push-to-Pass / OTS
+P2P or Overtake System: state, seconds left, cooldown	P2P またはオーバーテイクシステム: 状態、残り秒数、クールダウン
+Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	iRacing が P2P / OTS のデータを公開している車でのみ表示します (IndyCar、スーパーフォーミュラ SF23 など)。
+PUSH TO PASS	PUSH TO PASS
+OVERTAKE SYSTEM	OVERTAKE SYSTEM
+Available	使用可能
+Active	作動中
+Cooldown	クールダウン
+Unavailable	使用不可
+iRacing publishes no P2P / OTS data in this session.	このセッションでは iRacing が P2P / OTS のデータを公開していません。
+This car has no P2P / OTS.	この車に P2P / OTS はありません。
+of {0}	/ {0}
+used: {0}x	使用: {0} 回
+activations left: {0}	残り回数: {0}
+on for {0}	作動時間 {0}
+Only on cars with P2P / OTS	P2P / OTS のある車だけ
+The widget hides itself when the car has no such system.	車にこのシステムがない場合、ウィジェットを隠します。
+Nearby rivals	近くのライバル
+State of the cars ahead and behind, when iRacing publishes it for them.	前後の車の状態。iRacing が公開している場合のみ。
+Known cars	対応車種
+cooldown {0} s	クールダウン {0} 秒
+A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	アプリを更新しなくても車を追加できます: ファイル {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations)。
+Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	色: 緑は使用可能、青は作動中、オレンジはクールダウン、灰色は使用不可。秒数は iRacing (P2P_Count) の値です。クールダウンは iRacing がオフを知らせた時点から、シリーズの規則に沿って数えます (SF23 は約 100 秒、一部のコースでは 110 秒)。残り回数は iRacing が公開していないため、使った回数を表示します。
+Stopped car	停止車両
+How many seconds until you reach a stopped car	停止車両までの秒数
+Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	前方の車が止まっているか、ほぼ止まっているときだけ表示します。時間は目安で、コース上の距離を速度差で割ったものです。予選では表示しません。
+STOPPED CAR AHEAD	前方に停止車両
+off track	コース外
+approximate, not a collision time	目安です。衝突までの時間ではありません
+Slower than, km/h	次の速度より遅い、km/h
+A car slower than this counts as stopped.	この速度を下回る車を停止車両とみなします。
+Or slower than normal, %	または通常より遅い、%
+A car slower than this share of its class's normal speed at that spot also counts (limping along the wall after a crash). 0 = off.	その地点でのクラスの通常速度に対し、この割合を下回る車も対象です (壊れて壁沿いに戻る車など)。0 = なし。
+Look ahead, m	前方の確認距離、m
+How far ahead to look.	どこまで先を確認するか。
+My speed from, km/h	自分の速度の下限、km/h
+No warning while you yourself are slower (pit exit, your own spin).	自分が遅いとき (ピット出口、自分のスピン) は警告しません。
+Include cars off track	コース外の車も含める
+A car in the gravel or on the grass next to the track is a hazard too.	コース脇のグラベルや芝生にいる車も危険です。
+Show number and name	番号と名前を表示
+Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	色: 10 秒超は白、5-10 秒は黄、2-5 秒はオレンジ、2 秒未満は赤。ピットやピット入口の車、スタートから動いていない車、フォーメーションラップ、リプレイ、自分が運転していないときは警告しません。車が 0.25 秒以上遅いことが条件です。各地点の通常速度は週末を通して実際の車から学習し、イエロー中は学習しません。
+Pace	ペース
+Average pace of the last laps against rivals	直近の周の平均ペースをライバルと比較
+Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	直近のクリーンな周どうしの比較です。同じ設定が「前後の車」と順位表のペース列にも使われます。
+PACE, {0} LAPS	ペース、{0} 周
+own class	自分のクラス
+all classes	全クラス
+My average	自分の平均
+Laps in the average	平均する周回数
+Updates after every completed lap.	1周終えるごとに更新します。
+Own class only	自分のクラスだけ
+Comparing with other classes makes no sense: they show N/A.	他のクラスとの比較は意味がないため N/A と表示します。
+Plus in green: you are faster than that driver by this much per lap, minus in red: slower. A lap does not count when the car was in the pit lane (in and out laps), off track or out of the world, when it is the first race lap, a full-course-caution lap, or slower than 107% of the best clean lap. Until there are enough clean laps it shows N/A. The iRacing SDK has no "lap invalid" flag, so this rule uses what iRacing does publish.	緑のプラスはその相手より1周あたりその分だけ速く、赤のマイナスは遅いという意味です。ピット、コース外、ワールド外に出た周、レースの1周目、コーション中の周、最速のクリーンラップの 107% より遅い周は数えません。クリーンな周が足りない間は N/A です。iRacing の SDK には無効ラップの印がないため、公開されている情報だけで判定しています。
+projected	予想
+projection after the start	スタート後に予想
+does not count	対象外
+My iRating	自分の iRating
+An "iRating 2540 (+67)" line at the top or bottom, races only. A projection from the running order, not the official result.	上か下に「iRating 2540 (+67)」の行をレース中だけ表示します。現在の順位からの予想で、公式の結果ではありません。
+iRating change only for me	iRating の変動は自分だけ
+The iRating change column hides everyone else's values.	iRating 変動の列で他の人の値を隠します。
+Show in replays	リプレイでも表示
+The widget shows in replays and when you watch from outside the car, following the car on camera. SlipStream records your own pedals while you drive and shows them second by second in the replay. The last 6 events are kept on disk.	リプレイや外からの視点でも、カメラの車に合わせてウィジェットを表示します。走行中のペダルを SlipStream が記録し、リプレイで1秒ずつ再現します。直近 6 イベント分をディスクに残します。
+Rev bar with shift lights	シフトランプ付きタコメーター
+A rev bar above the widget from the car's own iRacing shift lights: green, amber, red. When it's time to shift the gear turns red, and at the last light everything blinks.	ウィジェットの上に、iRacing のその車のシフトランプに合わせたバーを表示します: 緑、琥珀、赤。シフトのタイミングでギアが赤くなり、最後のランプで全体が点滅します。
+Brake bias	ブレーキバランス
+Left of the rev bar. Front brake bias of your car in percent (BB). A dash when the car has no adjustment or the replay shows someone else's car.	タコメーターの左。自分の車の前寄りブレーキバランス (BB) を % で表示します。調整機能がない車や、リプレイで他の人の車を見ているときは横線になります。
+Track rubber	コースのラバー
+Usage	ラバー
+Track name in the iRating line	iRating の行にコース名
+The track name in the free space of the iRating line, then it isn't repeated in the header. Outside races there's no such line, and the track stays in the header.	iRating の行の空いた場所にコース名を入れて、ヘッダーとの重複をなくします。レース以外ではこの行がないため、コース名はヘッダーに残ります。
+Brake bias (BB)	ブレーキバランス (BB)
+Track name on its own line	コース名を別の行に
+The track name under the header. Not repeated when the iRating line already shows it.	ヘッダーの下にコース名を表示します。iRating の行にすでにある場合は重複しません。
+Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	ラベルをドラッグして列の順番を変えます。クリックで列をオン / オフ。プレビューとウィジェットはすぐに変わります。
+Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	ラベルをドラッグしてヘッダーの順番を変えます。クリックでオン / オフ。幅に収まらないものは省かれます。
+Default order	初期の順番に戻す
+This column is always shown, you can only move it.	この列は常に表示され、移動だけできます。
+Water temperature	水温
+Left of the rev bar, in °C. Turns red when the car itself warns about overheating.	タコメーターの左、°C。車自体がオーバーヒートを知らせると赤くなります。
+Oil temperature	油温
+Track wetness	路面の水
+Left of the rev bar. iRacing gives it in steps, not as a percentage: Dry, Dryish, Damp, Moist, Wet, Soaked, Flooded.	タコメーターの左。iRacing は % ではなく段階で伝えます: ドライ、ほぼドライ、わずかに湿り、湿り、ウェット、ヘビーウェット、冠水。
+Cars ahead and behind	前後の車との差
+Right of the rev bar: the gap to the nearest car ahead and behind on track. Cars on pit road don't count.	タコメーターの右。コース上で最も近い前後の車との差です。ピットの車は数えません。
+Show the gap in	差の表示単位
+Seconds	秒
+Metres	メートル
+Water	水温
+Oil	油温
+Ahead	前
+Behind	後ろ
+Dry	ドライ
+Dryish	ほぼドライ
+Damp	わずかに湿り
+Moist	湿り
+Wet	ウェット
+Soaked	ヘビーウェット
+Flooded	冠水
+Rev bar	タコメーター
+Bar style	バーのスタイル
+Squares	四角
+Solid	連続
+Dots	丸
+Size	サイズ
+Size of all 12 lamps and of the solid bar. The bar is as wide as the 12 lamps.	12 個のランプと連続バーの大きさ。連続バーの幅はランプ 12 個分です。
+Custom light colours	自分の色を使う
+Only the colours change. When each light comes on is still up to the car in iRacing. Off: palette colours.	変わるのは色だけです。各ランプがいつ点くかは iRacing の車が決めます。オフなら配色の色を使います。
+Low revs	低回転
+First lights (green)	最初のランプ (緑)
+Middle (amber)	中間 (琥珀)
+Shift point (red)	シフトポイント (赤)
+"Shift now" blink	「今シフト」の点滅
+Unlit light	消えたランプ
+OBS	OBS
+Widgets in OBS as a Browser Source: no window or display capture, transparent background.	OBS のブラウザソースとしてウィジェットを表示します。ウィンドウや画面のキャプチャは不要で、背景は透明です。
+Server for OBS	OBS 用サーバー
+Enable	有効にする
+A small local server, reachable from this PC only (127.0.0.1).	この PC からだけアクセスできる小さなローカルサーバー (127.0.0.1)。
+Port	ポート
+Change it if another program uses the port.	他のアプリが使っている場合は変更してください。
+Frames per second	1秒あたりのフレーム数
+15-30 is enough for tables. Inputs look best at 60.	表なら 15-30 で十分です。ペダルは 60 がきれいです。
+Multiplies the widget's own scale. For a 1440p / 4K canvas use 1.5-2 for crisp text. You can also add ?scale=1.5 to the URL.	ウィジェットの大きさに掛ける倍率。1440p / 4K のキャンバスでは 1.5-2 にすると文字がくっきりします。アドレスに ?scale=1.5 を付けても指定できます。
+Opacity	不透明度
+Off.	オフ。
+Running on port {0}. Sources open: {1}.	ポート {0} で動作中。開いているソース: {1}。
+Could not start:	起動できませんでした:
+the port is in use, pick another	ポートが使用中です。別のポートを選んでください
+Browser Source URLs	ブラウザソース用アドレス
+Copy	コピー
+Open	開く
+In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	OBS で「ソース」「+」「ブラウザ」を選び、アドレスを貼り付け、幅と高さに余裕を持たせます (例: 1200 × 900)。ウィジェットは透明な背景の左上に描かれます。設定 (配色、フォント、列) はこのアプリのものがすぐに反映されます。画面に表示していなくてもかまいません。OBS のソースが開いていなければ負荷はありません。アドレスのオプション: ?scale=1.5&opacity=0.8。
+Free: plain desktop coordinates, as before.	自由: これまでどおり通常のデスクトップ座標です。
+Chat	チャット
+Push to Pass	Push to Pass
+Limiter	リミッター
+Stopped	停止車両
+Profiles	プロファイル
+Days in a row you have been driving in iRacing.	iRacing で何日続けて走ったか。
+Light	ライト
+Dark	ダーク
+Which theme do you like?	どのテーマが好きですか？
+Other colours	他の色
+Icon in the theme colours	アイコンをテーマの色に
+Shortcuts on the desktop and in Start, the taskbar and the tray. White app, white icon. In a Santa hat around New Year.	デスクトップとスタートのショートカット、タスクバー、時計の横のアイコン。アプリが白ならアイコンも白に。年末年始はサンタ帽つきです。
+SlipStream cursor	SlipStream カーソル
+Over this window only, the same size as in Windows.	このウィンドウの上だけ。大きさは Windows と同じです。
+Move	移動
+Lock	固定
+Drag the overlays with the mouse right on the screen	画面の上で直接オーバーレイをドラッグします
+Hide	隠す
+Show	表示
+Hide or show all overlays at once	すべてのオーバーレイをまとめて隠す / 表示
+Show the demo race on the screen while iRacing is not running	iRacing が起動していない間、デモレースを画面に表示
+Take the demo race off the screen. The preview in this window stays	デモレースを画面から消します。このウィンドウのプレビューは残ります
+Pedal smoothing	ペダルをなめらかに
+For active pedals and vibration motors: takes the shake out of the trace and the bars. Quick stabs stay quick. It does not affect the game.	アクティブペダルや振動モーター向け。グラフとバーの震えを取り除きます。素早い操作はそのまま素早く表示されます。ゲームには影響しません。
+Medium	中
+Strong	強
+The browser did not open. The link is copied, paste it into your browser.	ブラウザが開きませんでした。リンクをコピーしたので、ブラウザに貼り付けてください。
+What's new	新機能
+Before	変更前
+After	変更後
+New	新規
+Back	戻る
+Done	完了
+Show the tour again	ツアーをもう一度見る
+Next	次へ
+Skip the tour	ツアーをスキップ
+Click a name to open its settings on the right. The dot turns the widget on and off.	名前をクリックすると右に設定が開きます。点でウィジェットをオン / オフできます。
+Live preview	ライブプレビュー
+This is how the widget looks in the game. Change the settings below and see it at once.	ゲームではこのように見えます。下の設定を変えると、すぐに反映されます。
+Demo on the screen	画面にデモを表示
+The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	プレビューには常に架空のレースが流れるので、設定にゲームは不要です。このボタンで同じレースを画面にも表示します。
+Move and hide	移動と非表示
+Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	「移動」でウィジェットを画面に出してドラッグできます。「隠す」で一度にすべて消えます。
+This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	これがあなたの画面です。ウィジェットをドラッグし、角を引っ張って大きさを変え、下でオン / オフします。
+Save	保存
+Save the layout under your own name. Make as many profiles as you need.	好きな名前で配置を保存します。プロファイルは必要なだけ作れます。
+Export and import	書き出しと読み込み
+All settings and profiles in one file. Handy after reinstalling Windows.	すべての設定とプロファイルを1つのファイルに。Windows の再インストール後に便利です。
+The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	このウィンドウのテーマ、カーソル、フォント、言語。ウィジェットの色は隣の「カラー」にあります。
+Turn on or off	オン / オフ
+Profile	プロファイル
++ New	+ 新規
+New profile	新しいプロファイル
+It starts from what is on the screen now. Change it as you like after that.	今の画面の配置から始まります。あとは自由に変えてください。
+Create	作成
+Rename	名前を変更
+Delete	削除
+Delete the profile "{0}"?	プロファイル「{0}」を削除しますか？
+It cannot be brought back. The widgets on the screen stay as they are.	元に戻せません。画面のウィジェットはそのまま残ります。
+Save profile	プロファイルを保存
+Saved ✓	保存済み ✓
+{0}: unsaved changes	{0}: 未保存
+Profile "{0}" saved	プロファイル「{0}」を保存しました
+No profiles yet. Place the widgets and save.	プロファイルはまだありません。ウィジェットを配置して保存しましょう。
+This layout is not saved as a profile	この配置はプロファイルとして保存されていません
+Save this layout?	この配置を保存しますか？
+It is not saved as a profile and will be lost when another one takes over.	プロファイルとして保存されていないため、別の配置に替えると失われます。
+Load the settings from the file?	ファイルから設定を読み込みますか？
+There are no profiles in the file, only settings. They replace the current ones.	ファイルにプロファイルはなく、設定だけです。今の設定と置き換わります。
+Load	読み込む
+Save the changes to "{0}"?	「{0}」への変更を保存しますか？
+You changed something but did not save the profile.	変更がありますが、プロファイルはまだ保存されていません。
+Don't save	保存しない
+Take off the screen	画面から外す
+Click: on or off. You can also drag it onto the screen.	クリックでオン / オフ。画面へドラッグもできます。
+Export	書き出し
+Save all profiles and settings to one file	すべてのプロファイルと設定を1つのファイルに保存
+Import	読み込み
+Take profiles or all settings from a file	ファイルからプロファイルまたは全設定を取り込む
+SlipStream file	SlipStream ファイル
+SlipStream profiles	SlipStream プロファイル
+Done: {0}	完了: {0}
+The file could not be written. Try another folder.	ファイルに書き込めませんでした。別のフォルダーをお試しください。
+This is not a SlipStream file, or it is damaged.	SlipStream のファイルではないか、壊れています。
+What to take from the file?	ファイルから何を取り込みますか？
+Profiles in the file: {0}. Profiles with the same names are replaced. "Everything" also brings back colours, font, hotkeys, chat and streak as they were on that PC.	ファイル内のプロファイル: {0}。同じ名前のものは置き換わります。「すべて」を選ぶと、その PC の色、フォント、ショートカット、チャット、連続記録も取り込みます。
+Everything	すべて
+Profiles only	プロファイルのみ
+Profiles loaded: {0}	読み込んだプロファイル: {0}
+Settings and profiles loaded	設定とプロファイルを読み込みました
+For the overlays. This window has its own font.	オーバーレイ用です。このウィンドウには専用のフォントがあります。
+Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	このウィンドウの色、オーバーレイのフォント、言語。全体を大きくするにはウィンドウを広げてください。
+You can change it in Settings, Hotkeys.	「設定」の「ショートカット」で変更できます。
+New window	新しいウィンドウ
+Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	左にウィジェットの一覧、右に動くウィジェットとその設定。名前の横の点でオン / オフします。
+The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	レーダーを作り直しました。横の車が実際のコースと同じように近くに見え、自分の車をすり抜けなくなりました。予選とフォーメーションラップでは表示しません。
+The grey half is gone, the bar lights up in the working revs. Temperatures, track state and gaps are next to it. Choose squares, a strip or dots, and any size.	灰色の半分がなくなり、必要な回転域でバーが光ります。横には温度、路面状態、前後の差を表示。四角、帯、丸から選べて、大きさも自由です。
+Active pedals and vibration motors no longer shake the trace. Turn smoothing on in the Inputs settings and pick the strength. Quick stabs stay quick.	アクティブペダルや振動モーターでグラフが震えなくなりました。ペダルの設定でオンにして強さを選びます。素早い操作はそのまま素早く表示されます。
+Styles as pictures	絵で選ぶスタイル
+You used to pick a style by its name. Now you see how it looks. This works for Standings, Relative, Spotter and Inputs.	これまでは名前で選んでいたスタイルを、見た目を見て選べます。順位表、前後の車、スポッター、ペダルに対応しています。
+Place the widgets on your screen right in the window and save the layout, for example for race and quali. All profiles and settings fit in one file.	ウィンドウの中で自分の画面にウィジェットを配置し、レース用、予選用などとして保存できます。プロファイルと設定はすべて1つのファイルに収まります。
+Themes	テーマ
+Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	ライト、ダーク、その他の色。オーバーレイにも明るい配色が加わりました。ウィンドウとオーバーレイの色は別々に選べます。
+Streak car	連続記録の車
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	炎の代わりに車が登場: Mazda、BMW、Toyota、GT4、GT3、GTP。連続記録が長いほど上のクラスになります。iRacing の走行時間もここにあります。
+And more	その他
+The preview always shows a demo race, the button next to Move shows it on the screen.	プレビューには常にデモレースが流れ、「移動」の横のボタンで画面にも表示できます。
+The app icon takes the theme colours, with a Santa hat around New Year.	アプリのアイコンがテーマの色になり、年末年始はサンタ帽をかぶります。
+The stream chat can work without iRacing: turn it on on the chat page.	配信チャットは iRacing なしでも使えます。チャットのページでオンにしてください。
+The tables on the screen use less CPU.	画面の表の CPU 使用量が減りました。
+The stopped car warning is off in qualifying.	予選では停止車両の警告を出しません。
+Our own cursor in the window, the same size as in Windows. Turn it off in Appearance.	ウィンドウ専用のカーソル。大きさは Windows と同じで、「外観」でオフにできます。
+The Safety Rating calculator is gone: it was not accurate.	Safety Rating の計算機能は、精度が低かったため削除しました。
+The Open button in the OBS tab starts the server by itself and opens the browser.	OBS ページの「開く」ボタンがサーバーを自動で起動し、ブラウザを開きます。
+Your old settings and widget positions are kept.	これまでの設定とウィジェットの位置はそのまま残ります。
+#i.sm.1	弱
+12 languages	12の言語
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	アプリ全体がドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、ルーマニア語、中国語、日本語にも対応しました。ウィンドウ上部か「外観」で選べます。

@@ -1,0 +1,766 @@
+SlipStream	SlipStream
+Settings	Instellingen
+Exit	Afsluiten
+Lock overlays	Overlays vastzetten
+Move overlays	Overlays verplaatsen
+Hide overlays	Overlays verbergen
+Show overlays	Overlays tonen
+Hide / show all	Alles verbergen / tonen
+General	Algemeen
+Standings	Stand
+Relative	Relatief
+Fuel	Brandstof
+Spotter	Spotter
+Inputs	Pedalen
+Colors	Kleuren
+Widgets	Widgets
+Appearance	Uiterlijk
+Hotkeys	Sneltoetsen
+Updates	Updates
+Widget settings	Widgetinstellingen
+Program	Programma
+Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	Trading Paints-lakken van je tegenstanders in SlipStream zelf, zonder extra app.
+Trading Paints	Trading Paints
+Download paints	Lakken downloaden
+While you're in a session, SlipStream downloads every driver's paint and refreshes it in iRacing. Close the official Trading Paints app so the two don't clash.	Tijdens een sessie downloadt SlipStream de lak van elke rijder en ververst die in iRacing. Sluit de officiële Trading Paints-app, zodat ze elkaar niet in de weg zitten.
+Helmets	Helmen
+Helmets and suits take more disk space	Helmen en pakken nemen meer schijfruimte in
+Suits	Pakken
+Delete old paints	Oude lakken verwijderen
+Files of drivers who are not in the new session are removed. Your own files are never touched.	Bestanden van rijders die niet in de nieuwe sessie zitten, worden verwijderd. Je eigen bestanden blijven altijd staan.
+Status	Status
+Update my paints	Mijn lakken bijwerken
+Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	Downloadt jouw lakken voor alle auto's opnieuw van Trading Paints, en in een sessie ook die van je tegenstanders. Klik hierop nadat je een lak op de site hebt veranderd.
+Downloading your paints…	Je lakken worden gedownload…
+Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	Je lakken zijn bijgewerkt. Auto's: {0}, bestanden: {1}, mislukt: {2}
+Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints stuurde geen enkele lak van jou. Kijk op de site of er een gekozen is voor deze auto.
+Couldn't reach Trading Paints. Try again.	Trading Paints is niet bereikbaar. Probeer het opnieuw.
+Open folder	Map openen
+Delete rivals' paints	Lakken van tegenstanders verwijderen
+Deleted: {0}	Verwijderd: {0}
+Only you see the paints, same as with Trading Paints. To use your own paint, upload it on the Trading Paints site as usual. This is an unofficial integration; Trading Paints may change their service.	Alleen jij ziet de lakken, net als met Trading Paints. Wil je je eigen lak gebruiken, upload die dan zoals altijd op de site van Trading Paints. Dit is een onofficiële koppeling, Trading Paints kan de dienst veranderen.
+Off	Uit
+Waiting for an iRacing session	Wachten op een iRacing-sessie
+Ready	Klaar
+Downloading paints…	Lakken downloaden…
+Files downloaded: {0}, drivers checked: {1} ({2})	Bestanden gedownload: {0}, rijders gecontroleerd: {1} ({2})
+Couldn't reach Trading Paints. Retrying in a minute.	Trading Paints is niet bereikbaar. Over een minuut opnieuw.
+Open the Trading Paints site	Site van Trading Paints openen
+Paints on this PC	Lakken op deze pc
+This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Zo ziet het lakbestand er plat uit, iRacing vouwt het om de auto. Verander je eigen lak op de site van Trading Paints.
+Paints show up once you join an iRacing session.	Lakken verschijnen zodra je een iRacing-sessie binnengaat.
+No paints downloaded for this session yet.	Nog geen lakken gedownload voor deze sessie.
+Mine	Van mij
+This session	Deze sessie
+All	Alle
+Newest	Nieuwste
+By car	Per auto
+Search: car or driver	Zoeken: auto of rijder
+My paint	Mijn lak
+Team	Team
+Show more ({0})	Meer tonen ({0})
+Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	Je eigen lakken verschijnen na je eerste sessie met SlipStream: zo leert het je iRacing-lidnummer kennen.
+Tools	Extra
+Set up	Instellen
+Paints	Lakken
+Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	Zet alleen aan wat je op het scherm nodig hebt. Widgets kun je verplaatsen zolang de overlays los staan.
+Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	Kleuren van dit venster, lettertype en taal. Maak het venster groter voor grotere tekst.
+The overlay palette and every one of its colours.	Het palet van de overlays en elke kleur daarin.
+Click a combination and press a new one. If it is taken, you will be told.	Klik op een combinatie en druk een nieuwe in. Is die al bezet, dan hoor je dat.
+When the overlays show and how the program runs.	Wanneer de overlays te zien zijn en hoe het programma werkt.
+New versions come from GitHub.	Nieuwe versies komen van GitHub.
+Race	Race
+Car	Auto
+Info and stream	Info en stream
+Positions, gaps, best laps	Posities, verschillen, beste rondes
+Cars around you on track	De auto's om je heen op de baan
+Fuel left and what you need to finish	Resterende brandstof en wat je nodig hebt voor de finish
+Limiter and the speed limit line	De limiter en de lijn van de snelheidslimiet
+Side bars when a car is next to you	Balken opzij als er een auto naast je rijdt
+Pedals, wheel, gear and speed	Pedalen, stuur, versnelling en snelheid
+Where the wind comes from and how strong	Waar de wind vandaan komt en hoe hard
+Twitch, YouTube and VK	Twitch, YouTube en VK
+Text	Tekst
+For the overlays and this window	Voor de overlays en dit venster
+Rating and licence	Rating en licentie
+When you click the close button	Als je op sluiten klikt
+When to show	Wanneer tonen
+Startup	Opstarten
+Start with Windows	Met Windows starten
+SlipStream starts quietly in the tray when you sign in to Windows	SlipStream start stil naast de klok zodra je je aanmeldt bij Windows
+Could not change autostart, see error.log	Automatisch starten kon niet worden veranderd, zie error.log
+SlipStream is running straight from the zip. Extract it to a folder and start it from there, then autostart turns on	SlipStream draait direct uit de zip. Pak het uit in een map en start het daar, dan werkt automatisch starten
+Opening…	Openen…
+Performance	Prestaties
+Files and reset	Bestanden en herstellen
+Clicks go through to the game. Turn off to move widgets	Klikken gaan door naar het spel. Zet uit om widgets te verplaatsen
+Hide the overlays in menus and the garage	Overlays verbergen in menu's en garage
+Higher is smoother but uses more CPU	Hoger is vloeiender, maar kost meer CPU
+Usually worse for overlays, needs a restart	Meestal slechter voor overlays, herstart nodig
+Reset all settings? Positions, colours and widgets go back to defaults. Your streak is kept.	Alle instellingen herstellen? Posities, kleuren en widgets gaan terug naar het begin. Je reeks blijft.
+Downloads in the background, installs when you're not in the car	Downloadt op de achtergrond en installeert als je niet in de auto zit
+Pit limiter	Pitlimiter
+Wind	Wind
+WIND	WIND
+km/h	km/u
+Calm	Windstil
+Headwind	Tegenwind
+Head, from the right	Schuin tegen, van rechts
+From the right	Van rechts
+Tail, from the right	Schuin mee, van rechts
+Tailwind	Rugwind
+Tail, from the left	Schuin mee, van links
+From the left	Van links
+Head, from the left	Schuin tegen, van links
+No wind data	Geen windgegevens
+Speed units	Snelheidseenheid
+Moving air streaks	Bewegende luchtstrepen
+Direction label	Richting in woorden
+The arrow shows where the wind comes from relative to your car's nose and turns with the car around the track. The stronger the wind, the faster the air streaks move. iRacing measures wind at the start/finish line.	De pijl laat zien waar de wind vandaan komt ten opzichte van de neus van je auto en draait mee. Hoe harder de wind, hoe sneller de luchtstrepen. iRacing meet de wind op start-finish.
+Stream chat	Streamchat
+CHAT	CHAT
+add channels in settings	voeg kanalen toe in de instellingen
+Channels	Kanalen
+Enter your channel on one, two or all three platforms: the messages merge into one chat. A channel name or a link works: twitch.tv/name, youtube.com/@name (or a stream link), live.vkvideo.ru/name. No login or keys: the chat is read like a normal viewer. YouTube connects by itself as soon as the stream starts.	Vul je kanaal in op één, twee of alle drie de platforms: de berichten komen samen in één chat. Een naam of link is genoeg: twitch.tv/naam, youtube.com/@naam (of de link van de stream), live.vkvideo.ru/naam. Geen account of sleutels: de chat wordt gelezen als gewone kijker. YouTube verbindt vanzelf zodra de stream begint.
+Disconnect	Verbreken
+not connected	niet verbonden
+connecting…	verbinden…
+connected	verbonden
+waiting for the stream to start	wachten tot de stream begint
+error, retrying	fout, opnieuw proberen
+stream ended	stream afgelopen
+channel not found	kanaal niet gevonden
+Look	Uiterlijk
+Width	Breedte
+Height	Hoogte
+Background	Achtergrond
+One panel	Eén paneel
+Behind each message	Achter elk bericht
+Platform mark	Platformteken
+Icon	Pictogram
+Colour edge	Gekleurde rand
+None	Geen
+Nick colours	Kleuren van namen
+Viewers' own	Van de kijker zelf
+Palette accent	Accent van het palet
+Same as text	Zoals de tekst
+Hide a message after, s (0 = never)	Bericht verbergen na, s (0 = nooit)
+Show platform emotes	Emotes van het platform tonen
+Header with title and platform status	Kop met titel en status van de platforms
+Work without iRacing	Werkt zonder iRacing
+The chat stays on the screen as soon as a channel is connected, even with the game closed. SlipStream has to be running.	De chat blijft op het scherm zodra een kanaal verbonden is, ook als het spel dicht is. SlipStream moet wel draaien.
+Clear chat	Chat wissen
+iRating format	Weergave van iRating
+Licence format	Weergave van de licentie
+Close SlipStream?	SlipStream sluiten?
+In the tray the overlays keep running and the settings window closes, so it uses no resources. Quit closes the program completely.	Naast de klok blijven de overlays werken en sluit het instellingenvenster, dus dat kost niets. Afsluiten stopt het programma helemaal.
+Minimize to tray	Verkleinen naar de klok
+Quit the program	Programma afsluiten
+Cancel	Annuleren
+Remember my choice	Mijn keuze onthouden
+You can change it in the Hotkeys section.	Je kunt dit veranderen bij Sneltoetsen.
+Window close button	Sluitknop van het venster
+Ask every time	Altijd vragen
+What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	Wat het kruisje van het instellingenvenster doet. Openen kan weer door dubbel te klikken op het pictogram naast de klok of met {0}.
+Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	Klik op een knop en druk daarna de combinatie in. Esc annuleert, Backspace of Delete zet de sneltoets uit.
+Lock or move overlays	Overlays vastzetten of verplaatsen
+Hide or show all overlays	Alle overlays verbergen of tonen
+Open settings	Instellingen openen
+Press a combination…	Druk een combinatie in…
+For example Ctrl+Shift+letter. A single F1 to F24 key works too.	Bijvoorbeeld Ctrl+Shift+letter. Eén toets van F1 tot F24 mag ook.
+Add Ctrl, Shift or Alt so the key doesn't get in the way in the game.	Voeg Ctrl, Shift of Alt toe, dan stoort de toets niet in het spel.
+This combination is already used: "{0}".	Deze combinatie is al in gebruik: «{0}».
+Another program already uses this combination, pick another.	Een ander programma gebruikt deze combinatie al, kies een andere.
+This key can't be assigned, pick another.	Deze toets kan niet worden gebruikt, kies een andere.
+off	nee
+Restore default hotkeys	Standaard sneltoetsen herstellen
+Turn snow off	Sneeuw stoppen
+Turn snow on	Laat het sneeuwen
+Streak	Reeks
+No car yet	Nog geen auto
+Lose the streak and you drop two classes.	Verlies je de reeks, dan zak je twee klassen.
+Your car	Jouw auto
+New car	Nieuwe auto
+One more race	Nog één race
+and you get the {0}!	en je krijgt: {0}!
+Drive it tomorrow to keep the streak.	Rijd morgen om je reeks te houden.
+{0}. Next: {1}.	{0}. Volgende: {1}.
+{0}. This is the top class.	{0}. Dit is de hoogste klasse.
+Great	Mooi
+{1} to go to {0}	{1} tot {0}
+This is the top class. Keep the streak!	Dit is de hoogste klasse. Houd je reeks vast!
+in iRacing in total	in iRacing in totaal
+this month	deze maand
+in 7 days	in 7 dagen
+All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	Telt alle tijd in de sim: training, kwalificatie, races, garage en replays. Bijgehouden sinds {0}, iRacing geeft geen eerdere uren.
+All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	Telt alle tijd in de sim: training, kwalificatie, races, garage en replays. Begint met je eerste rit.
+Best streak: {0} · this month: {1} days	Beste reeks: {0} · deze maand: {1} dagen
+Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	Rijd in iRacing om de Mazda te krijgen. Hoe langer de reeks, hoe sneller de auto.
+You haven't driven today yet: take a run to keep the streak.	Je hebt vandaag nog niet gereden: maak een rit om je reeks te houden.
+Freezes {0}/{1}	Jokers {0}/{1}
+next in {0} days	volgende over {0} dagen
+A freeze saves your streak when you miss a day: it is used automatically. Up to three are kept. You earn a new one by driving: 7 days at first, 5 from a 10-day streak, 3 from 21, 2 from 40.	Een joker redt je reeks als je een dag mist en wordt vanzelf gebruikt. Je kunt er drie bewaren. Je verdient ze door te rijden: 7 dagen in het begin, 5 vanaf een reeks van 10 dagen, 3 vanaf 21, 2 vanaf 40.
+missed, saved by a freeze	gemist, gered door een joker
+no driving	niet gereden
+under a minute	minder dan een minuut
+{0} in iRacing	{0} in iRacing
+Version {0}	Versie {0}
+Update automatically	Automatisch bijwerken
+Check for updates	Zoeken naar updates
+Install and restart	Installeren en herstarten
+Checking…	Zoeken…
+You have the latest version	Je hebt de nieuwste versie
+Downloading {0}: {1}%	{0} downloaden: {1}%
+Version {0} downloaded. Installs when you leave the car, or press the button.	Versie {0} is gedownload. Die wordt geïnstalleerd als je uit de auto stapt, of klik op de knop.
+Could not check for updates.	Zoeken naar updates is mislukt.
+Cannot reach GitHub. Check your internet or VPN and try again.	GitHub is niet bereikbaar. Controleer internet of je VPN en probeer het opnieuw.
+GitHub is limiting checks for now, try again in an hour.	GitHub beperkt nu het aantal aanvragen, probeer het over een uur.
+No permission to replace the file. Move SlipStream.exe to a normal folder, e.g. C:\Games\SlipStream, and run it from there.	Geen toestemming om het bestand te vervangen. Zet SlipStream.exe in een gewone map, bijvoorbeeld C:\Games\SlipStream, en start het daar.
+You can always download the new version by hand at github.com/fl1nk52/slipstream/releases	Je kunt de nieuwe versie altijd zelf downloaden: github.com/fl1nk52/slipstream/releases
+Extract SlipStream.exe from the zip to a folder and run it from there.	Pak SlipStream.exe uit de zip uit in een map en start het daar.
+Version {0} downloaded. It will install when you leave the car.	Versie {0} is gedownload. Die wordt geïnstalleerd als je uit de auto stapt.
+Update time numbers	Tijden verversen
+Instantly	Direct
+PIT LIMITER ON	LIMITER AAN
+PIT LIMITER OFF	LIMITER UIT
+limit	limiet
+To pit line	Tot de pitlijn
+To limit end	Tot het einde van de limiet
+LIMIT ENDED, LIMITER OFF	EINDE LIMIET, LIMITER UIT
+Pit line: learning…	Pitlijn: wordt nog geleerd…
+Show "limiter on" anywhere on track	«Limiter aan» overal op de baan tonen
+Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	Blauwe balk: limiter aan. Knipperend rood: pitingang of limietzone zonder limiter. Groen: voorbij de uitrijlijn, hij mag uit. De snelheid is groen tot de limiet en rood daarboven. iRacing zegt niet waar de limiet begint: de lijn wordt geleerd als een auto de pits inrijdt en per circuit bewaard.
+Application	Programma
+Language	Taal
+Overlays locked	Overlays vastgezet
+Show iRacing's neutral flag as	Neutrale vlag van iRacing tonen als
+Neutral	Neutraal
+Russia	Rusland
+Belarus	Belarus
+GPU rendering	Tekenen met de GPU
+Show only when I'm in the car	Alleen tonen als ik in de auto zit
+Table refresh rate, Hz	Verversing van tabellen, Hz
+Inputs refresh rate, Hz	Verversing van pedalen, Hz
+Font	Lettertype
+iRacing connected	iRacing verbonden
+iRacing not found, showing demo	iRacing niet gevonden, demo te zien
+Waiting for iRacing…	Wachten op iRacing…
+Hotkeys: {0} lock/move, {1} hide all, {2} settings. In move mode: drag to move, drag an edge to scale.	Sneltoetsen: {0} vastzetten/verplaatsen, {1} alles verbergen, {2} instellingen. Tijdens verplaatsen: sleep om te verschuiven, trek aan een rand voor de schaal.
+Reset all settings	Alle instellingen herstellen
+Open settings folder	Map met instellingen openen
+Enabled	Aan
+Scale	Schaal
+Background opacity	Dekking van de achtergrond
+Font size	Tekstgrootte
+Align on screen	Uitlijnen op het scherm
+Position and scale	Positie en schaal
+In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	Tijdens verplaatsen: sleep de overlay (hij klikt vast aan randen en midden, met Alt niet), trek aan een rand of hoek voor de schaal. De uitlijnknoppen verschijnen ook op de overlay als je eroverheen gaat.
+Left	Links
+Centre ↔	Midden ↔
+Right	Rechts
+Top	Boven
+Centre ↕	Midden ↕
+Bottom	Onder
+Desktop shortcut	Snelkoppeling op het bureaublad
+Could not create shortcut	Snelkoppeling maken is mislukt
+Reset position	Positie herstellen
+Rows	Rijen
+Columns	Kolommen
+Header	Kop
+Show header	Kop tonen
+Name format	Weergave van de naam
+Name width	Breedte van de naam
+First Last	Voornaam Achternaam
+F. Last	V. Achternaam
+First L.	Voornaam A.
+Last	Achternaam
+Position order	Volgorde van de posities
+Live (by distance)	Live (op afstand)
+At timing line	Op de tijdlijn
+Animations and timing	Animaties en tijden
+Position change animation, s (0 = off)	Animatie bij positiewissel, s (0 = uit)
+Flash row on pass (green / red)	Rij laten oplichten bij inhalen (groen / rood)
+Time precision	Nauwkeurigheid van tijden
+Smooth numbers (no flicker)	Rustige cijfers (geen geflikker)
+Pedal % labels	% bij pedalen
+Gear shift glow	Gloed bij schakelen
+Enable glow	Gloed aan
+Upshift	Opschakelen
+Downshift	Terugschakelen
+Missed shift	Te laat schakelen
+Live positions (by distance, not by timing line)	Live posities (op afstand, niet op de lijn)
+Class headers	Klassetitels
+Show other classes (multiclass)	Andere klassen tonen (multiclass)
+Leaders in my class	Koplopers in mijn klasse
+Cars around me (ahead and behind)	Auto's om mij heen (voor en achter)
+Rows for other classes	Rijen voor andere klassen
+Condensed rows	Compacte rijen
+Position	Positie
+Positions gained/lost	Posities gewonnen/verloren
+Car number	Autonummer
+Country flag	Landvlag
+Name	Naam
+Car brand	Automerk
+License / SR	Licentie / SR
+iRating	iRating
+Projected iRating (+/-)	Verwachte iRating (+/-)
+Gap to leader	Achterstand op de leider
+Interval to car ahead	Achterstand op de auto ervoor
+Best lap	Beste ronde
+Last lap	Laatste ronde
+Laps completed	Voltooide rondes
+Stint laps	Rondes in de stint
+Pit (timer / lap)	Pits (tijd / ronde)
+Tyres (dry / wet)	Banden (droog / regen)
+Flags (black, repair, warning, blue)	Vlaggen (zwart, reparatie, waarschuwing, blauw)
+Time delta	Tijdsverschil
+Session type	Soort sessie
+Time / laps remaining	Resterende tijd / rondes
+In-game time of day	Tijd in het spel
+Air / track temperature	Temperatuur lucht / baan
+Air temperature	Luchttemperatuur
+Track temperature	Baantemperatuur
+Humidity	Luchtvochtigheid
+SOF	SOF
+Driver count	Aantal rijders
+Track	Circuit
+Laps	Rondes
+Laps left in session	Resterende rondes in de sessie
+{0} laps left	nog {0} rondes
+Gap to me (+ ahead / − behind)	Afstand tot mij (+ voor / − achter)
+Gaining/losing per lap (green ▲ = I'm gaining)	Winst/verlies per ronde (groen ▲ = winst)
+ME	IK
+App colours	Kleuren van het programma
+This window only. Overlays are coloured on the Colours page.	Alleen dit venster. De overlays kleur je op de pagina Kleuren.
+Same as overlays	Zoals de overlays
+Palette · ★ your saved ones	Palet · ★ zelf bewaard
+Table style	Stijl van de tabel
+Classic	Klassiek
+Cards	Kaarten
+Broadcast	TV
+Lines	Lijnen
+Spotter style	Stijl van de spotter
+Capsule	Capsule
+Radar	Radar
+The spotter stays quiet in qualifying and on the pace lap, until the green flag.	De spotter zwijgt in de kwalificatie en in de opwarmronde, tot de groene vlag.
+Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	Jouw auto staat in het midden, de anderen eromheen, en een balk opzij licht op als er iemand naast je rijdt. iRacing geeft alleen de kant en de afstand langs de baan: de zijdelingse afstand is een schatting en auto's voor of achter je staan in het midden.
+Radar size, px	Grootte van de radar, px
+Save current colours	Huidige kleuren bewaren
+Palette name, e.g. "Night" or "Day". Same name overwrites.	Naam van het palet, bijvoorbeeld «Nacht» of «Dag». Dezelfde naam vervangt het.
+Delete palette	Palet verwijderen
+Delete palette "{0}"?	Palet «{0}» verwijderen?
+Brown	Bruin
+Blue	Blauw
+Black	Zwart
+Green	Groen
+iRacing	iRacing
+Red	Rood
+Settings look	Uiterlijk van de instellingen
+Warm	Warm
+Accent (session, fuel, frames)	Accent (sessie, brandstof, kaders)
+Car size on the bar	Autogrootte op de balk
+Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	Groter: de strepen en de andere auto worden uitgerekt over de balk en het gat is beter te lezen
+Car length, m	Lengte van de auto, m
+Cars ahead	Auto's voor
+Cars behind	Auto's achter
+Show cars in pits	Auto's in de pits tonen
+Average over last N laps	Gemiddelde van de laatste N rondes
+Safety margin, laps	Veiligheidsmarge, rondes
+Fuel units	Eenheid van brandstof
+Litres	Liter
+Gallons (US)	Gallon (VS)
+gal	gal
+Show last lap usage	Verbruik van de laatste ronde tonen
+Show fuel-save target	Spaardoel tonen
+FUEL	BRANDSTOF
+Avg/lap	Gem./ronde
+Laps left	Genoeg voor
+Laps to go	Nog te rijden
+To finish	Tot de finish
+Left at finish	Over bij finish
+Short to finish	Tekort bij finish
+Add at stop	Bijtanken
+Stops	Stops
+Save to	Sparen tot
+drive 1 lap	rijd 1 ronde
+/lap	/ronde
+Bar length, px	Lengte van de balken, px
+Bar width	Breedte van de balken
+Distance between bars	Afstand tussen de balken
+Range, m	Bereik, m
+Car alongside color	Kleur: auto naast je
+Overlap color	Kleur: overlap
+Show my car frame even when nobody is alongside	Kader van mijn auto ook tonen als er niemand naast rijdt
+Pedal trace	Grafiek van de pedalen
+Pedal bars	Pedaalbalken
+Steering wheel	Stuur
+Gear and speed	Versnelling en snelheid
+Clutch	Koppeling
+Trace length, s	Duur van de grafiek, s
+Trace width	Breedte van de grafiek
+km/h (otherwise mph)	km/u (anders mph)
+Throttle	Gas
+Brake	Rem
+ABS colour	Kleur ABS
+TC colour	Kleur TC
+Steering wheel icon	Stuurpictogram
+Round	Rond
+Formula	Formule
+ABS display	Hoe ABS te tonen
+TC display	Hoe TC te tonen
+Show TC intervention (pedal vs engine throttle)	Ingreep van TC tonen (pedaal en motor)
+On the line	Op de lijn
+Marks	Tekens
+Both	Beide
+Show inputs FPS	FPS van de widget tonen
+iRacing doesn't send this car's pedals	iRacing stuurt geen pedalen van deze auto
+No pedal recording for this moment	Geen opname van de pedalen voor dit moment
+Wheel, gear and speed are shown	Stuur, versnelling en snelheid te zien
+Row background	Achtergrond van rijen
+Alternate row background	Achtergrond van om en om rijen
+Header background	Achtergrond van de kop
+My row	Mijn rij
+Lapped car (a lap down on me)	Achterblijver (een ronde minder dan ik)
+Car a lap up on me	Auto met een ronde meer dan ik
+PIT label (car in the pits)	Teken PIT (auto in de pits)
+Dim text	Gedempte tekst
+Positive (green)	Positief (groen)
+Negative (red)	Negatief (rood)
+Session fastest lap	Snelste ronde van de sessie
+Pick…	Kiezen…
+RACE	RACE
+PRACTICE	TRAINING
+QUALI	KWALI
+WARMUP	WARM-UP
+Air	Lucht
+Hum	Vocht
+Lap	Ronde
+drv	rij.
+PIT	PIT
+GAP	GAT
+INT	INT
+DEMO	DEMO
+Moves the widget to a screen edge or the centre in one click.	Zet de widget met één klik aan een rand of in het midden van het scherm.
+How many seconds a row glides to its new place when positions change. 0: it jumps at once.	Hoeveel seconden een rij erover doet om naar zijn nieuwe plek te schuiven. 0: springt meteen.
+How much of the game shows through the widget background. 100%: solid.	Hoeveel je van het spel door de achtergrond ziet. 100%: dicht.
+Digits after the point for gaps and lap times.	Cijfers achter de komma bij verschillen en rondetijden.
+Show this widget on screen.	Deze widget op het scherm tonen.
+The row flashes green when you pass and red when you are passed.	De rij licht groen op als je inhaalt en rood als je wordt ingehaald.
+Text size in this widget only.	Tekstgrootte alleen in deze widget.
+How driver names are written: full, surname, initial and so on.	Hoe namen worden geschreven: voluit, achternaam, voorletter enzovoort.
+Width of the name column. Long names are shortened, never cut mid-letter.	Breedte van de kolom met namen. Lange namen worden afgekort, nooit midden in een letter afgesneden.
+Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	Waar de widget staat en hoe groot hij is. Verplaatsen gaat het makkelijkst met de muis.
+How often gap numbers change. Less often is calmer to read.	Hoe vaak de verschillen veranderen. Minder vaak leest rustiger.
+Makes the whole widget bigger or smaller.	Maakt de hele widget groter of kleiner.
+The top bar with session, time and lap.	De bovenste balk met sessie, tijd en ronde.
+Gap numbers are smoothed so they don't jump every frame.	Verschillen worden afgevlakt, zodat ze niet elk beeld verspringen.
+Seconds before a message disappears. 0: they stay.	Seconden tot een bericht verdwijnt. 0: blijft staan.
+SlipStream starts by itself when you log in to Windows, minimised to the tray.	SlipStream start vanzelf zodra je je aanmeldt bij Windows, verkleind naast de klok.
+Font for all overlays and this window.	Lettertype van alle overlays en dit venster.
+Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others. If unsure, keep it off.	Overlays tekenen met de GPU. Vloeiender op sommige pc's, haperingen in het spel op andere. Bij twijfel uit laten.
+Overlays hide in menus, garage and replays, and show only when you drive.	Overlays verdwijnen in menu's, garage en replays en zijn alleen te zien als je rijdt.
+How iRating is written: 2.4k or 2400.	Hoe iRating wordt geschreven: 2.4k of 2400.
+How the licence is written: letter, letter with SR and so on.	Hoe de licentie wordt geschreven: letter, letter met SR enzovoort.
+When off you can drag widgets with the mouse and resize them.	Als dit uit staat kun je widgets met de muis slepen en van grootte veranderen.
+Which flag to show for drivers with iRacing's neutral flag.	Welke vlag je ziet bij rijders met de neutrale vlag van iRacing.
+How many times per second standings and relative update. Lower is lighter on the PC.	Hoe vaak per seconde stand en relatief worden ververst. Minder is lichter voor de pc.
+Fuel use is the average of the last N laps.	Verbruik is het gemiddelde van de laatste N rondes.
+Extra laps of fuel to add, just in case.	Extra rondes brandstof, voor de zekerheid.
+How much to save per lap to skip an extra pit stop.	Hoeveel je per ronde moet sparen om een stop te vermijden.
+How ABS activity is shown: brake line colour, marks or both.	Hoe ABS te zien is: kleur van de remlijn, tekens of beide.
+How traction control activity is shown: throttle line colour, marks or both.	Hoe tractiecontrole te zien is: kleur van de gaslijn, tekens of beide.
+Shows when the engine gets less throttle than you press: traction control kicked in.	Laat zien wanneer de motor minder gas krijgt dan je indrukt: de tractiecontrole greep in.
+A small number: frames per second of the inputs widget. To check smoothness.	Een klein getal: beelden per seconde van de widget. Om de vloeiendheid te controleren.
+How many last seconds the pedal trace shows.	Hoeveel laatste seconden de pedaalgrafiek laat zien.
+The widget glows when it's time to shift.	De widget gloeit als het tijd is om te schakelen.
+The "limiter on" warning shows on track too, not only on pit road.	De melding «limiter aan» is ook op de baan te zien, niet alleen in de pits.
+Show cars sitting in the pits in the relative.	Auto's die in de pits staan ook in het relatief tonen.
+How many cars above and below you the standings show.	Hoeveel auto's voor en achter jou de stand laat zien.
+How many top places of your class are always shown.	Hoeveel topposities van je klasse altijd te zien zijn.
+In multiclass also show the other classes, not only yours.	In multiclass ook de andere klassen tonen, niet alleen de jouwe.
+How many rows to show for each other class.	Hoeveel rijen je van elke andere klasse ziet.
+Lower, tighter rows: more cars fit.	Rijen lager en dichter op elkaar: er passen meer auto's.
+A strip with the class name above its cars.	Een strook met de klassenaam boven de auto's.
+Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	Lengte van de auto voor het berekenen van overlap. Pas aan als de spotter te vroeg of te laat waarschuwt.
+Your car frame always shows, not only when someone is alongside.	Het kader van jouw auto is altijd te zien, niet alleen als er iemand naast rijdt.
+Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	Downloadt Trading Paints-lakken van tegenstanders in SlipStream zelf, zonder extra app.
+Deletes downloaded liveries that haven't been needed for a while, to save disk space.	Verwijdert lakken die al lang niet gebruikt zijn, om ruimte te sparen.
+A new version downloads and installs itself at start.	Een nieuwe versie downloadt en installeert zichzelf bij het starten.
+Moving air streaks on the wind dial. Turn off if distracting.	Bewegende luchtstrepen op de windmeter. Zet uit als ze afleiden.
+Main colour: frames, fuel bar, highlights.	Hoofdkleur: kaders, brandstofbalk, markeringen.
+Background of normal rows in standings and relative.	Achtergrond van gewone rijen in stand en relatief.
+Background of every other row, so rows are easier to tell apart.	Achtergrond van elke tweede rij, zodat je ze beter uit elkaar houdt.
+Background of the widgets' top bar.	Achtergrond van de bovenste balk van de widgets.
+Background of your own row.	Achtergrond van je eigen rij.
+Row background of a car you have lapped.	Achtergrond van een auto die je op een ronde hebt gezet.
+Row background of a car a lap up on you.	Achtergrond van een auto die jou op een ronde heeft gezet.
+Colour of the PIT label for cars in the pits or on pit road: next to the name in the relative, and the PIT timer with its backing in the standings.	Kleur van het teken PIT voor auto's in de pits: naast de naam in het relatief en bij de stoptijd in de stand.
+Main text: names, places, times.	Hoofdtekst: namen, posities, tijden.
+Less important text: captions, units, numbers.	Bijtekst: labels, eenheden, nummers.
+Good numbers: gaining time, rating going up.	Goede waarden: tijd winnen, rating omhoog.
+Bad numbers: losing time, rating going down.	Slechte waarden: tijd verliezen, rating omlaag.
+Colour of the session's fastest lap.	Kleur van de snelste ronde van de sessie.
+Monitor	Monitor
+Which monitor the widget belongs to. Its spot inside that monitor is kept, also on another resolution.	Bij welke monitor de widget hoort. Zijn plek op die monitor blijft, ook met een andere resolutie.
+Free	Vrij
+Centre	Midden
+no such monitor, the centre one is used	die monitor is er niet, het midden wordt gebruikt
+Monitors	Monitoren
+Monitors found: {0}, in a row with the main one: {1}.	Monitoren gevonden: {0}, op één rij met de hoofdmonitor: {1}.
+One wide display ({0}): Surround, Eyefinity or 32:9. Split into three.	Eén breed beeld ({0}): Surround, Eyefinity of 32:9. In drieën verdeeld.
+iRacing window from rendererDX11Monitor.ini: {0}.	iRacing-venster volgens rendererDX11Monitor.ini: {0}.
+not found (iRacing on one monitor, or the file is elsewhere)	niet gevonden (iRacing op één monitor, of het bestand staat ergens anders)
+could not read the window size	venstergrootte kon niet worden gelezen
+Detect again	Opnieuw zoeken
+Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	Drie monitoren werken ook zonder NVIDIA Surround: alles links van de hoofdmonitor heeft negatieve coördinaten (bijvoorbeeld X -1920), dat is normaal. Kies op de pagina van de widget Links, Midden of Rechts, dan blijft hij op die monitor. Tijdens verplaatsen kun je widgets tussen monitoren slepen, de monitor verandert vanzelf.
+Push-to-Pass / OTS	Push-to-Pass / OTS
+P2P or Overtake System: state, seconds left, cooldown	P2P of Overtake System: status, resterende seconden, opladen
+Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	Alleen te zien bij auto's waarvoor iRacing P2P / OTS-gegevens geeft (IndyCar, Super Formula SF23 en dergelijke).
+PUSH TO PASS	PUSH TO PASS
+OVERTAKE SYSTEM	OVERTAKE SYSTEM
+Available	Beschikbaar
+Active	Actief
+Cooldown	Opladen
+Unavailable	Niet beschikbaar
+iRacing publishes no P2P / OTS data in this session.	iRacing geeft geen P2P / OTS-gegevens in deze sessie.
+This car has no P2P / OTS.	Deze auto heeft geen P2P / OTS.
+of {0}	van {0}
+used: {0}x	gebruikt: {0}x
+activations left: {0}	keren over: {0}
+on for {0}	actief sinds {0}
+Only on cars with P2P / OTS	Alleen bij auto's met P2P / OTS
+The widget hides itself when the car has no such system.	De widget verdwijnt als de auto dit systeem niet heeft.
+Nearby rivals	Tegenstanders dichtbij
+State of the cars ahead and behind, when iRacing publishes it for them.	Status van de auto's voor en achter, als iRacing die geeft.
+Known cars	Bekende auto's
+cooldown {0} s	opladen {0} s
+A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	Je kunt een auto toevoegen zonder het programma bij te werken: bestand {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).
+Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	Kleuren: groen beschikbaar, blauw actief, oranje opladen, grijs niet beschikbaar. De seconden komen van iRacing (P2P_Count). Opladen telt vanaf het moment dat iRacing het systeem als uit meldt, volgens de regels van de serie (SF23 ongeveer 100 s, 110 s op sommige circuits). iRacing geeft niet hoe vaak je nog mag: de widget toont hoe vaak je het gebruikt hebt.
+Stopped car	Stilstaande auto
+How many seconds until you reach a stopped car	Seconden tot een stilstaande auto
+Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	Verschijnt alleen als een auto voor je stilstaat of bijna. De tijd is een schatting: afstand langs de baan gedeeld door het snelheidsverschil. Niet te zien in de kwalificatie.
+STOPPED CAR AHEAD	STILSTAANDE AUTO VOORUIT
+off track	naast de baan
+approximate, not a collision time	schatting, niet de tijd tot de klap
+Slower than, km/h	Langzamer dan, km/u
+A car slower than this counts as stopped.	Onder deze snelheid telt een auto als stilstaand.
+Or slower than normal, %	Of langzamer dan normaal, %
+A car slower than this share of its class's normal speed at that spot also counts (limping along the wall after a crash). 0 = off.	Ook een auto onder dit deel van de normale snelheid van zijn klasse op die plek telt mee (beschadigd langs de muur terug). 0 = uit.
+Look ahead, m	Vooruitkijken, m
+How far ahead to look.	Hoe ver vooruit gekeken wordt.
+My speed from, km/h	Mijn snelheid vanaf, km/u
+No warning while you yourself are slower (pit exit, your own spin).	Geen melding zolang jij zelf langzamer rijdt (pituitgang, eigen spin).
+Include cars off track	Ook auto's naast de baan
+A car in the gravel or on the grass next to the track is a hazard too.	Een auto in het grind of op het gras langs de baan is ook gevaarlijk.
+Show number and name	Nummer en naam tonen
+Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	Kleuren: boven 10 s wit, 5-10 s geel, 2-5 s oranje, onder 2 s rood. Nooit voor auto's in de pits of op de pitingang, auto's die sinds de start niet bewogen hebben, in opwarmrondes, in replays of als je niet zelf rijdt. De auto moet minstens een kwart seconde langzaam zijn. De normale snelheid per plek wordt in het weekend van de auto's zelf geleerd, niet onder geel.
+Pace	Tempo
+Average pace of the last laps against rivals	Gemiddeld tempo van de laatste rondes tegen je rivalen
+Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	Vergelijking van de laatste schone rondes. Dezelfde instellingen gelden voor de kolom Tempo in relatief en stand.
+PACE, {0} LAPS	TEMPO, {0} RONDES
+own class	mijn klasse
+all classes	alle klassen
+My average	Mijn gemiddelde
+Laps in the average	Rondes in het gemiddelde
+Updates after every completed lap.	Ververst na elke voltooide ronde.
+Own class only	Alleen mijn klasse
+Comparing with other classes makes no sense: they show N/A.	Vergelijken met andere klassen heeft geen zin: die tonen N/A.
+Plus in green: you are faster than that driver by this much per lap, minus in red: slower. A lap does not count when the car was in the pit lane (in and out laps), off track or out of the world, when it is the first race lap, a full-course-caution lap, or slower than 107% of the best clean lap. Until there are enough clean laps it shows N/A. The iRacing SDK has no "lap invalid" flag, so this rule uses what iRacing does publish.	Plus in groen: je bent zoveel per ronde sneller dan die rijder, min in rood: langzamer. Een ronde telt niet als de auto in de pits, naast de baan of uit de wereld was, bij de eerste raceronde, een ronde onder neutralisatie of een ronde langzamer dan 107% van de beste schone ronde. Tot er genoeg schone rondes zijn zie je N/A. De iRacing-SDK heeft geen teken voor een ongeldige ronde, dus de regel gebruikt wat iRacing wel geeft.
+projected	verwacht
+projection after the start	voorspelling na de start
+does not count	telt niet
+My iRating	Mijn iRating
+An "iRating 2540 (+67)" line at the top or bottom, races only. A projection from the running order, not the official result.	Een regel «iRating 2540 (+67)» boven of onder, alleen in races. Een voorspelling uit de huidige volgorde, niet de officiële uitslag.
+iRating change only for me	iRating-verschil alleen voor mij
+The iRating change column hides everyone else's values.	De kolom met het iRating-verschil verbergt de waarden van de anderen.
+Show in replays	Tonen in replays
+The widget shows in replays and when you watch from outside the car, following the car on camera. SlipStream records your own pedals while you drive and shows them second by second in the replay. The last 6 events are kept on disk.	De widget is te zien in replays en als je van buiten kijkt, bij de auto in beeld. SlipStream neemt je pedalen op terwijl je rijdt en toont ze per seconde in de replay. De laatste 6 evenementen blijven op de schijf.
+Rev bar with shift lights	Toerenbalk met schakellampjes
+A rev bar above the widget from the car's own iRacing shift lights: green, amber, red. When it's time to shift the gear turns red, and at the last light everything blinks.	Een balk boven de widget volgens de schakellampjes van de auto in iRacing: groen, oranje, rood. Bij het schakelmoment wordt de versnelling rood en bij het laatste lampje knippert alles.
+Brake bias	Rembalans
+Left of the rev bar. Front brake bias of your car in percent (BB). A dash when the car has no adjustment or the replay shows someone else's car.	Links van de toerenbalk. Rembalans voor van je eigen auto in procenten (BB). Een streepje als de auto die instelling niet heeft of de replay de auto van een ander toont.
+Track rubber	Rubber op de baan
+Usage	Rubber
+Track name in the iRating line	Circuitnaam in de iRating-regel
+The track name in the free space of the iRating line, then it isn't repeated in the header. Outside races there's no such line, and the track stays in the header.	De circuitnaam in de lege ruimte van de iRating-regel, zodat hij niet nog eens in de kop staat. Buiten races bestaat die regel niet en blijft de naam in de kop.
+Brake bias (BB)	Rembalans (BB)
+Track name on its own line	Circuitnaam op een eigen regel
+The track name under the header. Not repeated when the iRating line already shows it.	De circuitnaam onder de kop. Hij komt niet dubbel als hij al in de iRating-regel staat.
+Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	Sleep de labels om de volgorde van de kolommen te veranderen. Eén klik zet een kolom aan of uit. Voorbeeld en widget veranderen meteen.
+Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	Sleep de labels om de volgorde van de kop te veranderen. Eén klik zet iets aan of uit. Wat niet in de breedte past, valt weg.
+Default order	Standaardvolgorde
+This column is always shown, you can only move it.	Deze kolom is altijd te zien, je kunt hem alleen verplaatsen.
+Water temperature	Watertemperatuur
+Left of the rev bar, in °C. Turns red when the car itself warns about overheating.	Links van de toerenbalk, in °C. Wordt rood als de auto zelf oververhitting meldt.
+Oil temperature	Olietemperatuur
+Track wetness	Water op de baan
+Left of the rev bar. iRacing gives it in steps, not as a percentage: Dry, Dryish, Damp, Moist, Wet, Soaked, Flooded.	Links van de toerenbalk. iRacing geeft het in stappen, niet in procenten: Droog, Bijna droog, Licht vochtig, Vochtig, Nat, Erg nat, Blank.
+Cars ahead and behind	Auto's voor en achter
+Right of the rev bar: the gap to the nearest car ahead and behind on track. Cars on pit road don't count.	Rechts van de toerenbalk: afstand tot de dichtstbijzijnde auto voor en achter op de baan. Auto's in de pits tellen niet.
+Show the gap in	Afstand tonen in
+Seconds	Seconden
+Metres	Meters
+Water	Water
+Oil	Olie
+Ahead	Voor
+Behind	Achter
+Dry	Droog
+Dryish	Bijna droog
+Damp	Licht vochtig
+Moist	Vochtig
+Wet	Nat
+Soaked	Erg nat
+Flooded	Blank
+Rev bar	Toerenbalk
+Bar style	Stijl van de balk
+Squares	Vierkantjes
+Solid	Doorlopend
+Dots	Stippen
+Size	Grootte
+Size of all 12 lamps and of the solid bar. The bar is as wide as the 12 lamps.	Grootte van de 12 lampjes en van de doorlopende balk, die even breed is als de 12 lampjes.
+Custom light colours	Eigen kleuren
+Only the colours change. When each light comes on is still up to the car in iRacing. Off: palette colours.	Alleen de kleuren veranderen. Wanneer elk lampje aangaat bepaalt de auto in iRacing. Uit: kleuren van het palet.
+Low revs	Lage toeren
+First lights (green)	Eerste lampjes (groen)
+Middle (amber)	Midden (oranje)
+Shift point (red)	Schakelpunt (rood)
+"Shift now" blink	Knipperen «schakel nu»
+Unlit light	Lampje uit
+OBS	OBS
+Widgets in OBS as a Browser Source: no window or display capture, transparent background.	Widgets in OBS als browserbron: zonder venster of scherm op te nemen, met doorzichtige achtergrond.
+Server for OBS	Server voor OBS
+Enable	Aanzetten
+A small local server, reachable from this PC only (127.0.0.1).	Een kleine lokale server, alleen bereikbaar op deze pc (127.0.0.1).
+Port	Poort
+Change it if another program uses the port.	Verander dit als een ander programma de poort gebruikt.
+Frames per second	Beelden per seconde
+15-30 is enough for tables. Inputs look best at 60.	15-30 is genoeg voor tabellen. Pedalen zien er beter uit op 60.
+Multiplies the widget's own scale. For a 1440p / 4K canvas use 1.5-2 for crisp text. You can also add ?scale=1.5 to the URL.	Vermenigvuldigt de schaal van de widget. Gebruik 1.5-2 voor een canvas van 1440p / 4K, dan blijft tekst scherp. Je kunt ook ?scale=1.5 aan het adres toevoegen.
+Opacity	Dekking
+Off.	Uit.
+Running on port {0}. Sources open: {1}.	Draait op poort {0}. Open bronnen: {1}.
+Could not start:	Starten is mislukt:
+the port is in use, pick another	de poort is bezet, kies een andere
+Browser Source URLs	Adressen voor de browserbron
+Copy	Kopiëren
+Open	Openen
+In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	In OBS: Bronnen, +, Browser, plak het adres en geef breedte en hoogte wat ruimte (bijvoorbeeld 1200 × 900). De widget wordt linksboven getekend op een doorzichtige achtergrond. Alle instellingen (palet, lettertype, kolommen) komen uit het programma en veranderen meteen. De widget hoeft niet op je scherm te staan. Zonder open OBS-bron is er geen belasting. Opties in het adres: ?scale=1.5&opacity=0.8.
+Free: plain desktop coordinates, as before.	Vrij: gewone bureaubladcoördinaten, zoals voorheen.
+Chat	Chat
+Push to Pass	Push to Pass
+Limiter	Limiter
+Stopped	Stilstand
+Profiles	Profielen
+Days in a row you have been driving in iRacing.	Hoeveel dagen op rij je in iRacing rijdt.
+Light	Licht
+Dark	Donker
+Which theme do you like?	Welk thema vind je mooi?
+Other colours	Andere kleuren
+Icon in the theme colours	Pictogram in themakleuren
+Shortcuts on the desktop and in Start, the taskbar and the tray. White app, white icon. In a Santa hat around New Year.	Snelkoppelingen op het bureaublad en in Start, taakbalk en pictogram naast de klok. Licht programma, licht pictogram. Rond Nieuwjaar met kerstmuts.
+SlipStream cursor	SlipStream-cursor
+Over this window only, the same size as in Windows.	Alleen boven dit venster, even groot als in Windows.
+Move	Verplaats
+Lock	Vastzetten
+Drag the overlays with the mouse right on the screen	Sleep de overlays met de muis direct op het scherm
+Hide	Verberg
+Show	Toon
+Hide or show all overlays at once	Alle overlays tegelijk verbergen of tonen
+Show the demo race on the screen while iRacing is not running	Demorace op het scherm tonen zolang iRacing niet draait
+Take the demo race off the screen. The preview in this window stays	Demorace van het scherm halen. Het voorbeeld in dit venster blijft
+Pedal smoothing	Pedalen afvlakken
+For active pedals and vibration motors: takes the shake out of the trace and the bars. Quick stabs stay quick. It does not affect the game.	Voor actieve pedalen en trilmotoren: haalt het trillen uit grafiek en balken. Snelle trappen blijven snel. Heeft geen invloed op het spel.
+Medium	Middel
+Strong	Sterk
+The browser did not open. The link is copied, paste it into your browser.	De browser ging niet open. De link is gekopieerd, plak hem in je browser.
+What's new	Nieuw
+Before	Voor
+After	Na
+New	Nieuw
+Back	Terug
+Done	Klaar
+Show the tour again	Rondleiding opnieuw tonen
+Next	Volgende
+Skip the tour	Rondleiding overslaan
+Click a name to open its settings on the right. The dot turns the widget on and off.	Klik op een naam om de instellingen rechts te openen. De stip zet de widget aan en uit.
+Live preview	Live voorbeeld
+This is how the widget looks in the game. Change the settings below and see it at once.	Zo ziet de widget eruit in het spel. Verander hieronder de instellingen en je ziet het meteen.
+Demo on the screen	Demo op het scherm
+The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	Het voorbeeld toont altijd een verzonnen race, je hebt het spel niet nodig om alles in te stellen. Deze knop zet die race ook op het scherm.
+Move and hide	Verplaatsen en verbergen
+Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	Verplaats zet de widgets op je scherm zodat je ze kunt slepen. Verberg haalt ze allemaal tegelijk weg.
+This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	Dit is jouw scherm. Sleep de widgets, trek aan een hoek voor de grootte en zet ze hieronder aan en uit.
+Save	Bewaren
+Save the layout under your own name. Make as many profiles as you need.	Bewaart de indeling onder een naam die je zelf kiest. Maak zoveel profielen als je nodig hebt.
+Export and import	Exporteren en importeren
+All settings and profiles in one file. Handy after reinstalling Windows.	Alle instellingen en profielen in één bestand. Handig na een nieuwe Windows-installatie.
+The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	Het thema van dit venster, de cursor, het lettertype en de taal. De kleuren van de widgets staan ernaast, bij Kleuren.
+Turn on or off	Aan- of uitzetten
+Profile	Profiel
++ New	+ Nieuw
+New profile	Nieuw profiel
+It starts from what is on the screen now. Change it as you like after that.	Begint met wat er nu op het scherm staat. Pas het daarna aan zoals je wilt.
+Create	Maken
+Rename	Hernoemen
+Delete	Verwijderen
+Delete the profile "{0}"?	Profiel «{0}» verwijderen?
+It cannot be brought back. The widgets on the screen stay as they are.	Je kunt het niet terughalen. De widgets op het scherm blijven zoals ze zijn.
+Save profile	Profiel bewaren
+Saved ✓	Bewaard ✓
+{0}: unsaved changes	{0}: niet bewaard
+Profile "{0}" saved	Profiel «{0}» bewaard
+No profiles yet. Place the widgets and save.	Nog geen profielen. Zet de widgets neer en bewaar.
+This layout is not saved as a profile	Deze indeling is niet als profiel bewaard
+Save this layout?	Deze indeling bewaren?
+It is not saved as a profile and will be lost when another one takes over.	Hij is niet als profiel bewaard en gaat verloren als een andere ervoor in de plaats komt.
+Load the settings from the file?	Instellingen uit het bestand laden?
+There are no profiles in the file, only settings. They replace the current ones.	Er staan geen profielen in het bestand, alleen instellingen. Ze vervangen de huidige.
+Load	Laden
+Save the changes to "{0}"?	Wijzigingen in «{0}» bewaren?
+You changed something but did not save the profile.	Je hebt iets veranderd, maar het profiel niet bewaard.
+Don't save	Niet bewaren
+Take off the screen	Van het scherm halen
+Click: on or off. You can also drag it onto the screen.	Klik: aan of uit. Je kunt hem ook naar het scherm slepen.
+Export	Exporteren
+Save all profiles and settings to one file	Alle profielen en instellingen in één bestand bewaren
+Import	Importeren
+Take profiles or all settings from a file	Profielen of alle instellingen uit een bestand halen
+SlipStream file	SlipStream-bestand
+SlipStream profiles	SlipStream-profielen
+Done: {0}	Klaar: {0}
+The file could not be written. Try another folder.	Het bestand kon niet worden geschreven. Probeer een andere map.
+This is not a SlipStream file, or it is damaged.	Dit is geen SlipStream-bestand, of het is beschadigd.
+What to take from the file?	Wat wil je uit het bestand halen?
+Profiles in the file: {0}. Profiles with the same names are replaced. "Everything" also brings back colours, font, hotkeys, chat and streak as they were on that PC.	Profielen in het bestand: {0}. Profielen met dezelfde naam worden vervangen. «Alles» brengt ook de kleuren, het lettertype, de sneltoetsen, de chat en de reeks van die pc mee.
+Everything	Alles
+Profiles only	Alleen profielen
+Profiles loaded: {0}	Profielen geladen: {0}
+Settings and profiles loaded	Instellingen en profielen geladen
+For the overlays. This window has its own font.	Voor de overlays. Dit venster heeft een eigen lettertype.
+Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	Kleuren van dit venster, lettertype van de overlays en taal. Trek het venster groter om alles te vergroten.
+You can change it in Settings, Hotkeys.	Je kunt dit veranderen bij Instellingen, Sneltoetsen.
+New window	Nieuw venster
+Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Links de widgets, rechts de live widget met zijn instellingen. De stip naast de naam zet hem aan en uit.
+The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	De radar is herschreven: auto's naast je staan dichterbij, zoals op de baan, en rijden niet meer door je heen. De spotter zwijgt in kwalificatie en opwarmronde.
+The grey half is gone, the bar lights up in the working revs. Temperatures, track state and gaps are next to it. Choose squares, a strip or dots, and any size.	De grijze helft is weg, de balk licht op bij toeren die ertoe doen. Ernaast staan temperaturen, baanconditie en verschillen. Kies vierkantjes, balk of stippen, in elke grootte.
+Active pedals and vibration motors no longer shake the trace. Turn smoothing on in the Inputs settings and pick the strength. Quick stabs stay quick.	Actieve pedalen en trilmotoren laten de grafiek niet meer trillen. Zet afvlakken aan bij de instellingen van de pedalen en kies de sterkte. Snelle trappen blijven snel.
+Styles as pictures	Stijlen met plaatjes
+You used to pick a style by its name. Now you see how it looks. This works for Standings, Relative, Spotter and Inputs.	Vroeger koos je een stijl op naam. Nu zie je hoe hij eruitziet. Werkt voor stand, relatief, spotter en pedalen.
+Place the widgets on your screen right in the window and save the layout, for example for race and quali. All profiles and settings fit in one file.	Zet de widgets direct in het venster op hun plek op je scherm en bewaar de indeling, bijvoorbeeld voor race en kwalificatie. Alle profielen en instellingen passen in één bestand.
+Themes	Thema's
+Light, dark and other colours. Overlays have a light palette too. The window and the overlays are coloured separately.	Licht, donker en andere kleuren. De overlays hebben ook een licht palet. Venster en overlays kleur je apart.
+Streak car	Reeksauto
+A car instead of the flame: Mazda, BMW, Toyota, GT4, GT3 and GTP. The longer the streak, the higher the class. Your hours in iRacing are there too.	Een auto in plaats van de vlam: Mazda, BMW, Toyota, GT4, GT3 en GTP. Hoe langer je reeks, hoe hoger de klasse. Je iRacing-uren staan er ook.
+And more	En verder
+The preview always shows a demo race, the button next to Move shows it on the screen.	Het voorbeeld toont altijd een demorace, de knop naast Verplaats zet hem op het scherm.
+The app icon takes the theme colours, with a Santa hat around New Year.	Het programmapictogram krijgt de kleuren van het thema, rond Nieuwjaar met kerstmuts.
+The stream chat can work without iRacing: turn it on on the chat page.	De streamchat kan zonder iRacing werken, zet dat aan op de chatpagina.
+The tables on the screen use less CPU.	Tabellen op het scherm gebruiken minder CPU.
+The stopped car warning is off in qualifying.	De melding voor stilstaande auto's staat uit in de kwalificatie.
+Our own cursor in the window, the same size as in Windows. Turn it off in Appearance.	Eigen cursor in het venster, even groot als in Windows. Uitzetten kan bij Uiterlijk.
+The Safety Rating calculator is gone: it was not accurate.	De Safety Rating-rekenmachine is weg: die was niet nauwkeurig.
+The Open button in the OBS tab starts the server by itself and opens the browser.	De knop Openen op de OBS-pagina start zelf de server en opent de browser.
+Your old settings and widget positions are kept.	Je oude instellingen en de plekken van de widgets blijven.
+#i.sm.1	Licht
+12 languages	12 talen
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Het hele programma nu ook in het Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Pools, Roemeens, Chinees en Japans. Kies je taal bovenin het venster of bij Uiterlijk.

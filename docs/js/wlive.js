@@ -11,7 +11,9 @@
   const SS = () => window.SSApp && window.SSApp.S;
   const base = () => window.SS_BASE || '';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const L = k => { const v = D.loc[k]; if (!v) return k; const s = SS(); return (s && s.Language === 'en' ? v[1] : v[0]) || v[0]; };
+  window.SS_TR = window.SS_TR || {};
+  const trv = (k, v, lg) => lg === 'ru' ? v[0] || v[1] : lg === 'en' || !window.SS_TR[lg] ? v[1] || v[0] : window.SS_TR[lg]['#' + k] || window.SS_TR[lg][v[1]] || v[1] || v[0];
+  const L = k => { const v = D.loc[k]; if (!v) return k; const s = SS(); return trv(k, v, s ? s.Language : 'ru'); };
   const fmt = (s, ...a) => s.replace(/\{(\d)\}/g, (_, i) => a[i]);
 
   /* ---------- colours (Br) ---------- */
@@ -1550,7 +1552,7 @@
         }
         const top = headH + (bub ? pad * 0.5 : pad * 0.6), bottom = H - (bub ? 0 : pad * 0.6), gap = bub ? Math.round(fs * 0.35) : Math.round(fs * 0.25);
         const bx = bub ? Math.round(fs * 0.65) : 0, byp = bub ? Math.round(fs * 0.3) : 0, edge = s.Icons === 1 ? Math.max(3, Math.round(fs * 0.22)) + Math.round(fs * 0.45) : 0;
-        const left = bub ? 0 : pad, innerW = Wd - left * 2 - bx * 2 - edge, list = msgs(SS().Language !== 'en');
+        const left = bub ? 0 : pad, innerW = Wd - left * 2 - bx * 2 - edge, list = msgs(SS().Language === 'ru');
         P.clip(0, top, Wd, Math.max(0, bottom - top));
         let y = bottom;
         for (let i = list.length - 1; i >= 0 && y > top; i--) {

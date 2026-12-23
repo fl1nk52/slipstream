@@ -21,8 +21,17 @@
   S.Language = document.documentElement.lang === 'en' ? 'en' : 'ru';
   if (!S.Font) S.Font = 'Bahnschrift';
 
-  const ru = () => S.Language !== 'en';
-  const L = k => { const v = D.loc[k]; return v ? (ru() ? v[0] : v[1]) || v[0] : k; };
+  window.SS_TR = window.SS_TR || {};
+  const trv = (k, v, lg) => lg === 'ru' ? v[0] || v[1] : lg === 'en' || !window.SS_TR[lg] ? v[1] || v[0] : window.SS_TR[lg]['#' + k] || window.SS_TR[lg][v[1]] || v[1] || v[0];
+  const ru = () => S.Language === 'ru';
+  const L = k => { const v = D.loc[k]; return v ? trv(k, v, S.Language) : k; };
+  const LANGS = D.langs && D.langs.length ? D.langs : [['ru', 'Русский'], ['en', 'English']];
+  function loadLang(c) {
+    if (c === 'ru' || c === 'en' || window.SS_TR[c]) return Promise.resolve();
+    return fetch((window.SS_BASE || '') + 'assets/lang/' + c + '.txt').then(r => r.ok ? r.text() : '').then(t => {
+      const m = {}; t.split(/\r?\n/).forEach(l => { const i = l.indexOf('\t'); if (i > 0) m[l.slice(0, i)] = l.slice(i + 1); }); window.SS_TR[c] = m;
+    }).catch(() => {});
+  }
   const tipOf = {};
   function Tip(label) {
     const key = ru() ? 'ru' : 'en';
@@ -284,7 +293,8 @@
         pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
         const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
-        t.appendChild(Row(L('g.language'), Segment(['Русский', 'English'], ru() ? 0 : 1, i => setLang(i ? 'en' : 'ru'))));
+        const lw = E('div', 'sa-langs'); LANGS.forEach(([c, n]) => { const b = Btn(n, () => setLang(c), S.Language === c); lw.appendChild(b); });
+        t.appendChild(Row(L('g.language'), lw));
       },
       streak() { group(null).appendChild(streak()); },
       colors() {
@@ -583,7 +593,15 @@
       const st = E('button', 'w2-streak'); st.type = 'button'; st.title = L('tab.streak') + ': 0';
       st.append(svg(FLAME, 'fl'), E('b', null, '0')); st.onclick = () => go('streak'); nav.appendChild(st);
       const lg = E('button', 'w2-lang'); lg.type = 'button'; lg.title = 'Язык / Language';
-      lg.append(E('b', ru() ? 'on' : '', 'RU'), E('b', ru() ? '' : 'on', 'EN')); lg.onclick = () => setLang(ru() ? 'en' : 'ru'); nav.appendChild(lg);
+      lg.append(E('b', 'on', S.Language.toUpperCase()));
+      lg.onclick = e => {
+        e.stopPropagation(); let m = root.querySelector('.w2-langs'); if (m) { m.remove(); return; }
+        m = E('div', 'w2-langs'); LANGS.forEach(([c, n]) => { const b = E('button', c === S.Language ? 'on' : '', n); b.type = 'button'; b.onclick = () => { m.remove(); setLang(c); }; m.appendChild(b); });
+        const r = lg.getBoundingClientRect(), rr = root.getBoundingClientRect(), k = rr.width / root.offsetWidth;
+        m.style.left = ((r.left - rr.left) / k - 60) + 'px'; m.style.top = ((r.bottom - rr.top) / k + 8) + 'px';
+        root.appendChild(m); setTimeout(() => addEventListener('click', function off(ev) { if (!m.contains(ev.target)) { m.remove(); removeEventListener('click', off); } }), 0);
+      };
+      nav.appendChild(lg);
       const sn = E('button', 'w2-ib' + (S.Snow ? '' : ' dim')); sn.type = 'button'; sn.title = ru() ? 'Снег' : 'Snow';
       sn.appendChild(svg(SNOW)); sn.onclick = () => { S.Snow = !S.Snow; sn.classList.toggle('dim', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; }; nav.appendChild(sn);
       const wb = E('div', 'w2-win');
@@ -805,7 +823,7 @@
     }
     function open(p) { go(p); }
     function retheme() { rebuild(); }
-    function setLang(l) { S.Language = l; rebuild(); hooks.lang && hooks.lang(l); }
+    function setLang(l) { loadLang(l).then(() => { S.Language = l; rebuild(); hooks.lang && hooks.lang(l); }); }
     /* mouse back / forward buttons, like in the app */
     root.addEventListener('mouseup', e => {
       if (e.button === 3 && back.length) { fwd.push(cur); go(back.pop()); }
