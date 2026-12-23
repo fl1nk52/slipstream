@@ -13,6 +13,12 @@
   function applyTheme() {
     const light = root.dataset.theme === 'light';
     if (A && D) { const S = A.S; S.AppPalette = light ? 6 : 2; S.Colors = Object.assign({}, D.pal[light ? 6 : 2]); if (app) app.rebuild(); }
+    /* pictures with a light and a dark version follow the theme; a missing version keeps the other one */
+    $$('img[data-dark]').forEach(im => {
+      const want = (window.SS_BASE || '') + (light ? im.dataset.light : im.dataset.dark), base = (window.SS_BASE || '') + im.dataset.light;
+      if (im.getAttribute('src') === want) return;
+      im.onerror = () => { im.onerror = null; im.src = base; }; im.src = want;
+    });
     const m = $('meta[name="theme-color"]'); if (m) m.content = light ? '#DFE0E2' : '#0E0E10';
   }
   $('#theme').addEventListener('click', () => {
