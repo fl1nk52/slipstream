@@ -515,6 +515,7 @@
         const s = S.chat, ch = group(L('chat.channels'));
         ch.appendChild(note(L('chat.help')));
         [['Twitch', 'Twitch'], ['YouTube', 'YouTube'], ['VK Video Live', 'Vk']].forEach(([n, p]) => { const i = E('input', 'sa-in'); i.value = s[p]; i.placeholder = ru() ? 'канал' : 'channel'; i.onchange = () => s[p] = i.value; ch.appendChild(Row(n, i)); });
+        ch.appendChild(Check(L('chat.always'), () => s.ShowAlways, v => s.ShowAlways = v, L('chat.alwaysd')));
         Common(s);
         const g = group(L('chat.look'));
         g.appendChild(Row(L('chat.width'), Number_(() => s.Width, v => s.Width = v, 160, 1600, 10)));
@@ -525,7 +526,6 @@
         g.appendChild(Row(L('chat.hide'), Number_(() => s.HideAfter, v => s.HideAfter = v, 0, 600, 5)));
         g.appendChild(Check(L('chat.emotes'), () => s.ShowEmotes, v => s.ShowEmotes = v));
         g.appendChild(Check(L('chat.header'), () => s.ShowHeader, v => s.ShowHeader = v));
-        g.appendChild(Check(L('chat.always'), () => s.ShowAlways, v => s.ShowAlways = v));
         g.appendChild(Btn(L('chat.clearall')));
       },
       p2p() {
