@@ -41,10 +41,10 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/fuel-light.webp"><img src="screenshots/w2/fuel-dark.webp" alt="Топливо"></picture></p>
 
 <h3 align="center">Спотер</h3>
-<p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Два стиля: капсула у центра экрана и радар без фона.</p>
+<p align="center">Полосы слева и справа от центра экрана в масштабе машины: видно, насколько соперник впереди или сзади. Блок соперника стоит точно на его отрыве, засечки отмечают нос и хвост твоей машины. Полоса краснеет при сильном перекрытии. Два стиля: радар без фона и капсулы у центра экрана.</p>
 <table align="center"><tr>
-<td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/spotter-light.webp"><img src="screenshots/w2/spotter-dark.webp" width="420" alt="Спотер: капсулы"></picture><br><b>Капсулы</b></td>
 <td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radar-light.webp"><img src="screenshots/w2/radar-dark.webp" width="285" alt="Спотер: радар"></picture><br><b>Радар</b></td>
+<td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/spotter-light.webp"><img src="screenshots/w2/spotter-dark.webp" width="420" alt="Спотер: капсулы"></picture><br><b>Капсулы</b></td>
 </tr></table>
 
 <h3 align="center">Инпуты</h3>
@@ -133,10 +133,10 @@ Every widget below is captured from the app itself on the demo race. The light o
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/fuel-light-en.webp"><img src="screenshots/w2/fuel-dark-en.webp" alt="Fuel"></picture></p>
 
 <h3 align="center">Spotter</h3>
-<p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Two styles: a capsule near the screen centre and a radar with no background.</p>
+<p align="center">Bars to the left and right of the screen centre, to scale of your car: shows how far ahead or behind the other car is. Its block sits exactly at its gap, marks show your car's nose and tail. The bar turns red on a big overlap. Two styles: a radar with no background and capsules near the screen centre.</p>
 <table align="center"><tr>
-<td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/spotter-light-en.webp"><img src="screenshots/w2/spotter-dark-en.webp" width="420" alt="Spotter: capsules"></picture><br><b>Capsules</b></td>
 <td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radar-light.webp"><img src="screenshots/w2/radar-dark.webp" width="285" alt="Spotter: radar"></picture><br><b>Radar</b></td>
+<td align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/spotter-light-en.webp"><img src="screenshots/w2/spotter-dark-en.webp" width="420" alt="Spotter: capsules"></picture><br><b>Capsules</b></td>
 </tr></table>
 
 <h3 align="center">Inputs</h3>
