@@ -67,7 +67,7 @@
       const li = items[i];
       items.forEach((x, k) => { x.classList.toggle('on', k === i); if (k < i) x.classList.add('seen'); });
       $('#blist').style.setProperty('--i', i);
-      $('#pnum').textContent = String(i + 1).padStart(2, '0');
+      $('#pnum').textContent = String(i + 1).padStart(2, '0'); $('#ptot').textContent = '/ ' + items.length;
       const d = $('#pdesc'), em = li.querySelector('em[data-' + lang() + ']') || li.querySelector('em');
       d.textContent = em ? em.textContent : ''; d.classList.remove('sw'); void d.offsetWidth; d.classList.add('sw');
       // the new picture wipes in only once it is decoded, the old one stays under it until then
@@ -80,9 +80,6 @@
         fig(im, 'Капсулы', 'Capsules');
         const cv = document.createElement('canvas'); fig(cv, 'Радар', 'Radar');
         SSW.card(cv, 'spotter', 300, 1.6, { Style: 4, ShowGuides: true });
-      } else if (li.dataset.w === 'radio' && window.SSW) {
-        /* the radio is live and works with the mouse right in the tour */
-        const cv = document.createElement('canvas'); pv.appendChild(cv); SSW.card(cv, 'radio', 300, 2.2); SSW.radio(cv);
       } else pv.appendChild(im);
       panel.appendChild(pv);
       const me = ++turn;
@@ -92,7 +89,7 @@
         const olds = $$('.pv', panel).filter(o => o !== pv);
         setTimeout(() => olds.forEach(o => o.remove()), reduce ? 0 : 560);
       };
-      (li.dataset.w !== 'radio' && im.decode ? im.decode() : Promise.resolve()).then(go, go);
+      (im.decode ? im.decode() : Promise.resolve()).then(go, go);
     };
     const step = () => {
       const r = tour.getBoundingClientRect(), span = tour.offsetHeight - innerHeight;
@@ -100,7 +97,7 @@
       show(Math.floor(p * items.length));
     };
     addEventListener('scroll', step, { passive: true }); addEventListener('resize', step);
-    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); items.forEach(li => { if (li.dataset.w !== 'inputs' && li.dataset.w !== 'radio') { const p = new Image(); p.src = recSrc('rec/' + li.dataset.w); } }); }, { rootMargin: '600px 0px' }).observe(tour);
+    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); items.forEach(li => { if (li.dataset.w !== 'inputs') { const p = new Image(); p.src = recSrc('rec/' + li.dataset.w); } }); }, { rootMargin: '600px 0px' }).observe(tour);
     items.forEach((li, k) => li.addEventListener('click', () => {
       const span = tour.offsetHeight - innerHeight;
       scrollTo({ top: tour.offsetTop + span * (k + 0.5) / items.length, behavior: reduce ? 'auto' : 'smooth' });
