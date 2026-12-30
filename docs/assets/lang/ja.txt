@@ -964,3 +964,13 @@ My incidents	自分のインシデント
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	自分のインシデントポイントと、ドライブスルー（DT）と失格（DQ）までの残りを表示します（レースに上限がある場合）。チームレースではチーム全体で数えます。残り4以下で数字が赤くなります。
 Incidents in the relative	「前後の車」にインシデント
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	1行で自分のインシデントと、ドライブスルーと失格までの残りがわかります。チームレースではチームの合計も表示します。「前後の車」の設定の「自分のインシデント」で、上か下を選んでオンにします。
+Black screen in Profiles	プロファイル画面が黒い背景に
+The road behind the widgets is gone. It is a plain black screen now, so you see better where every widget stands.	ウィジェットの後ろの道路をなくしました。シンプルな黒い画面になり、各ウィジェットの位置が見やすくなりました。
+With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	このスイッチをオンにすると、SlipStream は Le Mans Ultimate と ACC にも接続します。LMU ではゲーム設定で Enable Plugins をオンにして再起動してください。
+{0} connected	{0} 接続済み
+ACC: rival data switched on, restart ACC once	ACC: ライバルのデータをオンにしました。ACC を一度再起動してください
+Le Mans Ultimate and ACC	Le Mans Ultimate と ACC
+SlipStream is learning to work with Le Mans Ultimate and Assetto Corsa Competizione. For now it is an experimental feature: turn the switch on here and the app looks for these games as well as iRacing.	SlipStream は Le Mans Ultimate と Assetto Corsa Competizione への対応を始めました。今は試験的な機能です。ここでスイッチをオンにすると、iRacing に加えてこれらのゲームも探します。
+Standings, relative, fuel, inputs, spotter and wind take their data from the game, multiclass fields are split by class. Licences, iRating, Safety Rating, country flags and Trading Paints liveries exist only in iRacing.	順位表、リレーティブ、燃料、入力、スポッター、風はゲームからデータを取得し、マルチクラスはクラスごとに分かれます。ライセンス、iRating、Safety Rating、国旗、Trading Paints のカラーリングは iRacing だけです。
+In LMU, switch on Enable Plugins in the game settings and restart it. In ACC, SlipStream switches on rival data by itself the first time, then ACC needs one restart.	LMU ではゲーム設定で Enable Plugins をオンにして再起動してください。ACC では最初の接続時に SlipStream がライバルのデータを自動でオンにします。その後 ACC を一度再起動してください。
+This is not finished yet: values may be inaccurate or have bugs. Turn it off here or in the settings: General, at the very bottom.	まだ完成していません。値が不正確だったり不具合があることがあります。ここか設定の「一般」の一番下でオフにできます。

@@ -964,3 +964,13 @@ My incidents	我的事故点
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	显示你的事故点，以及距离通过维修区处罚（DT）和取消资格（DQ）还剩多少点（如果比赛设有这些上限）。车队赛按整个车队计算。剩余 4 点或更少时数字变红。
 Incidents in the relative	相对差距中的事故点
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	一行显示你的事故点，以及距离通过维修区处罚和取消资格还剩多少点。车队赛还会显示车队总点数。在相对差距的设置中开启：我的事故点，顶部或底部。
+Black screen in Profiles	方案页改为黑色屏幕
+The road behind the widgets is gone. It is a plain black screen now, so you see better where every widget stands.	组件后面的公路已移除。现在是纯黑色屏幕，每个组件的位置看得更清楚。
+With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	打开此开关后，SlipStream 也会连接 Le Mans Ultimate 和 ACC。在 LMU 中，请在游戏设置里打开 Enable Plugins 并重启游戏。
+{0} connected	{0} 已连接
+ACC: rival data switched on, restart ACC once	ACC：已打开对手数据，请重启 ACC 一次
+Le Mans Ultimate and ACC	Le Mans Ultimate 和 ACC
+SlipStream is learning to work with Le Mans Ultimate and Assetto Corsa Competizione. For now it is an experimental feature: turn the switch on here and the app looks for these games as well as iRacing.	SlipStream 开始支持 Le Mans Ultimate 和 Assetto Corsa Competizione。目前这是实验功能：在这里打开开关，应用除了 iRacing 也会寻找这些游戏。
+Standings, relative, fuel, inputs, spotter and wind take their data from the game, multiclass fields are split by class. Licences, iRating, Safety Rating, country flags and Trading Paints liveries exist only in iRacing.	排名表、相对表、燃油、输入、观察员和风从游戏读取数据，多级别赛事按级别分开。驾照、iRating、Safety Rating、国旗和 Trading Paints 涂装只在 iRacing 中有。
+In LMU, switch on Enable Plugins in the game settings and restart it. In ACC, SlipStream switches on rival data by itself the first time, then ACC needs one restart.	在 LMU 中，请在游戏设置里打开 Enable Plugins 并重启游戏。在 ACC 中，SlipStream 第一次会自动打开对手数据，之后需要重启 ACC 一次。
+This is not finished yet: values may be inaccurate or have bugs. Turn it off here or in the settings: General, at the very bottom.	这还没有完成：数值可能不准确或有错误。可以在这里关闭，或在设置的“常规”最底部关闭。

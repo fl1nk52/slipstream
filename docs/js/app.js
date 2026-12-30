@@ -411,6 +411,10 @@
         const f = group(L('bh.files')), bp = E('div', 'sa-wrap');
         bp.append(Btn(L('g.openfolder')), Btn(L('g.shortcut')), Btn(L('g.reset'), () => { if (confirm(L('g.resetask'))) say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to defaults'); }));
         f.appendChild(bp);
+        /* the last thing on the page (2.5+), with LMU and ACC in 2.8: the experimental widgets are not in the web copy */
+        const ex = group(L('bh.exp'));
+        ex.appendChild(Check(L('g.exp'), () => !!S.Experimental, v => { S.Experimental = v; if (v) say(ru() ? 'В программе внизу списка появится группа «Экспериментальные». В демо на сайте их нет' : 'In the app an Experimental group appears at the bottom of the widget list. The demo on the site does not have them'); }, L('bhd.exp')));
+        ex.appendChild(note(L('bhd.exp2')));
       },
       updates() {
         const u = group(L('u.title'));
@@ -815,9 +819,9 @@
       const W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_ || !H_) return;
       const sw = Math.min(W_, H_ * 16 / 9), sh = sw * 9 / 16, ox = (W_ - sw) / 2, oy = (H_ - sh) / 2, k = sw / 1920;
       layer.style.cssText = 'left:' + ox + 'px;top:' + oy + 'px;width:' + sw + 'px;height:' + sh + 'px';
-      road.style.cssText = layer.style.cssText; drawRoad(road, sw, sh);
+      road.style.cssText = layer.style.cssText; /* 2.8: a plain black screen with a thin edge, no road */ road.width = road.height = 1;
       WPAGES.filter(key => S[key].Enabled).forEach(key => {
-        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '')); cv.dataset.k = key;
+        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '') + (key !== 'spotter' && key !== 'stopped' ? ' edge' : '')); cv.dataset.k = key;
         /* the widget never leaves the screen, same as an overlay window */
         const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
         const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };
