@@ -950,7 +950,7 @@
 
   /* spotter (UI/SpotterWidget.cs: capsule and radar) */
   W.spotter = function () {
-    const shown = [NaN, NaN, NaN, NaN], smooth = {}, seen = {};
+    const shown = [NaN, NaN, NaN, NaN, NaN, NaN], smooth = {}, seen = {};
     let last = 0;
     function near(carLen) {
       const me = M.player, out = [];
@@ -964,42 +964,67 @@
       }
       return out.sort((a, b) => Math.abs(a) - Math.abs(b));
     }
+    function far(range) {
+      const me = M.player, out = [];
+      for (const r of M.rows) { if (r === me || r.inPit) continue; let d = r.pct - me.pct; if (d > 0.5) d -= 1; if (d < -0.5) d += 1; const m = isFinite(smooth[r.i]) && Math.abs(d * R.len) < carLen0 * 2 ? smooth[r.i] : d * R.len; if (Math.abs(m) <= range) out.push(m); }
+      return out;
+    }
+    let carLen0 = 4.6;
     function draw() {
       const all = SS(), sp = all.spotter, cs = EF(sp, all.Colors), H = Math.max(40, sp.BarHeight), bw = Math.max(3, sp.BarWidth);
-      const carLen = clamp(sp.CarLengthM, 2, 10), lr = R.lr;
+      const carLen = clamp(sp.CarLengthM, 2, 10), lr = R.lr; carLen0 = carLen;
       const dt = last > 0 ? clamp(NOW - last, 0, 0.1) : 0; last = NOW;
       const ease = (si, target) => { if (isNaN(shown[si])) shown[si] = target; else shown[si] += (target - shown[si]) * (1 - Math.exp(-dt / 0.05)); return shown[si]; };
       const nr = near(carLen);
-      if (sp.Style === 4) {
-        const Wd = Math.round(H * 0.9), left = lr === 5 ? 2 : lr === 2 || lr === 4 ? 1 : 0, right = lr === 6 ? 2 : lr === 3 || lr === 4 ? 1 : 0;
-        const beside = left + (right > 0 ? right - 1 : 0);
-        let queue = false; for (let i = beside; i < nr.length; i++) if (Math.abs(nr[i]) > carLen * 1.05) queue = true;
-        if (left + right === 0) shown.fill(NaN);
-        if (left + right === 0 && !queue && !sp.ShowGuides && !EDIT) return [Wd, H];
-        const cx = Wd / 2, cy = H / 2, carH = snap(H * 0.25), carW = snap(H * 0.125), lane = H * 0.21, corner = Math.min(10, H * 0.06) * Math.max(0.4, P.cs), cr = carW * 0.22, text = hex(cs.Text);
-        P.clip(0, 0, Wd, H, corner);
-        for (const y of [cy - carH / 2, cy + carH / 2]) P.rect(css(text, 0.16), H * 0.08, snap(y), Wd - H * 0.16, 1 / P.px);
-        const carAt = (x, off, b) => { const l = snap(x - carW / 2), t = snap(cy - carH / 2 - off / carLen * carH), e = 1 / P.px; P.srect(css(0x99000000), e, l - e / 2, t - e / 2, carW + e, carH + e, cr); P.rect(b, l, t, carW, carH, cr / Math.max(0.01, P.cs)); };
-        let next = 0; const barW = snap(Math.max(3, H * 0.03)), barH = snap(H * 0.62);
-        for (let side = 0; side < 2; side++) {
-          const cars = side === 0 ? left : right; let closest = 0;
-          for (let k = 0; k < 2; k++) {
-            const si = side * 2 + k;
-            if (k >= cars) { shown[si] = NaN; continue; }
-            let target = side === 1 && k === 0 ? R.spotOff : next < nr.length ? nr[next++] : 0;
-            const off = ease(si, clamp(target, -carLen, carLen)), ov = 1 - Math.abs(off) / carLen;
-            closest = Math.max(closest, ov);
-            carAt(cx + (side === 0 ? -lane : lane), off, css(ov > 0.25 ? sp.DangerColor : sp.CarColor));
-          }
-          const bar = cars > 0 ? css(closest > 0.25 ? sp.DangerColor : sp.CarColor) : css(text, 0.12);
-          P.rect(bar, side === 0 ? snap(H * 0.04) : Wd - snap(H * 0.04) - barW, snap(cy - barH / 2), barW, barH, barW / 2);
+      /* 2.7.3 radar (DrawRadar): no background, bars for the nearest car ahead and behind, the side turns red where the cars overlap */
+      const radar = RH => {
+        const Wd = Math.round(RH * 0.9), range = clamp(sp.RangeM || 20, 5, 60);
+        let ahead = Infinity, behind = Infinity, sideGap = NaN;
+        const left = lr === 2 || lr === 4 || lr === 5, right = lr === 3 || lr === 4 || lr === 6;
+        const gaps = all_.slice(); if (right) gaps.push(R.spotOff);
+        for (const g of gaps) {
+          if ((left || right) && Math.abs(g) <= carLen * 1.3) { if (isNaN(sideGap) || Math.abs(g) < Math.abs(sideGap)) sideGap = g; }
+          else if (Math.abs(g) <= range) { if (g >= 0) ahead = Math.min(ahead, g); else behind = Math.min(behind, -g); }
         }
-        for (let i = beside; i < nr.length; i++) if (Math.abs(nr[i]) > carLen * 1.05) carAt(cx, nr[i], css(text, 0.45));
-        carAt(cx, 0, css(text));
-        P.pop();
-        return [Wd, H];
+        if (!left && !right && ahead > range && behind > range && !sp.ShowGuides && !EDIT) return [Wd, RH];
+        const cx = Wd / 2, cy = RH / 2, hw = Math.min(Wd / 2, RH * 160 / 480), hc = RH * 23 / 480, hl = RH * 55 / 480, tr = RH * 152 / 480;
+        const hair = 1 / Math.max(1, P.px), line = Math.max(hair, RH * 3 / 480), text = hex(cs.Text);
+        const gap = (d, dir) => {
+          if (d > range) return;
+          const touch = Math.min(carLen, range * 0.9), at = hl + (tr - hl) * clamp((d - touch) / (range - touch), 0, 1), y = cy + dir * at;
+          P.rect(css(sp.CarColor, 0.24), cx - hw, dir < 0 ? cy - tr : y, 2 * hw, tr - at);
+          P.rect(css(sp.CarColor), cx - hw, y - line / 2, 2 * hw, line);
+        };
+        gap(ahead, -1); gap(behind, 1);
+        for (let i = -2; i <= 2; i++) {
+          const half = i === 0 ? hw : Math.abs(i) === 1 ? hw / 2 : hc, y = cy + Math.sign(i) * (Math.abs(i) === 1 ? hl : tr);
+          P.rect(css(text, i === 0 ? 0.9 : 0.4), cx - half, y - hair / 2, 2 * half, hair);
+        }
+        const side = x => {
+          const w = hw - hc, full = 2 * hl;
+          if (!isFinite(sideGap) || (left && right) || lr >= 5) { P.rect(css(sp.DangerColor, 0.48), x, cy - hl, w, full); return; }
+          const sh = ease(left ? 4 : 5, clamp(sideGap / carLen, -1, 1)) * (full - line);
+          const top = cy - hl - Math.min(0, sh), bottom = cy + hl - Math.max(0, sh), k = clamp(0.5 - sh / (4 * line), 0, 1);
+          P.rect(css(sp.DangerColor, 0.46), x, top, w, bottom - top);
+          P.rect(css(sp.DangerColor, k), x, top, w, line); P.rect(css(sp.DangerColor, 1 - k), x, bottom - line, w, line);
+        };
+        if (left) side(cx - hw); if (right) side(cx + hc);
+        if (!left && !right) shown[4] = shown[5] = NaN;
+        P.rect(css(text), cx - hc, cy - hl, 2 * hc, 2 * hl);
+        return [Wd, RH];
+      };
+      const all_ = far(clamp(sp.RangeM || 20, 5, 60) + 5);
+      if (sp.Style === 4) return radar(H);
+      if (sp.Style === 5) {
+        /* "Both" in a preview: capsules and the radar in one picture (SpotterWidget View.Preview); on the desktop each has its own place */
+        const RH = clamp(sp.RadarHeight || 170, 60, 800), RW = Math.round(RH * 0.9), cw = Math.max(bw * 2 + 10, sp.Spacing + bw * 2);
+        const h = Math.max(H, RH), w = Math.max(cw, RW + bw * 2 + 8);
+        P.push(0, (h - H) / 2); capsule(w); P.pop();
+        P.push((w - RW) / 2, (h - RH) / 2); radar(RH); P.pop();
+        return [w, h];
       }
-      const width = Math.max(bw * 2 + 10, sp.Spacing + bw * 2);
+      return capsule(Math.max(bw * 2 + 10, sp.Spacing + bw * 2));
+      function capsule(width) {
       const lb = lr === 2 || lr === 4 || lr === 5, rb = lr === 3 || lr === 4 || lr === 6, guides = sp.ShowGuides || EDIT;
       if (!lb && !rb && !guides) { shown.fill(NaN); return [width, H]; }
       const n0 = nr.length ? nr[0] : 0, n1 = nr.length > 1 ? nr[1] : n0, r = Math.min(bw / 2, 6 * Math.max(0.4, P.cs) + bw * 0.2), share = clamp(sp.CarShare, 0.2, 0.65);
@@ -1015,7 +1040,7 @@
           const target = side === 1 ? R.spotOff : lr === 4 ? (side === 0 ? n0 : n1) : k === 0 ? n0 : n1;
           const off = ease(side * 2 + k, clamp(target, -carLen, carLen)), blockH = H * share;
           const top = snap((H - blockH) / 2 - off / carLen * blockH), ov = 1 - Math.abs(off) / carLen;
-          P.clip(x, 0, bw, H, r); P.rect(css(ov > 0.25 ? sp.DangerColor : sp.CarColor), x, top, bw, snap(blockH), r / P.cs); P.pop();
+          P.clip(x, 0, bw, H, r); P.rect(css(sp.DangerColor), x, top, bw, snap(blockH), r / P.cs); P.pop();
         }
       }
       for (let side = 0; side < 2; side++) {
@@ -1024,6 +1049,7 @@
         for (const f of [(1 - share) / 2, (1 + share) / 2]) { const ly = snap(H * f) - th / 2; P.rect(css(0x99000000), x, ly - sh, bw, th + sh * 2); P.rect(css(cs.Text), x, ly, bw, th); }
       }
       return [width, H];
+      }
     }
     return { draw };
   };

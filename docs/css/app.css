@@ -223,3 +223,9 @@
 .ssapp .sa-ctile .undo { border: 0; background: var(--btn); color: var(--tx); border-radius: 3px; padding: 1px 7px 3px; font-size: 14px; cursor: pointer; }
 .ssapp .sa-btn:disabled { opacity: .4; pointer-events: none; }
 .ssapp .w2-screen, .ssapp .w2-screen canvas { border-radius: 0 !important; }
+
+.sa-seg.sa-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 10px 0 14px; }
+.sa-seg.sa-tabs.c2 { grid-template-columns: repeat(2, 1fr); }
+.sa-seg.sa-tabs button { padding: 9px 10px 10px; }
+.sa-pics.three { grid-template-columns: repeat(3, 1fr); }
+.sa-pics.three .pf img { object-fit: contain; }

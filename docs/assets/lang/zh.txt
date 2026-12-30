@@ -34,7 +34,6 @@ Downloads your paints for every car from Trading Paints again, and in a session 
 Downloading your paints…	正在下载你的涂装…
 Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	你的涂装已是最新。车辆：{0}，文件：{1}，失败：{2}
 Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints 没有返回你的涂装。请到网站上确认这台车已选好涂装。
-Couldn't reach Trading Paints. Try again.	无法连接 Trading Paints，请重试。
 Open folder	打开文件夹
 Delete rivals' paints	删除对手涂装
 Deleted: {0}	已删除：{0}
@@ -44,7 +43,6 @@ Waiting for an iRacing session	等待 iRacing 赛事
 Ready	就绪
 Downloading paints…	正在下载涂装…
 Files downloaded: {0}, drivers checked: {1} ({2})	已下载文件：{0}，已检查车手：{1}（{2}）
-Couldn't reach Trading Paints. Retrying in a minute.	无法连接 Trading Paints，一分钟后重试。
 Open the Trading Paints site	打开 Trading Paints 网站
 Paints on this PC	本机上的涂装
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	这是展开的涂装文件，iRacing 会把它贴到车上。自己的涂装请到 Trading Paints 网站更换。
@@ -343,7 +341,6 @@ Spotter style	车侧提醒样式
 Capsule	胶囊
 Radar	雷达
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	排位赛和暖胎圈时不提醒，直到绿旗。
-Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	你的车在中间，其他车在周围，旁边有车时侧条会亮。iRacing 只提供左右侧和沿赛道的距离，所以横向距离是近似值，前后的车画在正中。
 Radar size, px	雷达大小，px
 Save current colours	保存当前颜色
 Palette name, e.g. "Night" or "Day". Same name overwrites.	配色名称，例如“夜间”或“白天”。同名会覆盖。
@@ -390,7 +387,6 @@ Distance between bars	侧条间距
 Range, m	范围，米
 Car alongside color	颜色：旁边有车
 Overlap color	颜色：重叠
-Show my car frame even when nobody is alongside	旁边没车时也显示我的车框
 Pedal trace	踏板曲线
 Pedal bars	踏板条
 Steering wheel	方向盘
@@ -482,7 +478,6 @@ How many rows to show for each other class.	每个其他组别显示几行。
 Lower, tighter rows: more cars fit.	行更矮更密：能放下更多车。
 A strip with the class name above its cars.	在每个组别的车辆上方显示组别名称条。
 Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	用于计算重叠的车长。如果提醒太早或太晚，请调整。
-Your car frame always shows, not only when someone is alongside.	始终显示你的车框，不只在旁边有车时。
 Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	在 SlipStream 里下载对手的 Trading Paints 涂装，无需另开软件。
 Deletes downloaded liveries that haven't been needed for a while, to save disk space.	删除很久没用的涂装，节省空间。
 A new version downloads and installs itself at start.	新版本会在启动时自动下载并安装。
@@ -964,8 +959,6 @@ My incidents	我的事故点
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	显示你的事故点，以及距离通过维修区处罚（DT）和取消资格（DQ）还剩多少点（如果比赛设有这些上限）。车队赛按整个车队计算。剩余 4 点或更少时数字变红。
 Incidents in the relative	相对差距中的事故点
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	一行显示你的事故点，以及距离通过维修区处罚和取消资格还剩多少点。车队赛还会显示车队总点数。在相对差距的设置中开启：我的事故点，顶部或底部。
-Black screen in Profiles	方案页改为黑色屏幕
-The road behind the widgets is gone. It is a plain black screen now, so you see better where every widget stands.	组件后面的公路已移除。现在是纯黑色屏幕，每个组件的位置看得更清楚。
 With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	打开此开关后，SlipStream 也会连接 Le Mans Ultimate 和 ACC。在 LMU 中，请在游戏设置里打开 Enable Plugins 并重启游戏。
 {0} connected	{0} 已连接
 ACC: rival data switched on, restart ACC once	ACC：已打开对手数据，请重启 ACC 一次
@@ -974,3 +967,31 @@ SlipStream is learning to work with Le Mans Ultimate and Assetto Corsa Competizi
 Standings, relative, fuel, inputs, spotter and wind take their data from the game, multiclass fields are split by class. Licences, iRating, Safety Rating, country flags and Trading Paints liveries exist only in iRacing.	排名表、相对表、燃油、输入、观察员和风从游戏读取数据，多级别赛事按级别分开。驾照、iRating、Safety Rating、国旗和 Trading Paints 涂装只在 iRacing 中有。
 In LMU, switch on Enable Plugins in the game settings and restart it. In ACC, SlipStream switches on rival data by itself the first time, then ACC needs one restart.	在 LMU 中，请在游戏设置里打开 Enable Plugins 并重启游戏。在 ACC 中，SlipStream 第一次会自动打开对手数据，之后需要重启 ACC 一次。
 This is not finished yet: values may be inaccurate or have bugs. Turn it off here or in the settings: General, at the very bottom.	这还没有完成：数值可能不准确或有错误。可以在这里关闭，或在设置的“常规”最底部关闭。
+Radar and capsules run together. Use Move to position them independently.	雷达和胶囊条同时工作。点击“移动”可以分别摆放它们。
+The top bar tracks the nearest car ahead, the bottom bar the nearest behind. Closer to the center means a smaller gap. Red shading indicates a car alongside.	上方的横条跟踪前方最近的赛车，下方的横条跟踪后方最近的赛车。越靠近中心，差距越小。红色区域表示哪一侧有车并排。
+Radar range, m	雷达范围，米
+Always show guides	始终显示参考线
+Keep guides visible even on an empty track.	赛道上没有车时也显示参考线。
+Paint download failed. Try again.	涂装下载失败。请重试。
+Paint download failed. Retrying in a minute.	涂装下载失败。一分钟后重试。
+Rating	评分
+Player	播放器
+Pit lane	维修区通道
+SR estimate	SR 估算
+Alerts	提醒
+Image	图片
+Pedals	踏板
+Readouts	读数
+Capsules and radar together	胶囊条和雷达同时显示
+In Spotter, select Both to show capsules and radar together. Adjust radar size and capsule height separately.	在观察员设置中选择“两者”，即可同时显示胶囊条和雷达。雷达大小和胶囊条高度可以分别调整。
+Select Move to position the radar and capsules independently.	点击“移动”可以分别摆放雷达和胶囊条。
+Spotter and widget settings	观察员和小组件设置
+Each widget has its own settings tabs. In Inputs, open Rev bar to enable it and choose a style.	每个小组件的设置都分成了标签页。在操作输入中打开“转速条”，即可启用它并选择样式。
+The grey guides mark the front and rear of your car. Red shading shows how much the cars overlap.	雷达上的灰线标出你赛车的车头和车尾。红色区域表示两车重叠了多少。
+The rectangle in each capsule turns red as soon as iRacing reports a car alongside.	iRacing 一报告旁边有车，胶囊条里的方块就会变红。
+In the Spotter settings, open Spotter style and select Both. The radar and the capsules are moved separately, now on the Profiles screen as well. The spotter colours count for the radar too.	在观察员设置中打开“车侧提醒样式”，选择“两者”。雷达和胶囊条可以分别移动，现在在配置界面也可以。观察员的颜色同样用于雷达。
+All languages are back	所有语言都回来了
+Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in this window. Now everything is back.	2.7.1、2.7.2 和 2.7.3 版本丢失了十种语言和此窗口中的部分图片。现在全部恢复了。
+P2P / OTS	P2P / OTS
+Driver's view in Profiles	方案中的车手视角
+The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	组件后面的道路换成了 iRacing 中真实的车内视角。一眼就能看出每个组件挡住了什么。

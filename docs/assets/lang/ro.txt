@@ -34,7 +34,6 @@ Downloads your paints for every car from Trading Paints again, and in a session 
 Downloading your paints…	Se descarcă vopsirile tale…
 Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	Vopsirile tale sunt la zi. Mașini: {0}, fișiere: {1}, eșuate: {2}
 Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints nu a trimis nicio vopsire de-a ta. Verifică pe site dacă ai una aleasă pentru mașina asta.
-Couldn't reach Trading Paints. Try again.	Nu se poate face legătura cu Trading Paints. Încearcă din nou.
 Open folder	Deschide dosarul
 Delete rivals' paints	Șterge vopsirile adversarilor
 Deleted: {0}	Șterse: {0}
@@ -44,7 +43,6 @@ Waiting for an iRacing session	Se așteaptă o sesiune iRacing
 Ready	Gata
 Downloading paints…	Se descarcă vopsirile…
 Files downloaded: {0}, drivers checked: {1} ({2})	Fișiere descărcate: {0}, piloți verificați: {1} ({2})
-Couldn't reach Trading Paints. Retrying in a minute.	Nu se poate face legătura cu Trading Paints. Se reîncearcă într-un minut.
 Open the Trading Paints site	Deschide site-ul Trading Paints
 Paints on this PC	Vopsirile de pe acest PC
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Așa arată fișierul vopsirii desfășurat, iRacing îl înfășoară pe mașină. Pe a ta o schimbi pe site-ul Trading Paints.
@@ -343,7 +341,6 @@ Spotter style	Stilul spotterului
 Capsule	Capsulă
 Radar	Radar
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	Spotterul tace în calificări și în turul de formare, până la steagul verde.
-Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	Mașina ta e în centru, celelalte în jur, iar o bară laterală se aprinde când e cineva lângă tine. iRacing dă doar partea și distanța de-a lungul pistei: distanța laterală e aproximativă, iar mașinile din față și din spate sunt desenate pe centru.
 Radar size, px	Mărimea radarului, px
 Save current colours	Salvează culorile actuale
 Palette name, e.g. "Night" or "Day". Same name overwrites.	Numele paletei, de exemplu «Noapte» sau «Zi». Același nume o înlocuiește.
@@ -390,7 +387,6 @@ Distance between bars	Distanța dintre bare
 Range, m	Rază, m
 Car alongside color	Culoare: mașină alături
 Overlap color	Culoare: suprapunere
-Show my car frame even when nobody is alongside	Arată rama mașinii mele chiar dacă nu e nimeni alături
 Pedal trace	Graficul pedalelor
 Pedal bars	Barele pedalelor
 Steering wheel	Volan
@@ -482,7 +478,6 @@ How many rows to show for each other class.	Câte rânduri se arată din fiecare
 Lower, tighter rows: more cars fit.	Rânduri mai joase și mai strânse: încap mai multe mașini.
 A strip with the class name above its cars.	O bandă cu numele clasei deasupra mașinilor ei.
 Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	Lungimea mașinii pentru calculul suprapunerii. Schimb-o dacă spotterul avertizează prea devreme sau prea târziu.
-Your car frame always shows, not only when someone is alongside.	Rama mașinii tale se vede mereu, nu doar când e cineva alături.
 Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	Descarcă vopsirile Trading Paints ale adversarilor direct în SlipStream, fără altă aplicație.
 Deletes downloaded liveries that haven't been needed for a while, to save disk space.	Șterge vopsirile nefolosite de mult, ca să economisească spațiu.
 A new version downloads and installs itself at start.	O versiune nouă se descarcă și se instalează singură la pornire.
@@ -964,8 +959,6 @@ My incidents	Incidentele mele
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Punctele tale de incident și câte mai sunt până la un drive-through (DT) și până la descalificare (DQ), dacă în cursă există astfel de limite. În cursele pe echipe se numără toată echipa. Numărul devine roșu la 4 sau mai puțin.
 Incidents in the relative	Incidente în relativ
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Un rând arată incidentele tale și câte mai sunt până la un drive-through și până la descalificare. În cursele pe echipe apare și totalul echipei. Se activează în setările relativului: Incidentele mele, sus sau jos.
-Black screen in Profiles	Ecran negru la profiluri
-The road behind the widgets is gone. It is a plain black screen now, so you see better where every widget stands.	Drumul din spatele widgeturilor a dispărut. Acum este un simplu ecran negru, pe care se vede mai bine unde stă fiecare widget.
 With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	Cu acest comutator, SlipStream se conectează și la Le Mans Ultimate și ACC. În LMU, pornește Enable Plugins în setările jocului și repornește-l.
 {0} connected	{0} conectat
 ACC: rival data switched on, restart ACC once	ACC: datele adversarilor pornite, repornește ACC o dată
@@ -974,3 +967,31 @@ SlipStream is learning to work with Le Mans Ultimate and Assetto Corsa Competizi
 Standings, relative, fuel, inputs, spotter and wind take their data from the game, multiclass fields are split by class. Licences, iRating, Safety Rating, country flags and Trading Paints liveries exist only in iRacing.	Clasamentul, relative, combustibilul, comenzile, spotterul și vântul își iau datele din joc, grilele multiclasă sunt împărțite pe clase. Licențele, iRating, Safety Rating, steagurile țărilor și liveryurile Trading Paints există doar în iRacing.
 In LMU, switch on Enable Plugins in the game settings and restart it. In ACC, SlipStream switches on rival data by itself the first time, then ACC needs one restart.	În LMU, pornește Enable Plugins în setările jocului și repornește-l. În ACC, SlipStream pornește singur datele adversarilor prima dată, apoi ACC trebuie repornit o dată.
 This is not finished yet: values may be inaccurate or have bugs. Turn it off here or in the settings: General, at the very bottom.	Nu este încă terminat: valorile pot fi inexacte sau pot avea erori. Oprește-l aici sau în setări: General, chiar în partea de jos.
+Radar and capsules run together. Use Move to position them independently.	Radarul și capsulele funcționează împreună. Folosește „Mută” ca să le așezi separat.
+The top bar tracks the nearest car ahead, the bottom bar the nearest behind. Closer to the center means a smaller gap. Red shading indicates a car alongside.	Bara de sus urmărește cea mai apropiată mașină din față, iar cea de jos pe cea mai apropiată din spate. Cu cât e mai aproape de centru, cu atât distanța e mai mică. Zona roșie arată pe ce parte ai o mașină alături.
+Radar range, m	Raza radarului, m
+Always show guides	Arată mereu ghidajele
+Keep guides visible even on an empty track.	Ghidajele rămân vizibile chiar și pe pista goală.
+Paint download failed. Try again.	Descărcarea vopsirilor a eșuat. Încearcă din nou.
+Paint download failed. Retrying in a minute.	Descărcarea vopsirilor a eșuat. Se reîncearcă peste un minut.
+Rating	Rating
+Player	Player
+Pit lane	Linia boxelor
+SR estimate	Calcul SR
+Alerts	Avertizări
+Image	Imagine
+Pedals	Pedale
+Readouts	Indicatoare
+Capsules and radar together	Capsule și radar împreună
+In Spotter, select Both to show capsules and radar together. Adjust radar size and capsule height separately.	La spotter alege „Ambele” ca să vezi capsulele și radarul împreună. Mărimea radarului și înălțimea capsulelor se reglează separat.
+Select Move to position the radar and capsules independently.	Folosește „Mută” ca să așezi radarul și capsulele separat.
+Spotter and widget settings	Spotter și setările widgeturilor
+Each widget has its own settings tabs. In Inputs, open Rev bar to enable it and choose a style.	Setările fiecărui widget sunt împărțite pe file. La comenzi, deschide „Turometru” ca să o pornești și să-i alegi stilul.
+The grey guides mark the front and rear of your car. Red shading shows how much the cars overlap.	Pe radar, liniile gri marchează fața și spatele mașinii tale. Zona roșie arată cât de mult se suprapun mașinile.
+The rectangle in each capsule turns red as soon as iRacing reports a car alongside.	Dreptunghiul din capsulă se face roșu imediat ce iRacing anunță o mașină alături.
+In the Spotter settings, open Spotter style and select Both. The radar and the capsules are moved separately, now on the Profiles screen as well. The spotter colours count for the radar too.	În setările spotterului deschide „Stilul spotterului” și alege „Ambele”. Radarul și capsulele se mută separat, acum și pe ecranul de profiluri. Culorile spotterului sunt valabile și pentru radar.
+All languages are back	Toate limbile au revenit
+Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in this window. Now everything is back.	În 2.7.1, 2.7.2 și 2.7.3 au dispărut zece limbi și o parte din imaginile din această fereastră. Acum totul a revenit.
+P2P / OTS	P2P / OTS
+Driver's view in Profiles	Vederea pilotului în profiluri
+The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	În locul drumului din spatele widgeturilor este acum o vedere reală din mașină în iRacing. Vezi imediat ce acoperă fiecare widget.

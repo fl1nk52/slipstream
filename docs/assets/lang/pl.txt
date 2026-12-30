@@ -34,7 +34,6 @@ Downloads your paints for every car from Trading Paints again, and in a session 
 Downloading your paints…	Pobieram twoje malowania…
 Your paints are up to date. Cars: {0}, files: {1}, failed: {2}	Twoje malowania są aktualne. Auta: {0}, pliki: {1}, błędy: {2}
 Trading Paints sent none of your paints. Check that one is selected for this car on the site.	Trading Paints nie przysłał żadnego twojego malowania. Sprawdź na stronie, czy jakieś jest wybrane dla tego auta.
-Couldn't reach Trading Paints. Try again.	Brak połączenia z Trading Paints. Spróbuj ponownie.
 Open folder	Otwórz folder
 Delete rivals' paints	Usuń malowania rywali
 Deleted: {0}	Usunięto: {0}
@@ -44,7 +43,6 @@ Waiting for an iRacing session	Czekam na sesję iRacing
 Ready	Gotowe
 Downloading paints…	Pobieram malowania…
 Files downloaded: {0}, drivers checked: {1} ({2})	Pobrane pliki: {0}, sprawdzeni kierowcy: {1} ({2})
-Couldn't reach Trading Paints. Retrying in a minute.	Brak połączenia z Trading Paints. Ponowna próba za minutę.
 Open the Trading Paints site	Otwórz stronę Trading Paints
 Paints on this PC	Malowania na tym komputerze
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Tak wygląda rozłożony plik malowania, iRacing nakłada go na auto. Swoje zmienisz na stronie Trading Paints.
@@ -343,7 +341,6 @@ Spotter style	Styl spottera
 Capsule	Kapsuła
 Radar	Radar
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	Spotter milczy w kwalifikacjach i na okrążeniu formującym, do zielonej flagi.
-Your car in the middle, the others around it, and a side bar lights up when someone is alongside. iRacing only reports the side and the gap along the track, so the sideways distance is nominal and cars ahead or behind are drawn in the middle.	Twoje auto jest w środku, inne wokół, a boczny pasek zapala się, gdy ktoś jest obok. iRacing podaje tylko stronę i odległość wzdłuż toru, dlatego odległość w bok jest przybliżona, a auta z przodu i z tyłu są rysowane na środku.
 Radar size, px	Rozmiar radaru, px
 Save current colours	Zapisz obecne kolory
 Palette name, e.g. "Night" or "Day". Same name overwrites.	Nazwa palety, na przykład «Noc» lub «Dzień». Ta sama nazwa ją zastąpi.
@@ -390,7 +387,6 @@ Distance between bars	Odstęp między paskami
 Range, m	Zasięg, m
 Car alongside color	Kolor: auto obok
 Overlap color	Kolor: nakładanie się
-Show my car frame even when nobody is alongside	Pokazuj ramkę mojego auta, nawet gdy nikogo nie ma obok
 Pedal trace	Wykres pedałów
 Pedal bars	Paski pedałów
 Steering wheel	Kierownica
@@ -482,7 +478,6 @@ How many rows to show for each other class.	Ile wierszy pokazać z każdej innej
 Lower, tighter rows: more cars fit.	Wiersze niższe i ciaśniejsze: mieści się więcej aut.
 A strip with the class name above its cars.	Pasek z nazwą klasy nad jej autami.
 Car length for the overlap maths. Match it to your car if the spotter fires too early or late.	Długość auta do obliczania nakładania się. Zmień, jeśli spotter ostrzega za wcześnie lub za późno.
-Your car frame always shows, not only when someone is alongside.	Ramkę twojego auta widać zawsze, nie tylko gdy ktoś jest obok.
 Downloads rivals' Trading Paints liveries from SlipStream, no separate app needed.	Pobiera malowania Trading Paints rywali prosto w SlipStream, bez osobnej aplikacji.
 Deletes downloaded liveries that haven't been needed for a while, to save disk space.	Usuwa malowania dawno nieużywane, żeby oszczędzać miejsce.
 A new version downloads and installs itself at start.	Nowa wersja pobiera się i instaluje sama przy uruchomieniu.
@@ -964,8 +959,6 @@ My incidents	Moje incydenty
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Twoje punkty incydentów i ile zostało do przejazdu przez boksy (DT) i do dyskwalifikacji (DQ), jeśli wyścig ma takie limity. W wyścigu zespołowym liczy się cały zespół. Liczba robi się czerwona przy 4 lub mniej.
 Incidents in the relative	Incydenty w relative
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Jeden wiersz pokazuje twoje incydenty i ile zostało do przejazdu przez boksy i do dyskwalifikacji. W wyścigu zespołowym widać też sumę zespołu. Włączysz to w ustawieniach relative: Moje incydenty, na górze lub na dole.
-Black screen in Profiles	Czarny ekran w profilach
-The road behind the widgets is gone. It is a plain black screen now, so you see better where every widget stands.	Drogi za widżetami już nie ma. Teraz jest po prostu czarny ekran, na którym lepiej widać, gdzie stoi każdy widżet.
 With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	Z tym przełącznikiem SlipStream łączy się też z Le Mans Ultimate i ACC. W LMU włącz Enable Plugins w ustawieniach gry i uruchom ją ponownie.
 {0} connected	{0} połączony
 ACC: rival data switched on, restart ACC once	ACC: dane rywali włączone, uruchom ACC ponownie jeden raz
@@ -974,3 +967,31 @@ SlipStream is learning to work with Le Mans Ultimate and Assetto Corsa Competizi
 Standings, relative, fuel, inputs, spotter and wind take their data from the game, multiclass fields are split by class. Licences, iRating, Safety Rating, country flags and Trading Paints liveries exist only in iRacing.	Tabela, relative, paliwo, sterowanie, spotter i wiatr biorą dane z gry, stawki wieloklasowe są podzielone na klasy. Licencje, iRating, Safety Rating, flagi krajów i malowania Trading Paints są tylko w iRacing.
 In LMU, switch on Enable Plugins in the game settings and restart it. In ACC, SlipStream switches on rival data by itself the first time, then ACC needs one restart.	W LMU włącz Enable Plugins w ustawieniach gry i uruchom ją ponownie. W ACC SlipStream za pierwszym razem sam włączy dane rywali, potem ACC trzeba raz uruchomić ponownie.
 This is not finished yet: values may be inaccurate or have bugs. Turn it off here or in the settings: General, at the very bottom.	To jeszcze nie jest skończone: wartości mogą być niedokładne lub z błędami. Wyłączysz to tutaj albo w ustawieniach: Ogólne, na samym dole.
+Radar and capsules run together. Use Move to position them independently.	Radar i kapsuły działają jednocześnie. Użyj „Przesuń”, aby ustawić je osobno.
+The top bar tracks the nearest car ahead, the bottom bar the nearest behind. Closer to the center means a smaller gap. Red shading indicates a car alongside.	Górny pasek pokazuje najbliższe auto z przodu, dolny najbliższe z tyłu. Im bliżej środka, tym mniejszy odstęp. Czerwone pole pokazuje, po której stronie masz auto obok siebie.
+Radar range, m	Zasięg radaru, m
+Always show guides	Zawsze pokazuj linie pomocnicze
+Keep guides visible even on an empty track.	Linie pomocnicze są widoczne nawet na pustym torze.
+Paint download failed. Try again.	Nie udało się pobrać malowań. Spróbuj ponownie.
+Paint download failed. Retrying in a minute.	Nie udało się pobrać malowań. Ponowna próba za minutę.
+Rating	Rating
+Player	Odtwarzacz
+Pit lane	Aleja serwisowa
+SR estimate	Obliczanie SR
+Alerts	Ostrzeżenia
+Image	Obraz
+Pedals	Pedały
+Readouts	Wskaźniki
+Capsules and radar together	Kapsuły i radar razem
+In Spotter, select Both to show capsules and radar together. Adjust radar size and capsule height separately.	W ustawieniach spottera wybierz „Oba”, aby widzieć kapsuły i radar razem. Rozmiar radaru i wysokość kapsuł zmieniasz osobno.
+Select Move to position the radar and capsules independently.	Użyj „Przesuń”, aby ustawić radar i kapsuły osobno.
+Spotter and widget settings	Spotter i ustawienia widżetów
+Each widget has its own settings tabs. In Inputs, open Rev bar to enable it and choose a style.	Ustawienia każdego widżetu są podzielone na karty. We wskaźnikach sterowania otwórz „Obrotomierz”, aby go włączyć i wybrać styl.
+The grey guides mark the front and rear of your car. Red shading shows how much the cars overlap.	Szare linie na radarze oznaczają przód i tył twojego auta. Czerwone pole pokazuje, jak bardzo auta na siebie zachodzą.
+The rectangle in each capsule turns red as soon as iRacing reports a car alongside.	Prostokąt w kapsule robi się czerwony, gdy tylko iRacing zgłosi auto obok.
+In the Spotter settings, open Spotter style and select Both. The radar and the capsules are moved separately, now on the Profiles screen as well. The spotter colours count for the radar too.	W ustawieniach spottera otwórz „Styl spottera” i wybierz „Oba”. Radar i kapsuły przesuwa się osobno, teraz także na ekranie profili. Kolory spottera obowiązują też na radarze.
+All languages are back	Wszystkie języki wróciły
+Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in this window. Now everything is back.	W wersjach 2.7.1, 2.7.2 i 2.7.3 zniknęło dziesięć języków i część obrazów w tym oknie. Teraz wszystko wróciło.
+P2P / OTS	P2P / OTS
+Driver's view in Profiles	Widok kierowcy w profilach
+The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	Zamiast drogi za widżetami jest teraz prawdziwy widok z auta w iRacing. Od razu widać, co zasłania każdy widżet.
