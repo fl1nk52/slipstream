@@ -8,7 +8,7 @@
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=1">
+<link rel="stylesheet" href="voice.css?v=2">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -25,11 +25,14 @@
 <div class="page">
 <aside class="ad" id="adL" hidden></aside>
 <main>
-  <h1>Запиши голос инженера</h1>
+  <h1>Запиши свой голос</h1>
+  <div class="roles" role="group" aria-label="Чей голос записываем"><button id="rSpot" aria-pressed="true">Споттер</button><button id="rEng" aria-pressed="false">Инженер по рации</button></div>
+  <p class="about" id="about"></p>
 
   <section class="stage" id="stage" aria-label="Запись">
     <div class="meta"><span id="when"></span><span id="count"></span></div>
     <p class="say" id="say" aria-live="polite">Загружаю фразы</p>
+    <p class="full" id="full"></p>
     <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
     <div class="lamps" id="lamps" aria-hidden="true"></div>
     <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
@@ -60,6 +63,6 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="voice.js?v=1"></script>
+<script src="voice.js?v=2"></script>
 </body>
 </html>

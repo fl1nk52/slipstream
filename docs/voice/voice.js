@@ -9,7 +9,7 @@ const SR = 48000, MAXTAKES = 5;
 const ADS = { client: '', left: '', right: '' };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ssv-' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ssv-' + k, JSON.stringify(v)); } catch (e) {} } };
 
-let groups = [], all = [], cur = 0, own = store.get('own', {});
+let every = [], groups = [], all = [], answers = [], role = 'spotter', caps = [], cur = 0, own = store.get('own', {});
 let takes = {};            // key -> [{pcm:Int16Array, note}]
 const key = p => p.id;
 const text = p => own[p.id] || p.text;
@@ -35,7 +35,7 @@ const say = (t, bad) => { $('status').textContent = t; $('status').classList.tog
 function drawStage() {
   const p = all[cur]; if (!p) return;
   $('say').textContent = text(p); $('say').classList.remove('ok');
-  $('when').textContent = p.when; $('count').textContent = (cur + 1) + ' из ' + all.length;
+  $('when').textContent = p.ask ? 'Пилот: «' + p.ask + '»' : p.when; $('full').textContent = p.full ? 'Ответ целиком: «' + p.full + '»' : p.ask ? p.when : ''; $('count').textContent = (cur + 1) + ' из ' + all.length;
   $('play').disabled = !has(p); $('edit').hidden = true;
   $('list').querySelectorAll('.row').forEach(r => r.classList.toggle('cur', r.dataset.id === p.id));
 }
@@ -52,13 +52,13 @@ function rowFor(p) {
   return r;
 }
 function totals() {
-  const n = all.filter(has).length;
+  const n = all.filter(has).length, any = every.some(g => g.phrases.some(has));
   $('done').textContent = n; $('total').textContent = plural(n, 'фраза', 'фразы', 'фраз') + ' из ' + all.length;
-  $('save').disabled = $('demo').disabled = !n;
+  $('save').disabled = !any; $('demo').disabled = !n;
   for (const g of groups) $('g-' + g.id).textContent = g.phrases.filter(has).length + ' из ' + g.phrases.length;
 }
 function drawList() {
-  const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => d.dataset.g)); if (!open.size) open.add('spot');
+  const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => d.dataset.g)); if (!open.size) open.add(groups[0].id);
   $('list').replaceChildren(...groups.map(g => {
     const d = el('details'), s = el('summary'), c = el('span'), rows = el('div', null, 'rows'); d.dataset.g = g.id; d.open = open.has(g.id); c.id = 'g-' + g.id;
     s.append(el('b', g.name), el('span', g.tone), c); rows.append(...g.phrases.map(rowFor)); d.append(s, rows); return d;
@@ -66,7 +66,7 @@ function drawList() {
   totals(); drawStage();
 }
 function refresh(p) { const o = $('list').querySelector('[data-id="' + p.id + '"]'); if (o) o.replaceWith(rowFor(p)); totals(); drawStage(); }
-function go(i) { cur = (i + all.length) % all.length; store.set('cur', all[cur].id); drawStage(); }
+function go(i) { cur = (i + all.length) % all.length; store.set('cur-' + role, all[cur].id); drawStage(); }
 
 /* ---------- microphone ---------- */
 let ctx = null, stream = null, st = null, noise = .003, nextT = 0;
@@ -139,7 +139,7 @@ function clean(bufs) {
 
 /* ---------- playback, clean or through the radio ---------- */
 let playing = [];
-function stopPlay() { playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = 'Послушать как в гонке'; }
+function stopPlay() { playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
 function playSeq(list, done) {
   stopPlay(); ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume();
   let at = ctx.currentTime + .08; const out = ctx.createGain(), radio = $('radio').checked; out.connect(ctx.destination); let inp = out;
@@ -152,6 +152,7 @@ function playSeq(list, done) {
   const close = () => { if (radio && open) { hiss(at, .07, .09); at += .09; } open = false; };
   for (const x of list) {
     if (typeof x === 'number') { close(); at += x; continue; }
+    if (x.ask) { close(); caps.push(setTimeout(() => { $('when').textContent = 'Пилот спрашивает'; $('say').textContent = x.ask; $('full').textContent = ''; }, (at - ctx.currentTime) * 1000)); at += 2; caps.push(setTimeout(() => { $('when').textContent = 'Инженер отвечает'; $('say').textContent = x.text; }, (at - ctx.currentTime) * 1000)); continue; }
     if (radio && !open) { hiss(at, .06, .07); at += .08; } open = true;
     const b = ctx.createBuffer(1, x.pcm.length, SR), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = x.pcm[i] / 32768;
     if (radio) hiss(at, b.duration, .006);
@@ -164,8 +165,9 @@ const RACE = ['radio_check', 'start_ready', 'flag_green', 'spot_left', 'spot_bot
 const pick = p => { const l = takes[key(p)]; return l[Math.random() * l.length | 0]; };
 function demo() {
   if ($('demo').textContent === 'Остановить') return stopPlay();
-  stopRec(); const by = Object.fromEntries(all.map(p => [p.id, p])), l = [];
-  for (const line of RACE) { const ps = line.split(' ').map(i => by[i]); if (ps.every(p => p && has(p))) l.push(...ps.map(pick), .7); }
+  stopRec(); const by = Object.fromEntries(every.flatMap(g => g.phrases).map(p => [p.id, p])), l = [];
+  if (role === 'engineer') for (const a of answers) { const ps = a.say.map(i => by[i]); if (ps.every(p => p && has(p))) l.push({ ask: a.ask[0], text: a.text }, ...ps.map(pick), .9); }
+  else for (const line of RACE) { const ps = line.split(' ').map(i => by[i]); if (ps.every(p => p && has(p))) l.push(...ps.map(pick), .7); }
   if (!l.length) all.filter(has).slice(0, 12).forEach(p => l.push(pick(p), .7));
   playSeq(l, stopPlay); $('demo').textContent = 'Остановить';
 }
@@ -191,7 +193,7 @@ function zip(files) {
 }
 function pack() {
   const name = ($('name').value.trim() || 'Мой голос').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/[. ]+$/, '') || 'voice', phrases = {}, texts = {}, f = [];
-  for (const p of all) if (has(p)) { phrases[p.id] = takes[key(p)].map((t, i) => { const n = p.id + (i ? '_' + (i + 1) : '') + '.wav'; f.push([name + '/' + n, wav(t.pcm)]); return n; }); texts[p.id] = text(p); }
+  for (const p of every.flatMap(g => g.phrases)) if (has(p)) { phrases[p.id] = takes[key(p)].map((t, i) => { const n = p.id + (i ? '_' + (i + 1) : '') + '.wav'; f.push([name + '/' + n, wav(t.pcm)]); return n; }); texts[p.id] = text(p); }
   f.unshift([name + '/pack.json', new TextEncoder().encode(JSON.stringify({ format: 1, name, lang: 'ru', phrases, texts }, null, 1))]);
   return { file: name + '.zip', blob: zip(f) };
 }
@@ -218,6 +220,13 @@ function ads() {
 }
 
 /* ---------- wiring ---------- */
+function setRole(r) {
+  stopRec(); stopPlay(); role = r; store.set('role', r); $('rSpot').setAttribute('aria-pressed', r === 'spotter'); $('rEng').setAttribute('aria-pressed', r === 'engineer');
+  $('about').textContent = r === 'spotter' ? 'Споттер говорит сам: кто слева и справа, флаги, пит-стопы.' : 'Инженер отвечает, когда пилот нажал кнопку рации и спросил. Записывать нужно только ответы: вопросы пилот задаёт голосом в гонке.';
+  groups = every.filter(g => g.role === r); all = groups.flatMap(g => g.phrases); cur = Math.max(0, all.findIndex(p => p.id === store.get('cur-' + r, '')));
+  $('list').replaceChildren(); stopPlay(); drawList(); say('Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.');
+}
+$('rSpot').onclick = () => setRole('spotter'); $('rEng').onclick = () => setRole('engineer');
 $('rec').onclick = toggle; $('demo').onclick = demo; $('save').onclick = save;
 $('play').onclick = () => { stopRec(); const p = all[cur]; if (has(p)) playSeq([takes[key(p)].at(-1)]); };
 $('prev').onclick = () => { stopRec(); go(cur - 1); }; $('next').onclick = () => { stopRec(); go(cur + 1); };
@@ -238,9 +247,9 @@ addEventListener('pagehide', stopRec);
 
 (async () => {
   $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); $('denoise').checked = store.get('denoise', false); $('name').value = store.get('name', '');
-  try { groups = (await (await fetch('phrases.json')).json()).groups; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
-  all = groups.flatMap(g => g.phrases); db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  cur = Math.max(0, all.findIndex(p => p.id === store.get('cur', ''))); $('rec').disabled = false;
-  ads(); drawList();
+  try { const j = await (await fetch('phrases.json')).json(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
+  db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  $('rec').disabled = false;
+  ads(); setRole(store.get('role', 'spotter') === 'engineer' ? 'engineer' : 'spotter');
 })();
 }
