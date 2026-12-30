@@ -79,6 +79,7 @@
         const fig = (el, ru, en) => { const f = document.createElement('figure'); f.appendChild(el); const c = document.createElement('figcaption'); c.textContent = lang() === 'en' ? en : ru; f.appendChild(c); pv.appendChild(f); };
         /* the radar is the main look, capsules next to it */
         const rd = document.createElement('img'); rd.className = 'rec'; rd.alt = ''; rd.dataset.rec = 'rec/radar'; recSet(rd); fig(rd, 'Радар', 'Radar');
+        const bo = document.createElement('img'); bo.className = 'rec'; bo.alt = ''; bo.dataset.rec = 'rec/both'; recSet(bo); fig(bo, 'Оба', 'Both');
         fig(im, 'Капсулы', 'Capsules');
       } else pv.appendChild(im);
       panel.appendChild(pv);
