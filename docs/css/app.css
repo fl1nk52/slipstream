@@ -185,7 +185,7 @@
 .w2-pright { position: absolute; left: 302px; right: 32px; top: 0; bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
 .w2-screen { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .w2-road, .w2-layer { position: absolute; border-radius: 0; }
-.w2-road { background: #000; box-shadow: 0 0 0 1px #3C3C40; }
+.w2-road { background: #000 url(../assets/w2/profiles-bg.webp?v=382) center / cover no-repeat; box-shadow: 0 0 0 1px #3C3C40; }
 /* black overlays on the black screen: a faint line shows where each widget ends (not in the light theme) */
 .w2-pw.edge:not(.sel) { box-shadow: 0 0 0 1px rgba(255,255,255,.22); border-radius: 5px; } .light .w2-pw.edge { box-shadow: none; }
 .w2-pw { position: absolute; cursor: grab; outline-offset: 2px; }
