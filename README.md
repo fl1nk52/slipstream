@@ -33,7 +33,7 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/standings-light.webp"><img src="screenshots/w2/standings-dark.webp" alt="Таблица"></picture></p>
 
 <h3 align="center">Релатив</h3>
-<p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых, сравнение темпа. Строка с твоим прогнозом iRating. В шапке время, круги до конца, погода и трасса.</p>
+<p align="center">Машины рядом по трассе, цвета классов, круговые подсвечиваются фоном, флаги, дельта до сотых, сравнение темпа. Строка с твоим прогнозом iRating и строка с твоими инцидентами: сколько осталось до DT и DQ. В шапке время, круги до конца, погода и трасса.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/relative-light.webp"><img src="screenshots/w2/relative-dark.webp" alt="Релатив"></picture></p>
 
 <h3 align="center">Топливо</h3>
@@ -70,6 +70,10 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 <h3 align="center">Ветер</h3>
 <p align="center">Откуда дует ветер относительно носа твоей машины. Стрелка поворачивается вместе с машиной, полоски воздуха движутся быстрее при сильном ветре. Скорость в км/ч, м/с или mph.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/wind-light.webp"><img src="screenshots/w2/wind-dark.webp" alt="Ветер"></picture></p>
+
+<h3 align="center">Магнитола</h3>
+<p align="center">Интернет-радио прямо поверх игры. Ручка включает звук и меняет громкость, шесть кнопок станций, на дисплее станция и песня. Всё нажимается мышкой, не выходя из игры. Станции ищутся по названию в каталоге Radio Browser.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radio-light.webp"><img src="screenshots/w2/radio-dark.webp" alt="Магнитола"></picture></p>
 
 <h3 align="center">Чат стрима</h3>
 <p align="center">Twitch, YouTube и VK Video Live в одном чате поверх игры. Вход и ключи не нужны: достаточно имени канала. Эмодзи, донаты подсвечиваются.</p>
@@ -121,7 +125,7 @@ Every widget below is captured from the app itself on the demo race. The light o
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/standings-light-en.webp"><img src="screenshots/w2/standings-dark-en.webp" alt="Standings"></picture></p>
 
 <h3 align="center">Relative</h3>
-<p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths, pace comparison. A line with your projected iRating. Time, laps left, weather and track in the header.</p>
+<p align="center">Cars around you on track, class colours, lapped cars highlighted, flags, delta in hundredths, pace comparison. A line with your projected iRating and a line with your incidents: how many are left to DT and DQ. Time, laps left, weather and track in the header.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/relative-light-en.webp"><img src="screenshots/w2/relative-dark-en.webp" alt="Relative"></picture></p>
 
 <h3 align="center">Fuel</h3>
@@ -158,6 +162,10 @@ Every widget below is captured from the app itself on the demo race. The light o
 <h3 align="center">Wind</h3>
 <p align="center">Where the wind comes from relative to your car's nose. The arrow turns with the car, the air streaks move faster in stronger wind. Speed in km/h, m/s or mph.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/wind-light-en.webp"><img src="screenshots/w2/wind-dark-en.webp" alt="Wind"></picture></p>
+
+<h3 align="center">Radio</h3>
+<p align="center">Internet radio right over the game. The knob switches it on and sets the volume, six station buttons, the display shows the station and the song. Everything is clicked with the mouse without leaving the game. Find stations by name in the Radio Browser directory.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radio-light-en.webp"><img src="screenshots/w2/radio-dark-en.webp" alt="Radio"></picture></p>
 
 <h3 align="center">Stream chat</h3>
 <p align="center">Twitch, YouTube and VK Video Live in one chat on top of the game. No login or keys: the channel name is enough. Emotes, highlighted donations.</p>
