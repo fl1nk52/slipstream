@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись голоса инженера</title>
+<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
+<meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
+<meta name="theme-color" content="#0E0E10">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="voice.css?v=1">
+<script>
+{ let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../ru/" aria-label="SlipStream, на главную">
+    <svg viewBox="0 0 24 22" width="26" height="24" aria-hidden="true"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>
+    <span>SlipStream</span>
+  </a>
+</header>
+
+<div class="page">
+<aside class="ad" id="adL" hidden></aside>
+<main>
+  <h1>Запиши голос инженера</h1>
+
+  <section class="stage" id="stage" aria-label="Запись">
+    <div class="meta"><span id="when"></span><span id="count"></span></div>
+    <p class="say" id="say" aria-live="polite">Загружаю фразы</p>
+    <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
+    <div class="lamps" id="lamps" aria-hidden="true"></div>
+    <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
+    <div class="ctl">
+      <button class="rec" id="rec" disabled>Записать</button>
+      <button id="play" disabled>Прослушать</button>
+      <button id="prev">Назад</button>
+      <button id="next">Дальше</button>
+      <button id="own">Сказать по-своему</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="auto" checked> Сразу к следующей фразе</label>
+      <label><input type="checkbox" id="radio" checked> Слушать через рацию</label>
+      <label><input type="checkbox" id="denoise"> Убирать шум комнаты</label>
+    </div>
+  </section>
+
+  <section class="out">
+    <div class="tot"><b id="done">0</b><span id="total"></span></div>
+    <button id="demo" disabled>Послушать как в гонке</button>
+    <label class="nm">Название пака <input id="name" maxlength="40" placeholder="Например, Саня"></label>
+    <button class="ink" id="save" disabled>Скачать пак</button>
+    <p id="outMsg" role="status">Записывать всё не обязательно: чего нет в паке, скажет стандартный голос. Записи хранятся только в этом браузере и никуда не отправляются.</p>
+  </section>
+
+  <section class="list" id="list" aria-label="Все фразы"></section>
+  <p class="foot">Клавиши: пробел записывает и останавливает, Enter включает запись, стрелки листают фразы.</p>
+</main>
+<aside class="ad" id="adR" hidden></aside>
+</div>
+<script src="voice.js?v=1"></script>
+</body>
+</html>
