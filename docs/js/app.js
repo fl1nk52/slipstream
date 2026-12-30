@@ -116,7 +116,7 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=300';
+    const B = window.SS_BASE || '', V = '?v=381';
     const root = E('div', 'ssapp w2'); host.appendChild(root);
     const head = E('div', 'w2-head'), body = E('div', 'w2-body'), bar = E('div', 'w2-bar');
     root.append(head, body, bar);
@@ -143,6 +143,7 @@
     function Row(l, ctl, d) { const r = E('div', 'sa-row'); r.append(label(l, d), ctl); return withTip(r, l); }
     function group(title) {
       const card = E('div', 'sa-card');
+      card.dataset.t = title || '';
       if (title) card.appendChild(E('div', 'sa-gh', title.toUpperCase()));
       const rows = E('div', 'sa-rows'); card.appendChild(rows); page.appendChild(card); return rows;
     }
@@ -411,6 +412,10 @@
         const f = group(L('bh.files')), bp = E('div', 'sa-wrap');
         bp.append(Btn(L('g.openfolder')), Btn(L('g.shortcut')), Btn(L('g.reset'), () => { if (confirm(L('g.resetask'))) say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to defaults'); }));
         f.appendChild(bp);
+        /* the last thing on the page (2.5+), with LMU and ACC in 2.8: the experimental widgets are not in the web copy */
+        const ex = group(L('bh.exp'));
+        ex.appendChild(Check(L('g.exp'), () => !!S.Experimental, v => { S.Experimental = v; if (v) say(ru() ? 'В программе внизу списка появится группа «Экспериментальные». В демо на сайте их нет' : 'In the app an Experimental group appears at the bottom of the widget list. The demo on the site does not have them'); }, L('bhd.exp')));
+        ex.appendChild(note(L('bhd.exp2')));
       },
       updates() {
         const u = group(L('u.title'));
@@ -499,11 +504,14 @@
         g.appendChild(Check(L('f.showsave'), () => s.ShowSaveTarget, v => s.ShowSaveTarget = v));
       },
       spotter() {
-        const s = S.spotter; Common(s); const radar = s.Style === 4;
+        const s = S.spotter; Common(s); const radar = s.Style === 4, both = s.Style === 5, th = 'dark';
         const sg = group(L('sp.style'));
         sg.appendChild(note(L('sp.quali')));
-        sg.appendChild(Pictures([[3, L('sp.style.3'), B + 'assets/anim/spotter.webp' + V], [4, L('sp.style.4'), B + 'assets/styles/radar.webp' + V]], radar ? 4 : 3, v => { s.Style = v; setTimeout(fillPage, 0); }, 'two'));
-        if (radar) sg.appendChild(note(L('sp.radard')));
+        sg.appendChild(Pictures([[3, L('sp.style.3'), B + 'assets/rec/spotter-' + th + '.webp' + V], [4, L('sp.style.4'), B + 'assets/rec/radar-' + th + '.webp' + V], [5, L('sp.style.5'), B + 'assets/rec/both-' + th + '.webp' + V]], both ? 5 : radar ? 4 : 3, v => {
+          if (v === 5 && s.Style !== 5 && !s.RadarPlaced) { s.RadarHeight = s.BarHeight; s.RadarPlaced = true; }
+          s.Style = v; setTimeout(fillPage, 0); }, 'three'));
+        if (both) sg.appendChild(note(L('sp.both')));
+        if (radar || both) sg.appendChild(note(L('sp.radard')));
         const g = group(L('tab.spotter'));
         g.appendChild(Row(L(radar ? 'sp.radar' : 'sp.height'), Number_(() => s.BarHeight, v => s.BarHeight = v, 60, 800, 10)));
         if (!radar) {
@@ -511,36 +519,43 @@
           g.appendChild(Row(L('sp.spacing'), Number_(() => s.Spacing, v => s.Spacing = v, 20, 2000, 20)));
           g.appendChild(Row(L('sp.share'), Slider(() => s.CarShare || 1 / 3, v => s.CarShare = v, .2, .65, '0%', true), L('spd.share')));
         }
+        if (both) g.appendChild(Row(L('sp.radar'), Number_(() => s.RadarHeight || 170, v => s.RadarHeight = v, 60, 800, 10)));
+        if (radar || both) g.appendChild(Row(L('sp.range'), Number_(() => s.RangeM || 20, v => s.RangeM = v, 5, 60, 1)));
         g.appendChild(Row(L('sp.carlen'), Number_(() => s.CarLengthM, v => s.CarLengthM = v, 3, 6, .1)));
         g.appendChild(Check(L('sp.guides'), () => s.ShowGuides, v => s.ShowGuides = v));
       },
       inputs() {
         const s = S.inputs; Common(s); const g = group(L('tab.inputs'));
         g.appendChild(Check(L('i.replay'), () => s.ShowInReplay, v => s.ShowInReplay = v, L('i.replayd')));
-        g.appendChild(Check(L('i.tach'), () => s.ShowTach, v => s.ShowTach = v, L('i.tachd')));
-        g.appendChild(Check(L('i.bb'), () => s.ShowBrakeBias, v => s.ShowBrakeBias = v, L('i.bbd')));
-        g.appendChild(Check(L('i.water'), () => s.ShowWater, v => s.ShowWater = v, L('i.waterd')));
-        g.appendChild(Check(L('i.oil'), () => s.ShowOil, v => s.ShowOil = v, L('i.oild')));
-        g.appendChild(Check(L('i.wet'), () => s.ShowWetness, v => s.ShowWetness = v, L('i.wetd')));
-        g.appendChild(Check(L('i.gaps'), () => s.ShowGaps, v => s.ShowGaps = v, L('i.gapsd')));
-        g.appendChild(Row(L('i.gapunit'), Segment([L('i.gu.sec'), L('i.gu.m')], cl(s.GapUnit, 0, 1), i => s.GapUnit = i)));
-        const wp = E('div', 'sa-wrap sa-boxes');
-        [['i.trace', 'ShowTrace'], ['i.steerline', 'ShowSteerLine'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch'], ['i.steering', 'ShowSteering'], ['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
-        g.appendChild(wp);
-        g.appendChild(Row(L('i.wheel'), Segment([L('i.wh.round'), L('i.wh.gt')], cl(s.WheelStyle, 0, 1), i => s.WheelStyle = i)));
-        g.appendChild(Row(L('i.smooth'), Segment([L('i.sm.0'), L('i.sm.1'), L('i.sm.2'), L('i.sm.3')], cl(s.Smoothing || 0, 0, 3), i => s.Smoothing = i)));
-        g.appendChild(note(L('i.smoothd')));
-        g.appendChild(Row(L('i.seconds'), Number_(() => s.TraceSeconds, v => s.TraceSeconds = v, 2, 30, 1)));
-        g.appendChild(Row(L('i.tracewidth'), Number_(() => s.TraceWidth, v => s.TraceWidth = v, 60, 1200, 20)));
-        g.appendChild(Row(L('i.height'), Number_(() => s.Height, v => s.Height = v, 40, 400, 5)));
-        const sty = [L('i.st.line'), L('i.st.marks'), L('i.st.both')];
-        g.appendChild(Row(L('i.absstyle'), Segment(sty, cl(s.AbsStyle, 0, 2), i => s.AbsStyle = i)));
-        g.appendChild(Check(L('i.showtc'), () => s.ShowTc, v => s.ShowTc = v));
-        g.appendChild(Row(L('i.tcstyle'), Segment(sty, cl(s.TcStyle, 0, 2), i => s.TcStyle = i)));
-        g.appendChild(Row(L('i.labels'), Segment([L('i.top'), L('i.bottom')], s.BarLabelsTop ? 0 : 1, i => s.BarLabelsTop = i === 0)));
         g.appendChild(Check(L('i.fps'), () => s.ShowFps, v => s.ShowFps = v));
+        const pd = group(L('section.pedals')), wp = E('div', 'sa-wrap sa-boxes');
+        [['i.trace', 'ShowTrace'], ['i.bars', 'ShowBars'], ['i.clutch', 'ShowClutch']].forEach(([k, p]) => wp.appendChild(Box(L(k), () => s[p], v => s[p] = v)));
+        pd.appendChild(wp);
+        pd.appendChild(Row(L('i.labels'), Segment([L('i.top'), L('i.bottom')], s.BarLabelsTop ? 0 : 1, i => s.BarLabelsTop = i === 0)));
+        pd.appendChild(Row(L('i.smooth'), Segment([L('i.sm.0'), L('i.sm.1'), L('i.sm.2'), L('i.sm.3')], cl(s.Smoothing || 0, 0, 3), i => s.Smoothing = i)));
+        pd.appendChild(note(L('i.smoothd')));
+        pd.appendChild(Row(L('i.seconds'), Number_(() => s.TraceSeconds, v => s.TraceSeconds = v, 2, 30, 1)));
+        pd.appendChild(Row(L('i.tracewidth'), Number_(() => s.TraceWidth, v => s.TraceWidth = v, 60, 1200, 20)));
+        pd.appendChild(Row(L('i.height'), Number_(() => s.Height, v => s.Height = v, 40, 400, 5)));
+        const ab = group('ABS / TC'), sty = [L('i.st.line'), L('i.st.marks'), L('i.st.both')];
+        ab.appendChild(Row(L('i.absstyle'), Segment(sty, cl(s.AbsStyle, 0, 2), i => s.AbsStyle = i)));
+        ab.appendChild(Check(L('i.showtc'), () => s.ShowTc, v => s.ShowTc = v));
+        ab.appendChild(Row(L('i.tcstyle'), Segment(sty, cl(s.TcStyle, 0, 2), i => s.TcStyle = i)));
+        const wh = group(L('section.wheel')), ww = E('div', 'sa-wrap sa-boxes');
+        ww.appendChild(Box(L('i.steering'), () => s.ShowSteering, v => s.ShowSteering = v)); wh.appendChild(ww);
+        wh.appendChild(Check(L('i.steerline'), () => s.ShowSteerLine, v => s.ShowSteerLine = v, L('i.steerlined')));
+        wh.appendChild(Row(L('i.wheel'), Segment([L('i.wh.round'), L('i.wh.gt')], cl(s.WheelStyle, 0, 1), i => s.WheelStyle = i)));
+        const rd = group(L('section.readings')), rw = E('div', 'sa-wrap sa-boxes');
+        [['i.gear', 'ShowGearSpeed'], ['i.kmh', 'Kmh']].forEach(([k, p]) => rw.appendChild(Box(L(k), () => s[p], v => s[p] = v))); rd.appendChild(rw);
+        rd.appendChild(Check(L('i.bb'), () => s.ShowBrakeBias, v => s.ShowBrakeBias = v, L('i.bbd')));
+        rd.appendChild(Check(L('i.water'), () => s.ShowWater, v => s.ShowWater = v, L('i.waterd')));
+        rd.appendChild(Check(L('i.oil'), () => s.ShowOil, v => s.ShowOil = v, L('i.oild')));
+        rd.appendChild(Check(L('i.wet'), () => s.ShowWetness, v => s.ShowWetness = v, L('i.wetd')));
+        rd.appendChild(Check(L('i.gaps'), () => s.ShowGaps, v => s.ShowGaps = v, L('i.gapsd')));
+        rd.appendChild(Row(L('i.gapunit'), Segment([L('i.gu.sec'), L('i.gu.m')], cl(s.GapUnit, 0, 1), i => s.GapUnit = i)));
         const tg = group(L('i.tachgroup'));
         tg.appendChild(tachPrev());
+        tg.appendChild(Check(L('i.tach'), () => s.ShowTach, v => s.ShowTach = v, L('i.tachd')));
         tg.appendChild(Row(L('i.tachstyle'), Segment([L('i.ts.squares'), L('i.ts.strip'), L('i.ts.dots')], cl(s.TachStyle, 0, 2), i => s.TachStyle = i)));
         tg.appendChild(Row(L('i.tachsize'), Slider(() => s.TachSize, v => s.TachSize = v, 0.4, 2.5, '0%', true), L('i.tachsized')));
         tg.appendChild(Check(L('i.tachcustom'), () => s.TachCustom, v => s.TachCustom = v, L('i.tachcustomd')));
@@ -713,6 +728,36 @@
       const about = L('pg.' + cur);
       if ((WPAGES.includes(cur) || SETP().includes(cur)) && about !== 'pg.' + cur) page.appendChild(E('div', 'w2-about', about));
       (P[cur] || (() => {}))();
+      tabify();
+    }
+    /* 2.7.3+: every widget page is split into tabs (SettingsWindow.WidgetSections): the same cards, one tab shown at a time */
+    const GEN = 'section.general', COL = ['tab.colors', ['tab.colors']];
+    const TBL = [[GEN, [null, 'ts.title', 'c.anim']], ['c.rows', ['c.rows']], ['c.columns', ['c.columns']], ['c.header', ['c.header']], ['section.rating', ['lk.rating']], COL];
+    const WTABS = {
+      standings: TBL, relative: TBL,
+      fuel: [[GEN, [null]], ['tab.fuel', ['tab.fuel']], COL],
+      spotter: [[GEN, [null]], ['sp.style', ['sp.style', 'tab.spotter']], COL],
+      inputs: [[GEN, [null, 'tab.inputs']], ['section.pedals', ['section.pedals', 'ABS / TC']], ['section.wheel', ['section.wheel']], ['i.tachgroup', ['i.tachgroup', 'i.shift']], ['section.readings', ['section.readings']], COL],
+      pit: [[GEN, [null]], ['section.pit', ['tab.pit']], COL],
+      wind: [[GEN, [null]], ['tab.wind', ['tab.wind']], COL],
+      p2p: [[GEN, [null]], ['section.p2p', ['w.p2p', 'p2p.cars']], COL],
+      stopped: [[GEN, [null]], ['section.alerts', ['w.stopped']], COL],
+      pace: [[GEN, [null]], ['w.pace', ['w.pace']], COL],
+      chat: [[GEN, [null]], ['chat.channels', ['chat.channels']], ['chat.look', ['chat.look']], COL],
+      radio: [[GEN, [null]], ['rd.mine', ['rd.mine']], ['section.player', ['w.radio']], COL],
+      meme: [[GEN, [null]], ['section.image', ['tab.meme']]],
+    };
+    const tabSel = {};
+    function tabify() {
+      const spec = WTABS[cur]; if (!spec) return;
+      const cards = [...page.children].filter(c => c.classList.contains('sa-card'));
+      const of = c => { const t = c.dataset.t; const i = spec.findIndex(([, ks]) => ks.some(k => k === null ? t === '' : L(k) === t || k === t)); return i < 0 ? 0 : i; };
+      const used = spec.map((_, i) => cards.some(c => of(c) === i)), idx = spec.map((_, i) => i).filter(i => used[i]);
+      let sel = tabSel[cur] || 0; if (!idx.includes(sel)) sel = idx[0];
+      cards.forEach(c => c.style.display = of(c) === sel ? '' : 'none');
+      const t = Segment(idx.map(i => L(spec[i][0])), idx.indexOf(sel), k => { tabSel[cur] = idx[k]; fillPage(); });
+      t.classList.add('sa-tabs'); if (idx.length === 4) t.classList.add('c2');
+      page.insertBefore(t, cards[0]);
     }
     let panel = null, panelFull = 0, panelMin = 0;
     function livePanel(wipe) {
@@ -815,9 +860,9 @@
       const W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_ || !H_) return;
       const sw = Math.min(W_, H_ * 16 / 9), sh = sw * 9 / 16, ox = (W_ - sw) / 2, oy = (H_ - sh) / 2, k = sw / 1920;
       layer.style.cssText = 'left:' + ox + 'px;top:' + oy + 'px;width:' + sw + 'px;height:' + sh + 'px';
-      road.style.cssText = layer.style.cssText; drawRoad(road, sw, sh);
+      road.style.cssText = layer.style.cssText; /* 2.8: a plain black screen with a thin edge, no road */ road.width = road.height = 1;
       WPAGES.filter(key => S[key].Enabled).forEach(key => {
-        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '')); cv.dataset.k = key;
+        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '') + (key !== 'spotter' && key !== 'stopped' ? ' edge' : '')); cv.dataset.k = key;
         /* the widget never leaves the screen, same as an overlay window */
         const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
         const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };

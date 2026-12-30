@@ -184,7 +184,10 @@
 .ssapp .w2-prof { font-size: 34px; color: var(--dim); } .w2-prof.on { color: var(--tx); }
 .w2-pright { position: absolute; left: 302px; right: 32px; top: 0; bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
 .w2-screen { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.w2-road, .w2-layer { position: absolute; border-radius: 4px; }
+.w2-road, .w2-layer { position: absolute; border-radius: 0; }
+.w2-road { background: #000 url(../assets/w2/profiles-bg.webp?v=382) center / cover no-repeat; box-shadow: 0 0 0 1px #3C3C40; }
+/* black overlays on the black screen: a faint line shows where each widget ends (not in the light theme) */
+.w2-pw.edge:not(.sel) { box-shadow: 0 0 0 1px rgba(255,255,255,.22); border-radius: 5px; } .light .w2-pw.edge { box-shadow: none; }
 .w2-pw { position: absolute; cursor: grab; outline-offset: 2px; }
 .w2-pw.sel { outline: 2px solid var(--ink); }
 .w2-pop { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 16px; background: var(--nav); border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
@@ -220,3 +223,9 @@
 .ssapp .sa-ctile .undo { border: 0; background: var(--btn); color: var(--tx); border-radius: 3px; padding: 1px 7px 3px; font-size: 14px; cursor: pointer; }
 .ssapp .sa-btn:disabled { opacity: .4; pointer-events: none; }
 .ssapp .w2-screen, .ssapp .w2-screen canvas { border-radius: 0 !important; }
+
+.sa-seg.sa-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 10px 0 14px; }
+.sa-seg.sa-tabs.c2 { grid-template-columns: repeat(2, 1fr); }
+.sa-seg.sa-tabs button { padding: 9px 10px 10px; }
+.sa-pics.three { grid-template-columns: repeat(3, 1fr); }
+.sa-pics.three .pf img { object-fit: contain; }
