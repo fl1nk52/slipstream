@@ -195,7 +195,6 @@ html.no-snow #snow { opacity: .45; }
 .alt svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .demo-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 .hero .dmeta { opacity: 0; animation: fade .8s var(--ease) .55s forwards; }
-.dl .wrap { text-align: center; } .dl .phone { text-align: center; } .dl .steps li { text-align: left; } .dl .alt { justify-content: center; }
 .rec { display: block; max-width: 100%; height: auto; }
 .panel .pv .rec { max-height: 100%; width: auto; object-fit: contain; min-height: 0; }
 .panel .pv { overflow: hidden; }
@@ -207,3 +206,4 @@ html.no-snow #snow { opacity: .45; }
 .panel .pv.two figure { margin: 0; height: 100%; min-height: 0; display: grid; grid-template-rows: 1fr auto; place-items: center; gap: 10px; min-width: 0; width: 100%; }
 .panel .pv.two .rec { max-width: 100%; }
 .panel .pv.two figcaption { font: 600 15px/1 var(--ui, inherit); opacity: .6; letter-spacing: .02em; }
+.nv { color: #76B900; font-weight: inherit; }
