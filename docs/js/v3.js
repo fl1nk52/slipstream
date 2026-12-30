@@ -78,8 +78,7 @@
         pv.classList.add('two');
         const fig = (el, ru, en) => { const f = document.createElement('figure'); f.appendChild(el); const c = document.createElement('figcaption'); c.textContent = lang() === 'en' ? en : ru; f.appendChild(c); pv.appendChild(f); };
         fig(im, 'Капсулы', 'Capsules');
-        const cv = document.createElement('canvas'); fig(cv, 'Радар', 'Radar');
-        SSW.card(cv, 'spotter', 300, 1.6, { Style: 4, ShowGuides: true });
+        const rd = document.createElement('img'); rd.className = 'rec'; rd.alt = ''; rd.dataset.rec = 'rec/radar'; recSet(rd); fig(rd, 'Радар', 'Radar');
       } else pv.appendChild(im);
       panel.appendChild(pv);
       const me = ++turn;
