@@ -52,7 +52,7 @@ window.VoiceFX = (() => {
   /* the same sound as the simple equaliser, as bands that can be changed */
   function toPro(fx) {
     const b = fx.eq.map((g, i) => ({ t: i === 0 ? 'low' : i === 6 ? 'high' : 'bell', f: i === 0 ? 150 : i === 6 ? 7000 : BANDS[i][0], g, q: 1.1 })).filter(x => x.g);
-    const bands = [{ t: 'cut', f: 80, on: false }, ...(b.length ? b : [{ t: 'low', f: 150 }, { t: 'bell', f: 400, q: 1.4 }, { t: 'bell', f: 3000, q: 1 }, { t: 'high', f: 8000 }])];
+    const bands = b.length ? b : [{ t: 'low', f: 150 }, { t: 'bell', f: 400, q: 1.4 }, { t: 'bell', f: 1000 }, { t: 'bell', f: 3000, q: 1 }, { t: 'high', f: 8000 }];
     const d = fx.dense; return safePro({ on: true, from: mark(fx), bands, comp: d ? { on: true, thr: Math.round(-18 - 22 * d), ratio: 1 + 9 * d, att: 4, rel: 90, knee: 8 } : {} });
   }
   const works = b => b.on && (b.t === 'cut' || b.t === 'top' || b.t === 'notch' || b.g !== 0);

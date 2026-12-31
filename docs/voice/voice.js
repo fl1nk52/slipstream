@@ -7,7 +7,7 @@
 {
 const $ = i => document.getElementById(i);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-const SR = 48000, MAXTAKES = 5;
+const SR = 48000, OUT = 24000;       // recorded at 48 kHz; the pack is 24 kHz, the rate the app plays at
 /* Google ads: fill in after AdSense approves the site. */
 const ADS = { client: 'ca-pub-3998487507822384', left: '', right: '', middle: '', bottom: '' };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ssv-' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ssv-' + k, JSON.stringify(v)); } catch (e) {} } };
@@ -30,6 +30,7 @@ const lang = (() => {
   for (const n of nav) { const l = n.toLowerCase(), c = /^zh-(tw|hk|mo|hant)/.test(l) ? 'tw' : l.slice(0, 2); if (ok(c)) return c; if (/^(uk|be|kk)$/.test(c)) return 'ru'; }
   return 'en';
 })();
+const VER = (/\?v=\d+/.exec(document.currentScript && document.currentScript.src || '') || [''])[0];
 let L = null, UI = {};
 const T = (s, ...a) => { const t = UI[s] || s; if (L && !UI[s]) (window.missing = window.missing || new Set()).add(s); return t.replace(/\{(\d)\}/g, (_, i) => a[i]); };
 const dec = s => lang === 'en' || lang === 'zh' || lang === 'tw' || lang === 'ja' || lang === 'ko' ? String(s) : String(s).replace('.', ',');
@@ -40,7 +41,7 @@ async function words(j) {
   $('lang').onchange = () => { stopRec(); store.set('lang', $('lang').value); const u = new URL(location.href); u.searchParams.delete('lang'); if (u.href === location.href) location.reload(); else location.replace(u.href); };
   const show = () => document.documentElement.classList.remove('wait');
   if (lang === 'ru') { show(); return j; }
-  L = await (await fetch('lang/' + lang + '.json')).json(); UI = L.ui;
+  L = await (await fetch('lang/' + lang + '.json' + VER)).json(); UI = L.ui;
   document.title = T(document.title.trim()); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; n = w.nextNode();) if (/[А-Яа-яЁё]/.test(n.data) && !n.parentElement.closest('script, #lang')) n.data = n.data.replace(/\S[^]*\S|\S/, s => T(s));
   document.querySelectorAll('[aria-label], [placeholder]').forEach(e => { for (const a of ['aria-label', 'placeholder']) if (/[А-Яа-яЁё]/.test(e.getAttribute(a) || '')) e.setAttribute(a, T(e.getAttribute(a))); });
@@ -71,13 +72,49 @@ function numbers(ids) {
 /* ---------- recordings stay in this browser (IndexedDB) ---------- */
 let db = null;
 const openDb = () => new Promise(r => { try { const q = indexedDB.open('ss-voice', 1); q.onupgradeneeded = () => q.result.createObjectStore('takes'); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch (e) { r(null); } });
-const loadDb = () => new Promise(r => { if (!db) return r(); const q = db.transaction('takes').objectStore('takes').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return r(); takes[c.key] = c.value; c.continue(); }; q.onerror = () => r(); });
-function keep(k) {
-  if (!db) return;
-  const t = db.transaction('takes', 'readwrite'), s = t.objectStore('takes');
-  takes[k] && takes[k].length ? s.put(takes[k], k) : s.delete(k);
-  t.onabort = () => say(T('В браузере кончилось место: эта запись пропадёт, если закрыть страницу. Скачай пак.'), true);
+/* Kept without loss in about half the space: the second difference of the samples is small, its high and low bytes go apart, then deflate. */
+const through = async (u, S, kind) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S(kind))).arrayBuffer());
+async function squash(pcm) {
+  const n = pcm.length, u = new Uint8Array(n * 2); let a = 0, b = 0;
+  for (let i = 0; i < n; i++) { const v = pcm[i], e = (v - 2 * a + b) << 16 >> 16, z = (e << 1 ^ e >> 15) & 65535; u[i] = z >> 8; u[n + i] = z; b = a; a = v; }
+  return through(u, CompressionStream, 'deflate-raw');
 }
+async function unsquash(z) {
+  const u = await through(z, DecompressionStream, 'deflate-raw'), n = u.length / 2, pcm = new Int16Array(n); let a = 0, b = 0;
+  for (let i = 0; i < n; i++) { const x = u[i] << 8 | u[n + i], v = ((x >> 1 ^ -(x & 1)) + 2 * a - b) << 16 >> 16; pcm[i] = v; b = a; a = v; }
+  return pcm;
+}
+const packed = new WeakMap(), canSquash = typeof CompressionStream !== 'undefined' && (() => { try { new CompressionStream('deflate-raw'); return true; } catch (e) { return false; } })();
+async function shelf(t) {            // what goes to the browser's database; older visits left the samples as they are
+  if (!canSquash) return t; let z = packed.get(t.pcm); if (!z) packed.set(t.pcm, z = await squash(t.pcm));
+  const { pcm, ...rest } = t; return { ...rest, z };
+}
+const loadDb = async () => {
+  if (!db) return; const l = [];
+  await new Promise(r => { const q = db.transaction('takes').objectStore('takes').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return r(); l.push([c.key, c.value]); c.continue(); }; q.onerror = () => r(); });
+  const old = []; let i = 0;
+  const work = async () => { while (i < l.length) { const [k, v] = l[i++], o = []; for (const t of v) { if (t.pcm) { o.push(t); old.push(k); continue; } try { const { z, ...rest } = t, pcm = await unsquash(z); packed.set(pcm, z); o.push({ pcm, ...rest }); } catch (e) {} } takes[k] = o; } };
+  await Promise.all([work(), work(), work(), work()]);
+  if (canSquash) new Set(old).forEach(keep);
+};
+/* one write at a time, and always what the phrase holds by then */
+const queue = new Set(); let writing = false;
+async function keep(k) {
+  if (!db) return; queue.add(k); if (writing) return; writing = true;
+  try {
+    for (const q of queue) {
+      queue.delete(q); const l = await Promise.all((takes[q] || []).map(shelf));
+      await new Promise(done => {
+        const t = db.transaction('takes', 'readwrite'), s = t.objectStore('takes'); l.length ? s.put(l, q) : s.delete(q); t.oncomplete = done;
+        t.onabort = () => { full(0); done(); };
+      });
+    }
+  } catch (e) { full(0); } finally { writing = false; }
+  if (queue.size) return keep([...queue][0]); room();
+}
+/* nothing old is ever thrown away: when the browser runs out of room, the person is told */
+function full(mb) { $('room').hidden = false; $('room').textContent = mb ? T('В браузере осталось мало места: {0} МБ. Скачай пак, чтобы ничего не потерять.', mb) : T('В браузере кончилось место: эта запись пропадёт, если закрыть страницу. Скачай пак.'); }
+async function room() { try { const e = await navigator.storage.estimate(), left = Math.floor((e.quota - e.usage) / 1048576); if (left < 60) full(Math.max(1, left)); else $('room').hidden = true; } catch (e) {} }
 
 /* ---------- screen ---------- */
 const lamps = Array.from({ length: 12 }, () => $('lamps').appendChild(el('i')));
@@ -88,21 +125,29 @@ function drawStage() {
   const p = all[cur]; if (!p) return;
   $('say').textContent = text(p); $('say').classList.remove('ok');
   $('en').textContent = p.en || ''; $('soon').hidden = !p.soon; $('when').textContent = p.ask && role === 'engineer' ? T('Пилот: «{0}»', p.ask) : p.when; $('full').textContent = p.full ? T('Вместе с числом: «{0}»', p.full) : p.ask && role === 'engineer' ? p.when : /^(num|thou|and|sharp|tenth|laps|liters|minutes|seconds)(_\d+f?)?$/.test(p.id) ? '' : T('Можно сказать своими словами: запишется то, что произнесёшь.');
-  const al = p.alts || []; $('alts').hidden = !al.length;
-  $('alts').replaceChildren(...al.map(t => { const b = el('button', t); b.setAttribute('aria-pressed', t === text(p)); b.onclick = () => { stopRec(); setOwn(t); }; return b; })); $('count').textContent = T('{0} из {1}', cur + 1, all.length);
+drawDubs(p); $('count').textContent = T('{0} из {1}', cur + 1, all.length);
   $('play').disabled = !has(p); $('edit').hidden = true; drawCut();
   $('list').querySelectorAll('.row').forEach(r => r.classList.toggle('cur', r.dataset.id === p.id));
 }
+/* one take: listen and delete */
+function takeFor(p, t, i, number) {
+  const w = el('div', null, 'take'), pl = el('button', (number ? i + 1 + '. ' : '') + secs(t) + (t.note ? ' !' : '')), x = el('button');
+  pl.insertAdjacentHTML('afterbegin', '<svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,0 L12,6 L2,12 Z"/></svg>'); pl.title = t.note || T('Прослушать'); pl.setAttribute('aria-label', T('Прослушать дубль {0}', i + 1)); pl.onclick = () => { stopRec(); playSeq([t]); };
+  x.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1,1 L11,11 M11,1 L1,11"/></svg>'; x.setAttribute('aria-label', T('Удалить дубль {0}', i + 1));
+  x.onclick = () => { stopRec(); const k = key(p), old = takes[k].slice(); takes[k].splice(takes[k].indexOf(t), 1); keep(k); refresh(p); say(T('Дубль удалён.') + ' '); const u = el('button', T('Вернуть')); u.onclick = () => { takes[k] = old; keep(k); refresh(p); say(T('Дубль вернулся.')); }; $('status').append(u); };
+  w.append(pl, x); return w;
+}
+function drawDubs(p) {
+  const l = takes[key(p)] || []; $('dubs').hidden = !l.length; $('dubN').textContent = T('Записано дублей: {0}', l.length);
+  $('dubL').replaceChildren(...l.map((t, i) => takeFor(p, t, i, true))); $('dubL').scrollTop = 1e6;
+}
+const FEW = 3;                       // more takes than this fold into one button
 function rowFor(p) {
   const r = el('div', null, 'row'); r.dataset.id = p.id;
   const b = el('button', text(p)); if (p.en) { const e = el('small', p.en); e.lang = 'en'; b.append(e); } if (p.soon) b.append(el('small', T('Пока не звучит'), 'soon')); b.onclick = () => { stopRec(); go(all.indexOf(p)); $('stage').scrollIntoView({ block: 'start' }); }; r.append(b);
-  (takes[key(p)] || []).forEach((t, i) => {
-    const w = el('div', null, 'take'), pl = el('button', secs(t) + (t.note ? ' !' : '')), x = el('button');
-    pl.insertAdjacentHTML('afterbegin', '<svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,0 L12,6 L2,12 Z"/></svg>'); pl.title = t.note || T('Прослушать'); pl.setAttribute('aria-label', T('Прослушать дубль {0}', i + 1)); pl.onclick = () => { stopRec(); playSeq([t]); };
-    x.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1,1 L11,11 M11,1 L1,11"/></svg>'; x.setAttribute('aria-label', T('Удалить дубль {0}', i + 1));
-    x.onclick = () => { const k = key(p), old = takes[k].slice(); takes[k].splice(i, 1); keep(k); refresh(p); say(T('Дубль удалён.') + ' '); const u = el('button', T('Вернуть')); u.onclick = () => { takes[k] = old; keep(k); refresh(p); say(T('Дубль вернулся.')); }; $('status').append(u); };
-    w.append(pl, x); r.append(w);
-  });
+  const l = takes[key(p)] || [];
+  if (l.length <= FEW) l.forEach((t, i) => r.append(takeFor(p, t, i)));
+  else { const m = el('button', T('Дублей: {0}', l.length), 'many'); m.onclick = () => { stopRec(); go(all.indexOf(p)); $('stage').scrollIntoView({ block: 'start' }); }; r.append(m); }
   if (p.as) { const d = el('button', T('Убрать фразу'), 'rm'); d.onclick = () => { stopRec(); delete takes[key(p)]; keep(key(p)); mine = mine.filter(m => m.id !== p.id); store.set('mine', mine); build(); }; r.append(d); }
   return r;
 }
@@ -177,12 +222,12 @@ function block(b) {
 function finish() {
   const s = st; if (!s) return; const p = all[cur], pcm = s.on ? clean(VoiceFX.resample(join(s.buf), micCtx.sampleRate / SR)) : null;
   if (!pcm) { stopRec(); say(T('Ничего не записалось. Попробуй ещё раз.'), true); return; }
-  const clip = s.peak > .985; addTake(p, pcm, clip);
-  const cont = $('auto').checked && !clip, left = all.findIndex((q, i) => i > cur && !has(q));
+  const clip = s.peak > .985, again = has(p); addTake(p, pcm, clip);
+  const cont = $('auto').checked && !clip && !again, left = all.findIndex((q, i) => i > cur && !has(q));
   refresh(p); $('say').classList.add('ok');
-  if (cont && left >= 0) { s.hold = true; level(0); say(T('Записано. Не понравилось? Нажми «Переписать».')); nextT = setTimeout(() => { go(left); arm(false); }, 450); return; }
+  if (cont && left >= 0) { s.hold = true; level(0); say(T('Записано. Не понравилось? Нажми «Переписать». Нужна другая интонация? «Ещё дубль».')); nextT = setTimeout(() => { go(left); arm(false); }, 450); return; }
   stopRec(); $('say').classList.add('ok');
-  say(clip ? T('Слишком громко, голос хрипит. Отодвинься от микрофона и запиши ещё раз, а этот дубль удали в списке.') : $('auto').checked ? T('Записано. Дальше незаписанных фраз нет.') : T('Записано. Запиши ещё дубль, и программа будет чередовать их.'), clip);
+  say(clip ? T('Слишком громко, голос хрипит. Отодвинься от микрофона и запиши ещё раз, а этот дубль удали в списке.') : $('auto').checked && !again ? T('Записано. Дальше незаписанных фраз нет.') : T('Записано. Запиши ещё дубль, и программа будет чередовать их.'), clip);
 }
 function stopRec() { clearTimeout(nextT); clearTimeout(loopT); st = null; level(0); $('stage').classList.remove('live'); $('rec').textContent = T('Записать'); if (stream) { stream.stop(); stream = null; } }
 let busy = false;
@@ -193,14 +238,16 @@ async function toggle() {
   try { await mic(); arm(true); } catch (e) { stopRec(); say(micErr(e), true); } busy = false;
 }
 function addTake(p, pcm, clip) {
-  const k = key(p), list = takes[k] = takes[k] || []; if (list.length >= MAXTAKES) list.shift();
-  list.push({ pcm, text: text(p), note: clip ? T('Слишком громко, есть хрип') : '' }); keep(k); lastId = p.id; $('redo').disabled = false;
+  const k = key(p), list = takes[k] = takes[k] || []; 
+  list.push({ pcm, text: text(p), note: clip ? T('Слишком громко, есть хрип') : '' }); keep(k); lastId = p.id; $('redo').disabled = $('more').disabled = false;
 }
 /* throw away the take just made and record that phrase again */
 function redo() {
   const i = all.findIndex(p => p.id === lastId); if (i < 0) return; stopRec();
-  const k = key(all[i]); if (takes[k]) { takes[k].pop(); keep(k); } lastId = null; $('redo').disabled = true; const p = all[i]; go(i); refresh(p); toggle();
+  const k = key(all[i]); if (takes[k]) { takes[k].pop(); keep(k); } lastId = null; $('redo').disabled = $('more').disabled = true; const p = all[i]; go(i); refresh(p); toggle();
 }
+/* one more take of the phrase just recorded, the first one stays */
+function more() { const i = all.findIndex(p => p.id === lastId); if (i < 0) return; stopRec(); go(i); toggle(); }
 function finishOnce() { $('auto').checked = false; finish(); $('auto').checked = true; say(T('Записано. Нажми «Записать», чтобы продолжить.')); }
 
 /* cut the silence, bring the voice to one loudness, soften the edges */
@@ -246,6 +293,7 @@ async function playSeq(list, done) {
 
 /* ---------- equaliser: the settings are for the whole pack, the recordings stay as they were ---------- */
 const was = store.get('fx', {}); if (was.throat === undefined) was.throat = was.pitch || 0;   // settings saved before the throat had its own knob
+if (was.pro && was.pro.bands && was.pro.bands[0] && was.pro.bands[0].t === 'cut' && !was.pro.bands[0].on) was.pro.bands.shift();   // the first version put a switched off cut there, it looked like a stuck point
 let fx = VoiceFX.safe(was), bypass = false, solo = false, sel = 0; const cache = new WeakMap();
 const NONE = VoiceFX.flat(), isPro = () => !!(fx.pro && fx.pro.on), clone = v => JSON.parse(JSON.stringify(v));
 /* steps back and forward: a whole drag is one step */
@@ -262,7 +310,7 @@ const sample = () => { const p = all[cur]; if (p && has(p)) return takes[key(p)]
 function loopStop() { loopN++; clearTimeout(loopT); if (loop) { try { loop.src.stop(); if (loop.src0) loop.src0.stop(); } catch (e) {} loop.out.disconnect(); loop = null; } $('fxPlay').textContent = T('Слушать'); }
 /* repeats the phrase; every change swaps the sound in place, so what is heard is what goes into the pack */
 async function loopPlay() {
-  const t = sample(); if (!t) return; const n = ++loopN; audio(); const v = await ready(t); if (n !== loopN) return;
+  const t = sample(); if (!t) return; const n = ++loopN; audio(); const t1 = ranAt = performance.now(), v = await ready(t); cost = performance.now() - t1; if (n !== loopN) return;
   const gap = SR * .45 | 0, b = ctx.createBuffer(1, v.length + gap, SR); b.getChannelData(0).set(v);
   const out = ctx.createGain(), src = ctx.createBufferSource(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75; src.buffer = b; src.loop = true; out.connect(ctx.destination);
   const fade = ctx.createGain(); src.connect(fade); fade.connect(an); fade.connect($('radio2').checked ? radioIn(out) : out);
@@ -275,7 +323,9 @@ async function loopPlay() {
   took = v.info || {}; drawTook();
   src.start(now, pos); loop = { src, src0, dry, out, an, fade, t0: now - pos, len: b.duration }; $('fxPlay').textContent = T('Остановить'); if (!old) meter();
 }
-const reloop = () => { if (!loop) return; clearTimeout(loopT); loopT = setTimeout(loopPlay, 60); };
+/* heard while the hand still moves, as often as this computer keeps up with */
+let ranAt = 0, cost = 0;
+const reloop = () => { if (!loop) return; clearTimeout(loopT); loopT = setTimeout(loopPlay, performance.now() - ranAt > Math.max(150, cost * 4) ? 0 : 60); };
 function fxSet(part, soft, quiet) { remember(); const old = view; Object.assign(fx, part); store.set('fx', fx); bypass = false; drawFx(soft && old); if (quiet) return reloop(); if (loop) reloop(); else if (!st && sample()) { clearTimeout(loopT); loopT = setTimeout(() => { stopPlay(); loopPlay(); }, 60); } }   // a touched setting is heard at once
 
 const NS = 'http://www.w3.org/2000/svg'; let F0 = 55, F1 = 14000, DB = 18, GH = 240;
@@ -283,13 +333,18 @@ const svg = (t, a, to) => { const e = document.createElementNS(NS, t); for (cons
 let gw = 0; const gx = f => 14 + Math.log(f / F0) / Math.log(F1 / F0) * (gw - 28), gy = d => GH / 2 - d / DB * (GH / 2 - 14); let freqs = [];
 function scale() { const p = isPro(), n = p ? 260 : 90; [F0, F1, DB, GH] = p ? [20, 20000, 21, 340] : [55, 14000, 18, 240]; freqs = Array.from({ length: n }, (_, i) => F0 * (F1 / F0) ** (i / (n - 1))); }
 const g = $('eq'), gSpec = svg('path', { class: 'spec' }, g), gDry = svg('path', { class: 'dry' }, g), gGrid = svg('g', { class: 'grid' }, g), gZero = svg('path', { class: 'zero' }, g), gFill = svg('path', { class: 'fill' }, g), gOne = svg('path', { class: 'one' }, g), gLine = svg('path', { class: 'line' }, g);
+/* a handle shows which way it goes: up and down, to the sides, or both */
+const arrows = (o, r) => { const a = r + 7, b = r + 12; svg('path', { class: 'ud', d: `M-5,${-a}L0,${-b}L5,${-a}M-5,${a}L0,${b}L5,${a}` }, o); svg('path', { class: 'lr', d: `M${-a},-5L${-b},0L${-a},5M${a},-5L${b},0L${a},5` }, o); };
+/* what the handle being dragged is set to, beside it */
+let tipT = 0;
+function tip(t, x, y) { clearTimeout(tipT); gTip.textContent = t; gTip.classList.add('on'); const w = gTip.getBBox().width / 2 + 8; gTip.setAttribute('x', Math.max(w, Math.min(gw - w, x))); gTip.setAttribute('y', y < 56 ? y + 46 : y - 32); tipT = setTimeout(() => gTip.classList.remove('on'), 1100); }
 const dots = VoiceFX.BANDS.map(([f, name], i) => {
-  const o = svg('g', { class: 'dot', tabindex: 0, role: 'slider', 'aria-label': T(name) + ', ' + T('{0} Гц', f), 'aria-valuemin': -15, 'aria-valuemax': 15 }, g); svg('circle', { r: 24, class: 'hit' }, o); svg('circle', { r: 10 }, o);
-  const put = v => { const eq = fx.eq.slice(); eq[i] = Math.max(-15, Math.min(15, Math.round(v * 2) / 2)); fxSet({ eq }); };
+  const o = svg('g', { class: 'dot', tabindex: 0, role: 'slider', 'aria-label': T(name) + ', ' + T('{0} Гц', f), 'aria-valuemin': -15, 'aria-valuemax': 15 }, g); svg('circle', { r: 26, class: 'hit' }, o); arrows(o, 10); svg('circle', { r: 10 }, o);
+  const put = v => { const eq = fx.eq.slice(), n = Math.max(-15, Math.min(15, Math.round(v * 2) / 2)); tip(T('{0} дБ', sign(n)), gx(f), gy(n)); if (n === eq[i]) return; eq[i] = n; fxSet({ eq }); };
   let drag = null;
-  o.onpointerdown = e => { e.preventDefault(); o.focus({ preventScroll: true }); drag = e.clientY - gy(fx.eq[i]) * g.getBoundingClientRect().height / GH; o.setPointerCapture(e.pointerId); };
+  o.onpointerdown = o.grab = e => { if (e.button) return; e.preventDefault(); o.focus({ preventScroll: true }); drag = e.clientY - gy(fx.eq[i]) * g.getBoundingClientRect().height / GH; o.setPointerCapture(e.pointerId); o.classList.add('held'); };
   o.onpointermove = e => { if (drag !== null) { const k = g.getBoundingClientRect().height / GH; put((GH / 2 - (e.clientY - drag) / k) / (GH / 2 - 14) * DB); } };
-  o.onpointerup = o.onpointercancel = () => drag = null; o.ondblclick = () => put(0);
+  o.onpointerup = o.onpointercancel = () => { drag = null; o.classList.remove('held'); }; o.ondblclick = () => put(0);
   o.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // the page must not scroll under the finger
   o.onkeydown = e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); put(fx.eq[i] + d); } else if (e.key === '0' || e.key === 'Home') { e.preventDefault(); put(0); } };
   return o;
@@ -347,15 +402,24 @@ function studio() {
 function drawTook() { if (isPro()) parts.forEach(p => p.tell()); }
 /* points of the bands: across is the frequency, up is the gain, the wheel or two fingers of a touchpad change the width */
 const gPts = svg('g', {}, g); let pts = [], drag = null;
+const gTip = svg('text', { class: 'tip', 'text-anchor': 'middle' }, g);
+const told = (i, more) => { const v = fx.pro.bands[i]; tip([gains(v) ? T('{0} дБ', sign(v.g)) : '', hz(Math.round(v.f)), more].filter(Boolean).join(', '), gx(v.f), gy(gains(v) ? v.g : 0)); };
+/* the mouse need not hit the handle: the nearest one is taken, in the simple mode the whole column belongs to its band */
+const near = e => { const b = g.getBoundingClientRect(), x = e.clientX - b.left, y = (e.clientY - b.top) * GH / b.height; let best = null, d = 1e9;
+  if (isPro()) pts.forEach((o, i) => { const v = fx.pro.bands[i], k = Math.hypot(gx(v.f) - x, gy(gains(v) ? v.g : 0) - y); if (k < d) { d = k; best = o; } }); else dots.forEach((o, i) => { const k = Math.abs(gx(VoiceFX.BANDS[i][0]) - x); if (k < d) { d = k; best = o; } });
+  return isPro() && d > 36 ? null : best; };
+g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('.dot')) return; const o = near(e); if (o) o.grab(e); });
+g.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.buttons) return; const o = near(e); for (const x of [...dots, ...pts]) x.classList.toggle('near', x === o); g.classList.toggle('can', !!o); });
+g.addEventListener('pointerleave', () => { g.classList.remove('can'); for (const x of [...dots, ...pts]) x.classList.remove('near'); });
 function points() {
   const n = isPro() ? fx.pro.bands.length : 0; if (pts.length === n) return;
   pts = Array.from({ length: n }, (_, i) => {
-    const o = svg('g', { class: 'dot pt', tabindex: 0, role: 'button' }); svg('circle', { r: 22, class: 'hit' }, o); svg('circle', { r: 12 }, o); svg('text', { y: 5, 'text-anchor': 'middle' }, o).textContent = i + 1;
-    o.onpointerdown = e => { e.preventDefault(); o.focus({ preventScroll: true }); const b = g.getBoundingClientRect(), v = fx.pro.bands[i]; drag = { x: e.clientX - b.left - gx(v.f), y: e.clientY - b.top - (gains(v) ? gy(v.g) : gy(0)) }; if (sel !== i) pickBand(i); o.setPointerCapture(e.pointerId); };
-    o.onpointermove = e => { if (!drag) return; const b = g.getBoundingClientRect(), v = fx.pro.bands[i], x = e.clientX - b.left - drag.x, y = e.clientY - b.top - drag.y, f = Math.round(Math.max(20, Math.min(20000, F0 * (F1 / F0) ** ((x - 14) / (gw - 28))))); const d = Math.max(-18, Math.min(18, Math.round((GH / 2 - y) / (GH / 2 - 14) * DB * 10) / 10)); if (f !== v.f || gains(v) && d !== v.g) bandSet(gains(v) ? { f, g: e.shiftKey ? v.g : d } : { f }); };
-    o.onpointerup = o.onpointercancel = () => drag = null; o.ondblclick = e => { e.stopPropagation(); if (gains(fx.pro.bands[i])) bandSet({ g: 0 }); };
+    const o = svg('g', { class: 'dot pt', tabindex: 0, role: 'button' }); svg('circle', { r: 26, class: 'hit' }, o); arrows(o, 12); svg('circle', { r: 12 }, o); svg('text', { y: 5, 'text-anchor': 'middle' }, o).textContent = i + 1;
+    o.onpointerdown = o.grab = e => { if (e.button) return; e.preventDefault(); o.classList.add('held'); o.focus({ preventScroll: true }); const b = g.getBoundingClientRect(), v = fx.pro.bands[i]; drag = { x: e.clientX - b.left - gx(v.f), y: e.clientY - b.top - (gains(v) ? gy(v.g) : gy(0)) }; if (sel !== i) pickBand(i); o.setPointerCapture(e.pointerId); };
+    o.onpointermove = e => { if (!drag) return; const b = g.getBoundingClientRect(), v = fx.pro.bands[i], x = e.clientX - b.left - drag.x, y = e.clientY - b.top - drag.y, f = Math.round(Math.max(20, Math.min(20000, F0 * (F1 / F0) ** ((x - 14) / (gw - 28))))); const d = Math.max(-18, Math.min(18, Math.round((GH / 2 - y) / (GH / 2 - 14) * DB * 10) / 10)); if (f !== v.f || gains(v) && d !== v.g || !v.on) bandSet(gains(v) ? { f, g: e.shiftKey ? v.g : d, on: true } : { f, on: true }); told(i); };
+    o.onpointerup = o.onpointercancel = () => { drag = null; o.classList.remove('held'); }; o.ondblclick = e => { e.stopPropagation(); if (gains(fx.pro.bands[i])) bandSet({ g: 0 }); };
     o.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
-    o.addEventListener('wheel', e => { e.preventDefault(); if (sel !== i) pickBand(i); const v = fx.pro.bands[i]; if (!cuts(v) && v.t !== 'low' && v.t !== 'high') bandSet({ q: +Math.max(.1, Math.min(18, v.q * (e.deltaY < 0 ? 1.1 : 1 / 1.1))).toFixed(2) }); }, { passive: false });
+    o.addEventListener('wheel', e => { e.preventDefault(); if (sel !== i) pickBand(i); const v = fx.pro.bands[i]; if (!cuts(v) && v.t !== 'low' && v.t !== 'high') bandSet({ q: +Math.max(.1, Math.min(18, v.q * (e.deltaY < 0 ? 1.1 : 1 / 1.1))).toFixed(2) }); told(i, 'Q ' + dec(fx.pro.bands[i].q)); }, { passive: false });
     o.onfocus = () => { if (sel !== i) pickBand(i); };
     o.onkeydown = e => { const v = fx.pro.bands[i], k = e.key, up = k === 'ArrowUp' ? .5 : k === 'ArrowDown' ? -.5 : 0, side = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0; if (!up && !side && k !== 'Delete') return; e.preventDefault(); e.stopPropagation(); if (k === 'Delete') return dropBand(); bandSet(side ? { f: Math.round(Math.max(20, Math.min(20000, v.f * 2 ** (side / 12)))) } : gains(v) ? { g: Math.max(-18, Math.min(18, v.g + up)) } : {}); };
     return o;
@@ -363,14 +427,14 @@ function points() {
 }
 g.ondblclick = e => { if (!isPro() || e.target.closest('.pt')) return; const b = g.getBoundingClientRect(); addBand(Math.max(20, Math.min(20000, F0 * (F1 / F0) ** ((e.clientX - b.left - 14) / (gw - 28)))), Math.max(-18, Math.min(18, (GH / 2 - (e.clientY - b.top)) / (GH / 2 - 14) * DB))); };
 function grid() {
-  gGrid.replaceChildren(); if (!isPro()) return; const small = gw < 560;
+  gGrid.replaceChildren(); if (!isPro()) { svg('text', { x: 12, y: 24, class: 'word' }, gGrid).textContent = T('громче'); svg('text', { x: 12, y: GH - 12, class: 'word' }, gGrid).textContent = T('тише'); return; } const small = gw < 560;
   for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000]) { svg('path', { d: 'M' + gx(f) + ',0V' + GH }, gGrid); if (!small || [50, 200, 1000, 5000].includes(f)) svg('text', { x: gx(f) + 4, y: GH - 6 }, gGrid).textContent = f < 1000 ? f : f / 1000 + 'k'; }
   for (const d of [-18, -12, -6, 6, 12, 18]) { svg('path', { d: 'M0,' + gy(d) + 'H' + gw }, gGrid); svg('text', { x: 4, y: gy(d) - 4 }, gGrid).textContent = sign(d); }
 }
 function drawPro() {
   if (!TYPE) return;
   points(); const p = fx.pro; sel = Math.max(0, Math.min(p.bands.length - 1, sel)); const b = one();
-  pts.forEach((o, i) => { const v = p.bands[i]; o.classList.toggle('sel', i === sel); o.classList.toggle('no', !v.on); o.setAttribute('aria-label', T('Полоса {0}', i + 1) + ': ' + TYPE[v.t] + ', ' + hz(v.f) + (gains(v) ? ', ' + T('{0} дБ', sign(v.g)) : '')); });
+  pts.forEach((o, i) => { const v = p.bands[i]; o.classList.toggle('sel', i === sel); o.classList.toggle('no', !v.on); o.classList.toggle('side', !gains(v)); o.setAttribute('aria-label', T('Полоса {0}', i + 1) + ': ' + TYPE[v.t] + ', ' + hz(v.f) + (gains(v) ? ', ' + T('{0} дБ', sign(v.g)) : '')); });
   const add = el('button', T('Добавить полосу'), 'add'); add.disabled = p.bands.length >= VoiceFX.MAXBANDS; add.onclick = () => addBand(1000, 0);
   const names = p.bands.map((v, i) => { const x = el('button', i + 1 + '. ' + (v.f < 1000 ? hz(v.f) : dec(+(v.f / 1000).toFixed(1)) + 'k')); x.setAttribute('aria-pressed', i === sel); x.classList.toggle('no', !v.on); x.onclick = () => pickBand(i); return x; });
   const at = document.activeElement && document.activeElement.parentElement === $('bandList') ? [...$('bandList').children].indexOf(document.activeElement) : -1; $('bandList').replaceChildren(...names, add); if (at >= 0 && $('bandList').children[at]) $('bandList').children[at].focus({ preventScroll: true });
@@ -397,7 +461,7 @@ function between(a, b, k) {
   return { ...b, pro: { ...b.pro, bands: y.map((v, i) => ({ ...v, f: x[i].f * (v.f / x[i].f) ** k, g: mix(x[i].g, v.g, k), q: x[i].q * (v.q / x[i].q) ** k })) } };
 }
 function drawFx(old) {
-  cancelAnimationFrame(glide); const pro = isPro(); $('mSimple').setAttribute('aria-pressed', !pro); $('mPro').setAttribute('aria-pressed', pro); g.classList.toggle('pro', pro); $('pro').hidden = !pro; $('bands').hidden = pro; $('fxHow').textContent = pro ? T('Тяни точки в любую сторону: вбок частота, вверх громкость, колесо мыши меняет ширину. Двойной щелчок по графику добавляет полосу. Серым показан голос до обработки.') : T('Тяни точки вверх и вниз: фраза играет по кругу и сразу меняется.');
+  cancelAnimationFrame(glide); const pro = isPro(); $('mSimple').setAttribute('aria-pressed', !pro); $('mPro').setAttribute('aria-pressed', pro); g.classList.toggle('pro', pro); $('pro').hidden = !pro; $('bands').hidden = pro; $('fxHow').textContent = pro ? T('Тяни точки: вверх громче, вниз тише, вбок другая частота. Колесо мыши над точкой меняет ширину, двойной щелчок по пустому месту добавляет полосу. Срезы двигаются только вбок. Тонкая серая линия показывает голос до обработки.') : T('Тяни точки: вверх громче, вниз тише. Фраза играет по кругу, и разницу слышно сразу.');
   scale(); if (pro) drawPro(); else if (pts.length) points();
   if (old && soft) { const to = clone(fx), t0 = performance.now(); const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / 280)); drawGraph(k < 1 ? between(old, to, 1 - (1 - k) ** 3) : to); if (k < 1) glide = requestAnimationFrame(f); }; glide = requestAnimationFrame(f); } else drawGraph(clone(fx));
   knobs.forEach(f => f()); $('fx-dense').parentElement.hidden = pro;
@@ -415,6 +479,7 @@ function drawGraph(v) {
 }
 function fxHint() {
   const t = sample(); $('fxPlay').disabled = !t;
+  $('fxMsg').classList.toggle('bad', !t); $('toRec').hidden = !!t;
   $('fxMsg').textContent = !t ? T('Запиши хотя бы одну фразу, и здесь можно будет менять её голос.') : t.baked ? T('Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.') : bypass ? T('Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.') : $('radio2').checked ? T('Так это прозвучит в гонке. Баса и верхов через рацию почти не слышно.') : T('Настройка действует на весь пак, сами записи не портятся.');
 }
 function meter() {
@@ -427,6 +492,7 @@ function meter() {
 $('fxPlay').onclick = () => { if (loop) return stopPlay(); stopRec(); stopPlay(); loopPlay(); };
 $('fxCmp').onclick = () => { bypass = !bypass; solo = false; drawFx(); reloop(); };
 $('fxReset').onclick = () => { const was = clone(fx), on = !!loop; solo = false; fxSet(wear(VoiceFX.flat()), true); if (!on) clearTimeout(loopT); const u = el('button', T('Вернуть')); u.onclick = () => fxSet(was, true); $('fxMsg').textContent = T('Настройки сброшены. '); $('fxMsg').append(u); };
+$('toRec').onclick = () => { $('stage').scrollIntoView({ block: 'start' }); $('rec').focus({ preventScroll: true }); };
 $('radio2').onchange = () => { fxHint(); reloop(); };
 const fxRo = new ResizeObserver(() => { if (g.clientWidth && g.clientWidth !== gw) drawFx(); }); fxRo.observe(g);
 
@@ -472,14 +538,21 @@ const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) 
 const crc = u => { let c = ~0; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ c >>> 8; return ~c >>> 0; };
 function wav(pcm) {
   const u = new Uint8Array(44 + pcm.length * 2), d = new DataView(u.buffer), s = (o, t) => [...t].forEach((c, i) => u[o + i] = c.charCodeAt(0));
-  s(0, 'RIFF'); d.setUint32(4, 36 + pcm.length * 2, true); s(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, SR, true); d.setUint32(28, SR * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); s(36, 'data'); d.setUint32(40, pcm.length * 2, true);
+  s(0, 'RIFF'); d.setUint32(4, 36 + pcm.length * 2, true); s(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, OUT, true); d.setUint32(28, OUT * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); s(36, 'data'); d.setUint32(40, pcm.length * 2, true);
   for (let i = 0; i < pcm.length; i++) d.setInt16(44 + i * 2, pcm[i], true); return u;
 }
-function zip(files) {
+/* 48 to 24 kHz: what is above 11 kHz is filtered out first, or it would come back as a whistle */
+const HALF = (() => { const M = 31, h = []; let s = 0; for (let i = -M; i <= M; i++) { const w = .42 + .5 * Math.cos(Math.PI * i / (M + 1)) + .08 * Math.cos(2 * Math.PI * i / (M + 1)), v = (i ? Math.sin(Math.PI * i * .465) / (Math.PI * i) : .465) * w; h.push(v); s += v; } return h.map(v => v / s); })();
+function half(x) {
+  const M = HALF.length >> 1, y = new Float32Array(x.length >> 1);
+  for (let i = 0; i < y.length; i++) { let v = 0; for (let k = Math.max(-M, -2 * i), e = Math.min(M, x.length - 1 - 2 * i); k <= e; k++) v += x[2 * i + k] * HALF[k + M]; y[i] = v; }
+  return y;
+}
+async function zip(files) {
   const enc = new TextEncoder(), parts = [], dir = []; let at = 0, n = 0; const t = new Date(), time = t.getHours() << 11 | t.getMinutes() << 5 | t.getSeconds() >> 1, date = t.getFullYear() - 1980 << 9 | t.getMonth() + 1 << 5 | t.getDate();
-  for (const [name, u] of files) {
-    const nm = enc.encode(name), h = new DataView(new ArrayBuffer(26)), c = crc(u);
-    h.setUint16(0, 20, true); h.setUint16(2, 0x800, true); h.setUint16(6, time, true); h.setUint16(8, date, true); h.setUint32(10, c, true); h.setUint32(14, u.length, true); h.setUint32(18, u.length, true); h.setUint16(22, nm.length, true);
+  for (const [name, raw] of files) {
+    const nm = enc.encode(name), h = new DataView(new ArrayBuffer(26)), c = crc(raw), small = canSquash ? await through(raw, CompressionStream, 'deflate-raw') : raw, u = small.length < raw.length ? small : raw;
+    h.setUint16(0, 20, true); h.setUint16(2, 0x800, true); h.setUint16(4, u === raw ? 0 : 8, true); h.setUint16(6, time, true); h.setUint16(8, date, true); h.setUint32(10, c, true); h.setUint32(14, u.length, true); h.setUint32(18, raw.length, true); h.setUint16(22, nm.length, true);
     const o = new DataView(new ArrayBuffer(14)); o.setUint32(10, at, true);
     parts.push(new Uint8Array([80, 75, 3, 4]), h.buffer, nm, u); dir.push(new Uint8Array([80, 75, 1, 2, 20, 0]), h.buffer, o.buffer, nm); at += 30 + nm.length + u.length; n++;
   }
@@ -491,11 +564,11 @@ async function pack() {
   for (const p of every.flatMap(g => g.phrases)) if (has(p)) for (const t of takes[key(p)]) {
     if (f.length % 10 === 9) { $('outMsg').textContent = T('Собираю пак: {0}', f.length); await new Promise(r => setTimeout(r)); }
     const id = p.as || p.id, l = phrases[id] = phrases[id] || [], n = id + (l.length ? '_' + (l.length + 1) : '') + '.wav';
-    l.push(n); (texts[id] = texts[id] || []).push(t.text || text(p)); f.push([name + '/' + n, wav(Int16Array.from(await ready(t, true), x => Math.max(-1, Math.min(1, x)) * 32767))]);
+    l.push(n); (texts[id] = texts[id] || []).push(t.text || text(p)); f.push([name + '/' + n, wav(Int16Array.from(half(await ready(t, true)), x => Math.max(-1, Math.min(1, x)) * 32767))]);
   }
   if (lang !== 'ru') for (const k in SAME) if (!phrases[k] && phrases[SAME[k]]) { phrases[k] = phrases[SAME[k]]; texts[k] = texts[SAME[k]]; }
   f.unshift([name + '/pack.json', new TextEncoder().encode(JSON.stringify({ format: 1, name, lang: lang === 'tw' ? 'zh-TW' : lang, phrases, texts, ...(VoiceFX.plain(fx) ? {} : { fx }) }, null, 1))]);
-  return { file: name + '.zip', blob: zip(f) };
+  return { file: name + '.zip', blob: await zip(f) };
 }
 async function save() {
   stopRec(); stopPlay(); $('save').disabled = true; let made; try { made = await pack(); } catch (e) { $('outMsg').textContent = T('Пак не собрался. Попробуй ещё раз.'); return; } finally { $('save').disabled = false; }
@@ -532,7 +605,7 @@ async function openPack(file) {
   try {
     const f = await unzip(await file.arrayBuffer()), j = JSON.parse(new TextDecoder().decode(f['pack.json'])); let n = 0;
     for (const p of every.flatMap(g => g.phrases)) if (!p.as && !has(p) && Array.isArray(j.phrases[p.id])) {
-      const l = []; for (const [i, name] of j.phrases[p.id].slice(0, MAXTAKES).entries()) if (f[name]) l.push({ pcm: Int16Array.from(await decode(f[name]), x => x * 32767), text: String(j.texts && j.texts[p.id] && j.texts[p.id][i] || p.text), note: '', baked: !!j.fx });
+      const l = []; for (const [i, name] of j.phrases[p.id].entries()) if (f[name]) l.push({ pcm: Int16Array.from(await decode(f[name]), x => x * 32767), text: String(j.texts && j.texts[p.id] && j.texts[p.id][i] || p.text), note: '', baked: !!j.fx });
       if (l.length) { takes[key(p)] = l; keep(key(p)); n++; }
     }
     if (!$('name').value && j.name) { $('name').value = String(j.name).slice(0, 40); store.set('name', $('name').value); }
@@ -581,6 +654,44 @@ $('toLeft').onclick = () => { stopRec(); for (let k = 1; k <= all.length; k++) i
 const priv = () => { if (location.hash === '#privacy') $('privacy').open = true; }; addEventListener('hashchange', priv); priv(); $('toPriv').onclick = () => { $('privacy').open = true; };
 
 /* ---------- wiring ---------- */
+/* the short training: by itself on the first visit, later by the button */
+const STEPS = [
+  ['.roles', 'Выбери, что записывать', 'Споттер говорит в гонке сам. Ответы по рации звучат, когда ты спрашиваешь. Начни со споттера.'],
+  ['#say', 'Читай крупный текст', 'Это фраза, которая прозвучит в гонке. Можно сказать своими словами: запишется то, что произнесёшь.'],
+  ['#rec', 'Нажми и говори', 'Когда замолчишь, запись остановится сама и покажет следующую фразу. На компьютере можно нажимать пробел.'],
+  ['#more', 'Одну фразу можно записать много раз', 'Скажи её спокойно, потом криком, потом другим голосом. Сохраняются все дубли, их может быть сколько угодно, и в гонке программа чередует их.'],
+  ['.list details', 'Здесь все фразы и дубли', 'Видно, что уже записано. Нажми на фразу, чтобы дописать дубль, послушать или удалить его.'],
+  ['.modes', 'Настрой звук', 'Эквалайзер меняет сразу все записи. Простой режим для быстрых правок, продвинутый для тех, кто разбирается в звуке.'],
+  ['#save', 'Скачай пак', 'Получится один файл. Добавь его в SlipStream на вкладке «Голос», и программа заговорит твоим голосом. Записывать всё не обязательно.'],
+];
+let tour = null;
+function guide() {
+  if (tour) return; stopRec(); stopPlay(); store.set('guide', 1);
+  const back = document.activeElement, box = el('div', null, 'tour'), spot = box.appendChild(el('div', null, 'spot')), card = box.appendChild(el('div', null, 'card')), h = el('b'), t = el('p'), n = el('span'), ctl = el('div', null, 'ctl'), prev = el('button', T('Назад')), next = el('button', null, 'ink'), skip = el('button', T('Пропустить'), 'skip');
+  card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); h.id = 'tourH'; t.id = 'tourT'; card.setAttribute('aria-labelledby', 'tourH'); card.setAttribute('aria-describedby', 'tourT');
+  const main = document.querySelector('main'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; ctl.append(prev, next, skip); card.append(n, h, t, ctl); main.append(box); let i = -1, run = 0;
+  const place = () => {
+    const e = document.querySelector(STEPS[i][0]), m = main.getBoundingClientRect(), a = e.getBoundingClientRect(), pad = 8, high = Math.min(a.height, 220), top = a.top - m.top - pad, under = top + high + pad * 2 + 14, w = card.offsetWidth;
+    Object.assign(spot.style, { left: a.left - m.left - pad + 'px', top: top + 'px', width: a.width + pad * 2 + 'px', height: high + pad * 2 + 'px' });
+    const above = top - 14 - card.offsetHeight, y = a.top + high + card.offsetHeight + 40 > innerHeight && above + m.top > 0 ? above : under;
+    card.style.left = Math.max(0, Math.min(m.width - w, a.left - m.left - pad)) + 'px'; card.style.top = Math.max(0, Math.min(m.height - card.offsetHeight, y)) + 'px'; run = requestAnimationFrame(place);
+  };
+  const show = k => {
+    cancelAnimationFrame(run); i = k; const [q, head, body] = STEPS[i], e = document.querySelector(q); h.textContent = T(head); t.textContent = T(body); n.textContent = T('{0} из {1}', i + 1, STEPS.length);
+    prev.disabled = !i; next.textContent = i < STEPS.length - 1 ? T('Дальше') : T('Начать запись'); skip.hidden = i === STEPS.length - 1;
+    const a = e.getBoundingClientRect(), mid = a.top + Math.min(a.height, 220) / 2; scrollBy({ top: mid - innerHeight * .4, behavior: calm ? 'auto' : 'smooth' }); place(); next.focus({ preventScroll: true });
+    if (!calm && h.animate) for (const x of [h, t]) x.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  };
+  const keys = e => {
+    if (e.key === 'Escape') end(); else if (e.key === 'ArrowRight') next.click(); else if (e.key === 'ArrowLeft') prev.click();
+    else if (e.key === 'Tab') { const l = [prev, next, skip].filter(b => !b.disabled && !b.hidden); e.preventDefault(); l[(l.indexOf(document.activeElement) + (e.shiftKey ? l.length - 1 : 1)) % l.length].focus({ preventScroll: true }); }
+    else if ((e.key === 'Enter' || e.key === ' ') && card.contains(document.activeElement)) { e.stopPropagation(); return; } else if (e.key.length > 1 || e.ctrlKey || e.metaKey) return; else e.preventDefault();
+    e.stopPropagation();
+  };
+  const end = () => { if (!tour) return; tour = null; removeEventListener('keydown', keys, true); cancelAnimationFrame(run); box.classList.add('gone'); setTimeout(() => box.remove(), calm ? 0 : 260); $('stage').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); (back && back !== document.body ? back : $('rec')).focus({ preventScroll: true }); };
+  tour = end; addEventListener('keydown', keys, true); prev.onclick = () => i && show(i - 1); next.onclick = () => i < STEPS.length - 1 ? show(i + 1) : end(); skip.onclick = end; show(0);
+}
+$('guide').onclick = guide;
 let mine = store.get('mine', []);       // the person's own phrases: {id, as: the moment they belong to, text}
 const IDLE = ('Нажми «Записать» и говори. Когда замолчишь, запись остановится сама.');
 function setRole(r) {
@@ -606,7 +717,7 @@ $('ownForm').onsubmit = e => {
   const m = { id: 'own_' + Date.now().toString(36), as: $('ownAt').value, text: t }; mine.push(m); store.set('mine', mine); $('ownText').value = ''; store.set('cur-' + role, m.id); build(); $('stage').scrollIntoView({ block: 'start' }); say(T(IDLE));
 };
 $('core').onchange = () => { stopRec(); store.set('main', $('core').checked); build(); };
-$('redo').onclick = redo; 
+$('redo').onclick = redo; $('more').onclick = more;
 $('micSel').onchange = () => { store.set('mic', $('micSel').value); store.set('micName', $('micSel').selectedOptions[0].text); stopRec(); say(T(IDLE)); };
 $('outSel').onchange = async () => { const id = $('outSel').value; try { await setSink(id); sink = id; store.set('sink', id); store.set('sinkName', $('outSel').selectedOptions[0].text); say(T('Звук теперь идёт сюда: {0}', $('outSel').selectedOptions[0].text)); } catch (e) { $('outSel').value = sink; say(T('Браузер не дал переключить динамик. Выбери его в настройках системы.'), true); } };
 $('devBtn').onclick = async () => { stopRec(); try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); await micList(); say(T('Выбери микрофон и динамик.')); } catch (e) { say(micErr(e), true); } };
@@ -630,9 +741,10 @@ addEventListener('pagehide', stopRec);
 
 (async () => {
   $('core').checked = store.get('main', false); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
-  try { const j = await (await fetch('phrases.json')).json(); await words(j); studio(); drawFx(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = T('Фразы не загрузились'); return say(T('Обнови страницу.'), true); }
+  try { const j = await (await fetch('phrases.json' + VER)).json(); await words(j); studio(); drawFx(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = T('Фразы не загрузились'); return say(T('Обнови страницу.'), true); }
   db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   $('rec').disabled = false;
-  ads(); setRole(store.get('role') === 'engineer' ? 'engineer' : 'spotter');
+  ads(); setRole(store.get('role') === 'engineer' ? 'engineer' : 'spotter'); room();
+  if (!store.get('guide', 0)) setTimeout(guide, 700);
 })();
 }
