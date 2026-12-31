@@ -67,7 +67,9 @@
     raf = requestAnimationFrame(frame);
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
     if (opt.hold && opt.hold()) return;
-    if (root.classList.contains('demo-on')) { bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H); return; }
+    /* cleared once: clearing every frame would make the browser compose the whole screen again for nothing */
+    if (root.classList.contains('demo-on')) { if (!frame.clean) { bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H); frame.clean = true; } return; }
+    frame.clean = false;
     if (opt.light) return fall(dt);
     const light = root.dataset.theme === 'light';
     const col = light ? '255,255,255' : '235,238,245';

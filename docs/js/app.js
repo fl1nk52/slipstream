@@ -116,7 +116,7 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=401';
+    const B = window.SS_BASE || '', V = '?v=402';
     const root = E('div', 'ssapp w3'); host.appendChild(root);
     const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
     root.append(head, menu, body);
@@ -803,7 +803,7 @@
       /* the title of the first card is said already by the chosen part */
       cards.forEach(c => { c.style.display = of(c) === sel ? '' : 'none'; const h = c.querySelector('.sa-gh'); if (h) h.style.display = c.dataset.t === L(spec[sel][0]) || (sel === 1 && c.dataset.t === L('one.place')) ? 'none' : ''; });
       const t = E('div', 'w3-seg');
-      idx.forEach(i => { const b = E('button', i === sel ? 'on' : '', L(spec[i][0])); b.type = 'button'; b.onclick = () => { tabSel[cur] = i; const was = near; fillPage(); if ((i === 1) !== (sel === 1) && !was) buildLeft(); }; t.appendChild(b); });
+      idx.forEach(i => { const b = E('button', i === sel ? 'on' : '', L(spec[i][0])); b.type = 'button'; b.onclick = () => { window.SSW && SSW.hold(420); tabSel[cur] = i; const was = near; fillPage(); if ((i === 1) !== (sel === 1) && !was) buildLeft(); }; t.appendChild(b); });
       page.insertBefore(t, cards[0]);
       atPlace = sel === 1;
       const pill = E('i', 'w3-pill'); t.appendChild(pill);
@@ -1014,6 +1014,7 @@
       if (p === cur) return;
       back.push(cur); fwd.length = 0;
       if (WPAGES.includes(cur) && !WPAGES.includes(p)) near = false;
+      window.SSW && SSW.hold(560);
       const deeper = WPAGES.includes(p) && !WPAGES.includes(back[back.length - 1]), up = !WPAGES.includes(p) && WPAGES.includes(back[back.length - 1]);
       const was = grab(), from = root.querySelector(`.w3-pw[data-k="${p}"]`), fromR = from && from.getBoundingClientRect();
       cur = p; if (WPAGES.includes(p)) lastW = p;
@@ -1033,24 +1034,27 @@
     });
 
     /* snow over the window, like the app's SnowLayer: a few slow flakes, never takes clicks */
-    const flakes = E('canvas', 'sa-flakes'); root.appendChild(flakes);
-    (function snowLoop() {
-      const g = flakes.getContext('2d'); let fl = [], w = 0, h = 0;
-      function frame() {
-        requestAnimationFrame(frame);
-        if (!S.Snow || !root.isConnected || root.offsetParent === null) return;
-        const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-        if (Math.round(r.width * dpr) !== w || Math.round(r.height * dpr) !== h) {
-          w = flakes.width = Math.round(r.width * dpr); h = flakes.height = Math.round(r.height * dpr);
-          fl = Array.from({ length: 40 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: (0.8 + Math.random() * 1.6) * dpr, v: (0.15 + Math.random() * 0.35) * dpr, p: Math.random() * 6 }));
-        }
-        g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.55)';
-        fl.forEach(f => { f.y += f.v; f.p += 0.01; if (f.y > h) { f.y = -4; f.x = Math.random() * w; } g.beginPath(); g.arc(f.x + Math.sin(f.p) * 6 * dpr, f.y, f.r, 0, 7); g.fill(); });
-      }
-      frame();
-    })();
+    /* drawn by the compositor alone (CSS transform animations): no canvas to redraw, no frame taken from the window */
+    const flakes = E('div', 'sa-flakes'); root.appendChild(flakes); flakes.style.display = S.Snow ? '' : 'none';
+    for (let i = 0; i < 40; i++) {
+      const b = E('b'), f = E('i'), r = 1.6 + Math.random() * 3.2, dur = 18 + Math.random() * 30;
+      b.style.left = (Math.random() * 100).toFixed(2) + '%';
+      b.style.animationDuration = dur.toFixed(1) + 's'; b.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
+      f.style.width = f.style.height = r.toFixed(1) + 'px'; f.style.animationDuration = (4 + Math.random() * 4).toFixed(1) + 's'; f.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+      b.appendChild(f); flakes.appendChild(b);
+    }
 
     fit(); rebuild();
+    /* the pictures of the pages are fetched and decoded while nobody clicks, so the first visit of a page does not stall */
+    (function warm() {
+      const th = S.AppPalette === 6 ? 'light' : 'dark', en = S.Language === 'ru' ? '' : '-en', urls = [B + 'assets/w2/profiles-bg.webp' + V];
+      ['standings', 'relative'].forEach(w => [0, 1, 2, 3, 5, 6].forEach(i => urls.push(B + 'assets/styles/' + w + '-' + i + '-' + th + en + '.webp' + V)));
+      [3, 4, 5].forEach(v => urls.push(B + 'assets/styles/spotter-' + v + '-' + th + '.webp' + V));
+      [0, 1, 2, 3, 4, 5, 6].forEach(k => urls.push(B + 'assets/w3/win-' + k + '-' + th + '.webp' + V, B + 'assets/w3/pal-' + k + '-' + th + '.webp' + V));
+      const keep = window.__ssWarm = [];
+      const next = () => { const u = urls.shift(); if (!u) return; const im = new Image(); im.src = u; keep.push(im); (im.decode ? im.decode() : Promise.resolve()).catch(() => { }).then(() => (window.requestIdleCallback || setTimeout)(next)); };
+      (window.requestIdleCallback || setTimeout)(next);
+    })();
     return { S, open, rebuild, setLang, say };
   }
   window.SSApp = { mount, S };

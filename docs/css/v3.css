@@ -163,6 +163,7 @@ html.cur-hover.cur-down .cur > .cur-dot { scale: .78; }
 .demo.out { animation: dout .45s var(--ease) forwards; }
 @keyframes din { from { opacity: 0; } } @keyframes dout { to { opacity: 0; } }
 html.demo-on body { overflow: hidden; }
+html.demo-full main, html.demo-full .nav, html.demo-full footer { visibility: hidden; }
 .d-screen { position: absolute; inset: 0; overflow: hidden; }
 .dw { position: absolute; transition: opacity .25s; }
 .dw.off { opacity: 0; pointer-events: none; }

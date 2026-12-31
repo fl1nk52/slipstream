@@ -1868,7 +1868,7 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, bw, bh);
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.textBaseline = 'alphabetic'; c.globalAlpha = 1;
     P.c = c; P.px = k * dpr; P.dry = false;
-    o.w.draw();
+    const r = o.w.draw(); o.act = !!(r && r[2]);
     P.dry = true;
   }
   /* a card can show another look of a widget (the spotter's radar) without touching the settings */
@@ -1912,8 +1912,10 @@
       paint(o, sz, k, vis);
     }
   }
+  const FULL = document.documentElement.classList;
   function visible(o) {
     const cv = o.cv;
+    if (FULL.contains('demo-full') && !cv.closest('#demo')) return false;
     if (!cv.offsetParent && o.mode !== 'ov') return false;
     if (o.mode === 'ov') return !cv.classList.contains('off') && !!cv.offsetParent;
     const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight;
@@ -1926,11 +1928,21 @@
     if (!vis.length) { last = 0; return; }
     const now = t / 1000, dt = last ? now - last : 0; last = now; NOW = now;
     R.step(dt);
-    for (const o of vis) { try { render(o); } catch (e) { P.dry = true; console.error(e); } }
+    /* tables change a few times a second: drawn at 20 pictures a second; moving things (inputs, spotter, wind, radio) every frame.
+       While the window animates, what is already on the screen waits, so the motion gets the whole frame. */
+    const held = t < holdTill;
+    for (const o of vis) {
+      if (o.painted && (held || (SLOW[o.key] && !o.act && t < (o.next || 0)))) continue;
+      o.next = t + 190; o.painted = true; // the numbers of a table change every 0.2 s (TimeRefresh)
+      try { render(o); } catch (e) { P.dry = true; console.error(e); }
+    }
   }
+  const SLOW = { standings: 1, relative: 1, fuel: 1, pace: 1, p2p: 1, stopped: 1, chat: 1, pit: 1 };
+  let holdTill = 0;
   function add(o) { o.w = o.key ? W[o.key]() : null; if (o.w && o.w.draw) o.w.draw = o.w.draw.bind(o.w); live.push(o); if (!raf) raf = requestAnimationFrame(frame); return o; }
   window.SSW = {
     has: k => !!W[k],
+    hold: ms => { holdTill = performance.now() + ms; },
     overlay: (cv, key) => add({ cv, key, mode: 'ov' }),
     preview: (cv, key, maxH) => add({ cv, key, mode: 'prev', maxH: maxH || 230 }),
     tach: cv => add({ cv, mode: 'tach' }),
