@@ -20,8 +20,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 22px; }
 .m1 { fill: var(--ink); } .m2 { fill: var(--k); }
 
-.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: var(--card); border-radius: 6px; }
-.roles button { background: none; min-height: 56px; padding: 4px 8px; font: 400 clamp(22px, 3vw, 32px)/1 var(--disp); text-transform: uppercase; }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; background: var(--card); border-radius: 6px; }
+.roles button { background: none; min-height: 56px; padding: 4px 8px; font: 400 clamp(20px, 3vw, 32px)/1 var(--disp); text-transform: uppercase; }
 .roles button[aria-pressed=true] { background: var(--ink); color: var(--oni); }
 .about { margin: 12px 0 16px; color: var(--tx2); }
 .full { min-height: 1.5em; margin: 0 0 16px; color: var(--tx2); }
@@ -116,3 +116,6 @@ summary span { color: var(--dim); } summary span:last-child { margin-left: auto;
 .foot { color: var(--dim); margin: 22px 0 0; }
 @media (pointer: coarse) { .foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.en { margin: 2px 0 10px; color: var(--dim); }
+.en:empty { display: none; }
+.row small { display: block; color: var(--dim); font-size: 14px; }
