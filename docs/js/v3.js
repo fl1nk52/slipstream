@@ -116,7 +116,11 @@
     const win = $('#dWin'), note = $('#dNote');
     let noteT;
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
-    function open() { demo.hidden = false; root.classList.add('demo-on'); startApp(); setTimeout(() => say('Включай виджеты точками справа от названий', 'Turn widgets on with the dots next to the names'), 700); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); startApp();
+      /* the window comes up like the app's: a short spring from a little smaller */
+      const host = $('#dWin');
+      if (host && host.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) host.animate([{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1.18,.36,1)' });
+      setTimeout(() => say('Включай виджеты переключателями справа от названий', 'Turn widgets on with the switches next to the names'), 700); }
     function close(toDownload) {
       if (demo.classList.contains('out')) return;
       /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */

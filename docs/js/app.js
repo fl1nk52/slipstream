@@ -116,7 +116,7 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=400';
+    const B = window.SS_BASE || '', V = '?v=401';
     const root = E('div', 'ssapp w3'); host.appendChild(root);
     const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
     root.append(head, menu, body);
@@ -710,6 +710,31 @@
       head.append(logo, wb);
     }
     /* TitleStrip: the chosen word is the title, the others follow it in small letters */
+    /* ---------- motion (Motion.cs): only transform and opacity, springs, the chosen word flies into the title ---------- */
+    const SPRING = 'cubic-bezier(.22,1.18,.36,1)', EASE = 'cubic-bezier(.2,.8,.2,1)';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const kNow = () => { const r = root.getBoundingClientRect(); return r.width / (root.offsetWidth || 1) || 1; };
+    /* where the words of the title and of the widget list stand now */
+    function grab() { const m = new Map(), k = kNow(); root.querySelectorAll('.w3-t, .w3-wr > span').forEach(e => { const r = e.getBoundingClientRect(); if (r.width) m.set(e.textContent, { r, fs: parseFloat(getComputedStyle(e).fontSize), k }); }); return m; }
+    function play(el, from, to, ms, ease, origin) {
+      if (reduce || !el.animate) return;
+      el.animate([from, to || { transform: 'none', opacity: 1 }], { duration: ms, easing: ease || SPRING, fill: 'backwards' }).onfinish = null;
+      if (origin) el.style.transformOrigin = origin;
+    }
+    /* each word that was on the screen before moves from where it stood, the others come in quietly */
+    function flyMenu(was) {
+      if (!was) return;
+      const k = kNow();
+      menu.querySelectorAll('.w3-t').forEach((e, i) => {
+        const o = was.get(e.textContent), r = e.getBoundingClientRect();
+        if (o && r.width) {
+          const sc = o.fs / parseFloat(getComputedStyle(e).fontSize);
+          play(e, { transform: `translate(${(o.r.left - r.left) / k}px, ${(o.r.bottom - r.bottom) / k}px) scale(${sc})`, opacity: 1 }, null, 520, SPRING, '0 100%');
+          e.style.transformOrigin = '0 100%';
+        } else play(e, { transform: 'translateY(14px)', opacity: 0 }, null, 380 + i * 18, EASE);
+      });
+      const bk = menu.querySelector('.w3-back'); if (bk) play(bk, { transform: 'translateX(-16px)', opacity: 0 }, null, 360, EASE);
+    }
     function buildMenu() {
       menu.innerHTML = '';
       const strip = E('div', 'w3-strip');
@@ -781,8 +806,19 @@
       idx.forEach(i => { const b = E('button', i === sel ? 'on' : '', L(spec[i][0])); b.type = 'button'; b.onclick = () => { tabSel[cur] = i; const was = near; fillPage(); if ((i === 1) !== (sel === 1) && !was) buildLeft(); }; t.appendChild(b); });
       page.insertBefore(t, cards[0]);
       atPlace = sel === 1;
+      const pill = E('i', 'w3-pill'); t.appendChild(pill);
+      requestAnimationFrame(() => {
+        const on = t.querySelector('button.on'); if (!on) return;
+        const g = { x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight }, o = segWas[cur];
+        Object.assign(pill.style, { width: g.w + 'px', height: g.h + 'px', transform: `translate(${g.x}px, ${g.y}px)` });
+        if (o && (o.x !== g.x || o.y !== g.y)) play(pill, { transform: `translate(${o.x}px, ${o.y}px)`, width: o.w + 'px' }, { transform: `translate(${g.x}px, ${g.y}px)`, width: g.w + 'px' }, 420, SPRING);
+        else if (o) {} 
+        segWas[cur] = g;
+        if (o && o.sel !== sel) cards.forEach(c => { if (c.style.display !== 'none') play(c, { transform: 'translateY(8px)', opacity: 0 }, null, 320, EASE); });
+        segWas[cur].sel = sel;
+      });
     }
-    let atPlace = false;
+    let atPlace = false; const segWas = {};
 
     /* ---------- ScreenView: the game picture with the widgets on it ---------- */
     let scrn = null;
@@ -795,20 +831,24 @@
     function drawScreen() {
       const scr = scrn; if (!scr || !scr.isConnected) return;
       const layer = scr._layer, W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_) return;
-      const k = W_ / 1920; layer._k = k; layer.innerHTML = '';
+      const k = W_ / 1920; layer._k = k; const had = layer._had; layer._had = new Set(); layer.innerHTML = '';
       const mode = scr._mode, one = mode === 'place';
       WPAGES.filter(key => S[key].Enabled || mode === 'obs' || (one && key === cur)).forEach(key => {
         const w = S[key], cv = E('canvas', 'w3-pw' + (one && key !== cur ? ' dim' : '')); cv.dataset.k = key;
         const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
         const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };
-        cv._pos = pos; pos(); layer.appendChild(cv);
+        cv._pos = pos; pos(); layer.appendChild(cv); layer._had.add(key);
+        if (had && !had.has(key)) play(cv, { transform: 'scale(.86)', opacity: 0 }, null, 460, SPRING);
         if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
         if (one && key !== cur) return;
         cv.addEventListener('pointerdown', e => {
           e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, X0 = w.X, Y0 = w.Y; let moved = false;
           if (mode === 'edit') select(layer, key, cv);
-          const mv = ev => { const dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); fitIn(); pos(); hooks.moved && hooks.moved(key); if (mode !== 'list') select(layer, key, cv); xyNow(); };
-          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (!moved && mode === 'list') go(key); };
+          let last = null, raf = 0;
+          /* one move per frame, however often the mouse reports */
+          const step = () => { raf = 0; const ev = last, dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); fitIn(); pos(); hooks.moved && hooks.moved(key); if (mode !== 'list') select(layer, key, cv); xyNow(); };
+          const mv = ev => { last = ev; if (!moved && Math.hypot((ev.clientX - x0) / K / k, (ev.clientY - y0) / K / k) < 3) return; if (!moved) { moved = true; cv.classList.add('drag'); } if (!raf) raf = requestAnimationFrame(step); };
+          const up = () => { if (raf) { cancelAnimationFrame(raf); step(); } cv.classList.remove('drag'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (!moved && mode === 'list') go(key); };
           addEventListener('pointermove', mv); addEventListener('pointerup', up);
         });
         if (one) requestAnimationFrame(() => requestAnimationFrame(() => handles(layer, key, cv)));
@@ -901,6 +941,20 @@
       b.classList.add('w3-ico'); u.appendChild(b); left.appendChild(u);
       const st = styles(); if (st) left.appendChild(st);
     }
+    /* the widget grows out of its place on the screen into the big picture (ScreenView zoom) */
+    function zoomFrom(r0) {
+      const box = body.querySelector('.w3-prev'); if (!box || reduce) return;
+      let n = 0;
+      const wait = () => {
+        const cv = box.querySelector('canvas'), r = cv && cv.getBoundingClientRect();
+        if (!r || r.width < 4) { if (++n < 20) requestAnimationFrame(wait); return; }
+        const k = kNow(), sx = r0.width / r.width, sy = r0.height / r.height;
+        play(cv, { transform: `translate(${(r0.left - r.left) / k}px, ${(r0.top - r.top) / k}px) scale(${sx}, ${sy})`, opacity: .9 }, null, 620, SPRING, '0 0');
+        cv.style.transformOrigin = '0 0';
+        play(box, { opacity: .55 }, { opacity: 1 }, 380, EASE);
+      };
+      requestAnimationFrame(wait);
+    }
     /* the looks of a widget, chosen from pictures under it */
     /* the app's own style pictures, cut from its window: dark or light window, Russian or English names */
     function stylePic(w, i) { return B + 'assets/styles/' + w + '-' + i + '-' + (S.AppPalette === 6 ? 'light' : 'dark') + (S.Language === 'ru' ? '' : '-en') + '.webp' + V; }
@@ -960,9 +1014,14 @@
       if (p === cur) return;
       back.push(cur); fwd.length = 0;
       if (WPAGES.includes(cur) && !WPAGES.includes(p)) near = false;
+      const deeper = WPAGES.includes(p) && !WPAGES.includes(back[back.length - 1]), up = !WPAGES.includes(p) && WPAGES.includes(back[back.length - 1]);
+      const was = grab(), from = root.querySelector(`.w3-pw[data-k="${p}"]`), fromR = from && from.getBoundingClientRect();
       cur = p; if (WPAGES.includes(p)) lastW = p;
       buildMenu(); rebuildView();
-      body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+      flyMenu(was);
+      const dx = deeper ? 40 : up ? -40 : 0, kids = [...body.children];
+      kids.forEach((c, i) => play(c, { transform: `translate(${dx}px, ${dx ? 0 : 10}px)`, opacity: 0 }, null, 420 + i * 40, EASE));
+      if (deeper && fromR) zoomFrom(fromR);
     }
     function open(p) { go(p); }
     function retheme() { rebuild(); }
