@@ -163,6 +163,7 @@ html.cur-hover.cur-down .cur > .cur-dot { scale: .78; }
 .demo.out { animation: dout .45s var(--ease) forwards; }
 @keyframes din { from { opacity: 0; } } @keyframes dout { to { opacity: 0; } }
 html.demo-on body { overflow: hidden; }
+html.demo-full main, html.demo-full .nav, html.demo-full footer { visibility: hidden; }
 .d-screen { position: absolute; inset: 0; overflow: hidden; }
 .dw { position: absolute; transition: opacity .25s; }
 .dw.off { opacity: 0; pointer-events: none; }
@@ -178,7 +179,15 @@ html.demo-on body { overflow: hidden; }
 .d-open { position: absolute; right: 24px; bottom: 24px; }
 html.touch #demo, html.touch #tryYes { display: none !important; }
 @media (max-width: 999px) { #demo { display: none !important; } }
-.d-win.max { left: 0 !important; top: 0 !important; right: 0; width: 100vw; height: 100vh; translate: none; border-radius: 0; }
+.d-win.max { left: 0 !important; top: 0 !important; right: 0; width: 100vw !important; height: 100vh !important; translate: none; border-radius: 0; }
+.d-win .w3-head { cursor: default; }
+.d-rs { position: absolute; z-index: 20; }
+.d-rs.n, .d-rs.s { left: 10px; right: 10px; height: 8px; cursor: ns-resize; } .d-rs.n { top: -2px; } .d-rs.s { bottom: -2px; }
+.d-rs.e, .d-rs.w { top: 10px; bottom: 10px; width: 8px; cursor: ew-resize; } .d-rs.e { right: -2px; } .d-rs.w { left: -2px; }
+.d-rs.ne, .d-rs.nw, .d-rs.se, .d-rs.sw { width: 16px; height: 16px; } .d-rs.ne { top: -2px; right: -2px; cursor: nesw-resize; } .d-rs.sw { bottom: -2px; left: -2px; cursor: nesw-resize; }
+.d-rs.nw { top: -2px; left: -2px; cursor: nwse-resize; } .d-rs.se { bottom: -2px; right: -2px; cursor: nwse-resize; }
+.d-win.max .d-rs { display: none; }
+.d-win.sizing { transition: none; }
 .rl { padding-top: 72px; padding-bottom: 40px; } .rl p { color: var(--tx2); font-size: 19px; line-height: 1.55; margin: 14px 0 0; max-width: 760px; }
 
 /* snow: falls behind the page, settles on buttons and cards */

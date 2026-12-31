@@ -47,20 +47,20 @@
   const LT = { bg: 0xDFE0E2, nav: 0xF4F4F5, btn: 0xCFD0D3, line: 0xBCBDC1, k4: 0xB4B5B9, k5: 0x9B9CA0, off: 0x8B8C90, ink: 0x0A0A0B, tx: 0x0A0A0B, acc2: 0x3A3B3F, tx2: 0x2A2B2E, tx3: 0x4B4C50, dim: 0x66676B, pos: 0x22763A, oni: 0xFFFFFF, offi: 0x9C9DA2 };
   const DT = { bg: 0x0E0E10, nav: 0x1C1C1F, btn: 0x29292D, line: 0x35353A, k4: 0x414147, k5: 0x55565C, off: 0x606168, ink: 0xFFFFFF, tx: 0xFFFFFF, acc2: 0xD0D1D4, tx2: 0xDADBDE, tx3: 0xB9BABF, dim: 0x96979D, pos: 0x3DD68C, oni: 0x0A0A0B, offi: 0x96979D };
   /* T() in SettingsWindow.cs: the light and dark looks have their own tables, the other palettes are mixed from the overlay colours */
+  /* 2.10 SettingsWindow.Themes: paper, ink, quiet text, lines, buttons, accent, text on the accent */
+  const TH = { 6: ['#FFFFFF', '#0A0A0A', '#737880', '#E4E6E9', '#EFF0F2', '#0A0A0A', '#FFFFFF'], 2: ['#0E0E10', '#FFFFFF', '#8A8F97', '#26282C', '#1E2024', '#FFFFFF', '#0A0A0A'],
+    4: ['#0B1222', '#FFFFFF', '#8592B3', '#1C2944', '#17223B', '#2F6BFF', '#FFFFFF'], 1: ['#0F1A2C', '#FFFFFF', '#8A9ABA', '#213250', '#1B2A45', '#5B97FF', '#06101F'],
+    0: ['#211C17', '#FFF6EE', '#A89887', '#3A322A', '#322A23', '#E0805A', '#1C0F08'], 5: ['#1D0C10', '#FFFFFF', '#B58F95', '#3D1C22', '#33161C', '#F5384A', '#FFFFFF'],
+    3: ['#0B1A14', '#FFFFFF', '#87A799', '#1B3529', '#162C22', '#2FE08A', '#04150C'] };
+  const THO = [6, 2, 4, 1, 0, 5, 3];
   function theme(el) {
-    let v;
-    if (S.AppPalette === 6) v = LT;
-    else if (S.AppPalette === 2 || !(S.AppPalette >= 0 && D.pal[S.AppPalette])) v = DT;
-    else {
-      const c = D.pal[S.AppPalette], row = hex(c.RowBg), head = hex(c.HeaderBg), text = hex(c.Text), dim = hex(c.DimText), raw = hex(c.Accent), Wt = 0xffffff;
-      const acc = luma(raw) > 0.62 ? 0x4A4A4E : raw;
-      v = { bg: mix(row, Wt, .03), nav: mix(head, row, .6), btn: mix(row, Wt, .13), line: mix(row, Wt, .15), k4: mix(row, Wt, .21), k5: mix(row, Wt, .28), off: mix(row, Wt, .35),
-        ink: raw, tx: text, acc2: mix(acc, Wt, .3), tx2: mix(text, dim, .3), tx3: mix(text, dim, .55), dim, pos: hex(c.Positive), oni: luma(raw) > 0.62 ? mix(head, row, .6) : Wt, offi: dim };
-    }
+    const t = TH[S.AppPalette] || TH[2], n = t.map(hex), light = S.AppPalette === 6, far = light ? 0x1A2230 : 0xFFFFFF;
+    const v = { bg: n[0], tx: n[1], dim: n[2], line: n[3], btn: n[4], ink: n[5], oni: n[6], nav: mix(n[0], n[4], light ? .55 : .6),
+      k4: light ? 0xC9CDD3 : mix(n[0], far, .19), k5: light ? 0xB4B9C1 : mix(n[0], far, .27), off: light ? 0xA0A5AD : mix(n[0], far, .36),
+      tx2: mix(n[1], n[2], .3), tx3: mix(n[1], n[2], .55), acc2: mix(n[5], light ? 0xFFFFFF : 0, .2), pos: light ? 0x1C8443 : 0x3DD68C, offi: n[2] };
     for (const k in v) el.style.setProperty('--' + k, h6(v[k]));
-    el.classList.toggle('light', luma(v.bg) > 0.5);
+    el.classList.toggle('light', light);
   }
-
   /* ---------- tiny DOM helpers ---------- */
   function E(tag, cl, txt) { const e = document.createElement(tag); if (cl) e.className = cl; if (txt != null) e.textContent = txt; return e; }
   const ICON = {
@@ -116,14 +116,14 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=381';
-    const root = E('div', 'ssapp w2'); host.appendChild(root);
-    const head = E('div', 'w2-head'), body = E('div', 'w2-body'), bar = E('div', 'w2-bar');
-    root.append(head, body, bar);
-    let cur = 'standings', lastW = 'standings', hidden = false, page = E('div'), scroll = null, live = null, list = null;
+    const B = window.SS_BASE || '', V = '?v=403';
+    const root = E('div', 'ssapp w3'); host.appendChild(root);
+    const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
+    root.append(head, menu, body);
+    let cur = 'widgets', lastW = 'standings', hidden = false, page = E('div'), scroll = null, live = null, list = null, near = false;
     const back = [], fwd = [];
     const SETP = () => ru() ? ['behaviour', 'hotkeys', 'updates', 'meme'] : ['behaviour', 'hotkeys', 'updates'];
-    const view = p => WPAGES.includes(p) ? 'w' : p === 'profiles' ? 'p' : 'g';
+    const view = p => p === 'widgets' ? 'l' : WPAGES.includes(p) ? 'w' : p === 'profiles' ? 'p' : 'g';
     /* the contents grow and shrink with the window, like UpdateContentScale: base 1280 x 800, the spare side goes right */
     let K = 1;
     function fit() {
@@ -131,7 +131,8 @@
       const k = Math.max(0.5, Math.min(2.2, Math.floor(Math.min(w / 1280, h / 800) * 100) / 100));
       const nw = Math.round(w / k), nh = Math.round(h / k), was = root.offsetHeight;
       K = k; root.style.transform = 'scale(' + k + ')'; root.style.width = nw + 'px'; root.style.height = nh + 'px';
-      if (Math.abs(was - nh) > 1 && view(cur) !== 'g') rebuildView();
+      /* while the window is being resized only the scale follows; the page is laid out again once it stops */
+      if (Math.abs(was - nh) > 1 && view(cur) !== 'g') { clearTimeout(fit.t); fit.t = setTimeout(rebuildView, 160); }
     }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(host);
 
@@ -140,11 +141,11 @@
     function note(t) { return E('div', 'sa-note', t); }
     function label(l, d) { const s = E('div', 'sa-lbl'); s.appendChild(E('div', 'sa-l', l)); if (d) s.appendChild(E('div', 'sa-d', d)); return s; }
     function withTip(r, l) { const t = Tip(l); if (t) r.title = t; return r; }
-    function Row(l, ctl, d) { const r = E('div', 'sa-row'); r.append(label(l, d), ctl); return withTip(r, l); }
+    function Row(l, ctl, d) { const r = E('div', 'sa-row'); r.append(label(l, d), ctl); withTip(r, l); if (d && !r.title) r.title = d; return r; }
     function group(title) {
       const card = E('div', 'sa-card');
       card.dataset.t = title || '';
-      if (title) card.appendChild(E('div', 'sa-gh', title.toUpperCase()));
+      if (title) card.appendChild(E('div', 'sa-gh', title));
       const rows = E('div', 'sa-rows'); card.appendChild(rows); page.appendChild(card); return rows;
     }
     function sw(get, set) {
@@ -253,15 +254,29 @@
       page.appendChild(h);
     }
     function streak() {
-      const c = E('div', 'sa-streak');
+      /* the Streak tab in the demo: nine days in a row, the last 17 weeks, hours (the app shows its own demo numbers too) */
+      const c = E('div', 'sa-streak'), days = 9, en = S.Language !== 'ru';
       c.innerHTML = '<div class="fire"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></div>';
-      const t = E('div', 'st'); t.appendChild(E('div', 'big')).innerHTML = '0 <span></span>';
-      $('span', t).textContent = ru() ? 'дней подряд' : 'days in a row';
-      const lines = ru() ? ['Огонёк ещё не зажжён', 'Лучший стрик: 0 · в этом месяце: 0 дн.', '❄ ❄ ❄  Заморозки 0/3 · новая через 7 дн.', 'Заезжай в iRacing, чтобы зажечь огонёк. Каждый день подряд делает его ярче.']
-        : ['The flame is not lit yet', 'Best streak: 0 · this month: 0 days', '❄ ❄ ❄  Freezes 0/3 · next in 7 days', 'Drive in iRacing to light the flame. Every day in a row makes it brighter.'];
-      lines.forEach((l, i) => t.appendChild(E('div', 'l' + i, l)));
-      const g = E('div', 'grid'); for (let i = 0; i < 7 * 20; i++) g.appendChild(E('i'));
-      c.append(t, g); return c;
+      const t = E('div', 'st'), big = E('div', 'days'); big.append(E('b', null, String(days)), E('span', null, en ? 'days in a row' : 'дней подряд'));
+      t.append(big, E('div', 'l1', L('st.best').replace('{0}', days).replace('{1}', days)));
+      const cal = E('div', 'cal'), today = new Date(), wd = (today.getDay() + 6) % 7, weeks = 18, start = new Date(today); start.setDate(today.getDate() - wd - (weeks - 1) * 7);
+      const mon = E('div', 'mon'), grid = E('div', 'grid'), lab = E('div', 'wd');
+      (en ? ['Mo', '', 'We', '', 'Fr', '', ''] : ['Пн', '', 'Ср', '', 'Пт', '', '']).forEach(x => lab.appendChild(E('span', null, x)));
+      let lastM = -1;
+      for (let w = 0; w < weeks; w++) {
+        const d0 = new Date(start); d0.setDate(start.getDate() + w * 7);
+        const m = E('span'); if (d0.getMonth() !== lastM && d0.getDate() <= 7) { m.textContent = d0.toLocaleDateString(en ? 'en-GB' : 'ru-RU', { month: 'short' }).replace('.', ''); lastM = d0.getMonth(); } mon.appendChild(m);
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(d0); d.setDate(d0.getDate() + i); const ago = Math.round((today - d) / 864e5);
+          const cell = E('i', ago < 0 ? 'fut' : ago < days ? (ago === 4 ? 'frz' : 'on') : ''); grid.appendChild(cell);
+        }
+      }
+      cal.append(E('span'), mon, lab, grid);
+      const fz = E('div', 'l2', '❄ ❄ ❄  ' + L('st.freezes').replace('{0}', 1).replace('{1}', 3) + ' · ' + L('st.nextfreeze').replace('{0}', 5));
+      const hrs = E('div', 'hrs'); [['16 h 27 min', 'st.total'], ['16 h 27 min', 'st.month'], ['12 h 42 min', 'st.week']].forEach(([v, k]) => { const x = E('div'); x.append(E('b', null, en ? v : v.replace(' h ', ' ч ').replace('min', 'мин')), E('span', null, L(k))); hrs.appendChild(x); });
+      const since = new Date(today); since.setDate(today.getDate() - 8);
+      c.append(t, cal, fz, hrs, E('div', 'w3-note', L('st.since').replace('{0}', since.toLocaleDateString(en ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }))));
+      return c;
     }
     /* Colours(): every colour of one widget as tiles, a per-colour undo, back to the preset, same for all */
     function Colours(w) {
@@ -291,17 +306,20 @@
     }
     function Common(w) { Common0(w); Colours(w); }
     function Common0(w) {
+      if (w === S.meme) return;
       const g = group(null);
-      g.appendChild(Check(L('c.enabled'), () => w.Enabled, v => { w.Enabled = v; widgetChanged(); if (list) list.refresh(); }));
-      g.appendChild(Row(L('c.scale'), Slider(() => w.Scale, v => w.Scale = v, 0.4, 3, '0.00')));
-      if (w !== S.meme) g.appendChild(Row(L('c.bgopacity'), Slider(() => w.BgOpacity, v => w.BgOpacity = v, 0, 1, '0%', true)));
-      if (w !== S.meme) g.appendChild(Row(L('mon.row'), Segment([L('mon.free'), L('mon.left'), L('mon.center'), L('mon.right')], Math.max(-1, Math.min(2, w.Monitor)) + 1, i => w.Monitor = i - 1), L('mon.rowd')));
-      if (w !== S.spotter && w !== S.meme) g.appendChild(Row(L('c.fontsize'), Number_(() => w.FontSize, v => w.FontSize = v, 8, 28, 1)));
-      const al = E('div', 'sa-wrap'); ['al.left', 'al.hcenter', 'al.right', 'al.top', 'al.vcenter', 'al.bottom'].forEach(k => al.appendChild(Btn(L(k), () => hooks.align && hooks.align(cur, k))));
-      g.appendChild(Row(L('c.align'), al));
-      g.appendChild(Row(L('c.position'), E('div', 'sa-val', 'X ' + Math.round(w.X) + '  Y ' + Math.round(w.Y) + '  ·  ' + Math.round(w.Scale * 100) + '%')));
-      g.appendChild(Btn(L('c.resetpos'), () => hooks.reset && hooks.reset(cur)));
-      g.appendChild(note(L('c.edithint')));
+      g.appendChild(Row(L('c.bgopacity'), Slider(() => w.BgOpacity, v => w.BgOpacity = v, 0, 1, '0%', true)));
+      if (w !== S.spotter) g.appendChild(Row(L('c.fontsize'), Number_(() => w.FontSize, v => w.FontSize = v, 8, 28, 1)));
+    }
+    /* SettingsWidgets.Place: size, alignment, coordinates, reset, move over the game */
+    function PlaceCard(w) {
+      const g = group(L('one.place'));
+      g.appendChild(Row(L('one.size'), Slider(() => w.Scale, v => { w.Scale = v; hooks.moved && hooks.moved(cur); drawScreen(); }, 0.4, 3, '0.00')));
+      const al = E('div', 'sa-align'); ['al.left', 'al.hcenter', 'al.right', 'al.top', 'al.vcenter', 'al.bottom'].forEach(k => al.appendChild(Btn(L(k), () => { hooks.align && hooks.align(cur, k); setTimeout(() => { drawScreen(); xy.textContent = 'X ' + Math.round(w.X) + '   Y ' + Math.round(w.Y); }, 30); })));
+      const ab = E('div', 'sa-ablock'); ab.append(E('div', 'sa-l', L('c.align')), al); g.appendChild(ab);
+      const xy = E('div', 'sa-val', 'X ' + Math.round(w.X) + '   Y ' + Math.round(w.Y)); g.appendChild(Row(L('one.xy'), xy)); g._xy = xy;
+      g.appendChild(Row(L('c.resetpos'), Btn(L('bt.reset'), () => { hooks.reset && hooks.reset(cur); setTimeout(() => { drawScreen(); xy.textContent = 'X ' + Math.round(w.X) + '   Y ' + Math.round(w.Y); }, 30); })));
+      g.appendChild(Row(L('one.desk'), Btn(L(S.Locked ? 'act.move' : 'win.moved'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); fillPage(); }), L('c.edithint')));
     }
     const NF = () => [L('nf.0'), L('nf.1'), L('nf.2'), L('nf.3')];
     const DECS = ['0.1', '0.01', '0.001'], RS = [0, .1, .2, .5, 1];
@@ -320,10 +338,6 @@
       });
       return w;
     }
-    function TableStyle(w, set) {
-      const g = group(L('ts.title'));
-      g.appendChild(Pictures([0, 1, 2, 3].map(i => [i, L('ts.' + i), B + 'assets/styles/' + set + '-' + i + '.webp' + V]), cl(w.Style, 0, 3), i => { w.Style = i; }, 'two'));
-    }
     function Rating(s) {
       const rf = group(L('lk.rating')), nf = ['', 'ru', 'by'];
       rf.appendChild(Row(L('g.irfmt'), Segment(['1.8k', '1800', '1k'], cl(s.IrFormat, 0, 2), i => s.IrFormat = i)));
@@ -336,53 +350,86 @@
     }
     const P = {
       look() {
-        const pg = group(L('lk.app')), pw = E('div', 'sa-wrap');
-        pw.appendChild(tile(D.pal[6], L('theme.6'), () => { S.AppPalette = 6; retheme(); }, S.AppPalette === 6));
-        pw.appendChild(tile(D.pal[2], L('theme.dark'), () => { S.AppPalette = 2; retheme(); }, S.AppPalette === 2));
-        [4, 1, 0, 5, 3].forEach(k => pw.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.AppPalette = k; retheme(); }, S.AppPalette === k)));
-        pg.append(pw, note(L('lk.appd')));
-        pg.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
-        pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
-        const pr = group(L('lk.presets')), pt = E('div', 'sa-wrap');
-        [6, 2, 4, 1, 0, 5, 3].forEach(k => pt.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); changed(); rebuildView(); })));
-        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
-        save.append(nm, Btn(L('my.save'), () => say(ru() ? 'В программе пресет сохранится под этим именем' : 'In the app the preset is saved under this name')));
-        pt.appendChild(save); pr.append(pt, note(L('lk.presetsd')));
-        const own = WPAGES.filter(k => S[k] && S[k].Own);
-        if (own.length) pr.appendChild(Row(L('lk.own'), Btn(L('lk.ownreset'), () => { own.forEach(k => S[k].Own = null); changed(); rebuildView(); }), own.map(k => L('w.' + k)).join(', ')));
-        const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
+        /* 3.0 SettingsLook.PageLook: window cards, overlay cards, then two halves */
+        const th = S.AppPalette === 6 ? 'light' : 'dark';
+        const cards = (list) => { const w = E('div', 'w3-themes'); list.forEach(([src, name, on, pick]) => { const b = E('button', 'w3-th' + (on ? ' on' : '')); b.type = 'button'; const im = E('img', 'pf'); im.src = src; im.alt = ''; b.append(im, E('span', null, name)); b.onclick = pick; w.appendChild(b); }); return w; };
+        page.appendChild(E('div', 'w3-h2', L('lk.window')));
+        page.appendChild(cards(THO.map(k => [B + 'assets/w3/win-' + k + '-' + th + '.webp' + V, L('theme.' + k), S.AppPalette === k, () => { S.AppPalette = k; retheme(); }])));
+        page.appendChild(E('div', 'w3-h2', L('lk.overlays')));
+        const same = (a, b) => ['RowBg', 'Text', 'Accent', 'PlayerBg', 'HeaderBg'].every(p => sameC(a[p], b[p]));
+        page.appendChild(cards(THO.map(k => [B + 'assets/w3/pal-' + k + '-' + th + '.webp' + V, L('theme.' + k), same(S.Colors, D.pal[k]), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); changed(); rebuildView(); }])));
+        const halves = E('div', 'w3-halves'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        const keep = page; page = A;
+        const t = group(null), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
         const lw = E('div', 'sa-langs'); LANGS.forEach(([c, n]) => { const b = Btn(n, () => setLang(c), S.Language === c); lw.appendChild(b); });
-        t.appendChild(Row(L('g.language'), lw));
+        t.appendChild(Row(L('g.language'), lw, L('pg.look')));
+        page = Bh;
+        const r = group(null);
+        r.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
+        r.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
+        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
+        save.append(nm, Btn(L('pf.asksave'), () => say(ru() ? 'В программе цвета сохранятся под этим именем' : 'In the app the colours are saved under this name')));
+        r.appendChild(Row(L('my.save'), save, L('my.namehint')));
+        const own = WPAGES.filter(k => S[k] && S[k].Own);
+        if (own.length) r.appendChild(Row(L('lk.own'), Btn(L('lk.ownreset'), () => { own.forEach(k => S[k].Own = null); changed(); rebuildView(); }), own.map(k => L('w.' + k)).join(', ')));
+        page = keep;
       },
-      streak() { group(null).appendChild(streak()); },
+      streak() {
+        /* 3.0: flame, calendar and hours on the left, recent races on the right (demo numbers, like the app's own demo) */
+        const halves = E('div', 'w3-halves w3-st'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(streak());
+        const rc = E('div', 'w3-rc'); Bh.appendChild(rc);
+        rc.append(E('div', 'w3-h2', L('rc.title')), E('div', 'w3-note', L('rc.wait')));
+        const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString(S.Language === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long' }); };
+        [[2, 'Mount Panorama Circuit', 'Liam Murphy', '2:02.951', 2, 23, 0, null, 'soon'], [1, 'Nürburgring Grand-Prix-Strecke', null, '1:54.206', 1, 25, 1, 67],
+         ['DNF', 'Watkins Glen International', 'left', '1:45.630', 0, 24, 1, -36], [5, 'Red Bull Ring', 'Anna Kowalska', '1:29.744', 5, 12, 1, null, 'norate'],
+         [2, 'Suzuka International Racing Course', 'Kenji Sato', '2:01.377', 5, 21, 2, 42], [3, 'Circuit de Spa-Francorchamps', 'Alexander van der Westhuizen', '2:18.402', 3, 24, 4, 35]]
+          .forEach(([p, track, win, lap, pos, of, ago, ir, tag]) => {
+            const c = E('div', 'w3-race' + (p === 1 ? ' gold' : p === 3 ? ' bronze' : p === 'DNF' ? ' dnf' : '')), n = E('div', 'n', String(p)), m = E('div', 'm');
+            m.append(E('b', null, track), E('span', null, win === 'left' ? L('rc.left') : win ? L('rc.winner').replace('{0}', win) : L('rc.win')),
+              E('span', 'q', lap + ' · ' + L('rc.place').replace('{0}', pos || of).replace('{1}', of) + ' · ' + day(ago)));
+            const r = E('div', 'r');
+            if (tag) r.appendChild(E('span', 'q', L(tag === 'soon' ? 'rc.soon' : 'rc.norate')));
+            else r.appendChild(E('span', ir > 0 ? 'up' : 'dn', 'iR ' + (ir > 0 ? '+' : '') + ir));
+            c.append(n, m, r); rc.appendChild(c);
+          });
+      },
       paints() {
-        const s = S.Paints, g = group(L('tp.title'));
-        g.appendChild(Check(L('tp.on'), () => s.Enabled, v => s.Enabled = v, L('tp.ond')));
+        /* 3.0 SettingsPaints: the paints on the left, the settings on the right */
+        const s = S.Paints, halves = E('div', 'w3-halves w3-pt'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(E('div', 'w3-note w3-lead', L(s.Enabled ? 'tp.empty' : 'tp.start')));
+        const keep = page; page = Bh;
+        const m = E('div', 'w3-master'); m.append(E('span', null, L('tp.on')), sw(() => s.Enabled, v => { s.Enabled = v; fillPage(); })); page.appendChild(m);
+        const g = group(null);
+        g.appendChild(E('div', 'sa-val sa-txt', s.Enabled ? L('tp.s.wait') : L('tp.s.off')));
         g.appendChild(Check(L('tp.helmets'), () => s.Helmets, v => s.Helmets = v, L('tp.helmetsd')));
         g.appendChild(Check(L('tp.suits'), () => s.Suits, v => s.Suits = v));
         g.appendChild(Check(L('tp.clean'), () => s.CleanUp, v => s.CleanUp = v, L('tp.cleand')));
-        g.appendChild(Row(L('tp.state'), E('div', 'sa-val', s.Enabled ? (ru() ? 'Ждёт сессию в iRacing' : 'Waiting for an iRacing session') : L('tp.s.off'))));
-        const b = E('div', 'sa-wrap'); b.append(Btn(L('tp.mine'), () => say(ru() ? 'В программе скачаются твои ливреи' : 'In the app this downloads your paints'), true), Btn(L('tp.folder')), Btn(L('tp.delete')));
-        g.appendChild(b); g.appendChild(note(L('tp.mined')));
-        group(null).appendChild(note(L('tp.note')));
+        g.appendChild(Row(L('tp.mine'), Btn(L('bt.update'), () => say(L('tp.nomine'))), L('tp.mined')));
+        g.appendChild(Row(L('tp.siterow'), Btn(L('obs.open'), () => window.open('https://www.tradingpaints.com', '_blank', 'noopener')), L('tp.site')));
+        g.appendChild(Row(L('bt.paints'), Btn(L('obs.open')), L('tp.folder')));
+        g.appendChild(Row(L('tp.delete'), Btn(L('vo.del'))));
+        g.appendChild(note(L('tp.note')));
+        page = keep;
       },
       obs() {
-        const o = S.Obs, g = group(L('obs.server'));
-        g.appendChild(Check(L('obs.on'), () => o.Enabled, v => { o.Enabled = v; rebuild(); }, L('obs.ond')));
-        g.appendChild(Row(L('obs.port'), Number_(() => o.Port, v => o.Port = v, 1024, 65535, 1), L('obs.portd')));
-        g.appendChild(Row(L('obs.fps'), Number_(() => o.Fps, v => o.Fps = v, 5, 60, 5), L('obs.fpsd')));
-        g.appendChild(Row(L('obs.scale'), Slider(() => o.Scale, v => o.Scale = v, .5, 3, '0.00'), L('obs.scaled')));
-        g.appendChild(Row(L('obs.opacity'), Slider(() => o.Opacity, v => o.Opacity = v, .1, 1, '0%', true)));
-        const st = E('div', 'sa-status' + (o.Enabled ? '' : ' off'), o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')); g.appendChild(st);
-        const u = group(L('obs.urls'));
-        ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'chat'].forEach(k => {
-          const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap sa-url'), tb = E('input'); tb.value = url; tb.readOnly = true;
-          const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); cp.textContent = '✓ ' + L('obs.copy'); });
+        /* 3.0: a picture of the screen with numbered steps on the left, the switch and the links on the right */
+        const o = S.Obs, halves = E('div', 'w3-halves w3-ob'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(makeScreen('obs', 'obs'));
+        const steps = E('ol', 'w3-steps'); [1, 2, 3].forEach(i => steps.appendChild(E('li', null, L('obs.step' + i)))); A.append(steps, E('div', 'w3-note', L('obs.same')));
+        const keep = page; page = Bh;
+        const m = E('div', 'w3-master'); m.append(E('span', null, L('obs.server')), sw(() => o.Enabled, v => { o.Enabled = v; fillPage(); })); page.appendChild(m);
+        page.appendChild(E('div', 'w3-note', o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')));
+        page.appendChild(E('div', 'w3-h2', L('obs.urls')));
+        const u = group(null);
+        WPAGES.forEach(k => {
+          const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap');
+          const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); o.Enabled = true; cp.textContent = '✓ ' + L('obs.copy'); });
           const op = Btn(L('obs.open')); op.disabled = !o.Enabled;
-          sp.append(tb, cp, op); u.appendChild(Row(L('w.' + k), sp));
+          sp.append(cp, op); u.appendChild(Row(L('w.' + k), sp));
         });
-        u.appendChild(note(L('obs.help')));
+        page = keep;
       },
       hotkeys() {
         const hk = group(L('hk.title'));
@@ -397,25 +444,38 @@
         c.appendChild(Row(L('close.row'), Segment([L('close.ask'), L('close.tray'), L('close.quit')], cl(S.CloseAction, 0, 2), i => S.CloseAction = i), L('close.help').replace('{0}', S.Hotkeys[2])));
       },
       behaviour() {
+        /* 2.10 SettingsPages.PageBehaviour: two halves */
+        const halves = E('div', 'w3-halves'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        const keep = page; page = A;
         const st = group(L('bh.start'));
         st.appendChild(Check(L('g.autostart'), () => S.AutoStart, v => S.AutoStart = v, L('bhd.autostart')));
-        const g = group(L('bh.show'));
-        g.appendChild(Check(L('g.locked'), () => S.Locked, v => { S.Locked = v; rebuild(); hooks.lock && hooks.lock(!v); }, L('bhd.locked')));
-        g.appendChild(Check(L('g.incar'), () => S.OnlyWhenInCar, v => S.OnlyWhenInCar = v, L('bhd.incar')));
-        const mg = group(L('mon.title')), sw_ = screen.width, sh = screen.height;
+        st.appendChild(Check(L('g.incar'), () => S.OnlyWhenInCar, v => S.OnlyWhenInCar = v, L('bhd.incar')));
+        st.appendChild(Row(L('close.row'), Segment([L('close.ask'), L('close.tray'), L('close.quit')], cl(S.CloseAction, 0, 2), i => S.CloseAction = i), L('close.help').replace('{0}', S.Hotkeys[2])));
+        const pf = group(L('bh.perf'));
+        pf.appendChild(Row(L('g.refresh'), Number_(() => S.RefreshHz, v => S.RefreshHz = v, 2, 60, 1), L('bhd.refresh')));
+        pf.appendChild(Check(L('g.hw'), () => S.HardwareRendering, v => S.HardwareRendering = v, L('bhd.hw')));
+        const mg = group(L('mon.title')), sw_ = window.screen.width, sh = window.screen.height;
         mg.appendChild(E('div', 'sa-val sa-txt', ru() ? `Один монитор ${sw_}×${sh}` : `One display ${sw_}×${sh}`));
-        [['mon.left', 0], ['mon.center', 1], ['mon.right', 0]].forEach(([k, real]) => mg.appendChild(Row(L(k), E('div', 'sa-val', real ? `X 0, Y 0, ${sw_}×${sh}` : L('mon.none')))));
-        mg.appendChild(Btn(L('mon.redetect'))); mg.appendChild(note(L('mon.help')));
-        const p = group(L('bh.perf'));
-        p.appendChild(Row(L('g.refresh'), Number_(() => S.RefreshHz, v => S.RefreshHz = v, 2, 60, 1), L('bhd.refresh')));
-        p.appendChild(Check(L('g.hw'), () => S.HardwareRendering, v => S.HardwareRendering = v, L('bhd.hw')));
-        const f = group(L('bh.files')), bp = E('div', 'sa-wrap');
-        bp.append(Btn(L('g.openfolder')), Btn(L('g.shortcut')), Btn(L('g.reset'), () => { if (confirm(L('g.resetask'))) say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to defaults'); }));
-        f.appendChild(bp);
-        /* the last thing on the page (2.5+), with LMU and ACC in 2.8: the experimental widgets are not in the web copy */
-        const ex = group(L('bh.exp'));
-        ex.appendChild(Check(L('g.exp'), () => !!S.Experimental, v => { S.Experimental = v; if (v) say(ru() ? 'В программе внизу списка появится группа «Экспериментальные». В демо на сайте их нет' : 'In the app an Experimental group appears at the bottom of the widget list. The demo on the site does not have them'); }, L('bhd.exp')));
-        ex.appendChild(note(L('bhd.exp2')));
+        mg.appendChild(Row(L('mon.redetect'), Btn(L('mon.redetect')))); mg.appendChild(note(L('mon.help')));
+        page = Bh;
+        const hk = group(L('hk.title'));
+        for (let i = 0; i < 3; i++) {
+          const b = Btn(S.Hotkeys[i] || '—'); b.classList.add('sa-hk');
+          b.onclick = () => { b.textContent = ru() ? 'Нажми сочетание…' : 'Press the keys…'; const f = e => { e.preventDefault(); if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return; removeEventListener('keydown', f, true); if (e.key === 'Escape') { b.textContent = S.Hotkeys[i]; return; } const k = [e.ctrlKey && 'Ctrl', e.shiftKey && 'Shift', e.altKey && 'Alt', e.key.length === 1 ? e.key.toUpperCase() : e.key].filter(Boolean).join('+'); S.Hotkeys[i] = k; b.textContent = k; }; addEventListener('keydown', f, true); };
+          hk.appendChild(Row(L('hk.a' + i), b));
+        }
+        hk.appendChild(Row(L('hk.reset'), Btn(L('bt.reset'), () => { S.Hotkeys = ['Ctrl+Shift+L', 'Ctrl+Shift+H', 'Ctrl+Shift+S']; fillPage(); })));
+        const u = group(L('u.title')), t = E('span', 'sa-d');
+        u.appendChild(Row(L('u.version').replace('{0}', D.ver || ''), Btn(L('u.check'), () => { t.textContent = ru() ? 'У тебя последняя версия' : 'You have the latest version'; u.appendChild(t); })));
+        u.appendChild(Check(L('u.auto'), () => S.AutoUpdate, v => S.AutoUpdate = v, L('ud.auto')));
+        u.appendChild(Row(L('news.title'), Btn(L('bt.show'), () => say(ru() ? 'В программе откроется окно «Что нового»' : 'In the app the What\'s new window opens'))));
+        const f = group(L('bh.files'));
+        f.appendChild(Row(L('bt.folder'), Btn(L('obs.open')), L('g.openfolder')));
+        f.appendChild(Row(L('g.shortcut'), Btn(L('bt.make'))));
+        f.appendChild(Row(L('tour.again'), Btn(L('bt.show'))));
+        f.appendChild(Row(L('g.reset'), Btn(L('bt.reset'), () => say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to defaults'))));
+        if (ru() && S.meme) f.appendChild(Row(L('tab.meme'), Btn(L('obs.open'), () => go('meme'))));
+        page = keep;
       },
       updates() {
         const u = group(L('u.title'));
@@ -436,7 +496,7 @@
         Common(s);
       },
       standings() {
-        const s = S.standings; Common(s); TableStyle(s, 'standings');
+        const s = S.standings; Common(s);
         const r = group(L('c.rows'));
         r.appendChild(Row(L('s.order'), Segment([L('s.order.live'), L('s.order.line')], s.LiveStandings ? 0 : 1, i => s.LiveStandings = i === 0)));
         r.appendChild(Row(L('s.leaders'), Number_(() => s.Leaders, v => s.Leaders = v, 0, 20, 1)));
@@ -469,7 +529,7 @@
           ['Humidity', 'h.humidity', 'HdrHumidity'], ['BrakeBias', 'h.bb', 'HdrBrakeBias'], ['Sof', 'h.sof', 'HdrSof'], ['Drivers', 'h.drivers', 'HdrDrivers'], ['Rubber', 'h.rubber', 'HdrRubber'], ['Track', 'h.track', 'HdrTrack']], 'HdrOrder', s));
       },
       relative() {
-        const s = S.relative; Common(s); TableStyle(s, 'relative');
+        const s = S.relative; Common(s);
         const r = group(L('c.rows'));
         r.appendChild(Row(L('r.ahead'), Number_(() => s.Ahead, v => s.Ahead = v, 0, 15, 1)));
         r.appendChild(Row(L('r.behind'), Number_(() => s.Behind, v => s.Behind = v, 0, 15, 1)));
@@ -505,13 +565,6 @@
       },
       spotter() {
         const s = S.spotter; Common(s); const radar = s.Style === 4, both = s.Style === 5, th = 'dark';
-        const sg = group(L('sp.style'));
-        sg.appendChild(note(L('sp.quali')));
-        sg.appendChild(Pictures([[3, L('sp.style.3'), B + 'assets/rec/spotter-' + th + '.webp' + V], [4, L('sp.style.4'), B + 'assets/rec/radar-' + th + '.webp' + V], [5, L('sp.style.5'), B + 'assets/rec/both-' + th + '.webp' + V]], both ? 5 : radar ? 4 : 3, v => {
-          if (v === 5 && s.Style !== 5 && !s.RadarPlaced) { s.RadarHeight = s.BarHeight; s.RadarPlaced = true; }
-          s.Style = v; setTimeout(fillPage, 0); }, 'three'));
-        if (both) sg.appendChild(note(L('sp.both')));
-        if (radar || both) sg.appendChild(note(L('sp.radard')));
         const g = group(L('tab.spotter'));
         g.appendChild(Row(L(radar ? 'sp.radar' : 'sp.height'), Number_(() => s.BarHeight, v => s.BarHeight = v, 60, 800, 10)));
         if (!radar) {
@@ -523,6 +576,9 @@
         if (radar || both) g.appendChild(Row(L('sp.range'), Number_(() => s.RangeM || 20, v => s.RangeM = v, 5, 60, 1)));
         g.appendChild(Row(L('sp.carlen'), Number_(() => s.CarLengthM, v => s.CarLengthM = v, 3, 6, .1)));
         g.appendChild(Check(L('sp.guides'), () => s.ShowGuides, v => s.ShowGuides = v));
+        g.appendChild(note(L('sp.quali')));
+        if (both) g.appendChild(note(L('sp.both')));
+        if (radar || both) g.appendChild(note(L('sp.radard')));
       },
       inputs() {
         const s = S.inputs; Common(s); const g = group(L('tab.inputs'));
@@ -637,6 +693,66 @@
         g.appendChild(note(L('pc.help')));
       },
     };
+
+    /* ---------- the 2.10 shell (UI/SettingsShell.cs, TitleStrip.cs, ScreenView.cs) ---------- */
+    function svg(d, cls) { const s = glyph(d); if (cls) s.classList.add(cls); return s; }
+    const MENU = ['widgets', 'profiles', 'look', 'paints', 'obs', 'streak', 'behaviour'];
+    const tabOf = p => WPAGES.includes(p) ? 'widgets' : p === 'meme' ? 'behaviour' : p;
+    function buildHead() {
+      head.innerHTML = '';
+      const logo = E('div', 'w3-logo');
+      logo.innerHTML = '<svg viewBox="0 0 24 22"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>';
+      logo.append(E('span', null, 'SlipStream'), E('i', 'w3-dot'));
+      logo.lastChild.title = L('g.demoon');
+      const wb = E('div', 'w3-win');
+      const sn = E('button', 'w3-ib' + (S.Snow ? '' : ' dim')); sn.type = 'button'; sn.title = ru() ? 'Снег' : 'Snow';
+      sn.appendChild(svg(SNOW)); sn.onclick = () => { S.Snow = !S.Snow; sn.classList.toggle('dim', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; }; wb.appendChild(sn);
+      [['M3,8 H13', 'min'], ['M3,3 H13 V13 H3 Z', 'max'], ['M3,3 L13,13 M13,3 L3,13', 'close']].forEach(([d, h]) => { const b = E('button', 'w3-ib'); b.type = 'button'; b.appendChild(svg(d)); b.onclick = () => hooks[h] && hooks[h](); wb.appendChild(b); });
+      head.append(logo, wb);
+    }
+    /* TitleStrip: the chosen word is the title, the others follow it in small letters */
+    /* ---------- motion (Motion.cs): only transform and opacity, springs, the chosen word flies into the title ---------- */
+    const SPRING = 'cubic-bezier(.22,1.18,.36,1)', EASE = 'cubic-bezier(.2,.8,.2,1)';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const kNow = () => { const r = root.getBoundingClientRect(); return r.width / (root.offsetWidth || 1) || 1; };
+    /* where the words of the title and of the widget list stand now */
+    function grab() { const m = new Map(), k = kNow(); root.querySelectorAll('.w3-t, .w3-wr > span').forEach(e => { const r = e.getBoundingClientRect(); if (r.width) m.set(e.textContent, { r, fs: parseFloat(getComputedStyle(e).fontSize), k }); }); return m; }
+    function play(el, from, to, ms, ease, origin) {
+      if (reduce || !el.animate) return;
+      el.animate([from, to || { transform: 'none', opacity: 1 }], { duration: ms, easing: ease || SPRING, fill: 'backwards' }).onfinish = null;
+      if (origin) el.style.transformOrigin = origin;
+    }
+    /* each word that was on the screen before moves from where it stood, the others come in quietly */
+    function flyMenu(was) {
+      if (!was) return;
+      const k = kNow();
+      menu.querySelectorAll('.w3-t').forEach((e, i) => {
+        const o = was.get(e.textContent), r = e.getBoundingClientRect();
+        if (o && r.width) {
+          const sc = o.fs / parseFloat(getComputedStyle(e).fontSize);
+          play(e, { transform: `translate(${(o.r.left - r.left) / k}px, ${(o.r.bottom - r.bottom) / k}px) scale(${sc})`, opacity: 1 }, null, 520, SPRING, '0 100%');
+          e.style.transformOrigin = '0 100%';
+        } else play(e, { transform: 'translateY(14px)', opacity: 0 }, null, 380 + i * 18, EASE);
+      });
+      const bk = menu.querySelector('.w3-back'); if (bk) play(bk, { transform: 'translateX(-16px)', opacity: 0 }, null, 360, EASE);
+    }
+    function buildMenu() {
+      menu.innerHTML = '';
+      const strip = E('div', 'w3-strip');
+      if (WPAGES.includes(cur)) {
+        const bk = E('button', 'w3-back'); bk.type = 'button'; bk.appendChild(svg('M10,3 L5,8 L10,13')); bk.title = L('tab.widgets'); bk.onclick = () => go('widgets');
+        strip.appendChild(bk);
+        WPAGES.forEach(k => { const b = E('button', 'w3-t' + (k === cur ? ' on' : '') + (S[k].Enabled ? '' : ' off'), L('w.' + k)); b.type = 'button'; b.onclick = () => go(k); strip.appendChild(b); });
+      } else {
+        const on = tabOf(cur);
+        MENU.forEach(t => { const b = E('button', 'w3-t' + (t === on ? ' on' : ''), L('tab.' + t)); b.type = 'button'; b.onclick = () => go(t); strip.appendChild(b); });
+      }
+      menu.appendChild(strip);
+      requestAnimationFrame(() => { const o = strip.querySelector('.on'); if (o && o.offsetLeft + o.offsetWidth > strip.clientWidth) strip.scrollLeft = o.offsetLeft - 60; });
+    }
+    let noteT; const toast = E('div', 'sa-toast'); root.appendChild(toast);
+    function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => toast.classList.remove('show'), 2400); }
+    function widgetChanged(k) { if (list && list.refresh) list.refresh(); const key = k || cur; if (WPAGES.includes(key)) hooks.widget && hooks.widget(key, S[key].Enabled); }
     function tile(pc, name, apply, current) {
       if (current === undefined) current = ['Accent', 'RowBg', 'PlayerBg', 'Text'].every(k => pc[k] === S.Colors[k]);
       const t = E('button', 'sa-tile' + (current ? ' on' : '')); t.type = 'button';
@@ -645,107 +761,38 @@
       const a = E('i'), b = E('i'); a.style.background = c('Accent'); b.style.background = c('PlayerBg');
       t.append(a, b, E('span', null, name)); t.onclick = apply; return t;
     }
-    let noteT; const toast = E('div', 'sa-toast'); root.appendChild(toast);
-    function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => toast.classList.remove('show'), 2400); }
-    function widgetChanged(k) { if (list && list.refresh) list.refresh(); if (k) hooks.widget && hooks.widget(k, S[k].Enabled); else if (WPAGES.includes(cur)) hooks.widget && hooks.widget(cur, S[cur].Enabled); }
-
-    /* ---------- the 2.0 shell (UI/SettingsShell.cs): header, big lists, live widget, profiles ---------- */
-    function svg(d, cls) { const s = glyph(d); if (cls) s.classList.add(cls); return s; }
-    function buildHead() {
-      head.innerHTML = '';
-      const logo = E('div', 'w2-logo');
-      logo.innerHTML = '<svg viewBox="0 0 24 22"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>';
-      logo.appendChild(E('span', null, 'SlipStream'));
-      const nav = E('div', 'w2-nav');
-      const on = WPAGES.includes(cur) ? 'widgets' : SETP().includes(cur) ? 'behaviour' : cur;
-      TABS.forEach(t => { const b = E('button', t === on ? 'on' : '', L('tab.' + t)); b.type = 'button'; b.onclick = () => go(t === 'widgets' ? lastW : t); nav.appendChild(b); });
-      const st = E('button', 'w2-streak'); st.type = 'button'; st.title = L('tab.streak') + ': 0';
-      st.append(svg(FLAME, 'fl'), E('b', null, '0')); st.onclick = () => go('streak'); nav.appendChild(st);
-      const lg = E('button', 'w2-lang'); lg.type = 'button'; lg.title = 'Язык / Language';
-      lg.append(E('b', 'on', S.Language.toUpperCase()));
-      lg.onclick = e => {
-        e.stopPropagation(); let m = root.querySelector('.w2-langs'); if (m) { m.remove(); return; }
-        m = E('div', 'w2-langs'); LANGS.forEach(([c, n]) => { const b = E('button', c === S.Language ? 'on' : '', n); b.type = 'button'; b.onclick = () => { m.remove(); setLang(c); }; m.appendChild(b); });
-        const r = lg.getBoundingClientRect(), rr = root.getBoundingClientRect(), k = rr.width / root.offsetWidth;
-        m.style.left = ((r.left - rr.left) / k - 60) + 'px'; m.style.top = ((r.bottom - rr.top) / k + 8) + 'px';
-        root.appendChild(m); setTimeout(() => addEventListener('click', function off(ev) { if (!m.contains(ev.target)) { m.remove(); removeEventListener('click', off); } }), 0);
-      };
-      nav.appendChild(lg);
-      const sn = E('button', 'w2-ib' + (S.Snow ? '' : ' dim')); sn.type = 'button'; sn.title = ru() ? 'Снег' : 'Snow';
-      sn.appendChild(svg(SNOW)); sn.onclick = () => { S.Snow = !S.Snow; sn.classList.toggle('dim', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; }; nav.appendChild(sn);
-      const wb = E('div', 'w2-win');
-      [['M3,8 H13', 'min'], ['M3,3 H13 V13 H3 Z', 'max'], ['M3,3 L13,13 M13,3 L3,13', 'close']].forEach(([d, h]) => { const b = E('button', 'w2-ib'); b.type = 'button'; b.appendChild(svg(d)); b.onclick = () => hooks[h] && hooks[h](); wb.appendChild(b); });
-      head.append(logo, nav, wb);
-    }
-    function buildBar() {
-      bar.innerHTML = ''; bar.className = 'w2-bar' + (cur === 'profiles' ? ' pf' : '');
-      const st = E('div', 'w2-status'); st.append(E('i'), E('span', null, L('g.demoon'))); bar.appendChild(st);
-      const row = E('div', 'w2-row');
-      if (cur === 'profiles') {
-        const ex = Btn(L('pf.export'), () => say(ru() ? 'В программе все профили и настройки сохранятся в один файл' : 'In the app all profiles and settings go to one file'));
-        const im = Btn(L('pf.import'), () => say(ru() ? 'В программе здесь выбирается файл SlipStream' : 'In the app you pick a SlipStream file here'));
-        ex.title = L('pf.exporth'); im.title = L('pf.importh'); row.append(ex, im);
-      } else {
-        const demoOn = S.DemoWhenDisconnected !== false;
-        const d = E('button', 'sa-btn w2-demo' + (demoOn ? ' acc' : '')); d.type = 'button'; d.title = L(demoOn ? 'win.demooff' : 'win.demoon');
-        d.appendChild(svg(demoOn ? 'M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5' : 'M1.5,2.5 H14.5 V11.5 H1.5 Z M5.5,14 H10.5 M2.5,14.5 L13.5,0.5'));
-        d.onclick = () => { S.DemoWhenDisconnected = !demoOn; buildBar(); };
-        const moving = !S.Locked;
-        const mv = Btn(L(moving ? 'win.moved' : 'win.move'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); buildBar(); }, moving);
-        const hd = Btn(L(hidden ? 'win.show' : 'win.hide'), () => { hidden = !hidden; hooks.hide && hooks.hide(hidden); buildBar(); }, hidden);
-        mv.title = L('win.moveh') + ' (' + S.Hotkeys[0] + ')'; hd.title = L('win.hideh') + ' (' + S.Hotkeys[1] + ')';
-        row.append(d, mv, hd);
-      }
-      bar.appendChild(row);
-    }
-    /* BigList: names in the display font, the picked one on an ink bar, a dot to switch a widget on or off */
-    function bigList(items, sel, rowH, font, pick, cls) {
-      const l = E('div', 'bl ' + (cls || '')); l.style.setProperty('--rh', rowH + 'px'); l.style.setProperty('--fs', font + 'px');
-      const bar_ = E('i', 'bl-bar'); l.appendChild(bar_);
-      items.forEach((it, i) => {
-        const r = E('div', 'bl-it'); r.dataset.k = it.key; r.appendChild(E('span', null, it.text.toUpperCase()));
-        if (it.on) { const dot = E('button', 'bl-dot'); dot.type = 'button'; dot.title = L('win.dot'); dot.onclick = e => { e.stopPropagation(); it.toggle(); l.refresh(); }; r.appendChild(dot); }
-        r.onclick = () => pick(it.key);
-        l.appendChild(r);
-      });
-      l.refresh = () => [...l.querySelectorAll('.bl-it')].forEach((r, i) => { const it = items[i]; r.classList.toggle('off', !!it.on && !it.on()); });
-      l.select = (k, anim) => {
-        const i = items.findIndex(x => x.key === k);
-        [...l.querySelectorAll('.bl-it')].forEach((r, j) => r.classList.toggle('sel', j === i));
-        bar_.style.transition = anim ? '' : 'none'; bar_.style.transform = 'translateY(' + (i * rowH) + 'px)'; bar_.style.opacity = i < 0 ? 0 : 1;
-        if (!anim) { void bar_.offsetWidth; bar_.style.transition = ''; }
-      };
-      l.select(sel, false); l.refresh();
-      return l;
-    }
     function newScroll(right) {
-      scroll = E('div', 'w2-scroll'); page = E('div', 'w2-page'); scroll.appendChild(page); right.appendChild(scroll);
+      scroll = E('div', 'w3-scroll'); page = E('div', 'w3-page'); scroll.appendChild(page); right.appendChild(scroll);
       return scroll;
     }
     function fillPage() {
       if (!page) return;
       page.innerHTML = '';
-      const about = L('pg.' + cur);
-      if ((WPAGES.includes(cur) || SETP().includes(cur)) && about !== 'pg.' + cur) page.appendChild(E('div', 'w2-about', about));
+      if (WPAGES.includes(cur)) master();
       (P[cur] || (() => {}))();
+      if (WPAGES.includes(cur) && cur !== 'meme') PlaceCard(S[cur]);
+      if (cur === 'standings' || cur === 'relative') { const g = group(L('lb.own')); g.appendChild(note(ru() ? 'В программе здесь рисуется свой лидерборд, как ливрея в iRacing: фон, строки, рамки. В демо на сайте этого нет.' : 'In the app you draw your own leaderboard here, like an iRacing livery: background, rows, frames. The demo on the site does not have it.')); }
       tabify();
     }
-    /* 2.7.3+: every widget page is split into tabs (SettingsWindow.WidgetSections): the same cards, one tab shown at a time */
-    const GEN = 'section.general', COL = ['tab.colors', ['tab.colors']];
-    const TBL = [[GEN, [null, 'ts.title', 'c.anim']], ['c.rows', ['c.rows']], ['c.columns', ['c.columns']], ['c.header', ['c.header']], ['section.rating', ['lk.rating']], COL];
+    /* SettingsWidgets.Master: the widget's switch in big letters above its parts */
+    function master() {
+      const w = S[cur], r = E('div', 'w3-master'); r.appendChild(E('span', null, L('c.enabled')));
+      const t = sw(() => w.Enabled, v => { w.Enabled = v; widgetChanged(cur); buildMenu(); drawScreen(); }); r.appendChild(t);
+      r.onclick = e => { if (e.target === r || e.target.tagName === 'SPAN') t.click(); };
+      page.appendChild(r);
+    }
+    /* SettingsWidgets.WidgetSections: one.main, one.place, then the widget's own parts */
+    const MAIN = 'one.main', PL = ['one.place', ['one.place']], COL = ['tab.colors', ['tab.colors']];
+    const TBL = [[MAIN, [null, 'ts.title']], PL, ['c.rows', ['c.rows']], ['c.columns', ['c.columns']], ['c.header', ['c.header']], ['section.rating', ['lk.rating']], ['c.anim', ['c.anim']], ['lb.own', ['lb.own']], COL];
+    const ONE = (...more) => [[MAIN, [null, ...more]], PL, COL];
     const WTABS = {
       standings: TBL, relative: TBL,
-      fuel: [[GEN, [null]], ['tab.fuel', ['tab.fuel']], COL],
-      spotter: [[GEN, [null]], ['sp.style', ['sp.style', 'tab.spotter']], COL],
-      inputs: [[GEN, [null, 'tab.inputs']], ['section.pedals', ['section.pedals', 'ABS / TC']], ['section.wheel', ['section.wheel']], ['i.tachgroup', ['i.tachgroup', 'i.shift']], ['section.readings', ['section.readings']], COL],
-      pit: [[GEN, [null]], ['section.pit', ['tab.pit']], COL],
-      wind: [[GEN, [null]], ['tab.wind', ['tab.wind']], COL],
-      p2p: [[GEN, [null]], ['section.p2p', ['w.p2p', 'p2p.cars']], COL],
-      stopped: [[GEN, [null]], ['section.alerts', ['w.stopped']], COL],
-      pace: [[GEN, [null]], ['w.pace', ['w.pace']], COL],
-      chat: [[GEN, [null]], ['chat.channels', ['chat.channels']], ['chat.look', ['chat.look']], COL],
-      radio: [[GEN, [null]], ['rd.mine', ['rd.mine']], ['section.player', ['w.radio']], COL],
-      meme: [[GEN, [null]], ['section.image', ['tab.meme']]],
+      fuel: ONE('tab.fuel'), spotter: ONE('tab.spotter'), pit: ONE('tab.pit'), wind: ONE('tab.wind'), pace: ONE('w.pace'),
+      inputs: [[MAIN, [null, 'tab.inputs']], PL, ['section.pedals', ['section.pedals', 'ABS / TC']], ['section.wheel', ['section.wheel']], ['i.tachgroup', ['i.tachgroup', 'i.shift']], ['section.readings', ['section.readings']], COL],
+      p2p: [[MAIN, [null]], PL, ['section.p2p', ['w.p2p', 'p2p.cars']], COL],
+      stopped: [[MAIN, [null]], PL, ['section.alerts', ['w.stopped']], COL],
+      chat: [[MAIN, [null]], PL, ['chat.channels', ['chat.channels']], ['chat.look', ['chat.look']], COL],
+      radio: [[MAIN, [null]], PL, ['rd.stations', ['rd.mine']], ['section.player', ['w.radio']], COL],
     };
     const tabSel = {};
     function tabify() {
@@ -754,153 +801,86 @@
       const of = c => { const t = c.dataset.t; const i = spec.findIndex(([, ks]) => ks.some(k => k === null ? t === '' : L(k) === t || k === t)); return i < 0 ? 0 : i; };
       const used = spec.map((_, i) => cards.some(c => of(c) === i)), idx = spec.map((_, i) => i).filter(i => used[i]);
       let sel = tabSel[cur] || 0; if (!idx.includes(sel)) sel = idx[0];
-      cards.forEach(c => c.style.display = of(c) === sel ? '' : 'none');
-      const t = Segment(idx.map(i => L(spec[i][0])), idx.indexOf(sel), k => { tabSel[cur] = idx[k]; fillPage(); });
-      t.classList.add('sa-tabs'); if (idx.length === 4) t.classList.add('c2');
+      /* the title of the first card is said already by the chosen part */
+      cards.forEach(c => { c.style.display = of(c) === sel ? '' : 'none'; const h = c.querySelector('.sa-gh'); if (h) h.style.display = c.dataset.t === L(spec[sel][0]) || (sel === 1 && c.dataset.t === L('one.place')) ? 'none' : ''; });
+      const t = E('div', 'w3-seg');
+      idx.forEach(i => { const b = E('button', i === sel ? 'on' : '', L(spec[i][0])); b.type = 'button'; b.onclick = () => { window.SSW && SSW.hold(420); tabSel[cur] = i; const was = near; fillPage(); if ((i === 1) !== (sel === 1) && !was) buildLeft(); }; t.appendChild(b); });
       page.insertBefore(t, cards[0]);
+      atPlace = sel === 1;
+      const pill = E('i', 'w3-pill'); t.appendChild(pill);
+      requestAnimationFrame(() => {
+        const on = t.querySelector('button.on'); if (!on) return;
+        const g = { x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight }, o = segWas[cur];
+        Object.assign(pill.style, { width: g.w + 'px', height: g.h + 'px', transform: `translate(${g.x}px, ${g.y}px)` });
+        if (o && (o.x !== g.x || o.y !== g.y)) play(pill, { transform: `translate(${o.x}px, ${o.y}px)`, width: o.w + 'px' }, { transform: `translate(${g.x}px, ${g.y}px)`, width: g.w + 'px' }, 420, SPRING);
+        else if (o) {} 
+        segWas[cur] = g;
+        if (o && o.sel !== sel) cards.forEach(c => { if (c.style.display !== 'none') play(c, { transform: 'translateY(8px)', opacity: 0 }, null, 320, EASE); });
+        segWas[cur].sel = sel;
+      });
     }
-    let panel = null, panelFull = 0, panelMin = 0;
-    function livePanel(wipe) {
-      if (!panel) return;
-      const olds = [...panel.querySelectorAll('.w2-live')];
-      const box = E('div', 'w2-live');
-      {
-        const cv = E('canvas'); box.appendChild(cv);
-        if (window.SSW && SSW.has(cur)) live = SSW.card(cv, cur, Math.max(60, panel.clientHeight - 56), 2);
-      }
-      panel.appendChild(box);
-      if (wipe && olds.length) {
-        box.classList.add('wipe' + (wipe > 0 ? 'd' : 'u'));
-        olds.slice(0, -1).forEach(o => o.remove());
-        const last = olds[olds.length - 1]; setTimeout(() => last.remove(), 430);
-      } else olds.forEach(o => o.remove());
-    }
-    function fitPanel() {
-      if (!panel || !scroll) return;
-      const h = Math.round(Math.max(panelMin, panelFull - Math.max(0, scroll.scrollTop)));
-      if (panel._h !== h) { panel._h = h; panel.style.height = h + 'px'; if (live) live.maxH = Math.max(60, h - 56); }
-    }
-    function buildWidgets() {
-      lastW = cur;
-      list = bigList(WPAGES.map(k => ({ key: k, text: L('big.' + k), on: () => S[k].Enabled, toggle: () => { S[k].Enabled = !S[k].Enabled; widgetChanged(k); if (k === cur) fillPage(); } })), cur, 48, 40, k => go(k), 'w2-list');
-      body.appendChild(list);
-      const right = E('div', 'w2-right'); body.appendChild(right);
-      const bh = Math.max(800 - 76, body.clientHeight || (root.offsetHeight - 76));
-      panelFull = Math.round(bh * 0.594); panelMin = Math.round(bh * 0.33);
-      newScroll(right);
-      const room = E('div', 'w2-room'); room.style.height = (panelFull + 6) + 'px'; scroll.insertBefore(room, page);
-      const under = E('div', 'w2-under'); under.style.height = (panelFull + 7) + 'px';
-      panel = E('div', 'w2-panel'); panel.style.height = panelFull + 'px'; panel._h = panelFull;
-      right.append(under, panel);
-      scroll.addEventListener('scroll', () => { fitPanel(); under.style.height = (panel._h + 7) + 'px'; }, { passive: true });
-      panel.addEventListener('wheel', e => { scroll.scrollTop += e.deltaY; e.preventDefault(); }, { passive: false });
-      livePanel();
-      fillPage();
-    }
-    function switchWidget(old) {
-      const i = WPAGES.indexOf(cur), was = WPAGES.indexOf(old);
-      list.select(cur, true);
-      livePanel(i > was ? 1 : -1);
-      fillPage();
-      scroll.scrollTo({ top: 0, behavior: 'smooth' });
-      page.classList.remove('fade'); void page.offsetWidth; page.classList.add('fade');
-    }
-    function buildPages() {
-      list = null; panel = null; live = null;
-      const sp = SETP();
-      if (sp.includes(cur)) body.appendChild(bigList(sp.map(k => ({ key: k, text: L('big.' + k) })), cur, 50, 42, k => go(k), 'w2-list'));
-      else {
-        const t = E('div', 'w2-title'); t.appendChild(E('h2', null, L('tab.' + cur).toUpperCase()));
-        const d = L('pg.' + cur); if (d !== 'pg.' + cur) t.appendChild(E('p', null, d));
-        body.appendChild(t);
-      }
-      const right = E('div', 'w2-right'); body.appendChild(right);
-      newScroll(right); fillPage();
-    }
+    let atPlace = false; const segWas = {};
 
-    /* ---------- profiles (ProfileScreen.cs): the screen with the widgets, a dock to switch them, save and load ---------- */
-    const profiles = [];
-    let picked = null;
-    function snapshot() { const o = {}; WPAGES.forEach(k => { const w = S[k]; o[k] = { Enabled: w.Enabled, X: w.X, Y: w.Y, Scale: w.Scale }; }); return o; }
-    function buildProfiles() {
-      list = null; panel = null; live = null;
-      const left = E('div', 'w2-pleft');
-      const nw = E('button', 'w2-new', L('pf.new').toUpperCase()); nw.type = 'button';
-      nw.onclick = () => saveProfile(true);
-      left.appendChild(nw);
-      profiles.forEach((p, i) => {
-        const b = E('button', 'w2-prof' + (p === picked ? ' on' : ''), p.name.toUpperCase()); b.type = 'button';
-        b.onclick = () => { picked = p; Object.keys(p.data).forEach(k => { Object.assign(S[k], p.data[k]); hooks.moved && hooks.moved(k); widgetChanged(k); }); rebuildView(); };
-        left.appendChild(b);
-      });
-      body.appendChild(left);
-      const right = E('div', 'w2-pright'); body.appendChild(right);
-      const scr = E('div', 'w2-screen'), road = E('canvas', 'w2-road'), layer = E('div', 'w2-layer');
-      scr.append(road, layer); right.appendChild(scr);
-      const dock = E('div', 'w2-dock');
-      WPAGES.forEach(k => {
-        const b = E('button', 'w2-dk' + (S[k].Enabled ? ' on' : '')); b.type = 'button'; b.title = L('pf.drag');
-        const lab = L('dock.' + k); b.append(icon(k), E('span', null, lab !== 'dock.' + k ? lab : L('big.' + k)));
-        b.onclick = () => { S[k].Enabled = !S[k].Enabled; widgetChanged(k); rebuildView(); };
-        dock.appendChild(b);
-      });
-      right.appendChild(dock);
-      const foot = E('div', 'w2-foot');
-      const txt = E('div', 'w2-ftxt', picked ? L('pf.s.saved').replace('{0}', picked.name) : profiles.length ? L('pf.s.free') : L('pf.s.none'));
-      const sv = Btn(L('pf.save'), () => saveProfile(false), true); sv.classList.add('w2-save');
-      foot.append(txt, sv); right.appendChild(foot);
-      requestAnimationFrame(() => placeScreen(scr, road, layer));
+    /* ---------- ScreenView: the game picture with the widgets on it ---------- */
+    let scrn = null;
+    function makeScreen(mode, cls) {
+      const scr = E('div', 'w3-screen ' + (cls || '')), layer = E('div', 'w3-layer');
+      scr.appendChild(layer); scr._mode = mode; scr._layer = layer; scrn = scr;
+      requestAnimationFrame(drawScreen);
+      return scr;
     }
-    function saveProfile(asNew) {
-      if (!asNew && picked) { picked.data = snapshot(); say(L('pf.saved')); rebuildView(); return; }
-      const p = { name: L('pf.default') + ' ' + (profiles.length + 1), data: snapshot() };
-      profiles.push(p); picked = p; say(L('pf.saved')); rebuildView();
-    }
-    function placeScreen(scr, road, layer) {
-      const W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_ || !H_) return;
-      const sw = Math.min(W_, H_ * 16 / 9), sh = sw * 9 / 16, ox = (W_ - sw) / 2, oy = (H_ - sh) / 2, k = sw / 1920;
-      layer.style.cssText = 'left:' + ox + 'px;top:' + oy + 'px;width:' + sw + 'px;height:' + sh + 'px';
-      road.style.cssText = layer.style.cssText; /* 2.8: a plain black screen with a thin edge, no road */ road.width = road.height = 1;
-      WPAGES.filter(key => S[key].Enabled).forEach(key => {
-        const w = S[key], cv = E('canvas', 'w2-pw' + (picked === key ? ' sel' : '') + (key !== 'spotter' && key !== 'stopped' ? ' edge' : '')); cv.dataset.k = key;
-        /* the widget never leaves the screen, same as an overlay window */
+    function drawScreen() {
+      const scr = scrn; if (!scr || !scr.isConnected) return;
+      const layer = scr._layer, W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_) return;
+      const k = W_ / 1920; layer._k = k; const had = layer._had; layer._had = new Set(); layer.innerHTML = '';
+      const mode = scr._mode, one = mode === 'place';
+      WPAGES.filter(key => S[key].Enabled || mode === 'obs' || (one && key === cur)).forEach(key => {
+        const w = S[key], cv = E('canvas', 'w3-pw' + (one && key !== cur ? ' dim' : '')); cv.dataset.k = key;
         const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
         const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };
-        cv._pos = pos; layer._k = k;
-        pos(); layer.appendChild(cv);
+        cv._pos = pos; pos(); layer.appendChild(cv); layer._had.add(key);
+        if (had && !had.has(key)) play(cv, { transform: 'scale(.86)', opacity: 0 }, null, 460, SPRING);
         if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
+        if (one && key !== cur) return;
         cv.addEventListener('pointerdown', e => {
           e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, X0 = w.X, Y0 = w.Y; let moved = false;
-          select(layer, key, cv);
-          const mv = ev => { const dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); fitIn(); pos(); hooks.moved && hooks.moved(key); select(layer, key, cv); };
-          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+          if (mode === 'edit') select(layer, key, cv);
+          let last = null, raf = 0;
+          /* one move per frame, however often the mouse reports */
+          const step = () => { raf = 0; const ev = last, dx = (ev.clientX - x0) / K / k, dy = (ev.clientY - y0) / K / k; w.X = Math.round(X0 + dx); w.Y = Math.round(Y0 + dy); fitIn(); pos(); hooks.moved && hooks.moved(key); if (mode !== 'list') select(layer, key, cv); xyNow(); };
+          const mv = ev => { last = ev; if (!moved && Math.hypot((ev.clientX - x0) / K / k, (ev.clientY - y0) / K / k) < 3) return; if (!moved) { moved = true; cv.classList.add('drag'); } if (!raf) raf = requestAnimationFrame(step); };
+          const up = () => { if (raf) { cancelAnimationFrame(raf); step(); } cv.classList.remove('drag'); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (!moved && mode === 'list') go(key); };
           addEventListener('pointermove', mv); addEventListener('pointerup', up);
         });
+        if (one) requestAnimationFrame(() => requestAnimationFrame(() => handles(layer, key, cv)));
       });
+      if (mode === 'edit' && picked && S[picked] && S[picked].Enabled) { const cv = layer.querySelector('[data-k="' + picked + '"]'); if (cv) requestAnimationFrame(() => requestAnimationFrame(() => select(layer, picked, cv))); }
     }
+    function xyNow() { const x = page.querySelector('.sa-card[data-t="' + L('one.place') + '"] .sa-val'); if (x && S[cur]) x.textContent = 'X ' + Math.round(S[cur].X) + '   Y ' + Math.round(S[cur].Y); }
+    let picked = null;
     function select(layer, key, cv) {
-      layer.querySelectorAll('.w2-pw').forEach(c => c.classList.toggle('sel', c === cv));
-      let pop = layer.querySelector('.w2-pop');
-      if (!pop) { pop = E('div', 'w2-pop'); layer.appendChild(pop); }
+      picked = key;
+      layer.querySelectorAll('.w3-pw').forEach(c => c.classList.toggle('sel', c === cv));
+      let pop = layer.querySelector('.w3-pop');
+      if (!pop) { pop = E('div', 'w3-pop'); layer.appendChild(pop); }
       pop.innerHTML = '';
-      pop.append(E('b', null, S[key].Scale.toFixed(2) + 'x'), Btn(L('pf.setup'), () => go(key), true));
-      const x = Btn('×', () => { S[key].Enabled = false; widgetChanged(key); rebuildView(); }); x.title = L('pf.remove'); x.classList.add('x'); pop.appendChild(x);
-      /* ProfileScreen.PlaceTip: under the widget, right-aligned; above it when there is no room below; never over it */
+      pop.append(E('b', null, S[key].Scale.toFixed(2)), Btn(L('pf.setup'), () => go(key), true));
+      const x = Btn('×', () => { S[key].Enabled = false; widgetChanged(key); picked = null; rebuildView(); }); x.title = L('pf.remove'); x.classList.add('x'); pop.appendChild(x);
       const pw = pop.offsetWidth, ph = pop.offsetHeight, LW = layer.clientWidth, LH = layer.clientHeight;
-      const px = Math.max(6, Math.min(LW - pw - 6, cv.offsetLeft + cv.offsetWidth + 4 - pw));
-      let y = cv.offsetTop + cv.offsetHeight + 14;
-      if (y + ph > LH - 4) y = cv.offsetTop - 14 - ph;
-      if (y < 4) y = LH - ph - 14;
-      pop.style.left = Math.round(px) + "px"; pop.style.top = Math.round(y) + 'px';
+      const px = Math.max(6, Math.min(LW - pw - 6, cv.offsetLeft + cv.offsetWidth - pw));
+      let y = cv.offsetTop + cv.offsetHeight + 10;
+      if (y + ph > LH - 4) y = cv.offsetTop - 10 - ph;
+      if (y < 4) y = LH - ph - 10;
+      pop.style.left = Math.round(px) + 'px'; pop.style.top = Math.round(y) + 'px';
       handles(layer, key, cv);
     }
-    /* ProfileScreen: drag a corner of the selected widget to scale it, the opposite corner stays */
+    /* drag a corner of the chosen widget to scale it, the opposite corner stays */
     function handles(layer, key, cv) {
-      let hs = [...layer.querySelectorAll('.w2-hd')];
+      let hs = [...layer.querySelectorAll('.w3-hd')];
       if (hs.length !== 4 || hs[0]._cv !== cv) {
         hs.forEach(h => h.remove()); hs = [];
         for (let i = 0; i < 4; i++) {
-          const h = E('div', 'w2-hd c' + i); h._cv = cv; layer.appendChild(h); hs.push(h);
+          const h = E('div', 'w3-hd c' + i); h._cv = cv; layer.appendChild(h); hs.push(h);
           h.addEventListener('pointerdown', e => {
             e.preventDefault(); e.stopPropagation();
             const w = S[key], k = layer._k, x0 = e.clientX, y0 = e.clientY, s0 = Math.max(0.4, Math.min(3, w.Scale));
@@ -911,9 +891,9 @@
               const sc = Math.max(0.4, Math.min(3, Math.round(s0 * (Math.abs(cx - ax) / wd + Math.abs(cy - ay) / hd) / 2 * 100) / 100));
               w.Scale = sc; w.X = Math.round(left ? ax - bw * sc : ax); w.Y = Math.round(top ? ay - bh * sc : ay);
               cv._pos(); hooks.moved && hooks.moved(key);
-              requestAnimationFrame(() => requestAnimationFrame(() => select(layer, key, cv)));
+              requestAnimationFrame(() => requestAnimationFrame(() => layer.querySelector('.w3-pop') ? select(layer, key, cv) : handles(layer, key, cv)));
             };
-            const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); changed(); };
+            const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); changed(); xyNow(); };
             addEventListener('pointermove', mv); addEventListener('pointerup', up);
           });
         }
@@ -921,41 +901,129 @@
       const L0 = cv.offsetLeft, T0 = cv.offsetTop, W0 = cv.offsetWidth, H0 = cv.offsetHeight;
       hs.forEach((h, i) => { h.style.left = (i % 2 ? L0 + W0 : L0) + 'px'; h.style.top = (i < 2 ? T0 : T0 + H0) + 'px'; });
     }
-    /* RoadView: an empty road to put the widgets on, in the window's greys */
-    function drawRoad(cv, w, h) {
-      const d = Math.min(2, devicePixelRatio || 1) * K; cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-      const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
-      const cs = getComputedStyle(root), c = n => cs.getPropertyValue('--' + n).trim();
-      const light = root.classList.contains('light');
-      const sky = g.createLinearGradient(0, 0, 0, h * 0.5); sky.addColorStop(0, light ? '#C9CACD' : '#17171A'); sky.addColorStop(1, light ? '#B4B5B9' : '#222226');
-      g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.5);
-      g.fillStyle = light ? '#A9AAAE' : '#2A2A2F'; g.fillRect(0, h * 0.5, w, h * 0.5);
-      const hx = w * 0.62, hy = h * 0.5;
-      g.fillStyle = light ? '#7E7F84' : '#3A3A40';
-      g.beginPath(); g.moveTo(hx - 4, hy); g.lineTo(hx + 4, hy); g.lineTo(w * 1.05, h); g.lineTo(w * 0.05, h); g.closePath(); g.fill();
-      g.strokeStyle = light ? '#F4F4F5' : '#9B9CA0'; g.lineWidth = 1.5;
-      g.setLineDash([]); g.beginPath(); g.moveTo(hx - 3, hy); g.lineTo(w * 0.09, h); g.moveTo(hx + 3, hy); g.lineTo(w * 1.01, h); g.stroke();
-      for (let i = 0; i < 9; i++) {
-        const a = Math.pow(i / 9, 2), b = Math.pow((i + 0.45) / 9, 2);
-        g.lineWidth = 1 + 5 * b; g.beginPath(); g.moveTo(hx + (w * 0.58 - hx) * a, hy + (h - hy) * a); g.lineTo(hx + (w * 0.58 - hx) * b, hy + (h - hy) * b); g.stroke();
+
+    /* ---------- the pages ---------- */
+    function acts() {
+      const r = E('div', 'w3-acts');
+      const demoOn = S.DemoWhenDisconnected !== false;
+      r.append(Btn(L(demoOn ? 'act.demooff' : 'act.demo'), () => { S.DemoWhenDisconnected = !demoOn; hooks.demo && hooks.demo(!demoOn); rebuildView(); }, demoOn),
+        Btn(L(S.Locked ? 'act.move' : 'win.moved'), () => { S.Locked = !S.Locked; hooks.lock && hooks.lock(!S.Locked); rebuildView(); }, !S.Locked),
+        Btn(L(hidden ? 'act.show' : 'act.hide'), () => { hidden = !hidden; hooks.hide && hooks.hide(hidden); rebuildView(); }, hidden));
+      return r;
+    }
+    function buildList() {
+      const left = E('div', 'w3-left'); body.appendChild(left);
+      left.appendChild(makeScreen('list'));
+      const u = E('div', 'w3-under'); u.append(E('span', null, L('hint.list')), E('span', null, L('wl.count').replace('{0}', WPAGES.filter(k => S[k].Enabled).length).replace('{1}', WPAGES.length)));
+      left.append(u, acts());
+      const l = E('div', 'w3-wl'); body.appendChild(l);
+      WPAGES.forEach(k => {
+        const r = E('div', 'w3-wr' + (S[k].Enabled ? '' : ' off')); r.appendChild(E('span', null, L('w.' + k)));
+        r.appendChild(svg('M6,3 L11,8 L6,13', 'chev'));
+        const t = sw(() => S[k].Enabled, v => { S[k].Enabled = v; r.classList.toggle('off', !v); widgetChanged(k); drawScreen(); u.lastChild.textContent = L('wl.count').replace('{0}', WPAGES.filter(x => S[x].Enabled).length).replace('{1}', WPAGES.length); });
+        r.appendChild(t); r.onclick = e => { if (!t.contains(e.target)) go(k); };
+        l.appendChild(r);
+      });
+    }
+    /* the left side of a widget page: its picture, or the scrn while «Место и размер» is open or zoomed out */
+    function buildLeft() {
+      const left = body.querySelector('.w3-left'); if (!left) return;
+      left.innerHTML = ''; live = null; scrn = null;
+      const out = near || atPlace;
+      if (out) left.appendChild(makeScreen('place'));
+      else {
+        const box = E('div', 'w3-screen w3-prev'), cv = E('canvas'); box.appendChild(cv); left.appendChild(box);
+        requestAnimationFrame(() => { if (window.SSW && SSW.has(cur)) live = SSW.card(cv, cur, box.clientHeight - 40, 2, cur === 'spotter' ? { ShowGuides: true } : null); });
       }
+      const u = E('div', 'w3-under');
+      u.appendChild(E('span', null, L(out ? 'hint.place' : 'hint.one')));
+      const b = Btn('', () => { near = !near; if (!near && atPlace) { tabSel[cur] = 0; fillPage(); } buildLeft(); });
+      b.append(svg(out ? 'M7,2.5 A4.5,4.5 0 1 0 7,11.5 A4.5,4.5 0 1 0 7,2.5 Z M10.3,10.3 L14,14 M5,7 H9 M7,5 V9' : 'M8,1.5 V14.5 M1.5,8 H14.5 M8,1.5 L6,3.5 M8,1.5 L10,3.5 M8,14.5 L6,12.5 M8,14.5 L10,12.5 M1.5,8 L3.5,6 M1.5,8 L3.5,10 M14.5,8 L12.5,6 M14.5,8 L12.5,10'), E('span', null, L(out ? 'one.near' : 'one.far')));
+      b.classList.add('w3-ico'); u.appendChild(b); left.appendChild(u);
+      const st = styles(); if (st) left.appendChild(st);
+    }
+    /* the widget grows out of its place on the screen into the big picture (ScreenView zoom) */
+    function zoomFrom(r0) {
+      const box = body.querySelector('.w3-prev'); if (!box || reduce) return;
+      let n = 0;
+      const wait = () => {
+        const cv = box.querySelector('canvas'), r = cv && cv.getBoundingClientRect();
+        if (!r || r.width < 4) { if (++n < 20) requestAnimationFrame(wait); return; }
+        const k = kNow(), sx = r0.width / r.width, sy = r0.height / r.height;
+        play(cv, { transform: `translate(${(r0.left - r.left) / k}px, ${(r0.top - r.top) / k}px) scale(${sx}, ${sy})`, opacity: .9 }, null, 620, SPRING, '0 0');
+        cv.style.transformOrigin = '0 0';
+        play(box, { opacity: .55 }, { opacity: 1 }, 380, EASE);
+      };
+      requestAnimationFrame(wait);
+    }
+    /* the looks of a widget, chosen from pictures under it */
+    /* the app's own style pictures, cut from its window: dark or light window, Russian or English names */
+    function stylePic(w, i) { return B + 'assets/styles/' + w + '-' + i + '-' + (S.AppPalette === 6 ? 'light' : 'dark') + (S.Language === 'ru' ? '' : '-en') + '.webp' + V; }
+    function styles() {
+      const s = S[cur]; let items = null, sel = 0, set = null;
+      if (cur === 'standings' || cur === 'relative') { items = [0, 1, 2, 3, 5, 6].map(i => [i, L('ts.' + i), stylePic(cur, i)]); sel = [0, 1, 2, 3, 5, 6].indexOf(s.Style) < 0 ? 0 : s.Style; set = v => s.Style = v; }
+      if (cur === 'spotter') { items = [3, 4, 5].map(v => [v, L('sp.style.' + v), B + 'assets/styles/spotter-' + v + '-' + (S.AppPalette === 6 ? 'light' : 'dark') + '.webp' + V]); sel = s.Style === 4 || s.Style === 5 ? s.Style : 3;
+        set = v => { if (v === 5 && s.Style !== 5 && !s.RadarPlaced) { s.RadarHeight = s.BarHeight; s.RadarPlaced = true; } s.Style = v; fillPage(); }; }
+      if (!items) return null;
+      const w = E('div', 'w3-looks' + (cur === 'spotter' ? ' wide' : ''));
+      items.forEach(([v, name, src]) => {
+        const b = E('button', 'w3-look' + (v === sel ? ' on' : '')); b.type = 'button';
+        const f = E('div', 'pf'), im = E('img'); im.src = src; im.alt = ''; f.appendChild(im);
+        b.append(f, E('span', null, name));
+        b.onclick = () => { [...w.children].forEach(x => x.classList.toggle('on', x === b)); set(v); changed(); if (!near && !atPlace) buildLeft(); };
+        w.appendChild(b);
+      });
+      return w;
+    }
+    function buildOne() {
+      lastW = cur;
+      const left = E('div', 'w3-left'); body.appendChild(left);
+      const right = E('div', 'w3-right'); body.appendChild(right);
+      newScroll(right); fillPage(); buildLeft();
+    }
+    function buildProfiles() {
+      const left = E('div', 'w3-left wide'); body.appendChild(left);
+      left.appendChild(makeScreen('edit', 'big'));
+      const u = E('div', 'w3-under'); u.appendChild(E('span', null, L('pf.hint'))); left.appendChild(u);
+      const chips = E('div', 'w3-chips');
+      WPAGES.forEach(k => { const b = E('button', 'w3-chip' + (S[k].Enabled ? ' on' : '')); b.type = 'button'; b.append(E('i'), E('span', null, L('w.' + k))); b.onclick = () => { S[k].Enabled = !S[k].Enabled; b.classList.toggle('on', S[k].Enabled); widgetChanged(k); drawScreen(); }; chips.appendChild(b); });
+      left.appendChild(chips);
+      const right = E('div', 'w3-pside'); body.appendChild(right);
+      const sv = Btn(L('pf.save'), () => saveProfile(false), true); sv.classList.add('w3-save'); right.appendChild(sv);
+      right.appendChild(E('div', 'w3-ptxt', profiles.length ? L('pf.s.free') : L('pf.s.none')));
+      profiles.forEach(p => { const b = Btn(p.name, () => { Object.keys(p.data).forEach(k => { Object.assign(S[k], p.data[k]); hooks.moved && hooks.moved(k); widgetChanged(k); }); rebuildView(); }); b.classList.add('w3-prof'); right.appendChild(b); });
+      const ie = E('div', 'w3-two');
+      ie.append(Btn(L('pf.export'), () => say(ru() ? 'В программе все профили и настройки сохранятся в один файл' : 'In the app all profiles and settings go to one file')),
+        Btn(L('pf.import'), () => say(ru() ? 'В программе здесь выбирается файл SlipStream' : 'In the app you pick a SlipStream file here')));
+      right.appendChild(ie);
+    }
+    const profiles = [];
+    function snapshot() { const o = {}; WPAGES.forEach(k => { const w = S[k]; o[k] = { Enabled: w.Enabled, X: w.X, Y: w.Y, Scale: w.Scale }; }); return o; }
+    function saveProfile() { profiles.push({ name: L('pf.default') + ' ' + (profiles.length + 1), data: snapshot() }); say(L('pf.saved')); rebuildView(); }
+    function buildPages() {
+      const right = E('div', 'w3-full' + ''); body.appendChild(right);
+      newScroll(right); fillPage();
     }
 
     function rebuildView() {
-      body.innerHTML = ''; page = E('div'); scroll = null;
+      body.innerHTML = ''; page = E('div'); scroll = null; scrn = null; live = null;
       const v = view(cur);
-      if (v === 'w') buildWidgets(); else if (v === 'p') buildProfiles(); else buildPages();
+      if (v === 'l') buildList(); else if (v === 'w') buildOne(); else if (v === 'p') buildProfiles(); else buildPages();
     }
-    function rebuild() { theme(root); buildHead(); buildBar(); rebuildView(); }
+    function rebuild() { theme(root); buildHead(); buildMenu(); rebuildView(); }
     function go(p) {
-      if (p === 'widgets') p = lastW;
       if (p === cur) return;
-      const old = cur, same = view(p) === 'w' && view(old) === 'w' && list;
-      back.push(old); fwd.length = 0;
+      back.push(cur); fwd.length = 0;
+      if (WPAGES.includes(cur) && !WPAGES.includes(p)) near = false;
+      window.SSW && SSW.hold(560);
+      const deeper = WPAGES.includes(p) && !WPAGES.includes(back[back.length - 1]), up = !WPAGES.includes(p) && WPAGES.includes(back[back.length - 1]);
+      const was = grab(), from = root.querySelector(`.w3-pw[data-k="${p}"]`), fromR = from && from.getBoundingClientRect();
       cur = p; if (WPAGES.includes(p)) lastW = p;
-      if (same) { buildHead(); switchWidget(old); return; }
-      buildHead(); buildBar(); rebuildView();
-      body.classList.remove('in'); void body.offsetWidth; body.classList.add('in');
+      buildMenu(); rebuildView();
+      flyMenu(was);
+      const dx = deeper ? 40 : up ? -40 : 0, kids = [...body.children];
+      kids.forEach((c, i) => play(c, { transform: `translate(${dx}px, ${dx ? 0 : 10}px)`, opacity: 0 }, null, 420 + i * 40, EASE));
+      if (deeper && fromR) zoomFrom(fromR);
     }
     function open(p) { go(p); }
     function retheme() { rebuild(); }
@@ -967,24 +1035,27 @@
     });
 
     /* snow over the window, like the app's SnowLayer: a few slow flakes, never takes clicks */
-    const flakes = E('canvas', 'sa-flakes'); root.appendChild(flakes);
-    (function snowLoop() {
-      const g = flakes.getContext('2d'); let fl = [], w = 0, h = 0;
-      function frame() {
-        requestAnimationFrame(frame);
-        if (!S.Snow || !root.isConnected || root.offsetParent === null) return;
-        const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-        if (Math.round(r.width * dpr) !== w || Math.round(r.height * dpr) !== h) {
-          w = flakes.width = Math.round(r.width * dpr); h = flakes.height = Math.round(r.height * dpr);
-          fl = Array.from({ length: 40 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: (0.8 + Math.random() * 1.6) * dpr, v: (0.15 + Math.random() * 0.35) * dpr, p: Math.random() * 6 }));
-        }
-        g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.55)';
-        fl.forEach(f => { f.y += f.v; f.p += 0.01; if (f.y > h) { f.y = -4; f.x = Math.random() * w; } g.beginPath(); g.arc(f.x + Math.sin(f.p) * 6 * dpr, f.y, f.r, 0, 7); g.fill(); });
-      }
-      frame();
-    })();
+    /* drawn by the compositor alone (CSS transform animations): no canvas to redraw, no frame taken from the window */
+    const flakes = E('div', 'sa-flakes'); root.appendChild(flakes); flakes.style.display = S.Snow ? '' : 'none';
+    for (let i = 0; i < 40; i++) {
+      const b = E('b'), f = E('i'), r = 1.6 + Math.random() * 3.2, dur = 18 + Math.random() * 30;
+      b.style.left = (Math.random() * 100).toFixed(2) + '%';
+      b.style.animationDuration = dur.toFixed(1) + 's'; b.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
+      f.style.width = f.style.height = r.toFixed(1) + 'px'; f.style.animationDuration = (4 + Math.random() * 4).toFixed(1) + 's'; f.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+      b.appendChild(f); flakes.appendChild(b);
+    }
 
     fit(); rebuild();
+    /* the pictures of the pages are fetched and decoded while nobody clicks, so the first visit of a page does not stall */
+    (function warm() {
+      const th = S.AppPalette === 6 ? 'light' : 'dark', en = S.Language === 'ru' ? '' : '-en', urls = [B + 'assets/w2/profiles-bg.webp' + V];
+      ['standings', 'relative'].forEach(w => [0, 1, 2, 3, 5, 6].forEach(i => urls.push(B + 'assets/styles/' + w + '-' + i + '-' + th + en + '.webp' + V)));
+      [3, 4, 5].forEach(v => urls.push(B + 'assets/styles/spotter-' + v + '-' + th + '.webp' + V));
+      [0, 1, 2, 3, 4, 5, 6].forEach(k => urls.push(B + 'assets/w3/win-' + k + '-' + th + '.webp' + V, B + 'assets/w3/pal-' + k + '-' + th + '.webp' + V));
+      const keep = window.__ssWarm = [];
+      const next = () => { const u = urls.shift(); if (!u) return; const im = new Image(); im.src = u; keep.push(im); (im.decode ? im.decode() : Promise.resolve()).catch(() => { }).then(() => (window.requestIdleCallback || setTimeout)(next)); };
+      (window.requestIdleCallback || setTimeout)(next);
+    })();
     return { S, open, rebuild, setLang, say };
   }
   window.SSApp = { mount, S };
