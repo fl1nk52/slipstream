@@ -40,7 +40,7 @@ const say = (t, bad) => { $('status').textContent = t; $('status').classList.tog
 function drawStage() {
   const p = all[cur]; if (!p) return;
   $('say').textContent = text(p); $('say').classList.remove('ok');
-  $('en').textContent = p.en || ''; $('when').textContent = p.ask && role === 'engineer' ? 'Пилот: «' + p.ask + '»' : p.when; $('full').textContent = p.full ? 'Вместе с числом: «' + p.full + '»' : p.ask && role === 'engineer' ? p.when : /^(Число|Слово)/.test(p.when) ? '' : 'Можно сказать своими словами: запишется то, что произнесёшь.';
+  $('en').textContent = p.en || ''; $('soon').hidden = !p.soon; $('when').textContent = p.ask && role === 'engineer' ? 'Пилот: «' + p.ask + '»' : p.when; $('full').textContent = p.full ? 'Вместе с числом: «' + p.full + '»' : p.ask && role === 'engineer' ? p.when : /^(Число|Слово)/.test(p.when) ? '' : 'Можно сказать своими словами: запишется то, что произнесёшь.';
   const al = p.alts || []; $('alts').hidden = !al.length;
   $('alts').replaceChildren(...al.map(t => { const b = el('button', t); b.setAttribute('aria-pressed', t === text(p)); b.onclick = () => { stopRec(); setOwn(t); }; return b; })); $('count').textContent = (cur + 1) + ' из ' + all.length;
   $('play').disabled = !has(p); $('edit').hidden = true; drawCut();
@@ -48,7 +48,7 @@ function drawStage() {
 }
 function rowFor(p) {
   const r = el('div', null, 'row'); r.dataset.id = p.id;
-  const b = el('button', text(p)); if (p.en) { const e = el('small', p.en); e.lang = 'en'; b.append(e); } b.onclick = () => { stopRec(); go(all.indexOf(p)); $('stage').scrollIntoView({ block: 'start' }); }; r.append(b);
+  const b = el('button', text(p)); if (p.en) { const e = el('small', p.en); e.lang = 'en'; b.append(e); } if (p.soon) b.append(el('small', 'Пока не звучит', 'soon')); b.onclick = () => { stopRec(); go(all.indexOf(p)); $('stage').scrollIntoView({ block: 'start' }); }; r.append(b);
   (takes[key(p)] || []).forEach((t, i) => {
     const w = el('div', null, 'take'), pl = el('button', secs(t) + (t.note ? ' !' : '')), x = el('button');
     pl.insertAdjacentHTML('afterbegin', '<svg class="pl" viewBox="0 0 12 12" aria-hidden="true"><path d="M2,0 L12,6 L2,12 Z"/></svg>'); pl.title = t.note || 'Прослушать'; pl.setAttribute('aria-label', 'Прослушать дубль ' + (i + 1)); pl.onclick = () => { stopRec(); playSeq([t]); };
@@ -172,7 +172,7 @@ function clean(w, floor = noise) {
 /* ---------- playback, clean or through the radio ---------- */
 let playing = [];
 let playTok = 0;
-function stopPlay() { playTok++; loopStop(); playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : role === 'iracing' ? 'Послушать записанное' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
+function stopPlay() { playTok++; loopStop(); playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
 const audio = () => { ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume(); if (sink) setSink(sink).catch(() => {}); return ctx; };
 /* the radio the app will add in the race: here only for listening */
 function radioIn(out) {
@@ -303,7 +303,7 @@ function demo() {
   if ($('demo').textContent === 'Остановить') return stopPlay();
   stopRec(); const by = Object.fromEntries(every.flatMap(g => g.phrases).map(p => [p.id, p])), l = [];
   if (role === 'engineer') for (const a of answers) { const ps = a.say.map(i => by[i]); if (ps.every(p => p && has(p))) l.push({ ask: a.ask[0], text: a.text }, ...ps.map(pick), .9); }
-  else if (role === 'spotter') for (const line of RACE) { const ps = line.split(' ').map(i => by[i]); if (ps.every(p => p && has(p))) l.push(...ps.map(pick), .7); }
+  else for (const line of RACE) { const ps = line.split(' ').map(i => by[i]); if (ps.every(p => p && has(p))) l.push(...ps.map(pick), .7); }
   if (!l.length) all.filter(has).slice(0, 12).forEach(p => l.push(pick(p), .7));
   playSeq(l, stopPlay); $('demo').textContent = 'Остановить';
 }
@@ -398,19 +398,19 @@ function ads() {
 let mine = store.get('mine', []);       // the person's own phrases: {id, as: the moment they belong to, text}
 const IDLE = 'Нажми «Записать» и говори. Когда замолчишь, запись остановится сама.';
 function setRole(r) {
-  stopRec(); stopPlay(); role = r; store.set('role', r); $('rSpot').setAttribute('aria-pressed', r === 'spotter'); $('rEng').setAttribute('aria-pressed', r === 'engineer'); $('rIr').setAttribute('aria-pressed', r === 'iracing'); $('coreBox').hidden = r === 'iracing';
-  $('about').textContent = r === 'iracing' ? 'Всё остальное, что говорит английский споттер iRacing. Можно пропустить: SlipStream эти фразы пока не произносит, в паке они лежат про запас.' : r === 'spotter' ? 'Говорит в гонке сам: кто слева и справа, флаги, отрывы, круги.' : 'Дополнительно, можно пропустить. В гонке зажимаешь кнопку, спрашиваешь голосом, например «сколько до машины сзади?», и слышишь ответ. Здесь записываются только ответы.';
+  stopRec(); stopPlay(); role = r; store.set('role', r); $('rSpot').setAttribute('aria-pressed', r === 'spotter'); $('rEng').setAttribute('aria-pressed', r === 'engineer');
+  $('about').textContent = r === 'spotter' ? 'Говорит в гонке сам, как споттер iRacing. Записывай сколько хочешь: чего нет в паке, то просто не прозвучит. Фразы с пометкой «пока не звучит» программа ещё не говорит.' : 'Дополнительно, можно пропустить. В гонке зажимаешь кнопку, спрашиваешь голосом, например «сколько до машины сзади?», и слышишь ответ. Здесь записываются только ответы.';
   $('park').append($('ownForm')); $('list').replaceChildren(); build(); stopPlay(); say(IDLE);
 }
 function build() {
-  const core = $('core').checked && role !== 'iracing', src = every.filter(g => g.id !== 'own'), by = Object.fromEntries(src.flatMap(g => g.phrases).map(p => [p.id, p]));
+  const core = $('core').checked, src = every.filter(g => g.id !== 'own'), by = Object.fromEntries(src.flatMap(g => g.phrases).map(p => [p.id, p]));
   every = [...src, { id: 'own', name: 'Свои фразы', tone: 'Любые слова к любому моменту гонки', role: 'both', phrases: mine.filter(m => by[m.as]).map(m => ({ ...m, when: 'Своя фраза. Момент: ' + by[m.as].when.toLowerCase() })) }];
-  groups = every.filter(g => g.role === role || g.role === 'both' && role !== 'iracing').map(g => ({ ...g, phrases: g.phrases.filter(p => !core || p.core || p.as) })).filter(g => g.phrases.length || g.id === 'own');
+  groups = every.filter(g => g.role === role || g.role === 'both').map(g => ({ ...g, phrases: g.phrases.filter(p => !core || p.core || p.as) })).filter(g => g.phrases.length || g.id === 'own');
   all = groups.flatMap(g => g.phrases); cur = Math.max(0, all.findIndex(p => p.id === store.get('cur-' + role, '')));
-  $('ownAt').replaceChildren(...src.filter(g => ['spot', 'flag', 'race', 'talk'].includes(g.id)).map(g => { const o = el('optgroup'); o.label = g.name; o.append(...g.phrases.map(p => new Option(p.when, p.id))); return o; }));
+  $('ownAt').replaceChildren(...src.filter(g => !['answer', 'data', 'num', 'word'].includes(g.id)).map(g => { const o = el('optgroup'); o.label = g.name; o.append(...g.phrases.map(p => new Option(p.when, p.id))); return o; }));
   drawList();
 }
-$('rSpot').onclick = () => setRole('spotter'); $('rEng').onclick = () => setRole('engineer'); $('rIr').onclick = () => setRole('iracing');
+$('rSpot').onclick = () => setRole('spotter'); $('rEng').onclick = () => setRole('engineer');
 $('rec').onclick = toggle; $('demo').onclick = demo; $('save').onclick = save;
 $('play').onclick = () => { stopRec(); const p = all[cur]; if (has(p)) playSeq([takes[key(p)].at(-1)]); };
 $('prev').onclick = () => { stopRec(); go(cur - 1); }; $('next').onclick = () => { stopRec(); go(cur + 1); };
@@ -419,7 +419,7 @@ $('ownForm').onsubmit = e => {
   e.preventDefault(); const t = $('ownText').value.trim(); if (!t) return; stopRec();
   const m = { id: 'own_' + Date.now().toString(36), as: $('ownAt').value, text: t }; mine.push(m); store.set('mine', mine); $('ownText').value = ''; store.set('cur-' + role, m.id); build(); $('stage').scrollIntoView({ block: 'start' }); say(IDLE);
 };
-$('core').onchange = () => { stopRec(); store.set('core', $('core').checked); build(); };
+$('core').onchange = () => { stopRec(); store.set('main', $('core').checked); build(); };
 $('redo').onclick = redo; 
 $('micSel').onchange = () => { store.set('mic', $('micSel').value); store.set('micName', $('micSel').selectedOptions[0].text); stopRec(); say(IDLE); };
 $('outSel').onchange = async () => { const id = $('outSel').value; try { await setSink(id); sink = id; store.set('sink', id); store.set('sinkName', $('outSel').selectedOptions[0].text); say('Звук теперь идёт сюда: ' + $('outSel').selectedOptions[0].text + '.'); } catch (e) { $('outSel').value = sink; say('Браузер не дал переключить динамик. Выбери его в настройках системы.', true); } };
@@ -443,10 +443,10 @@ addEventListener('keyup', e => { if (e.code === 'Space' && e.target === $('rec')
 addEventListener('pagehide', stopRec);
 
 (async () => {
-  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
+  $('core').checked = store.get('main', false); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
   try { const j = await (await fetch('phrases.json')).json(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
   db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   $('rec').disabled = false;
-  ads(); setRole(['engineer', 'iracing'].find(r => r === store.get('role')) || 'spotter');
+  ads(); setRole(store.get('role') === 'engineer' ? 'engineer' : 'spotter');
 })();
 }
