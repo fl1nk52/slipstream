@@ -12,7 +12,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && Element.prototype
   watch($('say'), () => {
     const n = parseInt($('count').textContent, 10) || 0, d = n < at ? -1 : 1; at = n;
     $('say').animate([{ opacity: 0, transform: `translateX(${36 * d}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
-    for (const e of [$('when'), $('en'), $('full'), $('alts')]) rise(e, 6, 260, 40);
+    for (const e of [$('when'), $('en'), $('full')]) rise(e, 6, 260, 40);
   });
   watch($('done'), () => $('done').animate([{ transform: 'scale(1.35)' }, { transform: 'none' }], { duration: 420, easing: EASE }));
   watch($('fxMsg'), () => rise($('fxMsg'), 6, 240));

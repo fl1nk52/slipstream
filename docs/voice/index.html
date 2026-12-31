@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="ja" href="https://slipstream-overlay.com/voice/?lang=ja">
 <link rel="alternate" hreflang="ko" href="https://slipstream-overlay.com/voice/?lang=ko">
 <link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/voice/">
-<link rel="stylesheet" href="voice.css?v=16">
+<link rel="stylesheet" href="voice.css?v=17">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -42,7 +42,7 @@
 <div class="page">
 <aside class="ad" id="adL" hidden></aside>
 <main>
-  <h1>Запиши свой голос</h1>
+  <div class="top"><h1>Запиши свой голос</h1><button id="guide">Пройти обучение</button></div>
   <div class="roles" role="group" aria-label="Чей голос записываем"><button id="rSpot" aria-pressed="true">Споттер</button><button id="rEng" aria-pressed="false">Ответы по рации</button></div>
   <p class="about" id="about"></p>
 
@@ -51,15 +51,16 @@
     <p class="say" id="say" aria-live="polite">Загружаю фразы</p>
     <p class="en" id="en" lang="en"></p>
     <p class="soon" id="soon" hidden>Программа пока не говорит эту фразу. Можно записать про запас.</p>
-    <div class="alts" id="alts" role="group" aria-label="Варианты текста"></div>
     <p class="full" id="full"></p>
     <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
     <div class="lamps" id="lamps" aria-hidden="true"></div>
+    <div class="dubs" id="dubs" hidden><span id="dubN"></span><div id="dubL"></div></div>
     <div class="cut" id="cut" hidden><span>Лишнее по краям? Сдвинь границы</span><svg id="wave" role="group" aria-label="Границы записи"></svg></div>
     <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
     <div class="ctl">
       <button class="rec" id="rec" disabled>Записать</button>
       <button id="redo" disabled>Переписать</button>
+      <button id="more" disabled>Ещё дубль</button>
       <button id="play" disabled>Прослушать</button>
       <button id="prev">Назад</button>
       <button id="next">Дальше</button>
@@ -80,10 +81,11 @@
   <section class="fx" aria-label="Эквалайзер">
     <h2>Эквалайзер</h2>
     <div class="roles modes" role="group" aria-label="Режим эквалайзера"><button id="mSimple" aria-pressed="true">Простой</button><button id="mPro" aria-pressed="false">Продвинутый</button></div>
-    <p id="fxHow">Тяни точки вверх и вниз: фраза играет по кругу и сразу меняется.</p>
+    <p id="fxHow">Тяни точки: вверх громче, вниз тише. Фраза играет по кругу, и разницу слышно сразу.</p>
     <div class="graph"><svg id="eq" role="group" aria-label="Частоты"></svg><div class="bands" id="bands" aria-hidden="true"></div></div>
     <div class="ctl"><button class="ink" id="fxPlay" disabled>Слушать</button><button id="fxCmp" aria-pressed="false" disabled>Без изменений</button><button id="fxReset">Сбросить</button><label class="ck"><input type="checkbox" id="radio2"> Через рацию</label></div>
     <p id="fxMsg" role="status"></p>
+    <button id="toRec" hidden>К записи</button>
     <div id="pro" hidden>
       <div class="alts" id="bandList" role="group" aria-label="Полосы"></div>
       <div id="bandBox"></div>
@@ -103,6 +105,7 @@
     <label class="nm">Название пака <input id="name" maxlength="40" placeholder="Например, Саня"></label>
     <button class="ink" id="save" disabled>Скачать пак</button>
     <button id="openBtn">Продолжить свой пак</button><input type="file" id="packFile" accept=".zip" hidden>
+    <p id="room" class="bad" role="alert" hidden></p>
     <p id="outMsg" role="status">Записывать всё не обязательно: чего нет в паке, то просто не прозвучит. Записи хранятся только в этом браузере и никуда не отправляются.</p>
   </section>
 
@@ -141,9 +144,9 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=16"></script>
-<script src="voice.js?v=16"></script>
-<script src="motion.js?v=16"></script>
+<script src="fx.js?v=17"></script>
+<script src="voice.js?v=17"></script>
+<script src="motion.js?v=17"></script>
 <script>window.SS_SNOW = { light: true, hold: () => document.getElementById('stage').classList.contains('live') };</script>
 <script src="../js/snow3.js?v=324" defer></script>
 <script src="../js/cursor.js?v=1" defer></script>
