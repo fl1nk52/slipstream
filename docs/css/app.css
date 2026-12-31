@@ -260,7 +260,7 @@
 .w3-body.in > * { animation: w3in .34s cubic-bezier(.2,.8,.2,1); }
 @keyframes w3in { from { opacity: 0; transform: translateY(10px); } }
 .w3-left { position: absolute; left: 0; top: 0; width: 757px; }
-.w3-screen { position: relative; width: 757px; height: 426px; border-radius: 16px; overflow: hidden; background: #000 url(../assets/w2/profiles-bg.webp?v=382) center / cover no-repeat; }
+.w3-screen { position: relative; width: 757px; height: 426px; border-radius: 0; overflow: hidden; background: #000 url(../assets/w2/profiles-bg.webp?v=382) center / cover no-repeat; }
 .w3-screen.big { width: 896px; height: 504px; }
 .w3-layer { position: absolute; inset: 0; }
 .w3-pw { position: absolute; cursor: grab; }
