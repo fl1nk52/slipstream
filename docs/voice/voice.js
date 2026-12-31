@@ -82,7 +82,9 @@ let lastId = null, ctx = null, micCtx = null, stream = null, st = null, noise = 
 async function mic() {
   if (stream && stream.active) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'NoMic' };
-  stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, autoGainControl: false, noiseSuppression: $('denoise').checked, channelCount: 1, ...($('micSel').value ? { deviceId: { exact: $('micSel').value } } : {}) } });
+  const open = id => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, autoGainControl: false, noiseSuppression: $('denoise').checked, channelCount: 1, ...(id ? { deviceId: { exact: id } } : {}) } });
+  const want = store.get('mic', '');
+  try { stream = await open(want); } catch (e) { if (!want || e.name === 'NotAllowedError') throw e; stream = await open(''); }   // the chosen one is unplugged
   micCtx = micCtx || new AudioContext(); await micCtx.resume(); micList();
   const src = micCtx.createMediaStreamSource(stream), mute = micCtx.createGain(); mute.gain.value = 0; mute.connect(micCtx.destination);
   let tap;
@@ -93,13 +95,18 @@ async function mic() {
   const s = stream; s.stop = () => { if (awake) awake.release().catch(() => {}); src.disconnect(); tap.disconnect(); s.getTracks().forEach(t => t.stop()); };
   s.getTracks()[0].onended = () => { if (st) { stopRec(); say('Микрофон отключился. Проверь его и нажми «Записать».', true); } };
 }
+/* microphone and speaker: names are known only after the person has allowed the microphone once */
+let sink = store.get('sink', '');
 async function micList() {
-  try {
-    const l = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.label && d.deviceId), was = $('micSel').value;
-    if (l.length < 2) return;
-    $('micSel').replaceChildren(new Option('Как в системе', ''), ...l.filter(d => d.deviceId !== 'default').map(d => new Option(d.label, d.deviceId))); $('micSel').value = was; $('micBox').hidden = false;
-  } catch (e) {}
+  let l = []; try { l = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.label && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications'); } catch (e) {}
+  const fill = (id, box, kind, first, key) => { const d = l.filter(x => x.kind === kind), name = store.get(key + 'Name', ''), saved = store.get(key, '');   // ids can change between visits, names do not
+    const same = d.find(x => x.deviceId === saved) || saved && d.find(x => x.label === name), want = same ? same.deviceId : ''; if (same) store.set(key, want);
+    $(id).replaceChildren(new Option(first, ''), ...d.map(x => new Option(x.label, x.deviceId))); $(id).value = want; $(box).hidden = !d.length; };
+  fill('micSel', 'micBox', 'audioinput', 'Как в системе', 'mic'); fill('outSel', 'outBox', 'audiooutput', 'Как в системе', 'sink'); sink = store.get('sink', '');
+  if (!('setSinkId' in AudioContext.prototype)) $('outBox').hidden = true;
+  $('devBtn').hidden = l.some(d => d.kind === 'audioinput');
 }
+async function setSink(id) { if (ctx && 'setSinkId' in ctx && (ctx.sinkId || '') !== id) await ctx.setSinkId(id); }
 const micErr = e => ({ NotAllowedError: 'Нет доступа к микрофону. Разреши его для этой страницы в браузере. В мобильном приложении запись не работает: открой страницу в браузере.', NotFoundError: 'Микрофон не найден. Подключи его и нажми «Записать» ещё раз.', NotReadableError: 'Микрофон занят другой программой.', OverconstrainedError: 'Выбранный микрофон отключён. Выбери другой.' }[e && e.name] || 'Микрофон здесь недоступен. Открой страницу в Chrome, Edge или Firefox на компьютере.');
 
 function arm(first) { st = { buf: [], pre: [], on: false, loud: 0, quiet: 0, len: 0, skip: first ? 14 : 0, peak: 0, wait: 0 }; $('stage').classList.add('live'); $('rec').textContent = 'Остановить'; say('Говори'); }
@@ -166,7 +173,7 @@ function clean(w, floor = noise) {
 let playing = [];
 let playTok = 0;
 function stopPlay() { playTok++; loopStop(); playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
-const audio = () => { ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume(); return ctx; };
+const audio = () => { ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume(); if (sink) setSink(sink).catch(() => {}); return ctx; };
 /* the radio the app will add in the race: here only for listening */
 function radioIn(out) {
   const hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), sh = ctx.createWaveShaper(); hp.type = 'highpass'; hp.frequency.value = 420; lp.type = 'lowpass'; lp.frequency.value = 3000;
@@ -413,7 +420,11 @@ $('ownForm').onsubmit = e => {
   const m = { id: 'own_' + Date.now().toString(36), as: $('ownAt').value, text: t }; mine.push(m); store.set('mine', mine); $('ownText').value = ''; store.set('cur-' + role, m.id); build(); $('stage').scrollIntoView({ block: 'start' }); say(IDLE);
 };
 $('core').onchange = () => { stopRec(); store.set('core', $('core').checked); build(); };
-$('redo').onclick = redo; $('micSel').onchange = () => stopRec();
+$('redo').onclick = redo; 
+$('micSel').onchange = () => { store.set('mic', $('micSel').value); store.set('micName', $('micSel').selectedOptions[0].text); stopRec(); say(IDLE); };
+$('outSel').onchange = async () => { const id = $('outSel').value; try { await setSink(id); sink = id; store.set('sink', id); store.set('sinkName', $('outSel').selectedOptions[0].text); say('Звук теперь идёт сюда: ' + $('outSel').selectedOptions[0].text + '.'); } catch (e) { $('outSel').value = sink; say('Браузер не дал переключить динамик. Выбери его в настройках системы.', true); } };
+$('devBtn').onclick = async () => { stopRec(); try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); await micList(); say('Выбери микрофон и динамик.'); } catch (e) { say(micErr(e), true); } };
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', micList);
 $('fileBtn').onclick = () => $('file').click(); $('file').onchange = () => { const f = $('file').files[0]; $('file').value = ''; if (f) loadSound(f); };
 $('openBtn').onclick = () => $('packFile').click(); $('packFile').onchange = () => { const f = $('packFile').files[0]; $('packFile').value = ''; if (f) openPack(f); };
 const setOwn = v => { const p = all[cur], k = key(p); if (v && v !== p.text) own[k] = v; else delete own[k]; store.set('own', own); refresh(p); say(has(p) ? 'Текст изменён. Старая запись осталась: удали её в списке, если не нужна.' : IDLE); };
@@ -432,7 +443,7 @@ addEventListener('keyup', e => { if (e.code === 'Space' && e.target === $('rec')
 addEventListener('pagehide', stopRec);
 
 (async () => {
-  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); $('radio2').checked = $('radio').checked; $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
+  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('radio2').checked = $('radio').checked; $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
   try { const j = await (await fetch('phrases.json')).json(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
   db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   $('rec').disabled = false;

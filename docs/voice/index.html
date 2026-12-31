@@ -8,7 +8,7 @@
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=5">
+<link rel="stylesheet" href="voice.css?v=6">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -52,7 +52,9 @@
       <label><input type="checkbox" id="auto" checked> Сразу к следующей фразе</label>
       <label><input type="checkbox" id="radio" checked> Слушать через рацию</label>
       <label><input type="checkbox" id="denoise"> Убирать шум комнаты</label>
+      <button id="devBtn">Выбрать микрофон</button>
       <label id="micBox" hidden>Микрофон <select id="micSel"><option value="">Как в системе</option></select></label>
+      <label id="outBox" hidden>Динамик <select id="outSel"><option value="">Как в системе</option></select></label>
     </div>
   </section>
 
@@ -83,7 +85,7 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=5"></script>
-<script src="voice.js?v=5"></script>
+<script src="fx.js?v=6"></script>
+<script src="voice.js?v=6"></script>
 </body>
 </html>
