@@ -125,6 +125,10 @@ def build_sitemap():
                   for h, p in (('ru', 'ru/'), ('en', 'en/'), ('x-default', '')))
     urls = ''.join(f'\n  <url>\n    <loc>{URL}{p}</loc>\n    <lastmod>{d}</lastmod>{alt}\n  </url>'
                    for p in ('ru/', 'en/'))
+    # the voice booth (docs/voice) is not built here: its languages are taken from its own page
+    v = re.findall(r'hreflang="([^"]+)" href="([^"]+/voice/[^"]*)"', (DOCS / 'voice' / 'index.html').read_text(encoding='utf-8'))
+    urls += (f'\n  <url>\n    <loc>{URL}voice/</loc>\n    <lastmod>{d}</lastmod>'
+             + ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in v) + '\n  </url>')
     (DOCS / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n', encoding='utf-8')

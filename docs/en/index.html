@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
-<link href="../css/v3.css?v=346" rel="stylesheet"/>
+<link href="../css/v3.css?v=348" rel="stylesheet"/>
 <link href="../css/app.css?v=382" rel="stylesheet"/>
 <script>
   (function () {
@@ -77,6 +77,8 @@
 <div class="cta">
 <a class="btn ink" href="#download"><span>Download</span></a>
 <a class="btn ghost pc demo-btn" data-demo="" href="#window"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5"></path></svg><span>Open the app demo</span></a>
+
+<a class="btn ghost voice-btn" href="../voice/"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"></path></svg><span>Record your voice</span></a>
 </div>
 <p class="dmeta pc"><span>Version</span> <b data-version="">v2.8.1</b> · <b data-size="">67</b> <span>MB</span> · Windows 10 / 11</p>
 </div>
@@ -128,16 +130,22 @@
 <h2 class="mid"><span>A RaceLab alternative</span></h2>
 <p><span>Looking for a RaceLab alternative or another iRacing overlay? SlipStream has what matters in a race: relative, standings, fuel, a radar spotter and inputs. One small exe, no account or sign-up, every setting in one window.</span></p>
 </section>
+<section class="wrap rl rv" id="voice">
+<h2 class="mid"><span>Your own voice in the race</span></h2>
+<p><span>Read the spotter’s phrases into the microphone right in the browser and download your own voice pack. Record yourself or a friend. Voices come to the app in version 2.10.0.</span></p>
+
+<a class="btn ink voice-btn" href="../voice/"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"></path></svg><span>Record your voice</span></a>
+</section>
 <section class="wrap rl rv" id="triple">
-<h2 class="mid"><span>Triple screens without <b class="nv">NVIDIA</b> Surround</span></h2>
-<p><span>SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with Surround, Eyefinity and 32:9 ultrawides too.</span></p>
+<h2 class="mid"><span>Triple screens on <b class="nv">NVIDIA</b> and <b class="amd">AMD</b></span></h2>
+<p><span>No NVIDIA Surround or AMD Eyefinity needed: SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with them turned on and with 32:9 ultrawides too.</span></p>
 </section>
 <section class="dl" id="download">
 <div class="wrap">
 <h2 class="big"><span>Download</span></h2>
 <ol class="steps">
 <li><b>1</b><p><span>Put SlipStream.exe in its own folder and run it.</span></p></li>
-<li><b>2</b><p><span>If Windows shows SmartScreen: "More info", then "Run anyway".</span></p></li>
+<li><b>2</b><p><span>If Windows shows a blue window: "More info", then "Run anyway".</span> <button class="lnk" id="ssdShow" type="button"><span>Show me</span></button></p></li>
 <li><b>3</b><p><span>iRacing in Borderless or Windowed. Place the widgets and drive.</span></p></li>
 </ol>
 <a class="btn ink xl pc" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
@@ -175,11 +183,37 @@
 <button class="d-open" hidden="" id="dOpen"><span>Open settings</span></button>
 <div class="d-exit"><button id="dExit"><span>Exit demo</span></button></div>
 </div>
-<div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
+<dialog aria-labelledby="ssdH" class="ssd" id="ssd">
+<button aria-label="Close" class="ssd-x" data-close="" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3,3 L13,13 M13,3 L3,13"></path></svg></button>
+<p class="kick" id="ssdOn"><span>Download started</span></p>
+<h2 class="mid" id="ssdH"><span>If Windows shows a blue window</span></h2>
+<p class="ssd-p"><span>Run the SlipStream.exe you downloaded. Windows may show this window because the app does not have a paid publisher signature yet. It takes two clicks.</span></p>
+<div class="ssw">
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Windows protected your PC</span></strong>
+<p><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+<p><u class="hit"><span>More info</span></u></p>
+<div class="ssw-b"><i><span>Don't run</span></i></div>
+</div>
+<figcaption><b>1</b><span>Click "More info"</span></figcaption>
+</figure>
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Windows protected your PC</span></strong>
+<p><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+<p><span>App: SlipStream.exe<br/>Publisher: Unknown publisher</span></p>
+<div class="ssw-b"><i class="hit"><span>Run anyway</span></i><i><span>Don't run</span></i></div>
+</div>
+<figcaption><b>2</b><span>Click "Run anyway"</span></figcaption>
+</figure>
+</div>
+<button class="btn ink" data-close="" type="button"><span>Got it</span></button>
+</dialog>
 <script src="../js/app-data.js?v=381"></script>
 <script src="../js/wlive.js?v=381"></script>
 <script src="../js/app.js?v=381"></script>
-<script src="../js/v3.js?v=382"></script>
-<script defer="" src="../js/snow3.js?v=322"></script>
+<script src="../js/v3.js?v=383"></script>
+<script defer="" src="../js/snow3.js?v=324"></script>
 </body>
 </html>

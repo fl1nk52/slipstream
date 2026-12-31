@@ -142,8 +142,6 @@ html.touch .phone { display: block; }
 @keyframes rvw { from { opacity: 0; transform: translateY(40px); clip-path: inset(-30% 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-30% 0 -30% 0); } }
 @media (prefers-reduced-motion: reduce) { .rv, .rv.in { opacity: 1; animation: none; } html { scroll-behavior: auto; } }
 
-.toast { position: fixed; left: 50%; bottom: 26px; translate: -50% 20px; z-index: 80; padding: 14px 20px; border-radius: 6px; background: var(--ink); color: var(--oni); opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s var(--ease); font-size: 16px; }
-.toast.show { opacity: 1; translate: -50% 0; }
 
 /* cursor (the user's favourite): inverting dot + comet tail */
 html.has-cur, html.has-cur * { cursor: none !important; }
@@ -193,7 +191,7 @@ html.no-snow #snow { opacity: .45; }
 .alt a { display: inline-flex; align-items: center; gap: 10px; border: 0; padding: 10px 16px 10px 12px; background: var(--card); border-radius: 6px; color: var(--tx2); transition: color .2s, background .2s, transform .2s var(--ease); }
 .alt a:hover { background: var(--hov); color: var(--ink); transform: translateY(-2px); }
 .alt svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
-.demo-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.demo-btn svg, .voice-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 .hero .dmeta { opacity: 0; animation: fade .8s var(--ease) .55s forwards; }
 .rec { display: block; max-width: 100%; height: auto; }
 .panel .pv .rec { max-height: 100%; width: auto; object-fit: contain; min-height: 0; }
@@ -206,4 +204,33 @@ html.no-snow #snow { opacity: .45; }
 .panel .pv.two figure { margin: 0; height: 100%; min-height: 0; display: grid; grid-template-rows: 1fr auto; place-items: center; gap: 10px; min-width: 0; width: 100%; }
 .panel .pv.two .rec { max-width: 100%; }
 .panel .pv.two figcaption { font: 600 15px/1 var(--ui, inherit); opacity: .6; letter-spacing: .02em; }
-.nv { color: #76B900; font-weight: inherit; }
+.nv { color: #76B900; font-weight: inherit; } .amd { color: #ED1C24; font-weight: inherit; }
+.rl .btn { margin-top: 26px; }
+
+/* after "Download": what to do with the blue Windows window. A drawn copy of it, its blue is the same in both themes */
+.lnk { border: 0; padding: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ssd { width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; margin: auto; border: 0; border-radius: 12px; padding: 34px 36px; background: var(--bg); color: var(--ink); }
+.ssd::backdrop { background: rgba(0,0,0,.62); }
+.ssd[open] { animation: fade .35s var(--ease); }
+.ssd .mid { margin: 0 48px 0 0; }
+.ssd .kick { margin: 0 48px 10px 0; }
+.ssd-p { margin: 12px 0 0; max-width: 700px; color: var(--tx2); font-size: 18px; }
+.ssd-x { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 6px; background: var(--card); color: inherit; cursor: pointer; }
+.ssd-x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+.ssd > .btn { margin-top: 24px; }
+.ssw { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+.ssw figure { margin: 0; display: flex; flex-direction: column; }
+.ssw-w { flex: 1; display: flex; flex-direction: column; background: #0A4DA2; color: #fff; border-radius: 6px; padding: 24px; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
+.ssw-w strong { font-weight: 400; font-size: 23px; line-height: 1.25; }
+.ssw-w p { margin: 14px 0 0; }
+.ssw-w u { display: inline-block; }
+.ssw-b { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.ssw-b i { font-style: normal; border: 2px solid #fff; padding: 6px 14px; }
+.ssw .hit { outline: 3px solid #FFD400; outline-offset: 4px; }
+.ssw figcaption { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; color: var(--tx2); font-size: 17px; }
+.ssw figcaption b { font: 400 30px/1 var(--disp); color: var(--dim); }
+@media (max-width: 720px) { .ssd { padding: 24px 20px; } .ssw { grid-template-columns: 1fr; gap: 24px; } .ssw-w { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .ssd[open] { animation: none; } }
+/* the drawn cursor stays under an open dialog: the usual one is shown there */
+html.has-cur .ssd, html.has-cur .ssd * { cursor: auto !important; }
+html.has-cur .ssd button, html.has-cur .ssd button * { cursor: pointer !important; }

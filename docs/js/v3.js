@@ -43,11 +43,15 @@
       const ex = (j.assets || []).find(x => x.name === 'SlipStream.exe'); if (ex) $$('[data-size]').forEach(e => e.textContent = Math.round(ex.size / 1048576));
     }).catch(() => {});
 
-  /* ---------- reveal, download toast ---------- */
+  /* ---------- reveal, help after the download ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   $$('.try, .dl h2, .dl .steps, .dl .btn.xl, .rl').forEach(el => { el.classList.add('rv'); io.observe(el); });
-  const toast = $('#toast'); let toastT;
-  $$('[data-dl]').forEach(a => a.addEventListener('click', () => { toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 4200); }));
+  // the file downloads by the link itself; the dialog tells what to do with the blue Windows window
+  const ssd = $('#ssd');
+  const help = started => { $('#ssdOn').hidden = !started; if (ssd.showModal && !ssd.open) ssd.showModal(); };
+  $$('[data-dl]').forEach(a => a.addEventListener('click', () => help(true)));
+  $('#ssdShow').addEventListener('click', () => help(false));
+  ssd.addEventListener('click', e => { if (e.target === ssd || e.target.closest('[data-close]')) ssd.close(); });
 
   /* ---------- live widget cards: the app's own drawing on canvas, the demo race ---------- */
   if (window.SSW && A) {
