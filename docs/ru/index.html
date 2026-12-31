@@ -24,7 +24,7 @@
 <meta content="https://slipstream-overlay.com/assets/og.jpg" name="twitter:image"/>
 <meta content="#0E0E10" name="theme-color"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":["SlipStream overlay for iRacing","RaceLab alternative for iRacing"],"description":"Lightweight overlay for iRacing: standings and relative in four styles, fuel calculator, capsule and radar spotter, inputs with rev lights, pit limiter, wind, Push-to-Pass, stopped car warning, pace, stream chat, overlay profiles, OBS sources and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["ru","en"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":["SlipStream overlay for iRacing","RaceLab alternative for iRacing"],"description":"Lightweight overlay for iRacing: standings and relative in six styles, fuel calculator, capsule and radar spotter, inputs with rev lights, pit limiter, wind, Push-to-Pass, stopped car warning, pace, internet radio, stream chat, overlay profiles, OBS sources and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["ru","en"]}
 </script>
 <link href="../assets/logo.svg" rel="icon" type="image/svg+xml"/>
 <link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/ru/">
@@ -36,7 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
 <link href="../css/v3.css?v=348" rel="stylesheet"/>
-<link href="../css/app.css?v=390" rel="stylesheet"/>
+<link href="../css/app.css?v=400" rel="stylesheet"/>
 <script>
   (function () {
     document.documentElement.lang = 'ru';
@@ -71,7 +71,7 @@
 <section class="hero">
 <div class="wrap hero-in">
 <div class="hero-t">
-<p class="kick"><span>Оверлей для iRacing</span></p>
+<p class="kick"><span>Оверлей для iRacing · SlipStream 3.0</span></p>
 <h1 class="rise"><span><b><i>Только</i></b><b><i>то, что</i></b><b><i>нужно</i></b><b><i>в гонке</i></b></span></h1>
 <p class="lead"><span>Двенадцать живых виджетов в одном небольшом exe для Windows. Плавно даже на 240 Гц.</span></p>
 <div class="cta">
@@ -80,7 +80,7 @@
 <a class="btn ghost voice-btn" href="../voice/?lang=ru"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"></path></svg><span>Записать свой голос</span></a>
 
 </div>
-<p class="dmeta pc"><span>Версия</span> <b data-version="">v2.8.1</b> · <b data-size="">67</b> <span>МБ</span> · Windows 10 / 11</p>
+<p class="dmeta pc"><span>Версия</span> <b data-version="">v3.0</b> · <b data-size="">67</b> <span>МБ</span> · Windows 10 / 11</p>
 </div>
 <div class="lw hero-w wipe-in"><img alt="" class="rec" data-rec="rec/standings" height="1100" width="1584"/></div>
 </div>
@@ -91,7 +91,7 @@
 <div class="try-t">
 <p class="kick"><span>Демо прямо в браузере</span></p>
 <h2 class="big"><span>Попробуй<br/>без установки</span></h2>
-<p class="lead"><span>Настоящее окно SlipStream: включай виджеты, меняй стиль и цвета, двигай их по экрану. Всё видно сразу.</span></p>
+<p class="lead"><span>Новое окно SlipStream 3.0: включай виджеты, выбирай стиль и цвета, двигай их прямо на картинке экрана. Всё видно сразу.</span></p>
 <button class="btn xl try-go pc" id="tryYes"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M4,2.5 L13,8 L4,13.5 Z"></path></svg><span>Открыть демо</span></button>
 <p class="phone"><span>Демо работает на компьютере.</span></p>
 </div>
@@ -105,14 +105,14 @@
 <div class="tl">
 <p class="kick"><span>Коротко об оверлее</span></p>
 <ol class="blist" id="blist">
-<li data-h="560" data-w="standings"><span>Таблица</span><em>Все машины по классам: отставания, iRating, лицензия, лучший круг. Четыре стиля таблицы.</em></li>
+<li data-h="560" data-w="standings"><span>Таблица</span><em>Все машины по классам: отставания, iRating, лицензия, лучший круг. Шесть стилей: классика, карточки, эфир, крупный, стекло и полоски дистанции. Или нарисуй свою таблицу.</em></li>
 <li data-h="420" data-w="relative"><span>Релатив</span><em>Машины рядом по трассе и отрыв до сотых. Обогнанные на круг красные, обогнавшие тебя синие. Можно вывести свои инциденты и сколько осталось до DT и DQ.</em></li>
 <li data-h="380" data-w="fuel"><span>Топливо</span><em>Расход за круг, на сколько кругов хватит и сколько залить, чтобы доехать до финиша.</em></li>
 <li data-h="260" data-w="inputs"><span>Инпуты</span><em>Газ, тормоз и руль на графике, передача и полоска оборотов. Сверху вода, масло и отрыв до соседей.</em></li>
 <li data-h="320" data-w="spotter"><span>Споттер</span><em>Радар, капсулы у центра экрана или оба сразу: сразу видно, где соседняя машина.</em></li>
 <li data-h="300" data-w="wind"><span>Ветер</span><em>Откуда дует относительно машины и с какой силой.</em></li>
 <li data-h="320" data-w="pace"><span>Темп</span><em>Твой темп против соседей по кругам: кто быстрее и насколько.</em></li>
-<li data-h="300" data-w="radio"><span>Магнитола</span><em>Интернет-радио прямо поверх игры: ручка громкости, шесть станций, название песни. Всё нажимается мышкой, не выходя из игры.</em></li>
+<li data-h="300" data-w="radio"><span>Магнитола</span><em>Интернет-радио поверх игры. Станции по стране, языку и жанру, в списке только те, что играют. Всё нажимается мышкой, не выходя из игры.</em></li>
 <li data-h="360" data-w="chat"><span>Чат</span><em>Чат Twitch, YouTube и VK прямо поверх игры, для стримеров.</em></li>
 <li data-h="300" data-w="pit"><span>Пит-лимитер</span><em>Где начинается пит-лейн и когда можно выключить лимитер.</em></li>
 <li data-h="280" data-w="p2p"><span>Push to Pass</span><em>Сколько осталось P2P или Overtake и когда можно жать снова.</em></li>
@@ -132,7 +132,7 @@
 </section>
 <section class="wrap rl rv" id="voice">
 <h2 class="mid"><span>Свой голос в гонке</span></h2>
-<p><span>Прочитай фразы споттера в микрофон прямо в браузере и скачай свой голосовой пак. Можно записать себя или друга. В программе голоса появятся с версии 2.10.0.</span></p>
+<p><span>Прочитай фразы споттера в микрофон прямо в браузере и скачай свой голосовой пак. Можно записать себя или друга. В программе голоса появятся с версии 3.0.</span></p>
 <a class="btn ink voice-btn" href="../voice/?lang=ru"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"></path></svg><span>Записать свой голос</span></a>
 
 </section>
@@ -150,7 +150,7 @@
 </ol>
 <a class="btn ink xl pc" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
 <span><span>Скачать SlipStream</span></span></a>
-<p class="dmeta pc"><span>Версия</span> <b data-version="">v2.8.1</b> · <b data-size="">67</b> <span>МБ</span> · Windows 10 / 11</p>
+<p class="dmeta pc"><span>Версия</span> <b data-version="">v3.0</b> · <b data-size="">67</b> <span>МБ</span> · Windows 10 / 11</p>
 <p class="phone"><span>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span></p>
 <div class="alt">
 <a href="https://github.com/fl1nk52/slipstream" rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"></path></svg>GitHub</a>
@@ -210,9 +210,9 @@
 </div>
 <button class="btn ink" data-close="" type="button"><span>Понятно</span></button>
 </dialog>
-<script src="../js/app-data.js?v=390"></script>
-<script src="../js/wlive.js?v=381"></script>
-<script src="../js/app.js?v=390"></script>
+<script src="../js/app-data.js?v=400"></script>
+<script src="../js/wlive.js?v=400"></script>
+<script src="../js/app.js?v=400"></script>
 <script src="../js/v3.js?v=383"></script>
 <script defer="" src="../js/snow3.js?v=324"></script>
 </body>

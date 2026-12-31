@@ -116,7 +116,7 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=381';
+    const B = window.SS_BASE || '', V = '?v=400';
     const root = E('div', 'ssapp w3'); host.appendChild(root);
     const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
     root.append(head, menu, body);
@@ -253,15 +253,29 @@
       page.appendChild(h);
     }
     function streak() {
-      const c = E('div', 'sa-streak');
+      /* the Streak tab in the demo: nine days in a row, the last 17 weeks, hours (the app shows its own demo numbers too) */
+      const c = E('div', 'sa-streak'), days = 9, en = S.Language !== 'ru';
       c.innerHTML = '<div class="fire"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></div>';
-      const t = E('div', 'st'); t.appendChild(E('div', 'big')).innerHTML = '0 <span></span>';
-      $('span', t).textContent = ru() ? 'дней подряд' : 'days in a row';
-      const lines = ru() ? ['Огонёк ещё не зажжён', 'Лучший стрик: 0 · в этом месяце: 0 дн.', '❄ ❄ ❄  Заморозки 0/3 · новая через 7 дн.', 'Заезжай в iRacing, чтобы зажечь огонёк. Каждый день подряд делает его ярче.']
-        : ['The flame is not lit yet', 'Best streak: 0 · this month: 0 days', '❄ ❄ ❄  Freezes 0/3 · next in 7 days', 'Drive in iRacing to light the flame. Every day in a row makes it brighter.'];
-      lines.forEach((l, i) => t.appendChild(E('div', 'l' + i, l)));
-      const g = E('div', 'grid'); for (let i = 0; i < 7 * 20; i++) g.appendChild(E('i'));
-      c.append(t, g); return c;
+      const t = E('div', 'st'), big = E('div', 'days'); big.append(E('b', null, String(days)), E('span', null, en ? 'days in a row' : 'дней подряд'));
+      t.append(big, E('div', 'l1', L('st.best').replace('{0}', days).replace('{1}', days)));
+      const cal = E('div', 'cal'), today = new Date(), wd = (today.getDay() + 6) % 7, weeks = 18, start = new Date(today); start.setDate(today.getDate() - wd - (weeks - 1) * 7);
+      const mon = E('div', 'mon'), grid = E('div', 'grid'), lab = E('div', 'wd');
+      (en ? ['Mo', '', 'We', '', 'Fr', '', ''] : ['Пн', '', 'Ср', '', 'Пт', '', '']).forEach(x => lab.appendChild(E('span', null, x)));
+      let lastM = -1;
+      for (let w = 0; w < weeks; w++) {
+        const d0 = new Date(start); d0.setDate(start.getDate() + w * 7);
+        const m = E('span'); if (d0.getMonth() !== lastM && d0.getDate() <= 7) { m.textContent = d0.toLocaleDateString(en ? 'en-GB' : 'ru-RU', { month: 'short' }).replace('.', ''); lastM = d0.getMonth(); } mon.appendChild(m);
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(d0); d.setDate(d0.getDate() + i); const ago = Math.round((today - d) / 864e5);
+          const cell = E('i', ago < 0 ? 'fut' : ago < days ? (ago === 4 ? 'frz' : 'on') : ''); grid.appendChild(cell);
+        }
+      }
+      cal.append(E('span'), mon, lab, grid);
+      const fz = E('div', 'l2', '❄ ❄ ❄  ' + L('st.freezes').replace('{0}', 1).replace('{1}', 3) + ' · ' + L('st.nextfreeze').replace('{0}', 5));
+      const hrs = E('div', 'hrs'); [['16 h 27 min', 'st.total'], ['16 h 27 min', 'st.month'], ['12 h 42 min', 'st.week']].forEach(([v, k]) => { const x = E('div'); x.append(E('b', null, en ? v : v.replace(' h ', ' ч ').replace('min', 'мин')), E('span', null, L(k))); hrs.appendChild(x); });
+      const since = new Date(today); since.setDate(today.getDate() - 8);
+      c.append(t, cal, fz, hrs, E('div', 'w3-note', L('st.since').replace('{0}', since.toLocaleDateString(en ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }))));
+      return c;
     }
     /* Colours(): every colour of one widget as tiles, a per-colour undo, back to the preset, same for all */
     function Colours(w) {
@@ -335,55 +349,86 @@
     }
     const P = {
       look() {
-        /* 2.10: little pictures of the window in each theme */
-        const pg = group(L('lk.window')), pw = E('div', 'w3-themes');
-        THO.forEach(k => { const t = TH[k], b = E('button', 'w3-th' + (S.AppPalette === k ? ' on' : '')); b.type = 'button';
-          const f = E('div', 'pf'); f.style.background = t[0];
-          f.innerHTML = `<i style="background:${t[1]};left:12%;top:16%;width:30%;height:12%"></i><i style="background:${t[3]};left:50%;top:18%;width:10%;height:8%"></i><i style="background:${t[3]};left:64%;top:18%;width:10%;height:8%"></i><i style="background:${t[3]};left:78%;top:18%;width:10%;height:8%"></i><i style="background:${t[4]};left:12%;top:44%;width:34%;height:24%"></i><i style="background:${t[1]};left:56%;top:44%;width:32%;height:7%;opacity:.85"></i><i style="background:${t[2]};left:56%;top:58%;width:24%;height:7%"></i><i style="background:${t[3]};left:12%;top:80%;width:14%;height:7%"></i><i style="background:${t[5]};left:70%;top:76%;width:18%;height:12%;border-radius:9px"></i>`;
-          b.append(f, E('span', null, L('theme.' + k))); b.onclick = () => { S.AppPalette = k; retheme(); }; pw.appendChild(b); });
-        pg.appendChild(pw);
-        pg.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
-        pg.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
-        const pr = group(L('lk.overlays')), pt = E('div', 'sa-wrap');
-        [6, 2, 4, 1, 0, 5, 3].forEach(k => pt.appendChild(tile(D.pal[k], L('theme.' + k), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); changed(); rebuildView(); })));
-        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
-        save.append(nm, Btn(L('my.save'), () => say(ru() ? 'В программе пресет сохранится под этим именем' : 'In the app the preset is saved under this name')));
-        pt.appendChild(save); pr.append(pt, note(L('lk.presetsd')));
-        const own = WPAGES.filter(k => S[k] && S[k].Own);
-        if (own.length) pr.appendChild(Row(L('lk.own'), Btn(L('lk.ownreset'), () => { own.forEach(k => S[k].Own = null); changed(); rebuildView(); }), own.map(k => L('w.' + k)).join(', ')));
-        const t = group(L('lk.text')), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
+        /* 3.0 SettingsLook.PageLook: window cards, overlay cards, then two halves */
+        const th = S.AppPalette === 6 ? 'light' : 'dark';
+        const cards = (list) => { const w = E('div', 'w3-themes'); list.forEach(([src, name, on, pick]) => { const b = E('button', 'w3-th' + (on ? ' on' : '')); b.type = 'button'; const im = E('img', 'pf'); im.src = src; im.alt = ''; b.append(im, E('span', null, name)); b.onclick = pick; w.appendChild(b); }); return w; };
+        page.appendChild(E('div', 'w3-h2', L('lk.window')));
+        page.appendChild(cards(THO.map(k => [B + 'assets/w3/win-' + k + '-' + th + '.webp' + V, L('theme.' + k), S.AppPalette === k, () => { S.AppPalette = k; retheme(); }])));
+        page.appendChild(E('div', 'w3-h2', L('lk.overlays')));
+        const same = (a, b) => ['RowBg', 'Text', 'Accent', 'PlayerBg', 'HeaderBg'].every(p => sameC(a[p], b[p]));
+        page.appendChild(cards(THO.map(k => [B + 'assets/w3/pal-' + k + '-' + th + '.webp' + V, L('theme.' + k), same(S.Colors, D.pal[k]), () => { S.Colors = Object.assign({}, D.pal[k]); hooks.pal && hooks.pal(k); changed(); rebuildView(); }])));
+        const halves = E('div', 'w3-halves'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        const keep = page; page = A;
+        const t = group(null), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
         const lw = E('div', 'sa-langs'); LANGS.forEach(([c, n]) => { const b = Btn(n, () => setLang(c), S.Language === c); lw.appendChild(b); });
-        t.appendChild(Row(L('g.language'), lw));
+        t.appendChild(Row(L('g.language'), lw, L('pg.look')));
+        page = Bh;
+        const r = group(null);
+        r.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
+        r.appendChild(Check(L('lk.cursor'), () => S.AppCursor, v => S.AppCursor = v, L('lk.cursord')));
+        const save = E('div', 'sa-save'), nm = E('input'); nm.value = L('my.default') + ' 1';
+        save.append(nm, Btn(L('pf.asksave'), () => say(ru() ? 'В программе цвета сохранятся под этим именем' : 'In the app the colours are saved under this name')));
+        r.appendChild(Row(L('my.save'), save, L('my.namehint')));
+        const own = WPAGES.filter(k => S[k] && S[k].Own);
+        if (own.length) r.appendChild(Row(L('lk.own'), Btn(L('lk.ownreset'), () => { own.forEach(k => S[k].Own = null); changed(); rebuildView(); }), own.map(k => L('w.' + k)).join(', ')));
+        page = keep;
       },
-      streak() { group(null).appendChild(streak()); },
+      streak() {
+        /* 3.0: flame, calendar and hours on the left, recent races on the right (demo numbers, like the app's own demo) */
+        const halves = E('div', 'w3-halves w3-st'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(streak());
+        const rc = E('div', 'w3-rc'); Bh.appendChild(rc);
+        rc.append(E('div', 'w3-h2', L('rc.title')), E('div', 'w3-note', L('rc.wait')));
+        const day = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString(S.Language === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long' }); };
+        [[2, 'Mount Panorama Circuit', 'Liam Murphy', '2:02.951', 2, 23, 0, null, 'soon'], [1, 'Nürburgring Grand-Prix-Strecke', null, '1:54.206', 1, 25, 1, 67],
+         ['DNF', 'Watkins Glen International', 'left', '1:45.630', 0, 24, 1, -36], [5, 'Red Bull Ring', 'Anna Kowalska', '1:29.744', 5, 12, 1, null, 'norate'],
+         [2, 'Suzuka International Racing Course', 'Kenji Sato', '2:01.377', 5, 21, 2, 42], [3, 'Circuit de Spa-Francorchamps', 'Alexander van der Westhuizen', '2:18.402', 3, 24, 4, 35]]
+          .forEach(([p, track, win, lap, pos, of, ago, ir, tag]) => {
+            const c = E('div', 'w3-race' + (p === 1 ? ' gold' : p === 3 ? ' bronze' : p === 'DNF' ? ' dnf' : '')), n = E('div', 'n', String(p)), m = E('div', 'm');
+            m.append(E('b', null, track), E('span', null, win === 'left' ? L('rc.left') : win ? L('rc.winner').replace('{0}', win) : L('rc.win')),
+              E('span', 'q', lap + ' · ' + L('rc.place').replace('{0}', pos || of).replace('{1}', of) + ' · ' + day(ago)));
+            const r = E('div', 'r');
+            if (tag) r.appendChild(E('span', 'q', L(tag === 'soon' ? 'rc.soon' : 'rc.norate')));
+            else r.appendChild(E('span', ir > 0 ? 'up' : 'dn', 'iR ' + (ir > 0 ? '+' : '') + ir));
+            c.append(n, m, r); rc.appendChild(c);
+          });
+      },
       paints() {
-        const s = S.Paints, g = group(L('tp.title'));
-        g.appendChild(Check(L('tp.on'), () => s.Enabled, v => s.Enabled = v, L('tp.ond')));
+        /* 3.0 SettingsPaints: the paints on the left, the settings on the right */
+        const s = S.Paints, halves = E('div', 'w3-halves w3-pt'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(E('div', 'w3-note w3-lead', L(s.Enabled ? 'tp.empty' : 'tp.start')));
+        const keep = page; page = Bh;
+        const m = E('div', 'w3-master'); m.append(E('span', null, L('tp.on')), sw(() => s.Enabled, v => { s.Enabled = v; fillPage(); })); page.appendChild(m);
+        const g = group(null);
+        g.appendChild(E('div', 'sa-val sa-txt', s.Enabled ? L('tp.s.wait') : L('tp.s.off')));
         g.appendChild(Check(L('tp.helmets'), () => s.Helmets, v => s.Helmets = v, L('tp.helmetsd')));
         g.appendChild(Check(L('tp.suits'), () => s.Suits, v => s.Suits = v));
         g.appendChild(Check(L('tp.clean'), () => s.CleanUp, v => s.CleanUp = v, L('tp.cleand')));
-        g.appendChild(Row(L('tp.state'), E('div', 'sa-val', s.Enabled ? (ru() ? 'Ждёт сессию в iRacing' : 'Waiting for an iRacing session') : L('tp.s.off'))));
-        const b = E('div', 'sa-wrap'); b.append(Btn(L('tp.mine'), () => say(ru() ? 'В программе скачаются твои ливреи' : 'In the app this downloads your paints'), true), Btn(L('tp.folder')), Btn(L('tp.delete')));
-        g.appendChild(b); g.appendChild(note(L('tp.mined')));
-        group(null).appendChild(note(L('tp.note')));
+        g.appendChild(Row(L('tp.mine'), Btn(L('bt.update'), () => say(L('tp.nomine'))), L('tp.mined')));
+        g.appendChild(Row(L('tp.siterow'), Btn(L('obs.open'), () => window.open('https://www.tradingpaints.com', '_blank', 'noopener')), L('tp.site')));
+        g.appendChild(Row(L('bt.paints'), Btn(L('obs.open')), L('tp.folder')));
+        g.appendChild(Row(L('tp.delete'), Btn(L('vo.del'))));
+        g.appendChild(note(L('tp.note')));
+        page = keep;
       },
       obs() {
-        const o = S.Obs, g = group(L('obs.server'));
-        g.appendChild(Check(L('obs.on'), () => o.Enabled, v => { o.Enabled = v; rebuild(); }, L('obs.ond')));
-        g.appendChild(Row(L('obs.port'), Number_(() => o.Port, v => o.Port = v, 1024, 65535, 1), L('obs.portd')));
-        g.appendChild(Row(L('obs.fps'), Number_(() => o.Fps, v => o.Fps = v, 5, 60, 5), L('obs.fpsd')));
-        g.appendChild(Row(L('obs.scale'), Slider(() => o.Scale, v => o.Scale = v, .5, 3, '0.00'), L('obs.scaled')));
-        g.appendChild(Row(L('obs.opacity'), Slider(() => o.Opacity, v => o.Opacity = v, .1, 1, '0%', true)));
-        const st = E('div', 'sa-status' + (o.Enabled ? '' : ' off'), o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')); g.appendChild(st);
-        const u = group(L('obs.urls'));
-        ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'chat'].forEach(k => {
-          const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap sa-url'), tb = E('input'); tb.value = url; tb.readOnly = true;
-          const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); cp.textContent = '✓ ' + L('obs.copy'); });
+        /* 3.0: a picture of the screen with numbered steps on the left, the switch and the links on the right */
+        const o = S.Obs, halves = E('div', 'w3-halves w3-ob'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        A.appendChild(makeScreen('obs', 'obs'));
+        const steps = E('ol', 'w3-steps'); [1, 2, 3].forEach(i => steps.appendChild(E('li', null, L('obs.step' + i)))); A.append(steps, E('div', 'w3-note', L('obs.same')));
+        const keep = page; page = Bh;
+        const m = E('div', 'w3-master'); m.append(E('span', null, L('obs.server')), sw(() => o.Enabled, v => { o.Enabled = v; fillPage(); })); page.appendChild(m);
+        page.appendChild(E('div', 'w3-note', o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')));
+        page.appendChild(E('div', 'w3-h2', L('obs.urls')));
+        const u = group(null);
+        WPAGES.forEach(k => {
+          const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap');
+          const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); o.Enabled = true; cp.textContent = '✓ ' + L('obs.copy'); });
           const op = Btn(L('obs.open')); op.disabled = !o.Enabled;
-          sp.append(tb, cp, op); u.appendChild(Row(L('w.' + k), sp));
+          sp.append(cp, op); u.appendChild(Row(L('w.' + k), sp));
         });
-        u.appendChild(note(L('obs.help')));
+        page = keep;
       },
       hotkeys() {
         const hk = group(L('hk.title'));
@@ -408,9 +453,6 @@
         const pf = group(L('bh.perf'));
         pf.appendChild(Row(L('g.refresh'), Number_(() => S.RefreshHz, v => S.RefreshHz = v, 2, 60, 1), L('bhd.refresh')));
         pf.appendChild(Check(L('g.hw'), () => S.HardwareRendering, v => S.HardwareRendering = v, L('bhd.hw')));
-        const ex = group(L('bh.exp'));
-        ex.appendChild(Check(L('g.exp'), () => !!S.Experimental, v => { S.Experimental = v; if (v) say(ru() ? 'В программе появятся экспериментальные виджеты и вкладки. В демо на сайте их нет' : 'In the app the experimental widgets and tabs appear. The demo on the site does not have them'); }, L('bhd.exp')));
-        ex.appendChild(note(L('bhd.expall'))); ex.appendChild(note(L('bhd.exp2')));
         const mg = group(L('mon.title')), sw_ = window.screen.width, sh = window.screen.height;
         mg.appendChild(E('div', 'sa-val sa-txt', ru() ? `Один монитор ${sw_}×${sh}` : `One display ${sw_}×${sh}`));
         mg.appendChild(Row(L('mon.redetect'), Btn(L('mon.redetect')))); mg.appendChild(note(L('mon.help')));
@@ -755,7 +797,7 @@
       const layer = scr._layer, W_ = scr.clientWidth, H_ = scr.clientHeight; if (!W_) return;
       const k = W_ / 1920; layer._k = k; layer.innerHTML = '';
       const mode = scr._mode, one = mode === 'place';
-      WPAGES.filter(key => S[key].Enabled || (one && key === cur)).forEach(key => {
+      WPAGES.filter(key => S[key].Enabled || mode === 'obs' || (one && key === cur)).forEach(key => {
         const w = S[key], cv = E('canvas', 'w3-pw' + (one && key !== cur ? ' dim' : '')); cv.dataset.k = key;
         const fitIn = () => { w.X = Math.round(Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X))); w.Y = Math.round(Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y))); };
         const pos = () => { cv.style.left = Math.max(0, Math.min(1920 - cv.offsetWidth / k, w.X)) * k + 'px'; cv.style.top = Math.max(0, Math.min(1080 - cv.offsetHeight / k, w.Y)) * k + 'px'; };
