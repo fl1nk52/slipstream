@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Запись голоса инженера</title>
-<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
+<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, the voice can be changed with an equaliser, pitch, speed and ready presets, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=3">
+<link rel="stylesheet" href="voice.css?v=4">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -36,6 +36,7 @@
     <p class="full" id="full"></p>
     <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
     <div class="lamps" id="lamps" aria-hidden="true"></div>
+    <div class="cut" id="cut" hidden><span>Лишнее по краям? Сдвинь границы</span><svg id="wave" role="group" aria-label="Границы записи"></svg></div>
     <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
     <div class="ctl">
       <button class="rec" id="rec" disabled>Записать</button>
@@ -55,6 +56,15 @@
     </div>
   </section>
 
+  <section class="fx" aria-label="Эквалайзер">
+    <h2>Эквалайзер</h2>
+    <div class="alts" id="presets" role="group" aria-label="Готовые голоса"></div>
+    <div class="graph"><svg id="eq" role="group" aria-label="Частоты"></svg><div class="bands" id="bands" aria-hidden="true"></div></div>
+    <div class="knobs" id="knobs"></div>
+    <div class="ctl"><button class="ink" id="fxPlay" disabled>Слушать</button><button id="fxCmp" aria-pressed="false" disabled>Без изменений</button><button id="fxReset">Сбросить</button><label class="ck"><input type="checkbox" id="radio2" checked> Через рацию</label></div>
+    <p id="fxMsg" role="status"></p>
+  </section>
+
   <section class="out">
     <div class="tot"><b id="done">0</b><span id="total"></span></div>
     <button id="demo" disabled>Послушать как в гонке</button>
@@ -70,6 +80,7 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="voice.js?v=3"></script>
+<script src="fx.js?v=4"></script>
+<script src="voice.js?v=4"></script>
 </body>
 </html>

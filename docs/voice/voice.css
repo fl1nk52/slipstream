@@ -71,6 +71,27 @@ select { min-height: 44px; max-width: 100%; padding: 0 10px; border: 0; border-r
 .rm { min-height: 44px; padding: 0 12px; background: none; color: var(--dim); font-size: 15px; }
 @media (max-width: 640px) { .own { grid-template-columns: 1fr; } }
 
+h2 { margin: 0 0 14px; font: 400 clamp(28px, 3vw, 36px)/1 var(--disp); text-transform: uppercase; }
+.cut { margin-top: 14px; color: var(--dim); font-size: 15px; }
+.cut svg { display: block; width: 100%; height: 64px; margin-top: 6px; overflow: visible; }
+.won, .woff { stroke-width: 3; stroke-linecap: round; stroke: var(--ink); } .woff { stroke: var(--off); }
+.grip { cursor: ew-resize; touch-action: none; fill: var(--red); } .hit { fill: transparent; }
+.fx { margin-top: 20px; padding: clamp(18px, 3vw, 40px); background: var(--card); border-radius: 6px; }
+#eq { display: block; width: 100%; height: 240px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+#eq .spec { fill: var(--off); } #eq .zero { stroke: var(--k); stroke-dasharray: 3 5; } #eq .line { fill: none; stroke: var(--red); stroke-width: 3; } #eq .fill { fill: var(--red); opacity: .16; }
+.dot { cursor: ns-resize; touch-action: none; } .dot circle:last-child { fill: var(--ink); stroke: var(--bg); stroke-width: 3; }
+.dot:focus, .grip:focus { outline: none; } .dot:focus-visible circle:last-child, .grip:focus-visible rect:last-child { stroke: var(--red); stroke-width: 4; }
+#eq.off .line, #eq.off .fill, #eq.off .dot { opacity: .25; }
+.bands { position: relative; height: 48px; margin-top: 6px; font-size: 14px; color: var(--dim); }
+.bands span { position: absolute; transform: translateX(-50%); text-align: center; line-height: 1.3; white-space: nowrap; } .bands b { display: block; color: var(--ink); font-size: 16px; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px 28px; margin: 14px 0 18px; }
+.knobs output { float: right; font-weight: 700; }
+.knobs input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--red); }
+.ck { display: flex; align-items: center; gap: 9px; min-height: 46px; cursor: pointer; } .ck input { width: 20px; height: 20px; accent-color: var(--red); }
+#fxCmp[aria-pressed=true] { background: var(--ink); color: var(--oni); }
+#fxMsg { margin: 14px 0 0; min-height: 1.5em; color: var(--tx2); }
+@media (max-width: 480px) { .bands { font-size: 13px; } .bands span:nth-child(even) { top: 0; } }
+
 details { border-top: 2px solid var(--hov); }
 summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 14px 0; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }

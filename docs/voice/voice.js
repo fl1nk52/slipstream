@@ -1,6 +1,7 @@
 /* Voice booth: shows a phrase, records it, cuts and levels the take, saves the pack as a zip.
    Pack: <name>/pack.json + <id>.wav, <id>_2.wav ... (mono, 16 bit, 48 kHz, no radio effect).
    pack.json: phrases {id: [files]}, texts {id: [what was read, one per file]}. The app picks any file of an id.
+   Voice changes from the equaliser (fx.js) are baked into the wav files; pack.json fx only notes the settings.
    The person's own phrases are saved as more files of the moment (id) they were tied to.
    phrases.json is the one list of ids shared with the app. */
 {
@@ -15,7 +16,8 @@ let every = [], groups = [], all = [], answers = [], role = 'spotter', caps = []
 let takes = {};            // key -> [{pcm:Int16Array, note}]
 const key = p => p.id;
 const text = p => own[p.id] || p.text;
-const secs = t => (t.pcm.length / SR).toFixed(1).replace('.', ',') + ' с';
+const span = t => [t.a || 0, t.b || t.pcm.length];   // the person can cut the edges, the recording stays whole
+const secs = t => ((span(t)[1] - span(t)[0]) / SR).toFixed(1).replace('.', ',') + ' с';
 const has = p => (takes[key(p)] || []).length > 0;
 const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 
@@ -41,7 +43,7 @@ function drawStage() {
   $('when').textContent = p.ask && role === 'engineer' ? 'Пилот: «' + p.ask + '»' : p.when; $('full').textContent = p.full ? 'Вместе с числом: «' + p.full + '»' : p.ask && role === 'engineer' ? p.when : /^(Число|Слово)/.test(p.when) ? '' : 'Можно сказать своими словами: запишется то, что произнесёшь.';
   const al = p.alts || []; $('alts').hidden = !al.length;
   $('alts').replaceChildren(...al.map(t => { const b = el('button', t); b.setAttribute('aria-pressed', t === text(p)); b.onclick = () => { stopRec(); setOwn(t); }; return b; })); $('count').textContent = (cur + 1) + ' из ' + all.length;
-  $('play').disabled = !has(p); $('edit').hidden = true;
+  $('play').disabled = !has(p); $('edit').hidden = true; drawCut();
   $('list').querySelectorAll('.row').forEach(r => r.classList.toggle('cur', r.dataset.id === p.id));
 }
 function rowFor(p) {
@@ -87,7 +89,8 @@ async function mic() {
   try { await ctx.audioWorklet.addModule('worklet.js'); tap = new AudioWorkletNode(ctx, 'tap'); tap.port.onmessage = e => block(e.data); }
   catch (e) { tap = ctx.createScriptProcessor(1024, 1, 1); tap.onaudioprocess = e => block(e.inputBuffer.getChannelData(0).slice()); }
   src.connect(tap); tap.connect(mute);
-  const s = stream; s.stop = () => { src.disconnect(); tap.disconnect(); s.getTracks().forEach(t => t.stop()); };
+  let awake = null; try { awake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  const s = stream; s.stop = () => { if (awake) awake.release().catch(() => {}); src.disconnect(); tap.disconnect(); s.getTracks().forEach(t => t.stop()); };
   s.getTracks()[0].onended = () => { if (st) { stopRec(); say('Микрофон отключился. Проверь его и нажми «Записать».', true); } };
 }
 async function micList() {
@@ -161,27 +164,124 @@ function clean(w, floor = noise) {
 
 /* ---------- playback, clean or through the radio ---------- */
 let playing = [];
-function stopPlay() { playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
-function playSeq(list, done) {
-  stopPlay(); ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume();
-  let at = ctx.currentTime + .08; const out = ctx.createGain(), radio = $('radio').checked; out.connect(ctx.destination); let inp = out;
-  if (radio) {
-    const hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), sh = ctx.createWaveShaper(); hp.type = 'highpass'; hp.frequency.value = 420; lp.type = 'lowpass'; lp.frequency.value = 3000;
-    sh.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i / 512 - 1) * 5) * .55); hp.connect(lp); lp.connect(sh); sh.connect(out); inp = hp;
-  }
+let playTok = 0;
+function stopPlay() { playTok++; loopStop(); playing.forEach(s => { try { s.stop(); } catch (e) {} }); playing = []; $('demo').textContent = role === 'spotter' ? 'Послушать как в гонке' : 'Послушать разговор'; if (caps.length) { caps.forEach(clearTimeout); caps = []; drawStage(); } }
+const audio = () => { ctx = ctx || new AudioContext({ sampleRate: SR }); ctx.resume(); return ctx; };
+/* the radio the app will add in the race: here only for listening */
+function radioIn(out) {
+  const hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), sh = ctx.createWaveShaper(); hp.type = 'highpass'; hp.frequency.value = 420; lp.type = 'lowpass'; lp.frequency.value = 3000;
+  sh.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i / 512 - 1) * 5) * .55); hp.connect(lp); lp.connect(sh); sh.connect(out); return hp;
+}
+async function playSeq(list, done) {
+  stopPlay(); audio(); const tok = playTok, snd = []; for (const x of list) snd.push(x.pcm ? { snd: await ready(x) } : x); if (tok !== playTok) return;
+  let at = ctx.currentTime + .08; const out = ctx.createGain(), radio = $('radio').checked; out.connect(ctx.destination); const inp = radio ? radioIn(out) : out;
   const hiss = (t, d, v) => { const b = ctx.createBuffer(1, SR * d, SR), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = (Math.random() * 2 - 1) * v; const s = ctx.createBufferSource(); s.buffer = b; s.connect(inp); s.start(t); playing.push(s); return s; };
   let last = null, open = false;
   const close = () => { if (radio && open) { hiss(at, .07, .09); at += .09; } open = false; };
-  for (const x of list) {
+  for (const x of snd) {
     if (typeof x === 'number') { close(); at += x; continue; }
     if (x.ask) { close(); caps.push(setTimeout(() => { $('when').textContent = 'Пилот спрашивает'; $('say').textContent = x.ask; $('full').textContent = ''; }, (at - ctx.currentTime) * 1000)); at += 2; caps.push(setTimeout(() => { $('when').textContent = 'Инженер отвечает'; $('say').textContent = x.text; }, (at - ctx.currentTime) * 1000)); continue; }
     if (radio && !open) { hiss(at, .06, .07); at += .08; } open = true;
-    const b = ctx.createBuffer(1, x.pcm.length, SR), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = x.pcm[i] / 32768;
+    const b = ctx.createBuffer(1, x.snd.length, SR); b.getChannelData(0).set(x.snd);
     if (radio) hiss(at, b.duration, .006);
     last = ctx.createBufferSource(); last.buffer = b; last.connect(inp); last.start(at); playing.push(last); at += Math.max(.05, b.duration - .06);
   }
   close(); if (last) last.onended = () => { if (playing.includes(last)) { playing = []; done && done(); } };
 }
+
+/* ---------- equaliser: the settings are for the whole pack, the recordings stay as they were ---------- */
+let fx = Object.assign(VoiceFX.flat(), store.get('fx', {})), bypass = false; const cache = new WeakMap();
+const NONE = VoiceFX.flat();
+function raw(t) { const [a, b] = span(t), n = b - a, f = 240, y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = t.pcm[a + i] / 32768 * Math.min(1, i / f, (n - 1 - i) / f); return y; }
+async function ready(t, all = false) {
+  const use = t.baked || bypass && !all ? NONE : fx, k = JSON.stringify(use) + span(t), c = cache.get(t); if (c && c.k === k) return c.v;
+  const v = await VoiceFX.render(raw(t), use); cache.set(t, { k, v }); return v;
+}
+let loop = null, loopT = null, loopN = 0;
+const sample = () => { const p = all[cur]; if (p && has(p)) return takes[key(p)].at(-1); const q = every.flatMap(g => g.phrases).find(has); return q && takes[key(q)].at(-1); };
+function loopStop() { loopN++; clearTimeout(loopT); if (loop) { try { loop.src.stop(); } catch (e) {} loop.out.disconnect(); loop = null; } $('fxPlay').textContent = 'Слушать'; }
+/* repeats the phrase; every change swaps the sound in place, so what is heard is what goes into the pack */
+async function loopPlay() {
+  const t = sample(); if (!t) return; const n = ++loopN; audio(); const v = await ready(t); if (n !== loopN) return;
+  const gap = SR * .45 | 0, b = ctx.createBuffer(1, v.length + gap, SR); b.getChannelData(0).set(v);
+  const out = ctx.createGain(), src = ctx.createBufferSource(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75; src.buffer = b; src.loop = true; src.connect(an); src.connect($('radio').checked ? radioIn(out) : out); out.connect(ctx.destination);
+  const now = ctx.currentTime, old = loop, pos = old ? (now - old.t0) % old.len / old.len * b.duration : 0;
+  if (old) { try { old.src.stop(); } catch (e) {} old.out.disconnect(); }
+  src.start(now, pos); loop = { src, out, an, t0: now - pos, len: b.duration }; $('fxPlay').textContent = 'Остановить'; if (!old) meter();
+}
+const reloop = () => { if (!loop) return; clearTimeout(loopT); loopT = setTimeout(loopPlay, 60); };
+function fxSet(part) { Object.assign(fx, part); store.set('fx', fx); if (bypass) { bypass = false; } drawFx(); reloop(); }
+
+const NS = 'http://www.w3.org/2000/svg', F0 = 55, F1 = 14000, DB = 18, GH = 240;
+const svg = (t, a, to) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); to && to.append(e); return e; };
+let gw = 0; const gx = f => 14 + Math.log(f / F0) / Math.log(F1 / F0) * (gw - 28), gy = d => GH / 2 - d / DB * (GH / 2 - 14), freqs = Array.from({ length: 90 }, (_, i) => F0 * (F1 / F0) ** (i / 89));
+const g = $('eq'), gSpec = svg('path', { class: 'spec' }, g), gZero = svg('path', { class: 'zero' }, g), gFill = svg('path', { class: 'fill' }, g), gLine = svg('path', { class: 'line' }, g);
+const dots = VoiceFX.BANDS.map(([f, name], i) => {
+  const o = svg('g', { class: 'dot', tabindex: 0, role: 'slider', 'aria-label': name + ', ' + f + ' Гц', 'aria-valuemin': -15, 'aria-valuemax': 15 }, g); svg('circle', { r: 24, class: 'hit' }, o); svg('circle', { r: 10 }, o);
+  const put = v => { const eq = fx.eq.slice(); eq[i] = Math.max(-15, Math.min(15, Math.round(v * 2) / 2)); fxSet({ eq }); };
+  let drag = null;
+  o.onpointerdown = e => { e.preventDefault(); o.focus(); drag = e.clientY - gy(fx.eq[i]) * g.getBoundingClientRect().height / GH; o.setPointerCapture(e.pointerId); };
+  o.onpointermove = e => { if (drag !== null) { const k = g.getBoundingClientRect().height / GH; put((GH / 2 - (e.clientY - drag) / k) / (GH / 2 - 14) * DB); } };
+  o.onpointerup = o.onpointercancel = () => drag = null; o.ondblclick = () => put(0);
+  o.onkeydown = e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); put(fx.eq[i] + d); } else if (e.key === '0' || e.key === 'Home') { e.preventDefault(); put(0); } };
+  return o;
+});
+const KN = [['pitch', 'Высота', -8, 8, .5, v => v ? (v > 0 ? '+' : '−') + String(Math.abs(v)).replace('.', ',') : '0'], ['speed', 'Скорость', .7, 1.5, .02, v => Math.round(v * 100) + '%'], ['dense', 'Плотность', 0, 1, .05, v => Math.round(v * 100) + '%'], ['robot', 'Робот', 0, 1, .05, v => Math.round(v * 100) + '%']];
+const knobs = KN.map(([k, name, a, b, step, show]) => {
+  const l = el('label', name + ' '), v = el('output'), i = el('input'); i.type = 'range'; i.id = 'fx-' + k; i.min = a; i.max = b; i.step = step; i.oninput = () => fxSet({ [k]: +i.value }); l.append(v, i); $('knobs').append(l);
+  return () => { i.value = fx[k]; v.textContent = show(fx[k]); };
+});
+VoiceFX.PRESETS.forEach(p => { const b = el('button', p.name); b.onclick = () => { fxSet(JSON.parse(JSON.stringify(p.fx))); if (!loop) loopPlay(); }; $('presets').append(b); });
+function drawFx() {
+  gw = g.clientWidth || gw || 600; g.setAttribute('viewBox', '0 0 ' + gw + ' ' + GH);
+  const c = VoiceFX.curve(fx.eq, freqs), d = freqs.map((f, i) => (i ? 'L' : 'M') + gx(f).toFixed(1) + ',' + gy(Math.max(-DB, Math.min(DB, c[i]))).toFixed(1)).join('');
+  gLine.setAttribute('d', d); gFill.setAttribute('d', d + 'L' + gx(F1) + ',' + gy(0) + 'L' + gx(F0) + ',' + gy(0) + 'Z'); gZero.setAttribute('d', 'M0,' + gy(0) + 'H' + gw);
+  dots.forEach((o, i) => { o.setAttribute('transform', 'translate(' + gx(VoiceFX.BANDS[i][0]).toFixed(1) + ',' + gy(fx.eq[i]).toFixed(1) + ')'); o.setAttribute('aria-valuenow', fx.eq[i]); });
+  $('bands').replaceChildren(...VoiceFX.BANDS.map(([f, name], i) => { const s = el('span', name); s.style.left = gx(f) / gw * 100 + '%'; s.append(el('b', fx.eq[i] ? (fx.eq[i] > 0 ? '+' : '−') + String(Math.abs(fx.eq[i])).replace('.', ',') : '0')); return s; }));
+  knobs.forEach(f => f()); const now = JSON.stringify(fx);
+  [...$('presets').children].forEach((b, i) => b.setAttribute('aria-pressed', now === JSON.stringify(VoiceFX.PRESETS[i].fx)));
+  $('fxCmp').setAttribute('aria-pressed', bypass); $('fxCmp').disabled = VoiceFX.plain(fx); g.classList.toggle('off', bypass); fxHint();
+}
+function fxHint() {
+  const t = sample(); $('fxPlay').disabled = !t;
+  $('fxMsg').textContent = !t ? 'Запиши хотя бы одну фразу, и здесь можно будет менять её голос.' : t.baked ? 'Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.' : bypass ? 'Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.' : $('radio').checked && fx.eq.some((v, i) => v && (i < 2 || i > 4)) ? 'Через рацию баса и верхов почти не слышно. Выключи её, чтобы услышать разницу.' : 'Тяни точки вверх и вниз. Настройка действует на весь пак, сами записи не портятся.';
+}
+function meter() {
+  if (!loop) { gSpec.setAttribute('d', ''); return; }
+  const a = new Uint8Array(loop.an.frequencyBinCount); loop.an.getByteFrequencyData(a); const hz = SR / loop.an.fftSize;
+  gSpec.setAttribute('d', 'M' + gx(F0) + ',' + GH + freqs.map(f => 'L' + gx(f).toFixed(1) + ',' + (GH - a[Math.min(a.length - 1, Math.round(f / hz))] / 255 * GH * .9).toFixed(1)).join('') + 'L' + gx(F1) + ',' + GH + 'Z');
+  requestAnimationFrame(meter);
+}
+$('fxPlay').onclick = () => { if (loop) return stopPlay(); stopRec(); stopPlay(); loopPlay(); };
+$('fxCmp').onclick = () => { bypass = !bypass; drawFx(); reloop(); };
+$('fxReset').onclick = () => { const was = JSON.parse(JSON.stringify(fx)); fxSet(VoiceFX.flat()); const u = el('button', 'Вернуть'); u.onclick = () => fxSet(was); $('fxMsg').textContent = 'Настройки сброшены. '; $('fxMsg').append(u); };
+$('radio2').onchange = () => { $('radio').checked = $('radio2').checked; $('radio').onchange(); };
+const fxRo = new ResizeObserver(() => { if (g.clientWidth && g.clientWidth !== gw) drawFx(); }); fxRo.observe(g);
+
+/* ---------- cut the edges of the last take by hand ---------- */
+let cutW = 0;
+function drawCut() {
+  const p = all[cur], t = p && has(p) && takes[key(p)].at(-1); $('cut').hidden = !t; if (loop) reloop(); fxHint(); if (!t) return;
+  const s = $('wave'), n = t.pcm.length; cutW = s.clientWidth; if (!cutW) return; s.setAttribute('viewBox', '0 0 ' + cutW + ' 64'); s.replaceChildren();
+  const bars = Math.floor(cutW / 5), step = n / bars, [a, b] = span(t); let d = '', off = '';
+  for (let i = 0; i < bars; i++) { let m = 0; for (let k = i * step | 0; k < (i + 1) * step; k += 8) m = Math.max(m, Math.abs(t.pcm[k])); const h = Math.max(2, m / 32768 * 100), q = 'M' + (i * 5 + 2.5) + ',' + (32 - Math.min(30, h / 1.6)) + 'V' + (32 + Math.min(30, h / 1.6)); (i + .5) * step >= a && (i + .5) * step <= b ? d += q : off += q; }
+  svg('path', { d: off, class: 'woff' }, s); svg('path', { d, class: 'won' }, s);
+  for (const side of ['a', 'b']) {
+    const h = svg('g', { class: 'grip', tabindex: 0, role: 'slider', 'aria-label': side === 'a' ? 'Начало записи' : 'Конец записи', 'aria-valuemin': 0, 'aria-valuemax': (n / SR).toFixed(2), 'aria-valuenow': ((side === 'a' ? a : b) / SR).toFixed(2), transform: 'translate(' + (side === 'a' ? a : b) / n * cutW + ',0)' }, s);
+    svg('rect', { x: -22, y: 0, width: 44, height: 64, class: 'hit' }, h); svg('rect', { x: side === 'a' ? 0 : -5, y: 0, width: 5, height: 64, rx: 2 }, h);
+    const move = v => { const [x, y] = span(t), min = Math.min(n, SR * .08); if (side === 'a') t.a = Math.round(Math.max(0, Math.min(y - min, v))); else t.b = Math.round(Math.min(n, Math.max(x + min, v))); };
+    const done = () => { keep(key(p)); const r = $('list').querySelector('[data-id="' + p.id + '"]'); if (r) { r.replaceWith(rowFor(p)); $('list').querySelector('[data-id="' + p.id + '"]').classList.add('cur'); } drawCut(); };
+    h.onpointerdown = e => {
+      e.preventDefault(); const box = s.getBoundingClientRect();
+      const mv = ev => { move((ev.clientX - box.left) / box.width * n); h.setAttribute('transform', 'translate(' + (side === 'a' ? span(t)[0] : span(t)[1]) / n * cutW + ',0)'); };
+      const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); done(); playSeq([t]); };
+      stopRec(); stopPlay(); addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    };
+    h.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!k) return; e.preventDefault(); e.stopPropagation(); move(span(t)[side === 'a' ? 0 : 1] + k * SR * .02); done(); $('wave').querySelectorAll('.grip')[side === 'a' ? 0 : 1].focus(); };
+  }
+}
+const cutRo = new ResizeObserver(() => { if ($('wave').clientWidth && $('wave').clientWidth !== cutW) drawCut(); }); cutRo.observe($('wave'));
+
 /* a made-up race from what is recorded; joined phrases play only when every part exists */
 const RACE = ['radio_check', 'start_ready', 'flag_green', 'spot_left', 'spot_both', 'spot_clear', 'pos_gain', 'warn_stopped', 'fuel_left num_4 laps_2', 'gap_ahead num_2f and num_3 tenth_5', 'position num_8', 'gap_behind num_5 seconds_5', 'off_track', 'pit_now', 'pit_limiter', 'fuel_add num_20 num_5 liters_5', 'lap_best', 'gap_chased', 'flag_white', 'flag_finish'];
 const pick = p => { const l = takes[key(p)]; return l[Math.random() * l.length | 0]; };
@@ -213,17 +313,19 @@ function zip(files) {
   const size = dir.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, n, true); e.setUint16(10, n, true); e.setUint32(12, size, true); e.setUint32(16, at, true);
   return new Blob([...parts, ...dir, e.buffer], { type: 'application/zip' });
 }
-function pack() {
+async function pack() {
   const name = ($('name').value.trim() || 'Мой голос').replace(/[\\/:*?"<>|\x00-\x1f]/g, '').replace(/[. ]+$/, '') || 'voice', phrases = {}, texts = {}, f = [];
   for (const p of every.flatMap(g => g.phrases)) if (has(p)) for (const t of takes[key(p)]) {
+    if (f.length % 10 === 9) { $('outMsg').textContent = 'Собираю пак: ' + f.length + ' ' + plural(f.length, 'запись', 'записи', 'записей'); await new Promise(r => setTimeout(r)); }
     const id = p.as || p.id, l = phrases[id] = phrases[id] || [], n = id + (l.length ? '_' + (l.length + 1) : '') + '.wav';
-    l.push(n); (texts[id] = texts[id] || []).push(t.text || text(p)); f.push([name + '/' + n, wav(t.pcm)]);
+    l.push(n); (texts[id] = texts[id] || []).push(t.text || text(p)); f.push([name + '/' + n, wav(Int16Array.from(await ready(t, true), x => Math.max(-1, Math.min(1, x)) * 32767))]);
   }
-  f.unshift([name + '/pack.json', new TextEncoder().encode(JSON.stringify({ format: 1, name, lang: 'ru', phrases, texts }, null, 1))]);
+  f.unshift([name + '/pack.json', new TextEncoder().encode(JSON.stringify({ format: 1, name, lang: 'ru', phrases, texts, ...(VoiceFX.plain(fx) ? {} : { fx }) }, null, 1))]);
   return { file: name + '.zip', blob: zip(f) };
 }
 async function save() {
-  stopRec(); const { file, blob } = pack(), mb = Math.max(.1, blob.size / 1048576).toFixed(1).replace('.', ',');
+  stopRec(); stopPlay(); $('save').disabled = true; let made; try { made = await pack(); } catch (e) { $('outMsg').textContent = 'Пак не собрался. Попробуй ещё раз.'; return; } finally { $('save').disabled = false; }
+  const { file, blob } = made, mb = Math.max(.1, blob.size / 1048576).toFixed(1).replace('.', ',');
   if (window.claude && claude.use) {                              // preview inside claude.ai
     const d = await claude.use('downloads'); if (!d) return void ($('outMsg').textContent = 'Здесь скачать файл нельзя. Открой страницу в браузере на компьютере.');
     try { await d.save({ filename: file, data: blob }); } catch (e) { $('outMsg').textContent = 'Файл не сохранился. Попробуй ещё раз.'; return; }
@@ -256,7 +358,7 @@ async function openPack(file) {
   try {
     const f = await unzip(await file.arrayBuffer()), j = JSON.parse(new TextDecoder().decode(f['pack.json'])); let n = 0;
     for (const p of every.flatMap(g => g.phrases)) if (!p.as && !has(p) && Array.isArray(j.phrases[p.id])) {
-      const l = []; for (const [i, name] of j.phrases[p.id].slice(0, MAXTAKES).entries()) if (f[name]) l.push({ pcm: Int16Array.from(await decode(f[name]), x => x * 32767), text: String(j.texts && j.texts[p.id] && j.texts[p.id][i] || p.text), note: '' });
+      const l = []; for (const [i, name] of j.phrases[p.id].slice(0, MAXTAKES).entries()) if (f[name]) l.push({ pcm: Int16Array.from(await decode(f[name]), x => x * 32767), text: String(j.texts && j.texts[p.id] && j.texts[p.id][i] || p.text), note: '', baked: !!j.fx });
       if (l.length) { takes[p.id] = l; keep(p.id); n++; }
     }
     if (!$('name').value && j.name) { $('name').value = String(j.name).slice(0, 40); store.set('name', $('name').value); }
@@ -309,9 +411,9 @@ $('openBtn').onclick = () => $('packFile').click(); $('packFile').onchange = () 
 const setOwn = v => { const p = all[cur], k = key(p); if (v && v !== p.text) own[k] = v; else delete own[k]; store.set('own', own); refresh(p); say(has(p) ? 'Текст изменён. Старая запись осталась: удали её в списке, если не нужна.' : IDLE); };
 $('edit').onsubmit = e => { e.preventDefault(); setOwn($('editText').value.trim()); }; $('editReset').onclick = () => setOwn('');
 $('denoise').onchange = () => { store.set('denoise', $('denoise').checked); stopRec(); };
-$('auto').onchange = () => store.set('auto', $('auto').checked); $('radio').onchange = () => store.set('radio', $('radio').checked); $('name').oninput = () => store.set('name', $('name').value);
+$('auto').onchange = () => store.set('auto', $('auto').checked); $('radio').onchange = () => { store.set('radio', $('radio').checked); $('radio2').checked = $('radio').checked; fxHint(); reloop(); }; $('name').oninput = () => store.set('name', $('name').value);
 addEventListener('keydown', e => {
-  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !all.length || /^(INPUT|SUMMARY|SELECT)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !all.length || /^(INPUT|SUMMARY|SELECT|g)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
   const onBtn = e.target.tagName === 'BUTTON' && e.target !== $('rec');
   if (e.code === 'Space' && !onBtn && e.target.type !== 'checkbox') { e.preventDefault(); toggle(); }
   else if (e.code === 'Enter' && e.target === document.body) $('play').click();
@@ -322,7 +424,7 @@ addEventListener('keyup', e => { if (e.code === 'Space' && e.target === $('rec')
 addEventListener('pagehide', stopRec);
 
 (async () => {
-  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); $('denoise').checked = store.get('denoise', false); $('name').value = store.get('name', '');
+  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); $('radio2').checked = $('radio').checked; $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
   try { const j = await (await fetch('phrases.json')).json(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
   db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   $('rec').disabled = false;
