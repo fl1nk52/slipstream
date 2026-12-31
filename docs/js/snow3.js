@@ -5,18 +5,18 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const back = document.createElement('canvas'), front = document.createElement('canvas');
   back.className = 'snow-back'; front.className = 'snow-front';
-  document.body.prepend(back); document.body.appendChild(front);
+  document.body.prepend(back); if (!(window.SS_SNOW || {}).light) document.body.appendChild(front);
   const bg = back.getContext('2d'), fg = front.getContext('2d');
-  const opt = window.SS_SNOW || {};       // the voice page: { sel: what it settles on, hold: () => true while recording }
-  const SEL = opt.sel || '.btn, .lw, .panel, .steps li, .window .still, .alt a, .blist li.on';
+  const opt = window.SS_SNOW || {};       // the voice page: { light: only falls, settles on nothing, hold: () => true while recording }
+  const SEL = '.btn, .lw, .panel, .steps li, .window .still, .alt a, .blist li.on';
   const BIN = 3, MAXH = 9;
   let W = 0, H = 0, dpr = 1, flakes = [], falls = [], piles = new Map(), last = 0, on = true, raf = 0;
 
   function size() {
-    dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    dpr = opt.light ? 1 : Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
     for (const c of [back, front]) { c.width = W * dpr; c.height = H * dpr; }
     bg.setTransform(dpr, 0, 0, dpr, 0, 0); fg.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(160, W * H / 9000));
+    const n = Math.round(Math.min(opt.light ? 90 : 160, W * H / 9000));
     while (flakes.length < n) flakes.push(flake(true));
     flakes.length = n;
   }
@@ -68,6 +68,7 @@
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
     if (opt.hold && opt.hold()) return;
     if (root.classList.contains('demo-on')) { bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H); return; }
+    if (opt.light) return fall(dt);
     const light = root.dataset.theme === 'light';
     const col = light ? '255,255,255' : '235,238,245';
     const tg = targets();
@@ -107,6 +108,17 @@
       const s = falls[i]; s.t += dt; s.vy += 420 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
       if (s.y > H + 10 || s.t > 3) { falls.splice(i, 1); continue; }
       fg.beginPath(); fg.arc(s.x, s.y, s.r, 0, 6.283); fg.fill();
+    }
+  }
+  /* the light one: small, no shadows, wipes only the spots where the flakes were instead of the whole screen */
+  function fall(dt) {
+    for (const f of flakes) if (f.px !== undefined) bg.clearRect(f.px - 5, f.py - 5, 10, 10);
+    bg.fillStyle = root.dataset.theme === 'light' ? '#fff' : '#EBEEF5';
+    for (const f of flakes) {
+      f.s += dt * f.w; f.y += f.v * dt; f.x += Math.sin(f.s) * 14 * dt;
+      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+      if (f.x < -10) f.x += W + 20; else if (f.x > W + 10) f.x -= W + 20;
+      bg.globalAlpha = 0.25 + f.z * 0.55; bg.beginPath(); bg.arc(f.x, f.y, f.r, 0, 6.283); bg.fill(); f.px = f.x; f.py = f.y;
     }
   }
   function set(v) {
