@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SlipStreamDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/v3.css?v=346">
+<link rel="stylesheet" href="css/v3.css?v=347">
 <link rel="stylesheet" href="css/app.css?v=382">
 <script>
   (function () {
@@ -79,6 +79,8 @@
         <div class="cta">
           <a class="btn ink" href="#download"><span data-ru>Скачать</span><span data-en>Download</span></a>
           <a class="btn ghost pc demo-btn" href="#window" data-demo><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5"/></svg><span data-ru>Открыть демо приложения</span><span data-en>Open the app demo</span></a>
+          <a class="btn ghost voice-btn" href="../voice/?lang=ru" data-ru><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Записать свой голос</span></a>
+          <a class="btn ghost voice-btn" href="../voice/" data-en><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Record your voice</span></a>
         </div>
         <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v2.8.1</b> · <b data-size>67</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
       </div>
@@ -134,9 +136,16 @@
     <p><span data-ru>Ищешь замену RaceLab или другой оверлей для iRacing? В SlipStream всё главное для гонки: релатив, таблица, топливо, споттер с радаром и инпуты. Один небольшой .exe, без аккаунтов и регистрации, настройки в одном окне.</span><span data-en>Looking for a RaceLab alternative or another iRacing overlay? SlipStream has what matters in a race: relative, standings, fuel, a radar spotter and inputs. One small exe, no account or sign-up, every setting in one window.</span></p>
   </section>
 
+  <section class="wrap rl rv" id="voice">
+    <h2 class="mid"><span data-ru>Свой голос в гонке</span><span data-en>Your own voice in the race</span></h2>
+    <p><span data-ru>Прочитай фразы споттера в микрофон прямо в браузере и скачай свой голосовой пак. Можно записать себя или друга. В программе голоса появятся с версии 2.10.0.</span><span data-en>Read the spotter’s phrases into the microphone right in the browser and download your own voice pack. Record yourself or a friend. Voices come to the app in version 2.10.0.</span></p>
+    <a class="btn ink voice-btn" href="../voice/?lang=ru" data-ru><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Записать свой голос</span></a>
+    <a class="btn ink voice-btn" href="../voice/" data-en><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Record your voice</span></a>
+  </section>
+
   <section class="wrap rl rv" id="triple">
-    <h2 class="mid"><span data-ru>Три монитора без <b class="nv">NVIDIA</b> Surround</span><span data-en>Triple screens without <b class="nv">NVIDIA</b> Surround</span></h2>
-    <p><span data-ru>SlipStream сам находит экраны, и каждый виджет можно поставить на левый, центральный или правый. С Surround, Eyefinity и широким экраном 32:9 тоже работает.</span><span data-en>SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with Surround, Eyefinity and 32:9 ultrawides too.</span></p>
+    <h2 class="mid"><span data-ru>Три монитора на <b class="nv">NVIDIA</b> и <b class="amd">AMD</b></span><span data-en>Triple screens on <b class="nv">NVIDIA</b> and <b class="amd">AMD</b></span></h2>
+    <p><span data-ru>Работает без NVIDIA Surround и AMD Eyefinity: SlipStream сам находит экраны, и каждый виджет можно поставить на левый, центральный или правый. Если они включены, тоже работает, как и широкий экран 32:9.</span><span data-en>No NVIDIA Surround or AMD Eyefinity needed: SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with them turned on and with 32:9 ultrawides too.</span></p>
   </section>
 
   <section class="dl" id="download">
