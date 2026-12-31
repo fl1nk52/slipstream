@@ -147,6 +147,30 @@ summary span { color: var(--dim); } summary span:last-child { margin-left: auto;
 .hd { display: flex; gap: 8px; }
 #snow { width: 46px; padding: 0; display: grid; place-items: center; background: var(--card); }
 #snow svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.4; fill: none; }
+/* motion: buttons, tabs, things that appear. The rest is in motion.js */
+.motion { scroll-behavior: smooth; }
+.motion button { transition: background .2s, color .2s, opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+.motion :is(.ctl, .out, .chars, .alts, .find, .hd) button:hover:not(:disabled) { transform: translateY(-2px); }
+.motion button:active:not(:disabled) { transform: scale(.96) !important; transition-duration: .08s; }
+.motion .lamps i { transition: background .12s; }
+.motion .stage { transition: box-shadow .3s; }
+.motion .row { transition: box-shadow .25s; }
+.motion summary b { transition: translate .25s cubic-bezier(.2,.8,.2,1); } .motion summary:hover b { translate: 6px 0; }
+.motion .later { opacity: 0; }
+.motion .roles { position: relative; }
+.motion .roles::before { content: ''; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px); border-radius: 6px; background: var(--ink); transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.motion .roles:has(button:last-child[aria-pressed=true])::before { transform: translateX(calc(100% + 6px)); }
+.motion .roles button { position: relative; background: none !important; }
+.motion :is(#edit, #cut, #micBox, #outBox, #soon, .take, .none) { animation: comein .3s cubic-bezier(.2,.8,.2,1); }
+.motion :is(select, input) { transition: background .2s, box-shadow .2s; } .motion select:hover { background: var(--hov); } .motion .opts select:hover { background: var(--k); }
+.motion :is(.opts label, .ck, .knobs label, .end a, .faq a) { transition: opacity .2s, color .2s; } .motion :is(.opts label, .ck):hover { opacity: .72; } .motion :is(.end a, .faq a):hover { color: var(--ink); }
+.motion :is(.opts, .ck) input[type=checkbox] { transition: transform .25s cubic-bezier(.3,1.6,.5,1); } .motion :is(.opts label, .ck):hover input[type=checkbox] { transform: scale(1.15); }
+.motion .brand svg { transition: transform .35s cubic-bezier(.2,.8,.2,1); } .motion .brand:hover svg { transform: translateX(4px); }
+.motion .dot circle:last-child { transition: r .2s; } .motion .dot:hover circle:last-child { r: 13px; } .motion .grip rect:last-child { transition: fill .2s; } .motion .grip:hover rect:last-child { fill: var(--ink); }
+.motion:not(.wait) :is(header, main > h1, main > .roles, main > .about, main > .stage) { animation: comein .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.motion:not(.wait) main > .roles { animation-delay: .06s; } .motion:not(.wait) main > .about { animation-delay: .1s; } .motion:not(.wait) main > .stage { animation-delay: .14s; }
+@keyframes comein { from { opacity: 0; transform: translateY(8px); } }
+
 /* snow (js/snow3.js): behind the cards and the words, gone while the microphone is on, never over an ad */
 .snow-back, .snow-front { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity .3s; }
 .snow-back { z-index: -1; } .snow-front { z-index: 45; }
