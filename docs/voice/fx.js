@@ -1,10 +1,10 @@
 /* Voice changer: pitch, throat size and manner of speech (PSOLA, or WSOLA when only pitch and speed move),
-   a 7-band equaliser, density, robot. Characters are our own, not copies of real or cartoon voices.
+   a 7-band equaliser or the studio chain (own bands, gate, de-esser, compressor, saturation), density, robot. Characters are our own, not copies of real or cartoon voices.
    VoiceFX.render(Float32Array, fx) -> Promise<Float32Array>. The recording itself is never changed. */
 window.VoiceFX = (() => {
   const SR = 48000;
   const BANDS = [[100, 'Бас'], [250, 'Объём'], [500, 'Гул'], [1000, 'Центр'], [2200, 'Речь'], [4500, 'Звон'], [9000, 'Воздух']];
-  const flat = () => ({ eq: [0, 0, 0, 0, 0, 0, 0], aim: 0, pitch: 0, throat: 0, speed: 1, tone: 1, shake: 0, rasp: 0, dense: 0, robot: 0 });
+  const flat = () => ({ eq: [0, 0, 0, 0, 0, 0, 0], aim: 0, pitch: 0, throat: 0, speed: 1, tone: 1, shake: 0, rasp: 0, dense: 0, robot: 0, pro: null });
   /* aim: the character's own pitch in Hz (0: the speaker's), pitch and throat: semitones, tone: 0 flat, 1 as spoken, 2 exaggerated */
   const P = (name, o) => ({ name, fx: { ...flat(), ...o } });
   const PRESETS = [
@@ -26,7 +26,72 @@ window.VoiceFX = (() => {
     C('Дроид', 'Ровный, без эмоций', { eq: [-3, 0, 2, 4, 3, 0, -4], aim: 130, throat: 1, tone: 0, dense: .8, robot: .35 }),
   ];
   const psola = fx => fx.aim || fx.throat !== fx.pitch || fx.tone !== 1 || fx.shake || fx.rasp;
-  const plain = fx => !psola(fx) && !fx.pitch && fx.speed === 1 && !fx.dense && !fx.robot && fx.eq.every(v => !v);
+
+  /* ---------- the studio chain: gate, bands, de-esser, compressor, saturation. In use when fx.pro.on ---------- */
+  const TYPES = { cut: 'highpass', low: 'lowshelf', bell: 'peaking', notch: 'notch', high: 'highshelf', top: 'lowpass' }, MAXBANDS = 10;
+  /* what each setting may be: [least, most, at first] */
+  const LIMITS = {
+    gate: { thr: [-80, -10, -48], cut: [3, 40, 12], att: [.5, 50, 2], rel: [20, 800, 120] },
+    ess: { f: [2500, 12000, 6000], thr: [-60, -6, -34], cut: [1, 18, 6] },
+    comp: { thr: [-60, 0, -24], ratio: [1, 20, 3], att: [.1, 100, 5], rel: [10, 1000, 120], knee: [0, 30, 8] },
+    sat: { amt: [0, 1, .25] },
+  };
+  const num = (v, [a, b, d]) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d;
+  const band = b => ({ t: TYPES[b.t] ? b.t : 'bell', f: Math.round(num(b.f, [20, 20000, 1000])), g: num(b.g, [-18, 18, 0]), q: num(b.q, [.1, 18, 1]), s: [12, 24, 48].includes(b.s) ? b.s : 12, on: b.on !== false });
+  const safePro = p => { const o = { on: !!p.on, from: typeof p.from === 'string' ? p.from.slice(0, 200) : '', bands: (Array.isArray(p.bands) ? p.bands : []).slice(0, MAXBANDS).filter(b => b && typeof b === 'object').map(band) };
+    for (const k in LIMITS) { const v = p[k] && typeof p[k] === 'object' ? p[k] : {}; o[k] = { on: v.on === true }; for (const n in LIMITS[k]) o[k][n] = num(v[n], LIMITS[k][n]); } return o; };
+  /* settings from a file or an older visit: only known names and numbers within their limits */
+  const RANGE = { aim: [0, 500], pitch: [-12, 12], throat: [-8, 8], speed: [.5, 2], tone: [0, 2], shake: [0, 1], rasp: [0, 1], dense: [0, 1], robot: [0, 1] };
+  function safe(x) {
+    const o = flat(); if (!x || typeof x !== 'object') return o;
+    for (const k in RANGE) o[k] = num(x[k], [...RANGE[k], o[k]]);
+    if (Array.isArray(x.eq) && x.eq.length === 7 && x.eq.every(Number.isFinite)) o.eq = x.eq.map(v => Math.max(-15, Math.min(15, v)));
+    if (x.pro && typeof x.pro === 'object') o.pro = safePro(x.pro); return o;
+  }
+  const mark = fx => JSON.stringify([fx.eq, fx.dense]);
+  /* the same sound as the simple equaliser, as bands that can be changed */
+  function toPro(fx) {
+    const b = fx.eq.map((g, i) => ({ t: i === 0 ? 'low' : i === 6 ? 'high' : 'bell', f: i === 0 ? 150 : i === 6 ? 7000 : BANDS[i][0], g, q: 1.1 })).filter(x => x.g);
+    const bands = [{ t: 'cut', f: 80, on: false }, ...(b.length ? b : [{ t: 'low', f: 150 }, { t: 'bell', f: 400, q: 1.4 }, { t: 'bell', f: 3000, q: 1 }, { t: 'high', f: 8000 }])];
+    const d = fx.dense; return safePro({ on: true, from: mark(fx), bands, comp: d ? { on: true, thr: Math.round(-18 - 22 * d), ratio: 1 + 9 * d, att: 4, rel: 90, knee: 8 } : {} });
+  }
+  const works = b => b.on && (b.t === 'cut' || b.t === 'top' || b.t === 'notch' || b.g !== 0);
+  const pro = fx => fx.pro && fx.pro.on ? fx.pro : null;
+  const proPlain = p => !p.bands.some(works) && !p.gate.on && !p.ess.on && !p.comp.on && !(p.sat.on && p.sat.amt);
+  const plain = fx => !psola(fx) && !fx.pitch && fx.speed === 1 && !fx.robot && !fx.solo && (pro(fx) ? proPlain(pro(fx)) : !fx.dense && fx.eq.every(v => !v));
+
+  const dB = v => 20 * Math.log10(Math.max(v, 1e-6)), lin = d => 10 ** (d / 20);
+  /* the peak of the last moments: falls slowly enough not to follow each wave of a low voice */
+  function follow(x) { const k = Math.exp(-1 / (SR * .008)), e = new Float32Array(x.length); let v = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); v = a > v ? a : v * k; e[i] = v; } return e; }
+  /* turns the level down by want(level in dB) dB; att: how fast it goes down, rel: how fast it comes back, ms. Works on y, listens to e */
+  function ride(y, e, want, att, rel, ahead = 0) {
+    const a = Math.exp(-1 / (SR * att / 1000)), r = Math.exp(-1 / (SR * rel / 1000)); let now = want(dB(e[Math.min(ahead, e.length - 1)] || 0)), most = 0, w = now;
+    for (let i = 0; i < y.length; i++) { if (i % 8 === 0) w = want(dB(e[Math.min(e.length - 1, i + ahead)])); now = w + (now - w) * (w > now ? a : r); if (now > most) most = now; if (now > .001) y[i] *= lin(-now); }
+    return most;
+  }
+  const gate = (x, p) => { const e = follow(x); const y = x.slice(); return [y, ride(y, e, l => Math.min(p.cut, Math.max(0, p.thr - l) * 2), p.rel, p.att, SR * .003 | 0)]; };
+  const squeeze = (x, p) => { const y = x.slice(), k = 1 - 1 / p.ratio; return [y, ride(y, follow(x), l => { const o = l - p.thr; return o <= -p.knee / 2 ? 0 : o >= p.knee / 2 ? o * k : (o + p.knee / 2) ** 2 / (2 * p.knee) * k; }, p.att, p.rel)]; };
+  /* second order Butterworth; twice in a row it makes a crossover whose two halves add up to an even sound */
+  function pass(x, f, high) {
+    const w = Math.tan(Math.PI * f / SR), n = 1 / (1 + Math.SQRT2 * w + w * w), a1 = 2 * (w * w - 1) * n, a2 = (1 - Math.SQRT2 * w + w * w) * n, b0 = high ? n : w * w * n, b1 = high ? -2 * n : 2 * b0, y = new Float32Array(x.length);
+    let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = b0 * x[i] + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; } return y;
+  }
+  function ess(x, p) {
+    const hi = pass(pass(x, p.f, true), p.f, true), y = pass(pass(x, p.f, false), p.f, false);
+    const most = ride(hi, follow(hi), l => Math.min(p.cut, Math.max(0, l - p.thr) * .8), 1, 60, SR * .001 | 0); for (let i = 0; i < x.length; i++) y[i] += hi[i]; return [y, most];
+  }
+  async function warm(x, amt) {
+    let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); if (!pk) return x; const d = .4 + 5.6 * amt * amt + 1.5 * amt, bias = .12 * amt, t0 = Math.tanh(bias * d);
+    const c = new OfflineAudioContext(1, x.length, SR), b = c.createBuffer(1, x.length, SR), s = c.createBufferSource(), w = c.createWaveShaper(), hp = c.createBiquadFilter(); b.getChannelData(0).set(x.map(v => v / pk)); s.buffer = b;
+    w.curve = Float32Array.from({ length: 4097 }, (_, i) => (Math.tanh((i / 2048 - 1 + bias) * d) - t0) / Math.tanh(d)); w.oversample = '4x'; hp.type = 'highpass'; hp.frequency.value = 20;
+    s.connect(w); w.connect(hp); hp.connect(c.destination); s.start(); return (await c.startRendering()).getChannelData(0).map(v => v * pk);
+  }
+  /* steep cuts are several soft ones in a row, these are their widths */
+  const STEPS = { 12: [.7071], 24: [.5412, 1.3066], 48: [.5098, .6013, .9, 2.5629] };
+  function bandNodes(c, b) {
+    const make = q => { const n = c.createBiquadFilter(); n.type = TYPES[b.t]; n.frequency.value = b.f; n.gain.value = b.g; n.Q.value = q; return n; };
+    return b.t === 'cut' || b.t === 'top' ? STEPS[b.s].map(q => make(dB(q))) : [make(b.q)];      // the browser counts Q of a cut in dB
+  }
 
   /* longer or shorter without changing the pitch: overlapping pieces placed where the wave continues best */
   function stretch(x, k) {
@@ -94,8 +159,10 @@ window.VoiceFX = (() => {
     }
     for (let i = 0; i < n; i++) if (sum[i] > 1) y[i] /= sum[i]; return y.slice(0, n);
   }
-  function filters(c, eq) {
-    return BANDS.map(([f], i) => { const b = c.createBiquadFilter(); b.type = i === 0 ? 'lowshelf' : i === 6 ? 'highshelf' : 'peaking'; b.frequency.value = i === 0 ? 150 : i === 6 ? 7000 : f; b.Q.value = 1.1; b.gain.value = eq[i]; return b; });
+  function filters(c, fx) {
+    if (fx.solo) return [0, 1].map(() => { const n = c.createBiquadFilter(); n.type = 'bandpass'; n.frequency.value = fx.solo.f; n.Q.value = fx.solo.q; return n; });
+    if (pro(fx)) return pro(fx).bands.filter(works).flatMap(b => bandNodes(c, b));
+    const eq = fx.eq; return BANDS.map(([f], i) => { const b = c.createBiquadFilter(); b.type = i === 0 ? 'lowshelf' : i === 6 ? 'highshelf' : 'peaking'; b.frequency.value = i === 0 ? 150 : i === 6 ? 7000 : f; b.Q.value = 1.1; b.gain.value = eq[i]; return b; });
   }
   /* loudness as the ear hears it: bass counts little, so turning the bass up does not push everything else down */
   function loud(x) {
@@ -109,22 +176,26 @@ window.VoiceFX = (() => {
     const g = Math.min(want / now, .92 / pk), f = 240; return Float32Array.from(x, (v, i) => v * g * Math.min(1, i / f, (x.length - 1 - i) / f));
   }
   async function render(x, fx) {
-    if (plain(fx)) return x; const want = loud(x);
+    if (!x.length || plain(fx)) return x; const want = loud(x);
     if (psola(fx)) x = character(x, fx); else { const r = 2 ** (fx.pitch / 12); x = resample(stretch(x, r / fx.speed), r); }
+    const p = fx.solo ? null : pro(fx), info = {}; if (p && p.gate.on) [x, info.gate] = gate(x, p.gate);
     x = Float32Array.from(x, (v, i) => v * Math.min(1, i / 240, (x.length - 1 - i) / 480));   // no click where the stretched sound is cut
     const c = new OfflineAudioContext(1, x.length + 1200, SR), b = c.createBuffer(1, x.length, SR), s = c.createBufferSource(); b.getChannelData(0).set(x); s.buffer = b;
-    let n = s; for (const f of filters(c, fx.eq)) { n.connect(f); n = f; }
+    let n = s; for (const f of filters(c, fx)) { n.connect(f); n = f; }
     if (fx.robot) {
       const dry = c.createGain(), ring = c.createGain(), osc = c.createOscillator(), sum = c.createGain(), amt = c.createGain(); dry.gain.value = 1 - fx.robot; ring.gain.value = 0; amt.gain.value = fx.robot * 1.4; osc.type = 'triangle'; osc.frequency.value = 62;
       osc.connect(ring.gain); osc.start(); n.connect(dry); n.connect(ring); ring.connect(amt); dry.connect(sum); amt.connect(sum); n = sum;
     }
-    if (fx.dense) { const k = c.createDynamicsCompressor(); k.threshold.value = -18 - 22 * fx.dense; k.ratio.value = 1 + 9 * fx.dense; k.knee.value = 8; k.attack.value = .004; k.release.value = .09; n.connect(k); n = k; }
-    n.connect(c.destination); s.start(); return level((await c.startRendering()).getChannelData(0), want);
+    if (fx.dense && !pro(fx)) { const k = c.createDynamicsCompressor(); k.threshold.value = -18 - 22 * fx.dense; k.ratio.value = 1 + 9 * fx.dense; k.knee.value = 8; k.attack.value = .004; k.release.value = .09; n.connect(k); n = k; }
+    n.connect(c.destination); s.start(); let y = (await c.startRendering()).getChannelData(0);
+    if (p) { if (p.ess.on) [y, info.ess] = ess(y, p.ess); if (p.comp.on) [y, info.comp] = squeeze(y, p.comp); if (p.sat.on && p.sat.amt) y = await warm(y, p.sat.amt); }
+    y = level(y, want); y.info = info; return y;      // info: how many dB each part took away at most
   }
   /* loudness in dB at each frequency, for the picture */
-  function curve(eq, freqs) {
+  function curve(fx, freqs) {
+    if (Array.isArray(fx)) fx = { eq: fx };
     const c = new OfflineAudioContext(1, 1, SR), f = Float32Array.from(freqs), m = new Float32Array(f.length), p = new Float32Array(f.length), sum = new Float32Array(f.length);
-    for (const b of filters(c, eq)) { b.getFrequencyResponse(f, m, p); m.forEach((v, i) => sum[i] += 20 * Math.log10(v)); } return sum;
+    for (const b of filters(c, fx)) { b.getFrequencyResponse(f, m, p); m.forEach((v, i) => sum[i] += 20 * Math.log10(v)); } return sum;
   }
-  return { BANDS, PRESETS, CHARS, resample, track, median, flat, plain, render, curve };
+  return { BANDS, PRESETS, CHARS, LIMITS, MAXBANDS, resample, track, median, flat, plain, safe, toPro, mark, render, curve };
 })();

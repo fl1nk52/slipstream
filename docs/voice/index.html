@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="ja" href="https://slipstream-overlay.com/voice/?lang=ja">
 <link rel="alternate" hreflang="ko" href="https://slipstream-overlay.com/voice/?lang=ko">
 <link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/voice/">
-<link rel="stylesheet" href="voice.css?v=14">
+<link rel="stylesheet" href="voice.css?v=16">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -79,10 +79,17 @@
 
   <section class="fx" aria-label="Эквалайзер">
     <h2>Эквалайзер</h2>
-    <p>Тяни точки вверх и вниз: фраза играет по кругу и сразу меняется.</p>
+    <div class="roles modes" role="group" aria-label="Режим эквалайзера"><button id="mSimple" aria-pressed="true">Простой</button><button id="mPro" aria-pressed="false">Продвинутый</button></div>
+    <p id="fxHow">Тяни точки вверх и вниз: фраза играет по кругу и сразу меняется.</p>
     <div class="graph"><svg id="eq" role="group" aria-label="Частоты"></svg><div class="bands" id="bands" aria-hidden="true"></div></div>
     <div class="ctl"><button class="ink" id="fxPlay" disabled>Слушать</button><button id="fxCmp" aria-pressed="false" disabled>Без изменений</button><button id="fxReset">Сбросить</button><label class="ck"><input type="checkbox" id="radio2"> Через рацию</label></div>
     <p id="fxMsg" role="status"></p>
+    <div id="pro" hidden>
+      <div class="alts" id="bandList" role="group" aria-label="Полосы"></div>
+      <div id="bandBox"></div>
+      <div class="ctl"><button id="undo" disabled>Шаг назад</button><button id="redoFx" disabled>Шаг вперёд</button></div>
+      <div id="parts"></div>
+    </div>
     <div class="alts" id="presets" role="group" aria-label="Готовые настройки"></div>
     <details><summary><b>Персонажи и тонкая настройка</b></summary>
       <div class="chars" id="chars" role="group" aria-label="Персонажи"></div>
@@ -134,9 +141,9 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=14"></script>
-<script src="voice.js?v=14"></script>
-<script src="motion.js?v=14"></script>
+<script src="fx.js?v=16"></script>
+<script src="voice.js?v=16"></script>
+<script src="motion.js?v=16"></script>
 <script>window.SS_SNOW = { light: true, hold: () => document.getElementById('stage').classList.contains('live') };</script>
 <script src="../js/snow3.js?v=324" defer></script>
 <script src="../js/cursor.js?v=1" defer></script>
