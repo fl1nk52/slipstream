@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись голоса инженера</title>
+<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, the voice can be changed with an equaliser, pitch, speed and ready characters such as a wrestler, a giggling cartoon or a giant, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
+<meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
+<meta name="theme-color" content="#0E0E10">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/voice/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://slipstream-overlay.com/voice/?lang=en">
+<link rel="alternate" hreflang="de" href="https://slipstream-overlay.com/voice/?lang=de">
+<link rel="alternate" hreflang="es" href="https://slipstream-overlay.com/voice/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://slipstream-overlay.com/voice/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://slipstream-overlay.com/voice/?lang=it">
+<link rel="alternate" hreflang="pt" href="https://slipstream-overlay.com/voice/?lang=pt">
+<link rel="alternate" hreflang="nl" href="https://slipstream-overlay.com/voice/?lang=nl">
+<link rel="alternate" hreflang="zh-Hans" href="https://slipstream-overlay.com/voice/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://slipstream-overlay.com/voice/?lang=tw">
+<link rel="alternate" hreflang="ja" href="https://slipstream-overlay.com/voice/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://slipstream-overlay.com/voice/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/voice/">
+<link rel="stylesheet" href="voice.css?v=12">
+<script>
+{ let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
+  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // the text is replaced for other languages: do not flash the Russian one
+  document.documentElement.classList.add('wait'); setTimeout(() => document.documentElement.classList.remove('wait'), 3000); }
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998487507822384" crossorigin="anonymous" id="adsjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../ru/" aria-label="SlipStream, на главную">
+    <svg viewBox="0 0 24 22" width="26" height="24" aria-hidden="true"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>
+    <span>SlipStream</span>
+  </a>
+  <select id="lang" aria-label="Язык / Language"></select>
+</header>
+
+<div class="page">
+<aside class="ad" id="adL" hidden></aside>
+<main>
+  <h1>Запиши свой голос</h1>
+  <div class="roles" role="group" aria-label="Чей голос записываем"><button id="rSpot" aria-pressed="true">Споттер</button><button id="rEng" aria-pressed="false">Ответы по рации</button></div>
+  <p class="about" id="about"></p>
+
+  <section class="stage" id="stage" aria-label="Запись">
+    <div class="meta"><span id="when"></span><span id="count"></span></div>
+    <p class="say" id="say" aria-live="polite">Загружаю фразы</p>
+    <p class="en" id="en" lang="en"></p>
+    <p class="soon" id="soon" hidden>Программа пока не говорит эту фразу. Можно записать про запас.</p>
+    <div class="alts" id="alts" role="group" aria-label="Варианты текста"></div>
+    <p class="full" id="full"></p>
+    <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
+    <div class="lamps" id="lamps" aria-hidden="true"></div>
+    <div class="cut" id="cut" hidden><span>Лишнее по краям? Сдвинь границы</span><svg id="wave" role="group" aria-label="Границы записи"></svg></div>
+    <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
+    <div class="ctl">
+      <button class="rec" id="rec" disabled>Записать</button>
+      <button id="redo" disabled>Переписать</button>
+      <button id="play" disabled>Прослушать</button>
+      <button id="prev">Назад</button>
+      <button id="next">Дальше</button>
+      <button id="own">Другой текст</button>
+      <button id="fileBtn">Загрузить звук</button><input type="file" id="file" accept="audio/*" hidden>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="core"> Только главное</label>
+      <label><input type="checkbox" id="auto" checked> Сразу к следующей фразе</label>
+      <label><input type="checkbox" id="radio" checked> Слушать через рацию</label>
+      <label><input type="checkbox" id="denoise"> Убирать шум комнаты</label>
+      <button id="devBtn">Выбрать микрофон</button>
+      <label id="micBox" hidden>Микрофон <select id="micSel"><option value="">Как в системе</option></select></label>
+      <label id="outBox" hidden>Динамик <select id="outSel"><option value="">Как в системе</option></select></label>
+    </div>
+  </section>
+
+  <section class="fx" aria-label="Эквалайзер">
+    <h2>Эквалайзер</h2>
+    <p>Тяни точки вверх и вниз: фраза играет по кругу и сразу меняется.</p>
+    <div class="graph"><svg id="eq" role="group" aria-label="Частоты"></svg><div class="bands" id="bands" aria-hidden="true"></div></div>
+    <div class="ctl"><button class="ink" id="fxPlay" disabled>Слушать</button><button id="fxCmp" aria-pressed="false" disabled>Без изменений</button><button id="fxReset">Сбросить</button><label class="ck"><input type="checkbox" id="radio2"> Через рацию</label></div>
+    <p id="fxMsg" role="status"></p>
+    <div class="alts" id="presets" role="group" aria-label="Готовые настройки"></div>
+    <details><summary><b>Персонажи и тонкая настройка</b></summary>
+      <div class="chars" id="chars" role="group" aria-label="Персонажи"></div>
+      <div class="knobs" id="knobs"></div>
+    </details>
+  </section>
+
+  <section class="out">
+    <div class="tot"><b id="done">0</b><span id="total"></span></div>
+    <button id="demo" disabled>Послушать как в гонке</button>
+    <label class="nm">Название пака <input id="name" maxlength="40" placeholder="Например, Саня"></label>
+    <button class="ink" id="save" disabled>Скачать пак</button>
+    <button id="openBtn">Продолжить свой пак</button><input type="file" id="packFile" accept=".zip" hidden>
+    <p id="outMsg" role="status">Записывать всё не обязательно: чего нет в паке, то просто не прозвучит. Записи хранятся только в этом браузере и никуда не отправляются.</p>
+  </section>
+
+  <section class="how" id="how">
+    <h2>Как это работает</h2>
+    <ol>
+      <li><b>Запиши</b>Читай крупный текст в микрофон. Хватит и пары десятков фраз: отметь «Только главное», и останутся самые нужные.</li>
+      <li><b>Настрой</b>Поправь звук эквалайзером или выбери персонажа. Настройка ложится сразу на весь пак.</li>
+      <li><b>Скачай</b>Получится один файл zip. Открой в SlipStream вкладку «Голос» и добавь его туда. Вкладка появится в версии 2.10.0.</li>
+    </ol>
+  </section>
+
+  <aside class="adm" id="adM" hidden></aside>
+
+  <div class="find">
+    <label>Найти фразу <input id="find" type="search" maxlength="40" placeholder="Например, жёлтый или pit" autocomplete="off"></label>
+    <label class="ck"><input type="checkbox" id="left"> Только незаписанные</label>
+    <button id="toLeft">К незаписанной</button>
+  </div>
+  <p class="none" id="none" hidden>Ничего не нашлось.</p>
+  <section class="list" id="list" aria-label="Все фразы"></section>
+  <p class="foot">Клавиши: пробел записывает и останавливает, Backspace переписывает последнюю, Enter включает запись, стрелки листают фразы.</p>
+  <div id="park" hidden><form class="own" id="ownForm"><label>Что сказать <input id="ownText" maxlength="120" placeholder="Например, жми, он рядом!"></label><label>Когда <select id="ownAt"></select></label><button class="ink">Добавить</button></form></div>
+  <section class="faq" id="faq">
+    <h2>Вопросы</h2>
+    <details><summary><b>Обязательно записывать все фразы?</b></summary><p>Нет. Чего нет в паке, то просто не прозвучит. Можно начать с главного, а остальное дописать потом.</p></details>
+    <details><summary><b>Записал с телефона, как перенести на компьютер?</b></summary><p>Нажми «Скачать пак» и отправь файл себе: через облако, мессенджер или по кабелю. На компьютере добавь его в SlipStream на вкладке «Голос». Распаковывать не нужно.</p></details>
+    <details><summary><b>Можно остановиться и продолжить завтра?</b></summary><p>Да, записи останутся в этом браузере на этом устройстве. Если почистить данные браузера, они пропадут, поэтому скачивай пак время от времени. С него можно продолжить и на другом устройстве: кнопка «Продолжить свой пак».</p></details>
+    <details><summary><b>Как записать чище?</b></summary><p>Держи микрофон на ладонь от рта, выключи музыку и вентилятор. Говори чуть громче обычного: в гонке шумно. Если слышен гул комнаты, включи «Убирать шум комнаты».</p></details>
+    <details><summary><b>Можно дать пак другу?</b></summary><p>Да, это обычный файл: отправь его, и друг добавит его у себя. Записывай свой голос или голос человека, который согласен.</p></details>
+    <details id="privacy"><summary><b>Что с моими данными?</b></summary><p>Записи и настройки хранятся только в твоём браузере. На сервер они не отправляются, регистрации нет.</p><p>На странице может быть реклама Google. Google и его партнёры используют файлы cookie, чтобы показывать рекламу с учётом прошлых посещений этого и других сайтов. К микрофону и записям реклама доступа не имеет.</p><p class="links"><a href="https://adssettings.google.com" target="_blank" rel="noopener">Отключить персональную рекламу</a><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Как Google использует данные</a></p></details>
+  </section>
+
+  <aside class="adm" id="adB" hidden></aside>
+  <footer class="end"><nav aria-label="Ссылки"><a href="../ru/">Программа SlipStream</a><a href="https://discord.gg/cHj5M7EyY" target="_blank" rel="noopener">Вопросы и помощь в Discord</a><a href="#privacy" id="toPriv">Конфиденциальность</a></nav><p>Неофициальный проект. Не связан с iRacing.com Motorsport Simulations.</p></footer>
+</main>
+<aside class="ad" id="adR" hidden></aside>
+</div>
+<script src="fx.js?v=12"></script>
+<script src="voice.js?v=12"></script>
+</body>
+</html>
