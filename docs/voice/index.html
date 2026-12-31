@@ -8,7 +8,7 @@
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=10">
+<link rel="stylesheet" href="voice.css?v=11">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -82,13 +82,42 @@
     <p id="outMsg" role="status">Записывать всё не обязательно: чего нет в паке, то просто не прозвучит. Записи хранятся только в этом браузере и никуда не отправляются.</p>
   </section>
 
+  <section class="how" id="how">
+    <h2>Как это работает</h2>
+    <ol>
+      <li><b>Запиши</b>Читай крупный текст в микрофон. Хватит и пары десятков фраз: отметь «Только главное», и останутся самые нужные.</li>
+      <li><b>Настрой</b>Поправь звук эквалайзером или выбери персонажа. Настройка ложится сразу на весь пак.</li>
+      <li><b>Скачай</b>Получится один файл zip. Открой в SlipStream вкладку «Голос» и добавь его туда.</li>
+    </ol>
+  </section>
+
+  <aside class="adm" id="adM" hidden></aside>
+
+  <div class="find">
+    <label>Найти фразу <input id="find" type="search" maxlength="40" placeholder="Например, жёлтый или pit" autocomplete="off"></label>
+    <label class="ck"><input type="checkbox" id="left"> Только незаписанные</label>
+    <button id="toLeft">К незаписанной</button>
+  </div>
+  <p class="none" id="none" hidden>Ничего не нашлось.</p>
   <section class="list" id="list" aria-label="Все фразы"></section>
   <p class="foot">Клавиши: пробел записывает и останавливает, Backspace переписывает последнюю, Enter включает запись, стрелки листают фразы.</p>
   <div id="park" hidden><form class="own" id="ownForm"><label>Что сказать <input id="ownText" maxlength="120" placeholder="Например, жми, он рядом!"></label><label>Когда <select id="ownAt"></select></label><button class="ink">Добавить</button></form></div>
+  <section class="faq" id="faq">
+    <h2>Вопросы</h2>
+    <details><summary><b>Обязательно записывать все фразы?</b></summary><p>Нет. Чего нет в паке, то просто не прозвучит. Можно начать с главного, а остальное дописать потом.</p></details>
+    <details><summary><b>Записал с телефона, как перенести на компьютер?</b></summary><p>Нажми «Скачать пак» и отправь файл себе: через облако, мессенджер или по кабелю. На компьютере добавь его в SlipStream на вкладке «Голос». Распаковывать не нужно.</p></details>
+    <details><summary><b>Можно остановиться и продолжить завтра?</b></summary><p>Да, записи останутся в этом браузере на этом устройстве. Если почистить данные браузера, они пропадут, поэтому скачивай пак время от времени. С него можно продолжить и на другом устройстве: кнопка «Продолжить свой пак».</p></details>
+    <details><summary><b>Как записать чище?</b></summary><p>Держи микрофон на ладонь от рта, выключи музыку и вентилятор. Говори чуть громче обычного: в гонке шумно. Если слышен гул комнаты, включи «Убирать шум комнаты».</p></details>
+    <details><summary><b>Можно дать пак другу?</b></summary><p>Да, это обычный файл: отправь его, и друг добавит его у себя. Записывай свой голос или голос человека, который согласен.</p></details>
+    <details id="privacy"><summary><b>Что с моими данными?</b></summary><p>Записи и настройки хранятся только в твоём браузере. На сервер они не отправляются, регистрации нет.</p><p>На странице может быть реклама Google. Google и его партнёры используют файлы cookie, чтобы показывать рекламу с учётом прошлых посещений этого и других сайтов. Отключить это можно в <a href="https://adssettings.google.com" target="_blank" rel="noopener">настройках рекламы Google</a>. Подробнее: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">как Google использует данные</a>. К микрофону и записям реклама доступа не имеет.</p></details>
+  </section>
+
+  <aside class="adm" id="adB" hidden></aside>
+  <footer class="end"><nav aria-label="Ссылки"><a href="../ru/">Программа SlipStream</a><a href="https://discord.gg/cHj5M7EyY" target="_blank" rel="noopener">Вопросы и помощь в Discord</a><a href="#privacy" id="toPriv">Конфиденциальность</a></nav><p>Неофициальный проект. Не связан с iRacing.com Motorsport Simulations.</p></footer>
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=10"></script>
-<script src="voice.js?v=10"></script>
+<script src="fx.js?v=11"></script>
+<script src="voice.js?v=11"></script>
 </body>
 </html>

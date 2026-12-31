@@ -30,8 +30,14 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 main { width: min(1120px, 100%); }
 h1 { margin: 6px 0 16px; font: 400 clamp(32px, 4vw, 44px)/1 var(--disp); text-transform: uppercase; }
 .ad { flex: none; width: 160px; }
-.ad > div { position: sticky; top: 24px; height: 600px; display: grid; place-items: center; text-align: center; padding: 12px; background: var(--card); color: var(--dim); font-size: 14px; border-radius: 6px; }
-@media (max-width: 1240px) { .ad { display: none; } }
+.ad > small, .adm > small { display: block; margin-bottom: 6px; color: var(--dim); font-size: 13px; text-align: center; }
+.ad { position: sticky; top: 24px; align-self: flex-start; }
+.ad > div, .adm > div { display: grid; place-items: center; overflow: hidden; background: var(--card); color: var(--dim); font-size: 14px; text-align: center; border-radius: 6px; }
+.ad > div, .ad ins { width: 160px; height: 600px; }
+.adm { margin: 44px 0; }
+.adm > div, .adm ins { width: 100%; max-width: 336px; height: 280px; margin: 0 auto; }
+@media (min-width: 800px) { .adm > div, .adm ins { max-width: 728px; height: 90px; } }
+.adsbygoogle { display: block; }
 
 .stage { background: var(--card); border-radius: 6px; padding: clamp(18px, 3vw, 40px); transition: box-shadow .15s; }
 .stage.live { box-shadow: 0 0 0 4px var(--red); }
@@ -113,6 +119,19 @@ summary span { color: var(--dim); } summary span:last-child { margin-left: auto;
 .take button:first-child { display: flex; align-items: center; gap: 6px; }
 .take .pl { fill: currentColor; stroke: none; }
 .take svg { display: block; width: 13px; height: 13px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; }
+.how, .faq { padding: 26px 0 0; }
+.how h2, .faq h2 { margin: 0 0 14px; font: 400 30px/1 var(--disp); text-transform: uppercase; }
+.how ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px 32px; margin: 0 0 32px; padding: 0; list-style: none; color: var(--tx2); }
+.how b { display: block; color: var(--ink); font: 400 26px/1.2 var(--disp); text-transform: uppercase; }
+.find { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 24px; padding-bottom: 20px; }
+.find label:first-child { display: grid; flex: 1 1 260px; gap: 4px; color: var(--dim); font-size: 15px; }
+.find input[type=search] { width: 100%; background: var(--card); color: var(--ink); font-size: 17px; }
+.find .ck { display: flex; align-items: center; gap: 9px; min-height: 46px; cursor: pointer; } .find .ck input { width: 20px; height: 20px; accent-color: var(--red); }
+.none { color: var(--dim); }
+.faq summary b { font: 700 18px/1.4 var(--uif); text-transform: none; }
+.faq p { margin: 0 0 16px; max-width: 72ch; color: var(--tx2); } .faq a, .end a { color: inherit; }
+.end { margin-top: 32px; padding-top: 20px; border-top: 2px solid var(--hov); color: var(--dim); font-size: 15px; }
+.end nav { display: flex; flex-wrap: wrap; gap: 0 26px; } .end a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot { color: var(--dim); margin: 22px 0 0; }
 @media (pointer: coarse) { .foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

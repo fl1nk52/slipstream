@@ -9,7 +9,7 @@ const $ = i => document.getElementById(i);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const SR = 48000, MAXTAKES = 5;
 /* Google ads: fill in after AdSense approves the site. */
-const ADS = { client: '', left: '', right: '' };
+const ADS = { client: '', left: '', right: '', middle: '', bottom: '' };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ssv-' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ssv-' + k, JSON.stringify(v)); } catch (e) {} } };
 
 let every = [], groups = [], all = [], answers = [], role = 'spotter', caps = [], cur = 0, own = store.get('own', {});
@@ -64,6 +64,7 @@ function totals() {
   $('done').textContent = n; $('total').textContent = plural(n, 'фраза', 'фразы', 'фраз') + ' из ' + all.length;
   $('save').disabled = !any; $('demo').disabled = !n;
   for (const g of groups) $('g-' + g.id).textContent = g.phrases.filter(has).length + ' из ' + g.phrases.length;
+  sift();
 }
 function drawList() {
   $('park').append($('ownForm'));
@@ -382,17 +383,43 @@ async function openPack(file) {
 }
 
 /* ---------- ads ---------- */
+// Wide screens get the two side columns; phones and tablets get two slots in the text, far from the recording buttons.
+// Nothing sticks to the screen: a banner over the subtitles would spoil the takes.
+const wide = matchMedia('(min-width: 1241px)');
 function ads() {
   const pre = document.documentElement.dataset.preview === '1';
-  for (const [id, slot] of [['adL', ADS.left], ['adR', ADS.right]]) {
-    const a = $(id); a.replaceChildren(); a.hidden = true;
-    if (ADS.client && slot && innerWidth > 1240) {
-      const d = el('div'), i = el('ins', null, 'adsbygoogle'); i.style.cssText = 'display:block;width:160px;height:600px'; i.dataset.adClient = ADS.client; i.dataset.adSlot = slot; d.style.padding = 0; d.append(i); a.append(d); a.hidden = false;
-      if (!$('adsjs')) { const s = el('script'); s.id = 'adsjs'; s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.client; document.head.append(s); }
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } else if (pre) { a.append(el('div', 'Место под рекламу Google')); a.hidden = false; }
+  for (const [id, slot, side] of [['adL', ADS.left, 1], ['adR', ADS.right, 1], ['adM', ADS.middle, 0], ['adB', ADS.bottom, 0]]) {
+    const a = $(id), on = !!side === wide.matches; a.hidden = !on || !(a.firstChild || pre || ADS.client && slot);
+    if (a.hidden || a.firstChild) continue;          // a slot is filled once: turning the tablet must not ask for a new ad
+    const d = el('div'); a.append(el('small', 'Реклама'), d);
+    if (!(ADS.client && slot)) { d.textContent = 'Место под рекламу Google'; continue; }
+    const i = el('ins', null, 'adsbygoogle'); i.dataset.adClient = ADS.client; i.dataset.adSlot = slot; d.append(i);
+    new MutationObserver(() => { if (i.dataset.adStatus === 'unfilled') a.style.display = 'none'; }).observe(i, { attributes: true, attributeFilter: ['data-ad-status'] });
+    if (!$('adsjs')) { const s = el('script'); s.id = 'adsjs'; s.async = true; s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.client; document.head.append(s); }
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
 }
+wide.addEventListener('change', ads);
+
+/* ---------- finding a phrase ---------- */
+let opened = null;                      // which groups were open before the search
+const norm = s => (s || '').toLowerCase().replace(/ё/g, 'е');
+function sift() {
+  const q = norm($('find').value.trim()), left = $('left').checked, on = q || left; let n = 0;
+  const ds = [...$('list').querySelectorAll('details')];
+  if (on && !opened) opened = new Set(ds.filter(d => d.open).map(d => d.dataset.g));
+  groups.forEach((g, i) => {
+    let m = 0; const rows = ds[i].querySelectorAll('.row');
+    g.phrases.forEach((p, k) => { const ok = (!left || !has(p)) && (!q || norm(text(p) + ' ' + p.text + ' ' + (p.en || '') + ' ' + p.when + ' ' + g.name).includes(q)); rows[k].hidden = !ok; m += ok; });
+    ds[i].hidden = !!on && !m; if (on) ds[i].open = !!m; else if (opened) ds[i].open = opened.has(g.id); n += m;
+  });
+  if (!on) opened = null;
+  $('none').hidden = !on || n > 0; $('none').textContent = left && !q ? 'Всё записано.' : 'Ничего не нашлось.';
+  $('toLeft').disabled = all.every(has);
+}
+$('find').oninput = sift; $('left').onchange = sift;
+$('toLeft').onclick = () => { stopRec(); for (let k = 1; k <= all.length; k++) if (!has(all[(cur + k) % all.length])) { go(cur + k); say(IDLE); return $('stage').scrollIntoView({ block: 'start' }); } };
+const priv = () => { if (location.hash === '#privacy') $('privacy').open = true; }; addEventListener('hashchange', priv); priv(); $('toPriv').onclick = () => { $('privacy').open = true; };
 
 /* ---------- wiring ---------- */
 let mine = store.get('mine', []);       // the person's own phrases: {id, as: the moment they belong to, text}
