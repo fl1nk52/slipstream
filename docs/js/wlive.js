@@ -227,15 +227,15 @@
     if (!P.dry && b[2]) return; /* logo still loading */
     P.text(b[1], x, y, w, h, h * 0.6, css(onLight() ? 0xFF2A2B2E : 0xFFE6E6E6), AC, true);
   }
-  function licenseBadge(d, x, y, w, h, outline) {
+  function licenseBadge(d, x, y, w, h, st, fs) {
     let c = d.licColor; const t = Fmt.license(d.lic);
     if (!t) return;
     const cls = d.lic[0];
     if (cls === 'P') c = 0xFF1B1B1B; else if (cls === 'A') c = 0xFF1957C2; else if (cls === 'B') c = 0xFF1E8A3C; else if (cls === 'R') c = 0xFFC2303A;
-    if (outline) {
-      const lc = cls === 'P' ? (onLight() ? 0xFF2A2B2E : 0xFFB8B8B8) : readable(c);
-      P.srect(css(lc, 0.75), 1, x + 0.5, y + 2.5, w - 1, h - 5, 3 * P.cs);
-      P.text(t, x, y, w, h, h * 0.52, css(lc), AC, true); return;
+    if (framed(st)) {
+      const pro = cls === 'P', cs = SS().Colors;
+      if (st === GLASS) pill(pro ? css(cs.Text, 0.16) : css(c, 0.34), x, y + 2, w, h - 4);
+      P.text(t, x, y, w, h, st === GLASS ? h * 0.5 : Math.min(h * 0.56, fs * 0.95), css(pro ? cs.DimText : soft(c)), AC, true); return;
     }
     P.rect(css(c), x, y + 2, w, h - 4, 3);
     P.text(t, x, y, w, h, h * 0.52, luma(c) > 0.6 ? css(0xFF111111) : css(WHITE), AC, true);
@@ -254,32 +254,57 @@
     else if (f === 'blue') { P.rect(css(0xFF1565C0), x, y, w, s); P.line(css(0xFFFFD600), s * 0.22, x, y + s, x + w, y); }
   }
 
-  /* ---------- TableSkin ---------- */
-  const CLASSIC = 0, CARDS = 1, BROADCAST = 2, LINES = 3, CARD_R = 6;
-  const tclamp = s => s < 0 || s > 3 ? 0 : s | 0;
-  const rowGap = (st, fs) => st === CARDS ? Math.max(2, Math.round(fs * 0.22)) : st === BROADCAST ? 1 : 0;
+  /* ---------- TableSkin (2.10: Classic 0, Cards 1, Broadcast 2, Big 3, Glass 5, Distance 6) ---------- */
+  const CLASSIC = 0, CARDS = 1, BROADCAST = 2, BIG = 3, GLASS = 5, DISTANCE = 6, CARD_R = 6;
+  const tclamp = s => [0, 1, 2, 3, 5, 6].indexOf(s | 0) < 0 ? 0 : s | 0;
+  const framed = st => st === BIG || st === GLASS || st === DISTANCE;
+  const rowGap = (st, fs) => st === CARDS ? Math.max(2, Math.round(fs * 0.22)) : st === BROADCAST || st === DISTANCE ? 1 : 0;
+  const ownExtra = (st, fs) => st === BIG ? Math.round(fs * 0.75) : 0;
+  const ownName = (st, fs) => st === BIG ? fs * 1.25 : fs;
   const on = c => luma(c) > 0.55 ? css(0xFF0B0E13) : css(WHITE);
   const readable = c => onLight() ? vivid(hex(c)) : luma(c) < 0.45 ? mix(c, WHITE, 0.45) : hex(c);
+  const soft = c => onLight() ? vivid(hex(c)) : mix(c, WHITE, luma(c) < 0.45 ? 0.6 : 0.3);
   function slab(col, x, y, w, h, left, right) { P.poly(col, [x + left, y, x + w, y, x + w - right, y + h, x, y + h]); }
+  function pill(col, x, y, w, h) { if (w > 0 && h > 0) P.rect(col, x, y, w, h, h / 2); }
+  /* the condensed display font, centred by the height of its digits; made smaller when too wide; returns the width */
+  const DISP = '"SlipStream Display","Barlow Semi Condensed","Bahnschrift",sans-serif';
+  let capK = 0;
+  P.disp = (s, x, y, w, h, size, col, al = AC) => {
+    const f = sz => '400 ' + (Math.round(sz * 20) / 20) + 'px ' + DISP;
+    mc.font = f(size); let ww = mc.measureText(s).width;
+    if (ww > w && ww > 0) { size *= w / ww; mc.font = f(size); ww = mc.measureText(s).width; }
+    if (P.dry) return ww;
+    if (!capK) { mc.font = f(100); const m = mc.measureText('0'); capK = (m.actualBoundingBoxAscent || 70) / 100; if (!(document.fonts && document.fonts.check('10px "SlipStream Display"'))) setTimeout(() => capK = 0, 500); }
+    const c = P.c; c.font = f(size); c.fillStyle = col;
+    c.fillText(s, snap(al === AL ? x : al === AR ? x + w - ww : x + (w - ww) / 2), snap(y + (h + capK * size) / 2));
+    return ww;
+  };
+  /* your own row in the Big look: the palette turned inside out, the text colour is the plate */
+  const INV = new Map();
+  function inverted(c) {
+    const k = [c.Text, c.RowBg, c.Positive, c.Negative, c.Purple, c.PitText, c.Accent].join('|');
+    let i = INV.get(k); if (i) return i;
+    const t = hex(c.Text), r = hex(c.RowBg), toLight = luma(t) > 0.5;
+    const deep = (s, onL) => mix(hex(s), toLight ? BLACK : WHITE, toLight ? onL : 0.45);
+    i = Object.assign({}, c, { Text: r, RowBg: t, RowAltBg: t, HeaderBg: t, PlayerBg: t, DimText: mix(t, r, 0.62), Positive: deep(c.Positive, 0.42), Negative: deep(c.Negative, 0.2), Purple: deep(c.Purple, 0.3), PitText: deep(c.PitText, 0.42) });
+    if (INV.size >= 8) INV.clear(); INV.set(k, i); return i;
+  }
   const TS = {
     panel(st, cs, bg, y, w, h, cr) {
+      if (framed(st)) return;
       if (st === CARDS) P.rect(css(cs.HeaderBg, bg), 0, y, w, h, CARD_R);
       else if (st === BROADCAST) P.rect(css(cs.HeaderBg, bg), 0, y, w, h);
-      else if (st === LINES) P.rect(css(cs.RowBg, bg), 0, y, w, h);
       else P.rect(css(cs.HeaderBg, bg), 0, y, w, h, cr);
     },
-    edge(st, cs, y, w, h) {
-      if (st === BROADCAST) P.rect(css(cs.Accent), 0, y, w, 2);
-      else if (st === LINES) P.rect(css(cs.Accent, 0.8), 0, y + h - 1, w, 1);
-    },
+    edge(st, cs, y, w, h) { if (st === BROADCAST) P.rect(css(cs.Accent), 0, y, w, 2); },
     label(st, color, s, x, y, w, h, size) {
-      if (st === LINES) { P.text(s, x, y, w, h, size, css(readable(color)), AC, true); return; }
+      if (framed(st)) { P.text(s, x, y, w, h, size, css(readable(color)), AC, true); return; }
       if (st === BROADCAST) slab(css(color), x, y + h * 0.2, w, h * 0.64, h * 0.16, h * 0.16);
       else P.rect(css(color), x, y + h * 0.18, w, h * 0.64, 3);
       P.text(s, x, y, w, h, size, on(color), AC, true);
     },
     classHeader(st, cs, bg, color, name, y, w, h, fs) {
-      const size = fs * 0.9, t = P.width(name, size, true);
+      let size = fs * 0.9, t = P.width(name, size, true);
       if (st === BROADCAST) {
         const sk = h * 0.3, cw = t + 16 + sk;
         P.rect(css(mix(cs.HeaderBg, color, 0.24), bg), 0, y, w, h);
@@ -287,44 +312,88 @@
         P.text(name, 8, y, t + 2, h, size, on(color), AL, true);
         return cw + 8;
       }
-      if (st === LINES) {
-        P.rect(css(cs.RowBg, bg), 0, y, w, h); P.rect(css(color, 0.7), 0, y + h - 1, w, 1);
-        P.text(name, 8, y, t + 2, h, size, css(readable(color)), AL, true);
-        return 8 + t + fs;
+      if (st === BIG) { t = P.disp(name, 8, y, w, h, fs * 1.55, css(readable(color)), AL); P.rect(css(color), 8, y + h - 2, t, 2); return 8 + t + fs; }
+      if (st === DISTANCE) { t = P.disp(name, 8, y, w, h, fs * 1.4, css(readable(color)), AL); return 8 + t + fs; }
+      if (st === GLASS) {
+        size = fs * 0.85; t = P.width(name, size, true) + 16;
+        pill(css(color, 0.28), 6, y + 3, t, h - 6);
+        P.text(name, 6, y, t, h, size, css(soft(color)), AC, true);
+        return 6 + t + 10;
       }
       const r = st === CARDS ? CARD_R : 3, cw = t + (st === CARDS ? 18 : 14);
       P.rect(css(cs.HeaderBg, bg), 0, y, w, h, r); P.rect(css(color), 0, y, cw, h, r);
       P.text(name, 0, y, cw, h, size, on(color), AC, true);
       return cw + 10;
     },
-    hair(cs, y, w, h) { P.rect(css(cs.Text, 0.1), 0, y + h - 1, w, 1); },
-    fade(color, op, y, w, h) { const c = hex(color); P.grad(css(c, op), css(c, op / 8), 0, y, w, h); },
     row(st, cs, bg, even, y, w, h) {
+      if (framed(st)) return;
       if (st === CARDS) P.rect(css(mix(cs.RowBg, cs.Text, 0.06), bg), 0, y, w, h, CARD_R);
       else if (st === BROADCAST) P.rect(css(cs.RowBg, bg), 0, y, w, h);
-      else if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.hair(cs, y, w, h); }
       else P.rect(css(even ? cs.RowBg : cs.RowAltBg, bg), 0, y, w, h);
     },
     player(st, cs, bg, y, w, h) {
       if (st === CARDS) { P.rect(css(cs.PlayerBg, bg), 0, y, w, h, CARD_R); P.srect(css(cs.Accent), 1.5, 0.75, y + 0.75, w - 1.5, h - 1.5, Math.max(0, CARD_R * P.cs - 0.75)); }
       else if (st === BROADCAST) { P.rect(css(cs.PlayerBg, bg), 0, y, w, h); P.rect(css(cs.Accent), 0, y + h - 2, w, 2); }
-      else if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.fade(cs.Accent, 0.3, y, w, h); TS.hair(cs, y, w, h); }
+      else if (st === BIG) P.rect(css(cs.RowBg), 0, y + 1, w, h - 2, 5);
+      else if (st === GLASS) { P.rect(css(cs.Text, 0.2), 0.5, y + 1.5, w - 1, h - 3, (h - 3) / 2); P.srect(css(cs.Text, 0.4), 1, 0.5, y + 1.5, w - 1, h - 3, (h - 3) / 2); }
+      else if (st === DISTANCE) { P.rect(css(cs.PlayerBg), 0, y, w, h, 4); P.rect(css(cs.Accent), 0, y + 3, 3, h - 6, 1.5); }
       else P.rect(css(cs.PlayerBg, bg), 0, y, w, h);
     },
-    tint(st, cs, bg, color, y, w, h) {
-      if (st === LINES) { P.rect(css(cs.RowBg, bg), 0, y, w, h); TS.fade(color, 0.95, y, w, h); TS.hair(cs, y, w, h); }
+    /* a car you lapped (lapsMe false) or one that laps you */
+    tint(st, cs, bg, lapsMe, y, w, h) {
+      const color = lapsMe ? cs.LapBehindBg : cs.LapAheadBg;
+      if (st === BIG) P.rect(css(lapsMe ? (cs.LapBehindText || 0xFF8FD3FF) : (cs.LapAheadText || 0xFFFF8A80)), 0, y + 4, 3, h - 8);
+      else if (st === GLASS) pill(css(color, 0.75), 0, y + 1, w, h - 2);
+      else if (st === DISTANCE) return;
       else TS.fill(st, css(color, bg), y, w, h);
     },
-    fill(st, b, y, w, h) { P.rect(b, 0, y, w, h, st === CARDS ? CARD_R : 0); },
+    fill(st, b, y, w, h) {
+      if (st === GLASS) pill(b, 0, y + 1, w, h - 2);
+      else if (st === BIG) P.rect(b, 0, y + 1, w, h - 2, 5);
+      else if (st === DISTANCE) P.rect(b, 0, y, w, h, 4);
+      else P.rect(b, 0, y, w, h, st === CARDS ? CARD_R : 0);
+    },
     mark(st, cs, bg, color, me, y, h) {
       if (st === CARDS) P.rect(css(color), 2.5, y + Math.round(h * 0.22), 2.5, h - 2 * Math.round(h * 0.22), 1.5);
-      else if (st === LINES) P.ell(css(color), 5, y + h / 2, 2.5, 2.5);
+      else if (framed(st)) P.rect(css(color), 3, y + Math.round(h * 0.25), 2.5, h - 2 * Math.round(h * 0.25), 1.25);
       else { P.rect(css(color), 0, y, 4, h); if (me && st === CLASSIC) P.rect(css(cs.Accent, bg), 4, y, 2, h); }
     },
     posSlab(color, alpha, pos, x, y, w, h, size, classColor) {
       const sk = Math.round(h * 0.2), first = x <= 8.5, x0 = first ? 4 : x, x1 = x + w, xs = first && classColor ? 0 : x0;
       slab(css(color, alpha), xs, y, x1 - xs, h, first ? 0 : sk, sk);
       P.text(pos, x0, y, x1 - x0 - (first ? sk / 2 : 0), h, size, on(color), AC, true);
+    },
+    /* position in the looks on one panel; cls = in the class colour (Relative) */
+    pos(st, cs, s, color, cls, me, alpha, x, y, w, h, fs) {
+      if (st !== GLASS) { P.disp(s, x, y, w, h, fs * (st === DISTANCE ? 1.5 : me ? 2.2 : 1.6), css(cls ? readable(color) : cs.Text, alpha), AC); return; }
+      const d = h - 7, pw = Math.min(w, Math.max(d, fs * 1.75));
+      if (cls || me) pill(cls ? css(color, 0.92 * alpha) : css(cs.Text, alpha), x + (w - pw) / 2, y + 3.5, pw, d);
+      P.text(s, x, y, w, h, fs * 0.88, cls ? on(color) : me ? css(cs.RowBg) : css(cs.Text, alpha), AC, true);
+    },
+    /* Distance: bar from the right edge, full at your bumper, almost nothing 15 s away; lap <0 lapped, >0 laps you */
+    nearBar(cs, sec, lap, y, w, h) {
+      if (isNaN(sec)) return;
+      const near = Math.abs(sec), bw = Math.round(w * clamp(1 - near / 15, 0.04, 1));
+      const b = lap === 0 ? css(cs.Text, near < 1.5 ? 0.2 : 0.11) : css(mix(lap < 0 ? cs.LapAheadBg : cs.LapBehindBg, cs.Text, 0.12), 0.9);
+      P.rect(b, w - bw, y + 1, bw, h - 2, 4);
+    },
+    /* the whole table on one panel (Big, Glass, Distance); the panel goes under what the table drew */
+    frame(st, cs, bg, table) {
+      if (!framed(st)) return table();
+      const pad = st === GLASS ? 6 : 4;
+      P.push(pad, pad); const r = table(); P.pop();
+      const W = r[0] + 2 * pad, H = r[1] + 2 * pad;
+      if (!P.dry) {
+        const c = P.c; c.save(); c.globalCompositeOperation = 'destination-over';
+        if (st === GLASS) {
+          const row = hex(cs.RowBg), text = hex(cs.Text);
+          P.srect(css(cs.Text, 0.2), 1, 0.5, 0.5, W - 1, H - 1, 11.5);
+          const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, css(mix(row, text, onLight() ? 0 : 0.13), bg * 0.94)); g.addColorStop(1, css(mix(row, text, 0.04), bg * 0.94));
+          c.fillStyle = g; c.beginPath(); rr(c, 0, 0, W, H, 12); c.fill();
+        } else P.rect(css(cs.RowBg, bg), 0, 0, W, H, 6);
+        c.restore();
+      }
+      return [W, H, r[2]];
     },
     slabColor: (cs, me) => me ? hex(cs.Accent) : mix(cs.HeaderBg, cs.Text, 0.18),
   };
@@ -636,11 +705,11 @@
       P.text(s, x, y, w + 2, h, size, b, AL, bold, maxW > 10);
       return x + w + size * 1.1;
     }
-    function draw() {
-      const all = SS(), s = all.standings, cs = EF(s, all.Colors);
+    function draw() { const all = SS(), s = all.standings, cs = EF(s, all.Colors); return TS.frame(tclamp(s.Style), cs, clamp(s.BgOpacity, 0, 1), () => table(all, s, cs)); }
+    function table(all, s, cs) {
       Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
       const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1);
-      const rowH = Math.round(fs * (s.Condensed ? 1.55 : 1.9)), gp = Math.max(2, Math.round(fs * 0.3)), st = tclamp(s.Style), rg = rowGap(st, fs);
+      const rowH = Math.round(fs * (s.Condensed ? 1.55 : 1.9)), gp = Math.max(2, Math.round(fs * 0.3)), st = tclamp(s.Style), rg = rowGap(st, fs), ex = ownExtra(st, fs);
       const fit = (w, sample) => Math.max(w, Math.ceil(P.width(sample, fs)) + 4 + fs * 0.4);
       const cols = [];
       for (const c of order(s.ColOrder, COLS)) {
@@ -653,7 +722,7 @@
         }[c];
         if (w) cols.push([c, w]);
       }
-      anim.dur = clamp(s.AnimDuration, 0, 3); anim.flash = s.PosFlash; anim.begin(rowH + rg);
+      anim.dur = clamp(s.AnimDuration, 0, 3); anim.flash = s.PosFlash; anim.begin(rowH + rg + ex);
       sm.tau = s.SmoothTimes ? 0.5 : 0; sm.hold = clamp(s.TimeRefresh, 0, 2);
       let width = 8; cols.forEach(c => width += c[1]); width += 6;
       let y = 0;
@@ -710,7 +779,7 @@
           y += chh + rg;
         }
         let prev = -1; const top = y, list = [];
-        for (const i of sel) { if (prev >= 0 && i !== prev + 1) y += gp; list.push([g.rows[i], i, y]); y += rowH + rg; prev = i; }
+        for (const i of sel) { if (prev >= 0 && i !== prev + 1) y += gp; list.push([g.rows[i], i, y]); y += rowH + rg + (g.rows[i] === M.player ? ex : 0); prev = i; }
         y -= rg;
         const bottom = y;
         for (const [r, i, ry] of list) if (r !== M.player) TS.row(st, cs, bg, i % 2 === 0, ry, width, rowH);
@@ -718,7 +787,8 @@
         for (let pass = 0; pass < 2; pass++)
           for (const [r, i, ry] of list) {
             if ((pass === 1) !== (r === M.player)) continue;
-            row(g, r, Math.round(top + anim.y(r.i, ry - top, r.classPos)), rowH, width, fs, s, cs, st, cols, bg);
+            const me = r === M.player, inv = me && st === BIG;
+            row(g, r, Math.round(top + anim.y(r.i, ry - top, r.classPos)), rowH + (me ? ex : 0), width, fs, s, inv ? inverted(cs) : cs, st, cols, bg);
           }
         P.pop();
         y += gp * 2;
@@ -729,24 +799,26 @@
     function row(g, r, y, h, width, fs, s, cs, st, cols, bg) {
       const me = r === M.player;
       if (me) TS.player(st, cs, bg, y, width, h);
+      else if (st === DISTANCE && r.hasToMe && g.rows.indexOf(M.player) >= 0) TS.nearBar(cs, r.toMeLaps ? Infinity : sm.get(r.i, 2, r.toMe), 0, y, width, h);
       const [fl, sign] = anim.flashOf(r.i);
       if (fl > 0.01 && sign) TS.fill(st, css(sign > 0 ? cs.Positive : cs.Negative, 0.32 * fl), y, width, h);
       const dec = clamp(s.Decimals, 1, 3);
-      TS.mark(st, cs, bg, g.color, me, y, h);
+      if (!framed(st) || !s.ShowClassHeaders) TS.mark(st, cs, bg, g.color, me, y, h);
       const txt = css(cs.Text), dim = css(cs.DimText), ts = fs, pos = css(cs.Positive), neg = css(cs.Negative);
       let x = 8;
       for (const [c, w] of cols) {
         switch (c) {
           case 'Pos':
             if (st === BROADCAST) TS.posSlab(TS.slabColor(cs, me), 1, String(r.classPos), x, y, w, h, ts);
+            else if (framed(st)) TS.pos(st, cs, String(r.classPos), g.color, false, me, 1, x, y, w, h, ts);
             else P.text(String(r.classPos), x, y, w - 4, h, ts, txt, AR, true);
             break;
           case 'Gained': if (r.gained) P.text((r.gained > 0 ? '▲' : '▼') + Math.abs(r.gained), x + 2, y, w - 2, h, ts * 0.85, r.gained > 0 ? pos : neg, AL, true); break;
           case 'Number': P.text(r.d.number, x, y, w - 4, h, ts, txt, AR); break;
           case 'Country': flag(r.d.country, x + 2, y + (h - fs * 0.95) / 2, fs * 1.42, fs * 0.95); break;
-          case 'Name': P.text(Fmt.name(r.d, s.NameFormat), x + 4, y, w - 8, h, ts, txt, AL, me, true); break;
+          case 'Name': P.text(Fmt.name(r.d, s.NameFormat), x + 4, y, w - 8, h, me ? ownName(st, ts) : ts, txt, AL, me, true); break;
           case 'Brand': brandBadge(r.d, x + 2, y + h * 0.08, w - 6, h * 0.84); break;
-          case 'License': licenseBadge(r.d, x + 2, y + h * 0.08, w - 6, h * 0.84, st === LINES); break;
+          case 'License': licenseBadge(r.d, x + 2, y + h * 0.08, w - 6, h * 0.84, st, fs); break;
           case 'IRating': P.text(Fmt.irs(r.d.ir), x, y, w - 4, h, ts * 0.92, txt, AR); break;
           case 'IrDelta': if (r.hasIr && (!s.IrDeltaOnlyMe || me)) P.text((r.irDelta >= 0 ? '▲' : '▼') + Math.abs(r.irDelta), x + 4, y, w - 6, h, ts * 0.85, r.irDelta >= 0 ? pos : neg, AL, true); break;
           case 'Gap':
@@ -799,10 +871,10 @@
       P.text(s, x, 0, w + 2, h, size, b, AL, bold);
       return x + w + size;
     }
-    function draw() {
-      const all = SS(), s = all.relative, cs = EF(s, all.Colors);
+    function draw() { const all = SS(), s = all.relative, cs = EF(s, all.Colors); return TS.frame(tclamp(s.Style), cs, clamp(s.BgOpacity, 0, 1), () => table(all, s, cs)); }
+    function table(all, s, cs) {
       Fmt.use(s.IrFormat, s.LicFormat, s.NeutralFlag);
-      const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1), rowH = Math.round(fs * 1.9), st = tclamp(s.Style), rg = rowGap(st, fs), pitch = rowH + rg;
+      const fs = clamp(s.FontSize, 8, 32), bg = clamp(s.BgOpacity, 0, 1), rowH = Math.round(fs * 1.9), st = tclamp(s.Style), rg = rowGap(st, fs), pitch = rowH + rg, ex = ownExtra(st, fs), slot = i => i * pitch + (i > s.Ahead ? ex : 0);
       const dec = clamp(s.Decimals, 1, 3), cols = [];
       for (const c of order(s.ColOrder, COLS)) {
         const w = {
@@ -813,7 +885,7 @@
         if (w) cols.push([c, w]);
       }
       let width = 14; cols.forEach(c => width += c[1]);
-      anim.dur = clamp(s.AnimDuration, 0, 3); anim.begin(pitch);
+      anim.dur = clamp(s.AnimDuration, 0, 3); anim.begin(pitch + ex);
       sm.tau = s.SmoothTimes ? 0.4 : 0; sm.hold = clamp(s.TimeRefresh, 0, 2);
       let y = 0;
       if (s.ShowHeader) {
@@ -844,12 +916,12 @@
       for (let k = s.Ahead - 1; k >= 0; k--) view.push(ahead[k] || null);
       view.push(rel[pi]);
       for (let k = 0; k < s.Behind; k++) view.push(behind[k] || null);
-      view.forEach((r, i) => { if (r && (r.car === M.player || r.lapDiff)) return; TS.row(st, cs, bg, i % 2 === 0, y + i * pitch, width, rowH); });
-      P.clip(0, y, width, view.length * pitch);
+      view.forEach((r, i) => { if (r && (r.car === M.player || r.lapDiff)) return; TS.row(st, cs, bg, i % 2 === 0, y + slot(i), width, rowH); });
+      P.clip(0, y, width, view.length * pitch + ex);
       for (let pass = 0; pass < 2; pass++)
-        view.forEach((r, i) => { if (!r || (pass === 1) !== (r.car === M.player)) return; row(r, y + Math.round(anim.y(r.car.i, i * pitch, 0)), rowH, width, fs, dec, s, cs, st, cols, bg); });
+        view.forEach((r, i) => { if (!r || (pass === 1) !== (r.car === M.player)) return; const me = r.car === M.player; row(r, y + Math.round(anim.y(r.car.i, slot(i), 0)), rowH + (me ? ex : 0), width, fs, dec, s, me && st === BIG ? inverted(cs) : cs, st, cols, bg); });
       P.pop();
-      y += view.length * pitch;
+      y += view.length * pitch + ex;
       if (s.Incidents === 2) y += IncidentLine(y, width, fs, bg, st) + rg;
       if (s.MyIr === 2) y += MyIrLine(y, width, fs, bg, st, s.IrTrack); else y -= rg;
       return [Math.ceil(width), Math.ceil(y), anim.active];
@@ -857,9 +929,9 @@
     function row(rr, ry, rowH, width, fs, dec, s, cs, st, cols, bg) {
       const r = rr.car, me = r === M.player;
       if (me) TS.player(st, cs, bg, ry, width, rowH);
-      else if (rr.lapDiff < 0) TS.tint(st, cs, bg, cs.LapAheadBg, ry, width, rowH);
-      else if (rr.lapDiff > 0) TS.tint(st, cs, bg, cs.LapBehindBg, ry, width, rowH);
-      TS.mark(st, cs, bg, r.d.classColor, me, ry, rowH);
+      else if (st === DISTANCE) TS.nearBar(cs, sm.get(r.i, 0, rr.delta, 3), rr.lapDiff, ry, width, rowH);
+      else if (rr.lapDiff) TS.tint(st, cs, bg, rr.lapDiff > 0, ry, width, rowH);
+      if (!framed(st) || !s.ColPos) TS.mark(st, cs, bg, r.d.classColor, me, ry, rowH);
       const alpha = r.inPit ? 0.55 : 1, txt = css(cs.Text, alpha);
       let x = 8;
       for (const [c, w] of cols) {
@@ -867,7 +939,7 @@
           case 'Pos': {
             if (st === BROADCAST) { TS.posSlab(r.d.classColor, alpha, String(r.classPos), x, ry, w - 4, rowH, fs * 0.92, true); break; }
             const pw = w - 6;
-            if (st === LINES) { P.text(String(r.classPos), x, ry, pw, rowH, fs, css(readable(r.d.classColor), alpha), AC, true); break; }
+            if (framed(st)) { TS.pos(st, cs, String(r.classPos), r.d.classColor, true, me, alpha, x, ry, pw, rowH, fs); break; }
             P.rect(css(r.d.classColor, 0.9 * alpha), x, ry + rowH * 0.16, pw, rowH * 0.68, 3);
             P.text(String(r.classPos), x, ry, pw, rowH, fs * 0.85, luma(r.d.classColor) > 0.55 ? css(0xFF0B0E13) : css(WHITE), AC, true);
             break;
@@ -876,12 +948,12 @@
           case 'Country': flag(r.d.country, x, ry + (rowH - fs * 0.95) / 2, fs * 1.42, fs * 0.95); break;
           case 'Name': {
             const nb = me || !rr.lapDiff ? txt : css(vivid(rr.lapDiff < 0 ? 0xFFFF8A80 : 0xFF8FD3FF), alpha);
-            P.text(Fmt.name(r.d, s.NameFormat), x + 2, ry, w - 6, rowH, fs, nb, AL, me, true);
+            P.text(Fmt.name(r.d, s.NameFormat), x + 2, ry, w - 6, rowH, me ? ownName(st, fs) : fs, nb, AL, me, true);
             if (r.inPit) P.text(L('pit'), x, ry, w - 4, rowH, fs * 0.75, css(cs.PitText), AR, true);
             break;
           }
           case 'Brand': brandBadge(r.d, x + 2, ry + rowH * 0.08, w - 6, rowH * 0.84); break;
-          case 'License': licenseBadge(r.d, x + 2, ry + rowH * 0.08, w - 6, rowH * 0.84, st === LINES); break;
+          case 'License': licenseBadge(r.d, x + 2, ry + rowH * 0.08, w - 6, rowH * 0.84, st, fs); break;
           case 'IRating': P.text(Fmt.irs(r.d.ir), x, ry, w - 4, rowH, fs * 0.92, txt, AR); break;
           case 'IrDelta': if (r.hasIr && (!s.IrDeltaOnlyMe || me)) P.text((r.irDelta >= 0 ? '▲' : '▼') + Math.abs(r.irDelta), x + 4, ry, w - 6, rowH, fs * 0.85, css(r.irDelta >= 0 ? cs.Positive : cs.Negative), AL, true); break;
           case 'Stint': P.text(String(r.stintLaps), x, ry, w - 4, rowH, fs * 0.9, txt, AR); break;

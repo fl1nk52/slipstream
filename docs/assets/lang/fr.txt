@@ -3,8 +3,6 @@ Settings	Réglages
 Exit	Quitter
 Lock overlays	Verrouiller les overlays
 Move overlays	Déplacer les overlays
-Hide overlays	Masquer les overlays
-Show overlays	Afficher les overlays
 Hide / show all	Tout masquer / afficher
 General	Général
 Standings	Classement
@@ -17,8 +15,6 @@ Widgets	Widgets
 Appearance	Apparence
 Hotkeys	Raccourcis
 Updates	Mises à jour
-Widget settings	Réglages des widgets
-Program	Programme
 Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	Les livrées Trading Paints des rivaux directement dans SlipStream, sans autre application.
 Trading Paints	Trading Paints
 Download paints	Télécharger les livrées
@@ -28,7 +24,6 @@ Helmets and suits take more disk space	Les casques et combinaisons prennent plus
 Suits	Combinaisons
 Delete old paints	Supprimer les anciennes livrées
 Files of drivers who are not in the new session are removed. Your own files are never touched.	Les fichiers des pilotes absents de la nouvelle session sont supprimés. Tes propres fichiers ne sont jamais touchés.
-Status	État
 Update my paints	Mettre à jour mes livrées
 Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	Télécharge à nouveau tes livrées de toutes les voitures depuis Trading Paints, et en session celles des rivaux aussi. À utiliser après un changement sur le site.
 Downloading your paints…	Téléchargement de tes livrées…
@@ -44,7 +39,6 @@ Ready	Prêt
 Downloading paints…	Téléchargement des livrées…
 Files downloaded: {0}, drivers checked: {1} ({2})	Fichiers téléchargés : {0}, pilotes vérifiés : {1} ({2})
 Open the Trading Paints site	Ouvrir le site Trading Paints
-Paints on this PC	Livrées sur ce PC
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Voici le fichier de la livrée à plat, iRacing l'enroule autour de la voiture. Modifie la tienne sur le site Trading Paints.
 Paints show up once you join an iRacing session.	Les livrées apparaissent dès que tu rejoins une session iRacing.
 No paints downloaded for this session yet.	Aucune livrée téléchargée pour cette session.
@@ -58,7 +52,6 @@ My paint	Ma livrée
 Team	Équipe
 Show more ({0})	Afficher plus ({0})
 Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	Tes livrées apparaissent après ta première session avec SlipStream, qui apprend ainsi ton numéro de membre iRacing.
-Tools	Outils
 Set up	Configurer
 Paints	Livrées
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	N'active que ce qu'il te faut à l'écran. Les widgets se déplacent tant que les overlays sont déverrouillés.
@@ -69,20 +62,10 @@ When the overlays show and how the program runs.	Quand les overlays s'affichent 
 New versions come from GitHub.	Les nouvelles versions viennent de GitHub.
 Race	Course
 Car	Voiture
-Info and stream	Infos et stream
-Positions, gaps, best laps	Positions, écarts, meilleurs tours
-Cars around you on track	Les voitures autour de toi en piste
-Fuel left and what you need to finish	Le carburant restant et ce qu'il faut pour finir
-Limiter and the speed limit line	Le limiteur et la ligne de limitation
-Side bars when a car is next to you	Barres latérales quand une voiture est à côté de toi
-Pedals, wheel, gear and speed	Pédales, volant, rapport et vitesse
-Where the wind comes from and how strong	D'où vient le vent et sa force
-Twitch, YouTube and VK	Twitch, YouTube et VK
 Text	Texte
 For the overlays and this window	Pour les overlays et cette fenêtre
 Rating and licence	Rating et licence
 When you click the close button	Au clic sur le bouton de fermeture
-When to show	Quand afficher
 Startup	Démarrage
 Start with Windows	Démarrer avec Windows
 SlipStream starts quietly in the tray when you sign in to Windows	SlipStream démarre discrètement près de l'horloge quand tu ouvres ta session Windows
@@ -91,7 +74,6 @@ SlipStream is running straight from the zip. Extract it to a folder and start it
 Opening…	Ouverture…
 Performance	Performances
 Files and reset	Fichiers et réinitialisation
-Clicks go through to the game. Turn off to move widgets	Les clics passent au jeu. Désactive pour déplacer les widgets
 Hide the overlays in menus and the garage	Masquer les overlays dans les menus et le garage
 Higher is smoother but uses more CPU	Plus haut : plus fluide, mais plus de charge processeur
 Usually worse for overlays, needs a restart	Souvent moins bien pour les overlays, demande un redémarrage
@@ -157,7 +139,6 @@ Quit the program	Quitter le programme
 Cancel	Annuler
 Remember my choice	Retenir mon choix
 You can change it in the Hotkeys section.	Modifiable dans la section Raccourcis.
-Window close button	Bouton de fermeture
 Ask every time	Demander à chaque fois
 What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	Ce que fait le X de la fenêtre. Pour la rouvrir, double-clique sur l'icône près de l'horloge ou utilise {0}.
 Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	Clique sur un bouton puis appuie sur la combinaison. Échap annule, Retour arrière ou Suppr désactive le raccourci.
@@ -175,25 +156,14 @@ Restore default hotkeys	Rétablir les raccourcis d'origine
 Turn snow off	Arrêter la neige
 Turn snow on	Faire neiger
 Streak	Série
-No car yet	Pas encore de voiture
-Lose the streak and you drop two classes.	Si tu perds la série, tu descends de deux classes.
 Your car	Ta voiture
-New car	Nouvelle voiture
-One more race	Encore une course
-and you get the {0}!	et tu obtiens : {0} !
-Drive it tomorrow to keep the streak.	Roule demain pour garder la série.
-{0}. Next: {1}.	{0}. Ensuite : {1}.
-{0}. This is the top class.	{0}. C'est la plus haute classe.
-Great	Super
-{1} to go to {0}	{1} avant {0}
-This is the top class. Keep the streak!	C'est la plus haute classe. Garde ta série !
 in iRacing in total	au total dans iRacing
 this month	ce mois-ci
 in 7 days	en 7 jours
 All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	Tout le temps passé dans le simulateur compte : essais, qualifs, courses, garage et replays. Compté depuis le {0}, iRacing ne donne pas les heures d'avant.
 All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	Tout le temps passé dans le simulateur compte : essais, qualifs, courses, garage et replays. Le compte démarre à ta première sortie.
 Best streak: {0} · this month: {1} days	Meilleure série : {0} · ce mois-ci : {1} jours
-Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	Roule dans iRacing pour gagner la Mazda. Plus ta série est longue, plus la voiture est rapide.
+Drive in iRacing to light the flame. The longer your streak, the bigger it gets.	Roule sur iRacing pour allumer la flamme. Plus la série est longue, plus elle grandit.
 You haven't driven today yet: take a run to keep the streak.	Tu n'as pas encore roulé aujourd'hui : fais une sortie pour garder ta série.
 Freezes {0}/{1}	Jokers {0}/{1}
 next in {0} days	prochain dans {0} jours
@@ -228,9 +198,7 @@ LIMIT ENDED, LIMITER OFF	FIN DE LIMITE, LIMITEUR OFF
 Pit line: learning…	Ligne des stands : apprentissage…
 Show "limiter on" anywhere on track	Afficher « limiteur activé » partout en piste
 Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	Bandeau bleu : limiteur activé. Rouge clignotant : entrée des stands ou zone limitée sans limiteur. Vert : après la ligne de sortie, le limiteur peut être coupé. La vitesse est verte jusqu'à la limite, rouge au-delà. iRacing n'indique pas où commence la limite : la ligne est apprise quand une voiture entre aux stands, puis gardée pour chaque circuit.
-Application	Application
 Language	Langue
-Overlays locked	Overlays verrouillés
 Show iRacing's neutral flag as	Afficher le drapeau neutre d'iRacing comme
 Neutral	Neutre
 Russia	Russie
@@ -238,7 +206,6 @@ Belarus	Biélorussie
 GPU rendering	Rendu par la carte graphique
 Show only when I'm in the car	Afficher seulement quand je suis en voiture
 Table refresh rate, Hz	Actualisation des tableaux, Hz
-Inputs refresh rate, Hz	Actualisation des commandes, Hz
 Font	Police
 iRacing connected	iRacing connecté
 iRacing not found, showing demo	iRacing introuvable, démo affichée
@@ -251,7 +218,6 @@ Scale	Échelle
 Background opacity	Opacité du fond
 Font size	Taille de la police
 Align on screen	Aligner sur l'écran
-Position and scale	Position et échelle
 In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	En mode déplacement : fais glisser l'overlay (il s'accroche aux bords et au centre, Alt pour l'éviter), tire un bord ou un coin pour changer la taille. Les boutons d'alignement apparaissent aussi sur l'overlay au survol.
 Left	Gauche
 Centre ↔	Centre ↔
@@ -286,7 +252,6 @@ Enable glow	Activer la lueur
 Upshift	Rapport supérieur
 Downshift	Rapport inférieur
 Missed shift	Passage manqué
-Live positions (by distance, not by timing line)	Positions en direct (distance, pas ligne de chrono)
 Class headers	Titres des classes
 Show other classes (multiclass)	Afficher les autres classes (multiclasse)
 Leaders in my class	Leaders de ma classe
@@ -328,21 +293,18 @@ Laps left in session	Tours restants dans la session
 Gap to me (+ ahead / − behind)	Écart avec moi (+ devant / − derrière)
 Gaining/losing per lap (green ▲ = I'm gaining)	Gain/perte par tour (vert ▲ = je gagne)
 ME	MOI
-App colours	Couleurs du programme
-This window only. Overlays are coloured on the Colours page.	Cette fenêtre seulement. Les overlays se colorent dans la page Couleurs.
-Same as overlays	Comme les overlays
-Palette · ★ your saved ones	Palette · ★ tes palettes enregistrées
 Table style	Style du tableau
 Classic	Classique
 Cards	Cartes
 Broadcast	Télévision
 Lines	Lignes
-Spotter style	Style du spotter
+Big type	Grands chiffres
+Glass	Verre
+Distance bars	Barres de distance
 Capsule	Capsule
 Radar	Radar
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	Le spotter se tait en qualification et pendant le tour de formation, jusqu'au drapeau vert.
 Radar size, px	Taille du radar, px
-Save current colours	Enregistrer les couleurs actuelles
 Palette name, e.g. "Night" or "Day". Same name overwrites.	Nom de la palette, par exemple « Nuit » ou « Jour ». Un nom identique remplace l'ancienne.
 Delete palette	Supprimer la palette
 Delete palette "{0}"?	Supprimer la palette « {0} » ?
@@ -352,9 +314,7 @@ Black	Noir
 Green	Vert
 iRacing	iRacing
 Red	Rouge
-Settings look	Aspect des réglages
 Warm	Chaud
-Accent (session, fuel, frames)	Accent (session, carburant, cadres)
 Car size on the bar	Taille de la voiture sur la barre
 Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	Plus grand : les repères et l'autre voiture s'étirent sur la barre, l'écart se lit mieux
 Car length, m	Longueur de la voiture, m
@@ -384,7 +344,6 @@ drive 1 lap	fais 1 tour
 Bar length, px	Longueur des barres, px
 Bar width	Largeur des barres
 Distance between bars	Distance entre les barres
-Range, m	Portée, m
 Car alongside color	Couleur : voiture à côté
 Overlap color	Couleur : chevauchement
 Pedal trace	Courbe des pédales
@@ -445,9 +404,7 @@ The row flashes green when you pass and red when you are passed.	La ligne s'écl
 Text size in this widget only.	Taille du texte dans ce widget seulement.
 How driver names are written: full, surname, initial and so on.	Comment les noms sont écrits : complets, nom de famille, initiale, etc.
 Width of the name column. Long names are shortened, never cut mid-letter.	Largeur de la colonne des noms. Les noms longs sont abrégés, jamais coupés au milieu d'une lettre.
-Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	La place du widget et son échelle. Le plus simple est de le déplacer à la souris en mode déplacement.
 How often gap numbers change. Less often is calmer to read.	Fréquence de changement des écarts. Moins souvent : plus reposant à lire.
-Makes the whole widget bigger or smaller.	Agrandit ou réduit tout le widget.
 The top bar with session, time and lap.	La barre du haut avec la session, le temps et le tour.
 Gap numbers are smoothed so they don't jump every frame.	Les écarts sont lissés pour ne pas sauter à chaque image.
 Seconds before a message disappears. 0: they stay.	Secondes avant qu'un message disparaisse. 0 : il reste.
@@ -457,7 +414,6 @@ Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others
 Overlays hide in menus, garage and replays, and show only when you drive.	Les overlays se cachent dans les menus, le garage et les replays, et n'apparaissent que quand tu roules.
 How iRating is written: 2.4k or 2400.	Comment l'iRating est écrit : 2.4k ou 2400.
 How the licence is written: letter, letter with SR and so on.	Comment la licence est écrite : lettre, lettre avec SR, etc.
-When off you can drag widgets with the mouse and resize them.	Désactivé, tu peux déplacer et redimensionner les widgets à la souris.
 Which flag to show for drivers with iRacing's neutral flag.	Quel drapeau montrer pour les pilotes au drapeau neutre d'iRacing.
 How many times per second standings and relative update. Lower is lighter on the PC.	Actualisations par seconde du classement et du relatif. Moins : plus léger pour le PC.
 Fuel use is the average of the last N laps.	La consommation est la moyenne des N derniers tours.
@@ -509,7 +465,6 @@ could not read the window size	impossible de lire la taille de la fenêtre
 Detect again	Détecter à nouveau
 Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	Trois écrans fonctionnent aussi sans NVIDIA Surround : tout ce qui est à gauche du principal a des coordonnées négatives (par exemple X -1920), c'est normal. Dans la page du widget, choisis Gauche, Centre ou Droite, il y restera. En mode déplacement, tu peux faire glisser les widgets d'un écran à l'autre, l'écran change tout seul.
 Push-to-Pass / OTS	Push-to-Pass / OTS
-P2P or Overtake System: state, seconds left, cooldown	P2P ou Overtake System : état, secondes restantes, recharge
 Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	Affiché seulement pour les voitures dont iRacing publie les données P2P / OTS (IndyCar, Super Formula SF23 et similaires).
 PUSH TO PASS	PUSH TO PASS
 OVERTAKE SYSTEM	OVERTAKE SYSTEM
@@ -532,7 +487,6 @@ cooldown {0} s	recharge {0} s
 A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	Une nouvelle voiture s'ajoute sans mise à jour : fichier {0} (JSON : CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).
 Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	Couleurs : vert disponible, bleu actif, orange recharge, gris indisponible. Les secondes viennent d'iRacing (P2P_Count). La recharge est comptée dès qu'iRacing signale l'arrêt du système, selon la règle de la série (SF23 environ 100 s, 110 s sur certains circuits). iRacing ne publie pas les activations restantes : le widget montre combien de fois tu l'as utilisé.
 Stopped car	Voiture arrêtée
-How many seconds until you reach a stopped car	Secondes avant d'atteindre une voiture arrêtée
 Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	Apparaît seulement quand une voiture devant est arrêtée ou très lente. Le temps est approximatif : distance en piste divisée par l'écart de vitesse. Pas en qualification.
 STOPPED CAR AHEAD	VOITURE ARRÊTÉE DEVANT
 off track	hors piste
@@ -550,7 +504,6 @@ A car in the gravel or on the grass next to the track is a hazard too.	Une voitu
 Show number and name	Afficher le numéro et le nom
 Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	Couleurs : plus de 10 s blanc, 5-10 s jaune, 2-5 s orange, moins de 2 s rouge. Jamais pour les voitures aux stands ou à leur entrée, celles qui n'ont pas bougé depuis le départ, pendant les tours de formation, en replay ou quand tu ne conduis pas. La voiture doit être lente au moins un quart de seconde. La vitesse normale à chaque endroit est apprise des voitures elles-mêmes pendant le week-end, hors drapeau jaune.
 Pace	Rythme
-Average pace of the last laps against rivals	Rythme moyen des derniers tours face aux rivaux
 Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	Comparaison sur les derniers tours propres. Les mêmes réglages servent à la colonne Rythme du relatif et du classement.
 PACE, {0} LAPS	RYTHME, {0} TOURS
 own class	ma classe
@@ -581,7 +534,6 @@ The track name in the free space of the iRating line, then it isn't repeated in 
 Brake bias (BB)	Répartition des freins (BB)
 Track name on its own line	Nom du circuit sur sa propre ligne
 The track name under the header. Not repeated when the iRating line already shows it.	Le nom du circuit sous l'en-tête. Pas répété si la ligne iRating le montre déjà.
-Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	Fais glisser les étiquettes pour changer l'ordre des colonnes. Un clic active ou désactive la colonne. L'aperçu et le widget changent aussitôt.
 Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	Fais glisser les étiquettes pour changer l'ordre de l'en-tête. Un clic active ou désactive. Ce qui ne tient pas en largeur est omis.
 Default order	Ordre d'origine
 This column is always shown, you can only move it.	Cette colonne est toujours affichée, tu peux seulement la déplacer.
@@ -607,7 +559,6 @@ Wet	Mouillé
 Soaked	Trempé
 Flooded	Inondé
 Rev bar	Compte-tours
-Bar style	Style de la barre
 Squares	Carrés
 Solid	Continu
 Dots	Points
@@ -623,8 +574,6 @@ Shift point (red)	Point de passage (rouge)
 Unlit light	Témoin éteint
 OBS	OBS
 Widgets in OBS as a Browser Source: no window or display capture, transparent background.	Les widgets dans OBS comme source navigateur : sans capture de fenêtre ni d'écran, fond transparent.
-Server for OBS	Serveur pour OBS
-Enable	Activer
 A small local server, reachable from this PC only (127.0.0.1).	Un petit serveur local, accessible depuis ce PC seulement (127.0.0.1).
 Port	Port
 Change it if another program uses the port.	À changer si un autre programme utilise ce port.
@@ -636,15 +585,11 @@ Off.	Désactivé.
 Running on port {0}. Sources open: {1}.	Actif sur le port {0}. Sources ouvertes : {1}.
 Could not start:	Démarrage impossible :
 the port is in use, pick another	le port est occupé, choisis-en un autre
-Browser Source URLs	Adresses pour la source navigateur
 Copy	Copier
 Open	Ouvrir
-In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	Dans OBS : Sources, +, Navigateur, colle l'adresse, indique une largeur et une hauteur avec de la marge (par ex. 1200 × 900). Le widget est dessiné en haut à gauche sur fond transparent. Tous ses réglages (palette, police, colonnes) sont ceux du programme et changent aussitôt. Il n'a pas besoin d'être à l'écran. Sans source OBS ouverte, la charge est nulle. Options de l'adresse : ?scale=1.5&opacity=0.8.
 Free: plain desktop coordinates, as before.	Libre : coordonnées normales du bureau, comme avant.
 Chat	Chat
 Push to Pass	Push to Pass
-Limiter	Limiteur
-Stopped	Arrêtée
 Profiles	Profils
 Days in a row you have been driving in iRacing.	Le nombre de jours de suite où tu as roulé dans iRacing.
 Light	Clair
@@ -658,7 +603,6 @@ Over this window only, the same size as in Windows.	Au-dessus de cette fenêtre 
 Move	Déplacer
 Lock	Verrouiller
 Drag the overlays with the mouse right on the screen	Fais glisser les overlays à la souris directement sur l'écran
-Hide	Masquer
 Show	Afficher
 Hide or show all overlays at once	Masquer ou afficher tous les overlays d'un coup
 Show the demo race on the screen while iRacing is not running	Montrer la course de démo à l'écran tant qu'iRacing n'est pas lancé
@@ -677,20 +621,13 @@ Done	Terminé
 Show the tour again	Revoir la visite
 Next	Suivant
 Skip the tour	Passer la visite
-Click a name to open its settings on the right. The dot turns the widget on and off.	Clique sur un nom pour ouvrir ses réglages à droite. Le point active ou désactive le widget.
-Live preview	Aperçu en direct
-This is how the widget looks in the game. Change the settings below and see it at once.	Voilà le widget tel qu'il est dans le jeu. Change les réglages en dessous et vois le résultat aussitôt.
 Demo on the screen	Démo à l'écran
 The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	L'aperçu montre toujours une course inventée, le jeu n'est pas nécessaire pour tout régler. Ce bouton montre aussi cette course à l'écran.
 Move and hide	Déplacer et masquer
-Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	Déplacer met les widgets à l'écran pour que tu puisses les faire glisser. Masquer les enlève tous d'un coup.
-This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	Voici ton écran. Fais glisser les widgets, tire un coin pour changer la taille, active-les ou non en dessous.
 Save	Enregistrer
 Save the layout under your own name. Make as many profiles as you need.	Enregistre la disposition sous le nom que tu veux. Crée autant de profils qu'il te faut.
 Export and import	Export et import
 All settings and profiles in one file. Handy after reinstalling Windows.	Tous les réglages et profils dans un seul fichier. Pratique après une réinstallation de Windows.
-The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	Le thème de cette fenêtre, le curseur, la police et la langue. Les couleurs des widgets sont juste à côté, dans Couleurs.
-Turn on or off	Activer ou désactiver
 Profile	Profil
 + New	+ Nouveau
 New profile	Nouveau profil
@@ -732,7 +669,6 @@ Profiles only	Profils seulement
 Profiles loaded: {0}	Profils chargés : {0}
 Settings and profiles loaded	Réglages et profils chargés
 For the overlays. This window has its own font.	Pour les overlays. Cette fenêtre a sa propre police.
-Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	Couleurs de cette fenêtre, police des overlays et langue. Pour tout agrandir ici, étire la fenêtre.
 You can change it in Settings, Hotkeys.	Modifiable dans Réglages, Raccourcis.
 New window	Nouvelle fenêtre
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Les widgets à gauche, le widget en direct et ses réglages à droite. Le point à côté du nom l'active ou le désactive.
@@ -758,16 +694,10 @@ The Open button in the OBS tab starts the server by itself and opens the browser
 Your old settings and widget positions are kept.	Tes anciens réglages et la place des widgets sont conservés.
 #i.sm.1	Léger
 12 languages	12 langues
-The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tout le programme existe aussi en allemand, français, espagnol, italien, portugais, néerlandais, polonais, roumain, chinois et japonais. Choisis la tienne en haut de la fenêtre ou dans Apparence.
-This window only. Overlays are coloured below, in the presets.	Seulement cette fenêtre. Les overlays se colorent plus bas, avec les préréglages.
 Main colour	Couleur principale
-Save as my preset	Enregistrer comme mon préréglage
 The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Le thème de cette fenêtre, les préréglages des overlays, la police et la langue. Chaque widget a aussi ses propres couleurs sur sa page.
 Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Thème de cette fenêtre, préréglages des overlays, police et langue. Pour tout agrandir dans la fenêtre, étire-la simplement.
-Overlay presets	Préréglages des overlays
-A preset colours all widgets at once. Single colours are changed on the page of each widget.	Un préréglage colore tous les widgets d'un coup. Chaque couleur se change séparément sur la page du widget.
 Widgets with their own colours	Widgets avec leurs propres couleurs
-Reset them	Réinitialiser
 Back to the preset colours	Revenir aux couleurs du préréglage
 Same for all widgets	Pareil pour tous les widgets
 The colours you changed here go to the other widgets too.	Les couleurs changées ici s'appliquent aussi aux autres widgets.
@@ -802,7 +732,8 @@ Tyres	Pneus
 TYRES	PNEUS
 Temperature, pressure and wear of every tyre while you drive in practice and test drive.	Température, pression et usure de chaque pneu pendant que tu roules en essais et en test.
 Temperature shown	Température affichée
-Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Surface : la même valeur que sur l'écran de la voiture, elle varie à chaque virage. Le petit chiffre sur le pneu est la température intérieure, elle met 5 à 7 minutes à monter. Intérieur : l'inverse, la surface est la bande à l'avant du pneu.
+Surface: the same value as on the car's dash, it jumps in every corner. The small number under the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Surface : la même valeur que sur l'écran de la voiture, elle varie à chaque virage. Le petit chiffre sous le pneu est la température intérieure, elle met 5 à 7 minutes à monter. Intérieur : l'inverse, la surface est la bande à l'avant du pneu.
+calculated	calculée
 inside	intérieur
 surface	surface
 Degrees	Degrés
@@ -823,17 +754,12 @@ Hotter than usual	Plus chaud que d'habitude
 Overheated tyre	Pneu en surchauffe
 Corner speed	Vitesse en virage
 Corners	Virages
-Your speed in the corner and your record there	Ta vitesse dans le virage et ton record à cet endroit
-Your speed in every corner and your record: the highest speed you have ever carried through it.	Ta vitesse dans chaque virage et ton record : la plus haute vitesse avec laquelle tu l'as passé.
 CORNER {0}	VIRAGE {0}
 CORNERS	VIRAGES
 speed	vitesse
 record	record
-difference	écart
 not counted	non compté
 Learning the track: {0} %	J'apprends la piste : {0} %
-Previous corners listed	Virages précédents affichés
-Useful in sequences where corners follow one another. 0 hides the list.	Utile dans les enchaînements. 0 masque la liste.
 What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	C'est la vitesse la plus basse du virage qui compte, au point de corde : à l'entrée elle est toujours plus haute et ne dit rien. Au premier tour d'une nouvelle piste, SlipStream apprend où sont les virages, car iRacing ne l'envoie pas. Les numéros peuvent donc différer un peu des officiels. Les records sont gardés par piste et par voiture. Un virage avec sortie de piste ou incident n'est pas un record.
 Reset the records of this track	Effacer les records de cette piste
 Reset all records	Effacer tous les records
@@ -852,9 +778,7 @@ The order was checked in a simulated 24 hour race.	L'ordre a été vérifié sur
 Experimental	Expérimental
 Experimental features	Fonctions expérimentales
 Experimental widgets	Widgets expérimentaux
-Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	Pas encore terminés : ils peuvent se tromper ou ne pas marcher du tout. Ils apparaissent dans leur propre groupe, en bas de la liste des widgets.
 warm-up {0} %	chauffe {0} %
-There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	De nouveaux widgets sont encore en chantier. Tu peux déjà les essayer : active-les ici et ils apparaîtront en bas de la liste des widgets.
 They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	Ils peuvent afficher des valeurs inexactes ou avoir des bugs. Tu peux les désactiver ici ou dans les réglages : Général, tout en bas.
 Recent races	Dernières courses
 Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	Tes courses apparaîtront ici : place, meilleur tour, vainqueur, iRating et Safety Rating. SlipStream enregistre celles que tu fais pendant qu'il est ouvert.
@@ -873,14 +797,12 @@ The change covers several races in a row.	Le changement couvre plusieurs courses
 The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	L'onglet Série affiche maintenant à gauche tes dernières courses : place, meilleur tour, vainqueur, iRating et Safety Rating. Les trois premières places sont en or, argent et bronze. SlipStream enregistre les courses que tu fais pendant qu'il est ouvert.
 Safety Rating calculator	Calculateur de Safety Rating
 Safety Rating	Safety Rating
-How much Safety Rating this session gives or takes	Ce que cette session rapporte ou coûte en Safety Rating
 Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	Ton Safety Rating maintenant et à l'arrivée : course propre, sortie de piste, tête-à-queue ou contact.
 estimate	estimation
 if you stop now, was {0}	si tu arrêtes maintenant, avant {0}
 your rating	ton rating
 corners	virages
 incidents	incidents
-can still take	marge
 AT THE FINISH	À L'ARRIVÉE
 IF RIGHT NOW	SI MAINTENANT
 Clean from here	Propre d'ici là
@@ -895,7 +817,6 @@ To disqualification	Avant la disqualification
 On the edge: {0} or {1}	À la limite : {0} ou {1}
 This session counts {0} %	Cette session compte à {0} %
 Qualifying and warm-up are included	Qualifs et warm-up inclus
-Dirt oval: less accurate	Ovale terre : moins précis
 Safety Rating does not change here	Le Safety Rating ne change pas ici
 iRacing sent no number of corners	iRacing n'a pas donné le nombre de virages
 Waiting for your licence from iRacing	En attente de ta licence iRacing
@@ -914,7 +835,6 @@ Rating goes down	Le rating baisse
 Close to a whole number	Près d'un entier
 Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	Trois widgets sont encore en chantier : Pneus, Virages et Safety Rating. Active-les ici et ils apparaîtront en bas de la liste des widgets.
 Radio	Radio
-Internet radio with buttons right in the game	Radio internet avec boutons directement en jeu
 Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	La radio internet par-dessus le jeu. Clique sur les boutons avec la souris, la molette règle le volume.
 Volume	Volume
 No stations	Aucune station
@@ -923,12 +843,9 @@ No signal	Pas de signal
 The station directory does not answer. Check your internet.	L'annuaire des stations ne répond pas. Vérifie ta connexion internet.
 Switched off	Éteinte
 My stations	Mes stations
-Add a station	Ajouter une station
-A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	Le nom d'une station de l'annuaire Radio Browser ou un lien direct vers un flux. Une recherche vide affiche les stations populaires de ton pays.
 Find	Chercher
 Searching…	Recherche…
 Nothing found.	Aucun résultat.
-Empty for now. When first switched on, the radio picks popular stations of your country by itself.	Vide pour l'instant. À la première mise en marche, la radio choisit elle-même des stations populaires de ton pays.
 Get popular ones	Prendre les populaires
 Move up	Monter
 Remove	Retirer
@@ -976,10 +893,8 @@ Paint download failed. Try again.	Échec du téléchargement des livrées. Rées
 Paint download failed. Retrying in a minute.	Échec du téléchargement des livrées. Nouvel essai dans une minute.
 Rating	Rating
 Player	Lecteur
-Pit lane	Voie des stands
 SR estimate	Calcul du SR
 Alerts	Alertes
-Image	Image
 Pedals	Pédales
 Readouts	Indications
 Capsules and radar together	Capsules et radar ensemble
@@ -995,3 +910,588 @@ Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in t
 P2P / OTS	P2P / OTS
 Driver's view in Profiles	Vue du pilote dans les profils
 The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	La route derrière les widgets est remplacée par une vraie vue depuis la voiture dans iRacing. Tu vois tout de suite ce que chaque widget cache.
+Dash	Dash
+A dash on your phone or tablet: gear, speed, revs, fuel and the cars around you. Nothing to install on the phone.	Un dash sur téléphone ou tablette : rapport, vitesse, régime, carburant et voitures autour de toi. Rien à installer sur le téléphone.
+Dash on your phone	Dash sur le téléphone
+The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. The dash cannot be reached from the internet.	Le téléphone doit être sur le même réseau Wi-Fi que le PC ou relié par câble USB. Le dash n'est pas accessible depuis Internet.
+Point the phone camera at the code or open the address in its browser.	Vise le code avec l'appareil photo ou ouvre l'adresse dans le navigateur.
+Running. Devices connected: {0}.	Actif. Appareils connectés : {0}.
+The PC is not connected to a home network.	Le PC n'est connecté à aucun réseau local.
+To change the style, tap the dash on the phone. Swipe sideways to turn the pages. Every device keeps its own style.	Pour changer de style, touche le dash sur le téléphone. Balaie sur le côté pour changer de page. Chaque appareil garde son style.
+New address	Nouvelle adresse
+The old code stops working and connected phones are dropped.	L'ancien code ne marche plus, les téléphones connectés sont coupés.
+Open the address with the code from SlipStream: the Dash tab.	Ouvre l'adresse avec le code de SlipStream : onglet Dash.
+#dash.w.kmh	km/h
+L	l
+#dash.w.gal	gal
+m	m
+Fuel for	Essence pour
+laps, in the tank	tours, au réservoir
+laps	tours
+To best lap	Au meilleur tour
+#dash.w.last	Dernier
+Best	Meilleur
+#dash.w.pos	Position
+#dash.w.lap	Tour
+Add to finish	Ajouter pour finir
+Add	Ajouter
+To the finish	Jusqu'à l'arrivée
+Fuel per lap	Conso par tour
+#dash.w.uselast	Dernier tour
+Since the stop	Depuis l'arrêt
+ahead and behind	devant et derrière
+Tyres left at the last stop	Pneus au dernier arrêt
+LF	AVG
+RF	AVD
+LR	ARG
+RR	ARD
+Limit	Limite
+Stopped car,	Voiture arrêtée,
+#dash.w.page.race	Course
+Nearby	Autour
+#dash.w.page.fuel	Carburant
+Yellow flag	Drapeau jaune
+Blue flag	Drapeau bleu
+Red flag	Drapeau rouge
+#dash.w.flag.white	Dernier tour
+Black flag	Drapeau noir
+Repairs required	Réparation obligatoire
+Finish	Arrivée
+Big numbers	Grands chiffres
+Needle	Aiguille
+Like in the car	Comme dans la voiture
+Full screen	Plein écran
+Start	Démarrer
+The dash fills the screen and the screen stays on. Tap the dash to change its style.	Le dash occupe tout l'écran, qui reste allumé. Touche le dash pour changer de style.
+No connection to the PC	Pas de connexion au PC
+Check that SlipStream is running and the phone is in the same Wi-Fi network. The dash reconnects by itself.	Vérifie que SlipStream est lancé et que le téléphone est sur le même Wi-Fi. Le dash se reconnecte tout seul.
+Waiting for iRacing	En attente d'iRacing
+The dash comes on as soon as you get in the car.	Le dash s'allume dès que tu montes dans la voiture.
+Show an example	Voir un exemple
+Dash on a phone or tablet	Tableau de bord sur téléphone ou tablette
+Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to your best lap. Nothing to install on the phone. Tap the screen to change the style.	Pose ton téléphone près du volant pour voir le rapport, le régime, la vitesse, le carburant et l'écart avec ton meilleur tour. Rien à installer sur le téléphone. Touche l'écran pour changer de style.
+The dashes of real GT3 cars	Les tableaux de bord de vraies GT3
+The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	Les écrans de 11 voitures : Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin et Acura. Le style « Comme dans la voiture » prend tout seul celui de ta voiture. Balaie sur le côté pour les autres pages : course, qualifications, nuit, jour. Tu peux aussi choisir deux boutons du volant. L’écran du limiteur des stands s’affiche tout seul.
+How to turn the dash on	Comment activer le tableau de bord
+Turn on the switch here and the Dash tab appears in the menu on the left of the settings. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Active l'interrupteur ici et l'onglet du tableau de bord apparaît dans le menu à gauche. Active-le là-bas et vise le code avec l'appareil photo du téléphone. Le PC et le téléphone doivent être sur le même réseau Wi-Fi.
+This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	C'est une fonction expérimentale. iRacing ne donne pas les températures de boîte et de freins, ces cases restent vides. La pression et la température des pneus ne sont connues que depuis le dernier arrêt.
+Voice	Voix
+The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	Le spotter parle tout seul : qui est à côté de toi, drapeaux, dangers. L’ingénieur répond à la radio quand tu tiens un bouton et poses une question.
+Better turn off the spotter in iRacing itself, or both will talk.	Mieux vaut couper le spotter d’iRacing, sinon les deux parleront.
+Cars on the left and right	Voitures à gauche et à droite
+Repeat “still left”, seconds	Répéter « encore à gauche », secondes
+While the car is beside you. 0: do not repeat.	Tant que la voiture est à côté de toi. 0 : ne pas répéter.
+Stopped cars, crashes and slow cars ahead, a faster class behind	Voitures arrêtées, accidents et voitures lentes devant, classe plus rapide derrière
+Works without the warning on the screen too.	Fonctionne aussi sans l’alerte à l’écran.
+Flags, start and finish	Drapeaux, départ et arrivée
+Positions, laps, incidents and who is catching whom	Positions, tours, incidents et qui rattrape qui
+Fuel and pit stop	Carburant et arrêt au stand
+The leader, rivals in the pits, weather and how much is left	Le leader, les rivaux aux stands, la météo et ce qu’il reste
+Like the iRacing spotter. Only phrases recorded in your pack are said.	Comme le spotter d’iRacing. Seules les phrases enregistrées dans ton pack sont dites.
+Gaps ahead and behind, every how many laps	Écarts devant et derrière, tous les combien de tours
+0: only when you ask the engineer.	0 : seulement quand tu demandes à l’ingénieur.
+Engineer	Ingénieur
+Hold the button, speak Russian, let go. The microphone is on only while the button is held.	Tiens le bouton, parle en russe, relâche. Le micro n’est actif que tant que le bouton est enfoncé.
+Speech recognition	Reconnaissance vocale
+Runs on your PC, the recording is not sent anywhere. One download: 160 MB, 230 MB on disk.	Fonctionne sur ton PC, l’enregistrement n’est envoyé nulle part. Un seul téléchargement : 160 Mo, 230 Mo sur le disque.
+Download	Télécharger
+Delete speech recognition from the disk?	Supprimer la reconnaissance vocale du disque ?
+Not downloaded, the engineer cannot hear you	Pas téléchargée, l’ingénieur ne t’entend pas
+Downloading: {0}%	Téléchargement : {0}%
+Unpacking: {0}%	Décompression : {0}%
+Starting	Démarrage
+Ready, the engineer is listening for the button	Prêt, l’ingénieur attend le bouton
+It did not work:	Ça n’a pas marché :
+Radio button	Bouton radio
+A key or any button on the wheel. Speak after the short beep.	Une touche ou n’importe quel bouton du volant. Parle après le bip court.
+Press a button	Appuie sur un bouton
+Wheel button {0}	Bouton du volant {0}
+Microphone	Micro
+Same as Windows	Comme dans Windows
+No microphone found.	Aucun micro trouvé.
+Try it right here: hold the button and ask.	Essaie ici même : tiens le bouton et demande.
+Listening	J’écoute
+The microphone is silent. Check that the right one is selected and allowed in Windows.	Le micro est muet. Vérifie que c’est le bon et qu’il est autorisé dans Windows.
+Heard: “{0}”	Entendu : « {0} »
+What to ask, in Russian: how much fuel to add, how long the fuel lasts, the gap behind, best lap of car number 44, average lap of the car in third, my position.	Que demander en russe : combien de carburant ajouter, combien de temps il suffit, l’écart derrière, le meilleur tour de la voiture numéro 44, le tour moyen de la voiture en troisième position, ma position.
+Sound and voices	Son et voix
+Radio sound	Son radio
+A light radio colour and a soft click of the button. Turn it off to hear the clean recording.	Une légère couleur de radio et un clic discret du bouton. Désactive pour entendre l’enregistrement propre.
+Your own voices	Tes propres voix
+Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	Enregistre les phrases sur le site et ajoute ici le zip téléchargé. Ce qui manque au pack n’est pas dit.
+Add a pack	Ajouter un pack
+Record your own voice	Enregistrer ta voix
+Delete the voice “{0}”?	Supprimer la voix « {0} » ?
+The voice “{0}” was added, phrases: {1}	Voix « {0} » ajoutée, phrases : {1}
+Who should speak with this voice?	Qui doit parler avec cette voix ?
+This is not a voice pack	Ce n’est pas un pack de voix
+It has to be the zip downloaded from the voice recording site.	Il faut le zip téléchargé depuis le site d’enregistrement de voix.
+Voices can be in any language, questions to the engineer are understood in Russian only for now. Fuel is given in litres.	Les voix peuvent être dans n’importe quelle langue, l’ingénieur ne comprend pour l’instant que les questions en russe. Le carburant est donné en litres.
+A spotter who talks	Un spotter qui parle
+He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	Il te dit qui est à gauche et à droite, qu’une voiture est arrêtée devant, quel drapeau est sorti et quand rentrer au stand. Tu choisis de quoi il parle. La voix est un vrai enregistrement : la tienne ou celle d’un ami.
+The engineer answers questions	L’ingénieur répond aux questions
+Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	Tiens un bouton du volant et demande en russe : combien de carburant ajouter, l’écart derrière, le meilleur tour de la voiture numéro 44. La parole est reconnue sur ton PC, l’enregistrement n’en sort jamais.
+How to turn the voices on	Comment activer les voix
+There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	Il n’y a pas de voix intégrée : enregistre la tienne sur le site ou prends le pack d’un ami et charge le zip dans le même onglet. Tu peux enregistrer en 12 langues.
+No voice yet. Record your own or add a ready pack.	Pas encore de voix. Enregistre la tienne ou ajoute un pack tout prêt.
+Wheel buttons	Boutons du volant
+Next page	Page suivante
+Previous page	Page précédente
+They turn the pages of the dash: race, qualifying, night, day. The pit limiter screen comes on by itself.	Ils font défiler les pages du dash : course, qualifications, nuit, jour. L’écran du limiteur des stands s’affiche tout seul.
+Press a button on the wheel	Appuie sur un bouton du volant
+{0}, button {1}	{0}, bouton {1}
+Wheel	Volant
+The phone is on the cable. Unplug it and the dash moves to Wi-Fi by itself.	Le téléphone est relié par câble. Si tu le débranches, le dash passe tout seul au Wi-Fi.
+By cable: plug the phone in and turn on USB tethering (Personal Hotspot on an iPhone). The dash then uses the cable and keeps Wi-Fi as a backup.	Par câble : branche le téléphone et active le partage de connexion USB (Partage de connexion sur iPhone). Le dash passe alors par le câble et garde le Wi-Fi en secours.
+Use the phone's internet	Utiliser l'Internet du téléphone
+Normally off: the PC stays on its own internet. Windows asks for permission to change this.	Normalement désactivé : le PC garde son propre accès à Internet. Windows demande l'autorisation avant de changer cela.
+Set up the cable	Configurer le câble
+Windows did not get permission. Without it the PC may use the phone's internet, and the firewall may block the dash.	Windows n'a pas reçu l'autorisation. Sans elle, le PC peut utiliser l'Internet du téléphone et le pare-feu peut bloquer le dash.
+Play voices on	Sortie des voix
+For example, voices in the headphones and the game on the speakers.	Par exemple, les voix dans le casque et le jeu sur les haut-parleurs.
+Lights	Lumières
+The lights on your wheel show revs, flags, the pit limiter and more. See on the picture how it looks.	Les lumières du volant montrent le régime, les drapeaux, le limiteur des stands et plus encore. Le dessin montre le résultat.
+If the lights flicker oddly, turn them off in SimHub and in the wheel's own software: the programs fight over them.	Si les lumières clignotent bizarrement, désactive-les dans SimHub et dans le logiciel du volant : les programmes se gênent.
+Connected: {0}	Connecté : {0}
+No wheel found whose lights can be controlled.	Aucun volant trouvé dont les lumières peuvent être commandées.
+The lights are off.	Les lumières sont éteintes.
+The rim on my Thrustmaster base is the 488 Challenge	Ma base Thrustmaster porte la roue 488 Challenge
+Turn this on only with that rim.	À activer uniquement avec cette roue.
+Lights on a self-made device	Lumières de l'appareil fait maison
+Revs	Régime
+Light up earlier, rpm	Allumer plus tôt, tr/min
+0 = exactly as in the car: the revs of every car come from iRacing.	0 = exactement comme dans la voiture : les régimes de chaque voiture viennent d'iRacing.
+Direction	Sens
+Left to right	De gauche à droite
+To the centre	Vers le centre
+From the centre	Depuis le centre
+Colours	Couleurs
+GT3	GT3
+Frost	Givre
+One colour	Une couleur
+My own	Les miennes
+Click a light to pick its colour.	Clique sur une lumière pour choisir sa couleur.
+Time to shift	Il faut passer le rapport
+Button light	Éclairage des boutons
+Brightness by day	Luminosité de jour
+Brightness at night	Luminosité de nuit
+Changes by itself with the time of day on the track.	Change toute seule selon l'heure sur la piste.
+Events	Événements
+The higher in the list, the more important: the top one covers the others.	Plus c'est haut dans la liste, plus c'est important : le premier couvre les autres.
+Black flag and repairs	Drapeau noir et réparation
+Pit limiter on	Limiteur des stands activé
+Car alongside	Voiture à côté
+ABS working	ABS en action
+Traction control working	Antipatinage en action
+Low fuel	Peu de carburant
+Accelerating	Accélération
+Lights on your wheel	Les lumières du volant
+The lights show the revs exactly as in your car, flags, the pit limiter, a car alongside, ABS, traction control and fuel. You can change the colour of every light and the brightness by day and night. When you are not driving or watch a replay, a wave runs over them.	Les lumières montrent le régime exactement comme dans ta voiture, les drapeaux, le limiteur des stands, une voiture à côté, l'ABS, l'antipatinage et le carburant. Tu peux changer la couleur de chaque lumière et la luminosité de jour et de nuit. Quand tu ne roules pas ou que tu regardes un replay, une vague les parcourt.
+Which wheels	Quels volants
+Overlays	Overlays
+on	activé
+before a loss	avant la baisse
+was {0}, 0.40 of it for crossing {1}	avant {0}, dont 0.40 pour le passage à {1}
+Clean laps back to {0}	Tours propres pour revenir à {0}
+{0} gives licence {1} at once (with MPR)	{0} donne tout de suite la licence {1} (avec MPR)
+Below 1.00 the licence drops to {0}	Sous 1.00, la licence passe à {0}
+iRacing shows the old SR, using {0}	iRacing affiche l'ancien SR, je prends {0}
+Average miss {0}. Compared: {1}.	Écart moyen {0}. Comparaisons : {1}.
+The Safety Rating calculator is clearer	Le calculateur de Safety Rating est plus clair
+See how many incident points are left before a loss, how many clean laps win back what you lost, and when the licence goes up or down. Right after a race, while iRacing still shows the old rating, it counts from the new one. The widget is experimental and its numbers are estimates.	Tu vois combien de points d'incident il reste avant une baisse, combien de tours propres rattrapent la perte et quand la licence monte ou descend. Juste après une course, tant qu'iRacing affiche l'ancien rating, le calcul part du nouveau. Le widget est expérimental et ses chiffres sont des estimations.
+On the right of the widget: your speed in every corner and your record, the highest speed you have ever carried through it.	À droite du widget : ta vitesse dans chaque virage et ton record, la plus haute vitesse avec laquelle tu l'as passé.
+Speed in the corner	Ta vitesse dans le virage
+The Inputs widget now shows your speed in the corner on the right, with your record next to it. It is experimental: turn on the switch here, then the Corners section in the Inputs settings. The separate Corners widget is gone, your records are still there.	Le widget « Commandes » affiche maintenant à droite ta vitesse dans le virage, avec ton record à côté. C'est expérimental : active l'option ici, puis la section « Virages » dans les réglages de « Commandes ». Le widget « Virages » séparé a disparu, tes records sont conservés.
+Your own leaderboards	Tes propres classements
+My leaderboard	Mon classement
+Edit “{0}”	Modifier « {0} »
+Share as a file	Partager en fichier
+Duplicate	Dupliquer
+Delete the leaderboard “{0}”?	Supprimer le classement « {0} » ?
+This cannot be undone. If you may need it later, share it as a file first.	C’est définitif. Si tu peux en avoir besoin, enregistre-le d’abord dans un fichier.
+Add from a file	Ajouter depuis un fichier
+SlipStream leaderboard	Classement SlipStream
+This is not a SlipStream leaderboard, or the file is damaged.	Ce n’est pas un classement SlipStream, ou le fichier est abîmé.
+Paint your own	Créer le tien
+Like a car livery in iRacing: the background, colours and stickers are yours, the names and times are filled in live. Pick a starting point.	Comme une livrée dans iRacing : le fond, les couleurs et les autocollants sont à toi, les noms et les temps s’affichent en direct. Choisis un point de départ.
+Retro	Rétro
+Camouflage	Camouflage
+Highlighter	Surligneur
+Night	Nuit
+From scratch	Page blanche
+Back to Standings	Retour au classement
+Back to Relative	Retour au relatif
+Save “{0}”?	Enregistrer « {0} » ?
+The drawing has changes that are not on the overlay yet.	Le dessin contient des changements qui ne sont pas encore sur l’overlay.
+Saved. The Standings already have the new look.	Enregistré. Le classement a déjà son nouveau look.
+Saved. The Relative already has the new look.	Enregistré. Le relatif a déjà son nouveau look.
+The file is ready to send to friends.	Le fichier est prêt, tu peux l’envoyer à tes amis.
+The file could not be written. Check the free disk space and access to the folder.	Impossible d’écrire le fichier. Vérifie l’espace disque et l’accès au dossier.
+The picture could not be opened. PNG, JPG and BMP work.	Impossible d’ouvrir l’image. PNG, JPG et BMP conviennent.
+One leaderboard holds up to 300 stickers.	Un classement contient jusqu’à 300 autocollants.
+Names and times are filled in live	Les noms et les temps s’affichent en direct
+The picture was updated from the file	L’image a été mise à jour depuis le fichier
+Undo	Annuler
+Redo	Rétablir
+See it in the race	Voir en course
+Back to painting	Retour au dessin
+Select and move	Sélectionner et déplacer
+Brush	Pinceau
+Fill	Remplissage
+Shape	Forme
+Picture	Image
+Draw on the table with the mouse	Dessine sur le tableau avec la souris
+Click a part of the table to colour it	Clique sur une partie du tableau pour la colorer
+Drag to draw a shape. Hold Shift for equal sides	Fais glisser pour tracer une forme. Maj pour des côtés égaux
+Click where the picture should go	Clique là où l’image doit aller
+Click where the text should go	Clique là où le texte doit aller
+Show or hide	Afficher ou masquer
+Numbers	Chiffres
+Pattern	Motif
+Plain colour	Uni
+Stripes	Bandes
+Two colours	Deux couleurs
+Checkers	Damier
+Contour lines	Courbes de niveau
+Honeycomb	Nid d’abeille
+Colour	Couleur
+Text colour	Couleur du texte
+Session name	Nom de la session
+Backing under numbers	Fond sous les chiffres
+Angle	Angle
+Thickness	Épaisseur
+Corner rounding	Arrondi des coins
+Margin around	Marge autour
+Gap between rows	Écart entre les lignes
+Row shape	Forme des lignes
+Straight	Droites
+Rounded	Arrondies
+Slanted	Inclinées
+No lines	Sans lignes
+Lines between rows	Lignes de séparation
+Position number	Numéro de position
+Plain	Simple
+Circle	Cercle
+Slanted block	Bloc incliné
+Block	Bloc
+In the Relative the number shows the car class by its colour, so that colour is used.	Dans le relatif, la couleur du numéro indique la classe de la voiture, c’est donc elle qui est utilisée.
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is on the Appearance page.	Les colonnes et leur ordre se règlent sur la page du widget. La police des chiffres est commune, elle est sur la page Apparence.
+Rectangle	Rectangle
+Ellipse	Ellipse
+Triangle	Triangle
+Slanted bar	Barre inclinée
+Narrow	Étroit
+Regular	Normal
+Bold	Gras
+Under the numbers	Sous les chiffres
+Over the numbers	Sur les chiffres
+Another picture	Autre image
+Colours of this leaderboard	Couleurs de ce classement
+Paint in Photoshop	Peindre dans Photoshop
+Save the template, paint it in any program and save it to the same file. The table updates by itself, like a car in iRacing.	Enregistre le modèle, peins-le dans n’importe quel logiciel et enregistre dans le même fichier. Le tableau se met à jour tout seul, comme une voiture dans iRacing.
+The table follows your file: save it and the table updates by itself.	Le tableau suit ton fichier : enregistre-le et il se met à jour tout seul.
+Save the template	Enregistrer le modèle
+Open your own PNG	Ouvrir ton PNG
+Remove the picture	Retirer l’image
+Template saved. The guide next to it goes on a layer on top and shows where the numbers are	Modèle enregistré. Le guide à côté se place sur un calque au-dessus et montre où sont les chiffres
+guide	guide
+Three new table styles	Trois nouveaux styles de tableau
+Paint your own leaderboard	Crée ton propre classement
+Auto	Auto
+Leave alone	Ne pas toucher
+If your wheel was not recognised	Si ton volant n'a pas été reconnu
+The picture shows a Simagic GT Neo as an example.	L'image montre un Simagic GT Neo à titre d'exemple.
+ES	ES
+Not yet tested on a real wheel.	Pas encore testé sur un vrai volant.
+Wheel on the Moza base	Volant sur la base Moza
+Another	Un autre
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. Close Pit House first. The colours are the ones you set there.	Avec « Auto », SlipStream demande à la base quel volant elle porte. Si tu choisis toi-même, choisis le bon : des commandes destinées à un autre volant peuvent bloquer la base jusqu'à son redémarrage. Ferme d'abord Pit House. Les couleurs sont celles que tu y as réglées.
+Rev lights on the Moza wheel	LED de régime du volant Moza
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. For Asetek, close RaceHub. Simagic wheels light up through the Alpha base with the colours set in SimPro Manager, but close the program itself. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Compatibles : Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 et G923 pour PlayStation, Thrustmaster 488 Challenge et appareils faits maison utilisant le protocole USB de SimHub. Rien de tout cela n'a encore été testé sur de vrais volants. Simucube demande que Simucube Tuner soit lancé, les LED s'allument au bout de 20 secondes environ. Pour Asetek, ferme RaceHub. Les volants Simagic s'allument via la base Alpha avec les couleurs réglées dans SimPro Manager, mais ferme le logiciel lui-même. Conspit n'est pas encore pris en charge. Le modèle est reconnu tout seul chez Fanatec, Simucube, Asetek, Logitech, Simagic sur une base Alpha EVO et la plupart des volants Moza. S'il n'y a pas encore de dessin de ton volant, tu vois une rangée de LED à la place.
+This wheel keeps its own colours, they cannot be changed from here.	Ce volant garde ses propres couleurs, elles ne peuvent pas être changées ici.
+Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge et appareils faits maison. Rien de tout cela n'a encore été testé sur de vrais volants : si quelque chose s'allume mal, écris-nous. À activer dans l'onglet « Lumières », qui fait partie des fonctions expérimentales. L'image montre ton propre volant, la plupart des modèles sont reconnus tout seuls.
+Setups	Setups
+Setup hint	Conseil de setup
+Tell me which setup to load	M’indiquer quel setup charger
+In the garage and on the grid the right setup is shown on the screen, with a warning if another one is in the car. You load it yourself: iRacing does not let programs do that.	Au garage et sur la grille, le bon setup s’affiche à l’écran, avec un avertissement si la voiture en a un autre. C’est toi qui le charges : iRacing ne permet pas aux programmes de le faire.
+Drop your setups here	Dépose tes setups ici
+Files (.sto), a folder or a zip. SlipStream puts them into the folder of the right car and leaves the other setups there alone.	Des fichiers (.sto), un dossier ou un zip. SlipStream les range dans le dossier de la bonne voiture et ne touche pas aux autres setups.
+Choose files	Choisir des fichiers
+iRacing setups	Setups iRacing
+Your setups will be listed here. Mark what each one is for, and SlipStream picks the one that fits.	Tes setups apparaîtront ici. Indique à quoi sert chacun, et SlipStream choisira celui qui convient.
+Qualifying	Qualifications
+Long race	Course longue
+Practice	Essais
+Rain	Pluie
+Any weather	Toute météo
+Any track	Tout circuit
+Remove from this list. The file itself stays in the iRacing folder.	Retirer de cette liste. Le fichier reste dans le dossier iRacing.
+The file is no longer in the iRacing folder, so SlipStream will not suggest it.	Le fichier n’est plus dans le dossier iRacing, SlipStream ne le proposera donc pas.
+A long race starts at, minutes	Course longue à partir de, minutes
+Such a race takes the setup marked “Long race”. Without one, a normal race setup will do.	Pour une telle course, c’est le setup marqué « Course longue » qui est pris. À défaut, un setup de course normal convient.
+Text size of the hint	Taille du texte du conseil
+The hint is moved together with the other widgets while they are unlocked.	Le conseil se déplace avec les autres widgets quand ils sont déverrouillés.
+No setups in there	Pas de setups ici
+SlipStream needs files ending in .sto, or a zip with such files.	SlipStream a besoin de fichiers en .sto, ou d’un zip qui en contient.
+No car folders yet	Pas encore de dossiers de voitures
+Go on track in iRacing once with this car: the game makes a folder for it, and the setup has a place to go.	Va une fois en piste dans iRacing avec cette voiture : le jeu crée son dossier, et le setup aura sa place.
+Files: {0}	Fichiers : {0}
+For which car and track?	Pour quelle voiture et quel circuit ?
+Part of the name as in iRacing is enough: Spa, Monza, Daytona Road. Empty = any track.	Une partie du nom, comme dans iRacing, suffit : Spa, Monza, Daytona Road. Vide = tout circuit.
+By the folders named after cars	Selon les dossiers aux noms de voitures
+Add setups	Ajouter les setups
+{0} is already there	{0} existe déjà
+Another setup with the same name is in the SlipStream folder of this car.	Un autre setup du même nom se trouve dans le dossier SlipStream de cette voiture.
+Keep both	Garder les deux
+Replace	Remplacer
+Skip	Ignorer
+Do the same with the other files?	Faire de même avec les autres fichiers ?
+Yes, with all	Oui, avec tous
+No, ask me	Non, me demander
+Could not copy {0}	Impossible de copier {0}
+Windows did not allow writing to the iRacing folder. Check that there is free space and that the folder is not write-protected.	Windows n’a pas permis d’écrire dans le dossier iRacing. Vérifie qu’il reste de la place et que le dossier n’est pas protégé en écriture.
+Load this setup	Charge ce setup
+Wrong setup in the car	Mauvais setup dans la voiture
+The right setup is loaded	Le bon setup est chargé
+Setup	Setup
+No setup for these conditions	Pas de setup pour ces conditions
+Garage, My Setups, folder {0}	Garage, My Setups, dossier {0}
+Garage, My Setups	Garage, My Setups
+Now: {0}	Actuel : {0}
+The hint is off.	Le conseil est désactivé.
+Join an iRacing session to see here which setup fits.	Rejoins une session iRacing pour voir ici quel setup convient.
+Everyone gets the same setup in this event, there is nothing to choose.	Dans cette épreuve, tout le monde a le même setup, il n’y a rien à choisir.
+There are no setups for this car and track in the list.	La liste ne contient pas de setups pour cette voiture et ce circuit.
+The right one is loaded: {0}	Le bon est chargé : {0}
+{0} fits, but {1} is loaded	{0} convient, mais {1} est chargé
+Which setup to load	Quel setup charger
+Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	Mets tes setups dans l’onglet Setups et marque-les : qualifications, course ou course longue, sec ou pluie. Au garage, SlipStream montre le bon et t’avertit si la voiture en a un autre. C’est toi qui appuies sur le bouton de chargement au garage.
+Go back to version {0}	Revenir à la version {0}
+For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	Si la nouvelle version fonctionne mal. SlipStream télécharge l’ancienne et redémarre aussitôt. Une copie de tes réglages est gardée, et la version quittée n’est plus proposée tant que tu ne cliques pas sur la recherche de mises à jour.
+SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} n’a pas pu démarrer deux fois de suite. Revenir à la version précédente ?
+You can go back to an earlier version	Tu peux revenir à une version précédente
+If the program fails to start twice after an update, it offers to bring back the previous version.	Si le programme ne démarre pas deux fois de suite après une mise à jour, il propose de rétablir la version précédente.
+A downloaded update is now compared with the one on GitHub: a damaged file is not installed.	Une mise à jour téléchargée est maintenant comparée à celle de GitHub : un fichier abîmé n’est pas installé.
+Stations	Stations
+Catalogue	Catalogue
+Country	Pays
+Genre	Genre
+Name, genre or a link to a stream	Nom, genre ou lien vers un flux
+All countries	Tous les pays
+All languages	Toutes les langues
+Every station in the list was checked and plays	Toutes les stations de la liste sont vérifiées et fonctionnent
+Checking which ones play…	Vérification de celles qui fonctionnent…
+silent ones hidden: {0}	muettes masquées : {0}
+More stations	Plus de stations
+The station plays and is now one of yours.	La station fonctionne et fait partie des tiennes.
+This link does not play.	Ce lien ne fonctionne pas.
+Closed for your country	Bloquée dans ton pays
+Unsupported format	Format non pris en charge
+No sound device	Aucun périphérique audio
+silent	muette
+Does not play right now	Ne fonctionne pas pour l’instant
+Empty. Mark a station with the heart.	Vide. Marque une station avec le cœur.
+The heart takes a station off the list	Le cœur retire la station de la liste
+Choose a country	Choisis un pays
+Choose the language of the stations	Choisis la langue des stations
+Choose a genre	Choisis un genre
+All genres	Tous les genres
+Pop	Pop
+Rock	Rock
+Dance	Dance
+Electronic	Électronique
+Hip hop	Hip-hop
+Jazz	Jazz
+Classical	Classique
+Metal	Metal
+The 80s	Années 80
+The 90s	Années 90
+Chillout	Chillout
+News	Infos
+Talk	Débats
+Country music	Country
+Empty for now. Mark stations with the heart in the catalogue or get the popular ones of your country.	Vide pour l’instant. Marque des stations avec le cœur dans le catalogue ou prends les plus populaires de ton pays.
+A radio where every station plays	Une radio où toutes les stations fonctionnent
+The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	La liste des stations s’ouvre directement sur la radio. Choisis un pays, une langue et un genre, et marque tes préférées avec le cœur. SlipStream vérifie d’abord chaque station : la liste ne contient que celles qui fonctionnent. Les stations AAC et HLS, muettes auparavant, s’écoutent maintenant aussi.
+Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	Fais glisser les étiquettes pour changer l'ordre des colonnes. Un clic active ou désactive la colonne. L'écran à côté change aussitôt.
+Not finished yet: they may be wrong or not work at all.	Pas encore terminés : ils peuvent se tromper ou ne pas marcher du tout.
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off.	Passe sur un nom et son widget s'éclaire à l'écran. Clique pour ouvrir ses réglages. L'interrupteur active ou désactive le widget.
+Your screen	Ton écran
+This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	Voici comment les widgets sont placés en jeu. Clique directement sur l'un d'eux : il s'approche et ses réglages apparaissent à côté.
+{0} of {1} on	{0} sur {1} actifs
+They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	Ils ajoutent les widgets Pneus et Safety Rating, la vitesse en virage dans les commandes et quatre onglets : Dash (téléphone ou tablette), Lumières (LED du volant), Voix (spotter et ingénieur) et Setups.
+Drag the widgets right on the screen	Déplace les widgets directement sur l'écran
+Window	Fenêtre
+Reset	Réinitialiser
+Change	Changer
+Update	Mettre à jour
+Settings folder	Dossier des réglages
+Paints folder	Dossier des livrées
+Address for the phone	Adresse pour le téléphone
+How to connect	Comment se connecter
+Wheel lights	Lumières du volant
+You	Toi
+Car on your left	Voiture à gauche
+What is the gap behind?	Quel est l'écart derrière ?
+Two point five	Deux secondes cinq
+How much fuel do we need?	Combien de carburant faut-il ?
+Take twenty-one litres	Prends vingt et un litres
+A new settings window	Une nouvelle fenêtre de réglages
+The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	Le menu est maintenant le titre : clique sur un mot et sa page arrive en glissant. L'écran montre tous tes widgets à la fois : clique sur l'un d'eux et la caméra s'en approche. Tout bouge en douceur, et rien de superflu ne tourne quand la fenêtre est fermée.
+Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	Comme une livrée dans iRacing : motifs, couleurs, images, formes et pinceau, les noms et les temps s’affichent en direct. Tu peux aussi peindre dans Photoshop et partager le résultat en fichier. Cherche «Tes propres classements» sur les pages du classement et du relatif.
+Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	Le classement et le relatif existent maintenant avec de grandes positions et votre ligne mise en avant, en panneau de verre, ou avec des barres qui montrent la distance de chaque voiture. À choisir sous l'écran, sur la page du widget.
+Turn on the switch here and the Voice tab appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Active l’interrupteur ici et l’onglet « Voix » apparaît dans le menu. Pour l’ingénieur, télécharges-y une fois la reconnaissance vocale (160 Mo) et choisis le bouton radio.
+Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	Les réglages proposent des boutons pour trois versions précédentes au maximum. SlipStream télécharge celle que tu choisis et redémarre, une copie de tes réglages est conservée.
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	Tout le programme existe aussi en allemand, français, espagnol, italien, portugais, néerlandais, polonais, roumain, chinois et japonais. Choisis la tienne dans Apparence.
+Subscription	Avec abonnement
+This is part of the SlipStream subscription	Cela fait partie de l'abonnement SlipStream
+All widgets and the spotter work without it. With the subscription this switches on at once, and your settings are kept.	Tous les widgets et le spotter fonctionnent sans abonnement. Avec lui, ceci s'active aussitôt et tes réglages sont conservés.
+Learn more	En savoir plus
+Pedals and tables update {0} times a second, the spotter always at the full rate	Les pédales et les tableaux sont mis à jour {0} fois par seconde, le spotter toujours à la fréquence maximale
+You can draw and save without the subscription. Your own table shows up in the race with it.	Tu peux dessiner et enregistrer sans abonnement. Avec lui, ton propre tableau s'affiche en course.
+SlipStream subscription	Abonnement SlipStream
+No key yet	Pas encore de clé
+Active, key …{0}	Actif, clé …{0}
+Works without the internet until {0}.	Fonctionne sans internet jusqu'au {0}.
+The internet is needed to check the key	Il faut internet pour vérifier la clé
+The subscription has ended	L'abonnement est terminé
+There is no such key. Copy the whole key from the letter.	Cette clé n'existe pas. Copie-la en entier depuis l'e-mail.
+The key was not accepted: the subscription has ended or it is already used on other computers.	La clé n'a pas été acceptée : l'abonnement est terminé ou elle est déjà utilisée sur d'autres ordinateurs.
+No answer from the server. Check the internet and try again.	Le serveur ne répond pas. Vérifie la connexion internet et réessaie.
+This key belongs to another computer.	Cette clé est liée à un autre ordinateur.
+Enter the key	Saisir la clé
+The key came by e-mail after the payment. Paste the whole key here.	La clé est arrivée par e-mail après le paiement. Colle-la ici en entier.
+Unlink this computer	Dissocier cet ordinateur
+This frees a place, and the key can be entered on another computer.	Une place se libère et la clé pourra être saisie sur un autre ordinateur.
+Unlink	Dissocier
+What the subscription includes	Ce que comprend l'abonnement
+Delta with your own sectors	Delta avec tes propres secteurs
+Delta	Delta
+Split the lap into as many sectors as you want and see where you lose time.	Divise le tour en autant de secteurs que tu veux et vois où tu perds du temps.
+Sectors	Secteurs
+Number of sectors	Nombre de secteurs
+From 2 to 12. The lap is split into parts of equal length. Change the number whenever you like, your record stays.	De 2 à 12. Le tour est divisé en parties de même longueur. Tu peux changer ce nombre quand tu veux, ton record reste.
+Compare with	Comparer avec
+Record	Record
+Session	Session
+Best sectors	Meilleurs secteurs
+Bar	Barre
+Predicted and possible lap	Tour prévu et tour possible
+Predicted: how this lap ends if you drive the rest like the lap you compare with. Possible: your best sectors added up.	Prévu : le temps de ce tour si tu finis comme dans le tour de comparaison. Possible : la somme de tes meilleurs secteurs.
+predicted	prévu
+possible	possible
+lap	tour
+Reset the record of this track and car	Effacer le record de ce circuit et de cette voiture
+Your best sector	Ton meilleur secteur
+A delta with your own sectors	Un delta avec tes propres secteurs
+Track map	Carte du circuit
+Map	Carte
+Where every car is now. When iRacing stops sending one, it drives on as a pale ring roughly where it should be.	Où se trouve chaque voiture. Quand iRacing cesse d'en transmettre une, elle continue sous forme d'anneau pâle à peu près là où elle devrait être.
+Number	Numéro
+Class position	Position dans la classe
+Seconds to the cars next to you	Secondes jusqu'aux voisins
+To the car ahead of you and the one behind you on the road.	Jusqu'à la voiture devant toi et à celle derrière toi en piste.
+Show cars that vanished	Afficher les voitures disparues
+A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	Un anneau pâle avec ~ signifie « à peu près ici » : la place est calculée d'après le rythme de la voiture. Après un peu plus d'un tour sans signe de vie, il disparaît.
+Mark cars that have stopped	Signaler les voitures arrêtées
+iRacing does not give programs the outline of a track. SlipStream learns it on your first lap and shows the cars on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars.	iRacing ne donne pas le tracé du circuit aux programmes. SlipStream l'apprend pendant ton premier tour et montre les voitures sur un anneau en attendant. Si des voitures disparaissent souvent, mets Max Cars à 63 dans iRacing : le jeu n'envoie que ce nombre de voitures aux programmes.
+Learn this track again	Réapprendre ce circuit
+Edge of the track	Bord de la piste
+Pedals of your best lap	Pédales de ton meilleur tour
+Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	Lignes pâles dans le graphique : comment tu as utilisé l'accélérateur et le frein à ce même endroit dans ton meilleur tour propre. Elles apparaissent après le premier tour complet sur ce circuit avec cette voiture. Expérimental.
+A map that also shows vanished cars	Une carte qui montre aussi les voitures disparues
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. SlipStream learns the outline of the track on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Toutes les voitures glissent le long de la piste, les numéros ne se cachent jamais, et on voit les drapeaux et les voitures aux stands. Quand iRacing cesse d'envoyer une voiture, elle continue sous forme d'anneau pâle avec ~ à peu près là où son rythme la place. Les voisins portent l'écart en secondes, les voitures arrêtées sont entourées. SlipStream apprend le tracé pendant ton premier tour. C'est expérimental : active l'option ici, puis le widget « Carte » en bas de la liste.
+Your best lap's pedals in Inputs	Les pédales de ton meilleur tour dans les commandes
+Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	Des lignes pâles montrent comment tu as utilisé l'accélérateur et le frein à ce même endroit dans ton meilleur tour propre. Tu vois tout de suite où tu freines plus tôt. C'est expérimental : active l'option ici, puis « Pédales de ton meilleur tour » dans les réglages des commandes.
+Stint	Relais
+Average pace	Rythme moyen
+Your best clean lap on this track in this car since you turned this widget on.	Ton meilleur tour propre sur ce circuit avec cette voiture depuis que ce widget est activé.
+The best clean lap of this session.	Le meilleur tour propre de cette session.
+The last clean lap. Laps through the pits, with an off-track or under a full-course caution are skipped.	Le dernier tour propre. Les tours passés par les stands, avec une sortie de piste ou sous neutralisation sont ignorés.
+The optimal lap, put together from your best sectors.	Le tour optimal, composé de tes meilleurs secteurs.
+The best clean lap since you last left the pits: the same tyres, similar fuel.	Le meilleur tour propre depuis ta dernière sortie des stands : mêmes pneus, plein similaire.
+The average of your latest clean laps, two to five of them. Shows whether you keep your pace in a long race.	La moyenne de tes derniers tours propres, de deux à cinq. Montre si tu tiens ton rythme dans une longue course.
+Big number	Grand chiffre
+Whole lap	Tour entier
+This sector	Ce secteur
+The other one goes to the right.	L'autre s'affiche à droite.
+Waiting for a clean lap	En attente d'un tour propre
+Waiting for clean sectors	En attente de secteurs propres
+Waiting for clean laps: {0} of {1}	En attente de tours propres : {0} sur {1}
+Counting starts at the line	Le calcul commence à la ligne
+Pits: back on the next lap	Stands : reprise au prochain tour
+Caution: back on the next lap	Neutralisation : reprise au prochain tour
+Switching while driving	Changer en roulant
+Wheel button: what to compare with	Bouton du volant : avec quoi comparer
+Wheel button: lap or sector	Bouton du volant : tour ou secteur
+Delta: what to compare with	Delta : avec quoi comparer
+Delta: lap or sector	Delta : tour ou secteur
+Time only	Temps seul
+A bar like in iRacing: green to the right when you are faster, red to the left when slower. Or just one number with a plus or a minus.	Une barre comme dans iRacing : verte vers la droite si tu es plus rapide, rouge vers la gauche si tu es plus lent. Ou un seul chiffre avec plus ou moins.
+Waiting for a lap	En attente d'un tour
+Pits	Stands
+Caution	Neutralisation
+SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream mesure le temps lui-même, d'après la place de la voiture sur le tour. Il peut différer un peu du temps officiel. Un tour avec sortie de piste, incident ou voie des stands ne devient pas un record. Il y a un seul record pour le sec et le mouillé : sous la pluie, compare avec le relais. Un tour passé par les stands ou sous neutralisation n'est pas comparé.
+A bar like in iRacing, or just one number with a plus or a minus. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	Une barre comme dans iRacing, ou un seul chiffre avec plus ou moins. Compare avec ton record, le meilleur tour de la session ou du relais, le dernier tour, ton rythme moyen ou le tour optimal, et découpe le tour en autant de secteurs que tu veux, de 2 à 12. Change en roulant avec une touche ou un bouton du volant. Tire-le par un bord et il se réorganise selon la taille. Tant qu'il n'y a pas de tour à comparer, le widget le dit. C'est expérimental : active l'option ici, puis le widget « Delta » en bas de la liste.
+Upright bars	Colonnes
+List	Liste
+Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	Les colonnes sont côte à côte : vertes vers le haut si tu es plus rapide, rouges vers le bas si tu es plus lent. La liste va de haut en bas.
+Size to fit the content	Taille selon le contenu
+Pull the widget by an edge or a corner: the bar, the number and the sectors rearrange themselves to fit the new size. When there is little room, the less important things are left out first.	Tire le widget par un bord ou un coin : la barre, le nombre et les secteurs se réorganisent selon la nouvelle taille. S'il y a peu de place, le moins important disparaît d'abord.
+The flame is back	La flamme est de retour
+The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	La série redevient simple : une flamme et tes jours d'affilée, sans voiture. La flamme grandit avec la série. Les jours et les jokers comptent comme avant.
+Soft lights	Lumière douce
+Lights come and go softly, and the next one in the row grows with the revs. Each is fully lit exactly at its moment.	Les LED s'allument et s'éteignent en douceur, et la suivante grandit avec le régime. Chacune est pleinement allumée exactement au bon moment.
+When you are not driving	Quand tu ne roules pas
+Animation	Animation
+In the garage, in the session menu and in replays. Without iRacing the lights stay dark.	Au garage, dans le menu de la session et dans les replays. Sans iRacing, les LED restent éteintes.
+Wave	Vague
+Rainbow	Arc-en-ciel
+Twinkle	Scintillement
+Breathing	Respiration
+Animation colour	Couleur de l'animation
+Not driving	À l'arrêt
+Main	Principal
+Place and size	Place et taille
+Coordinates	Coordonnées
+Move right over the game	Déplacer directement sur le jeu
+Move on the screen	Déplacer sur l'écran
+Zoom in	Zoomer
+A click on a widget opens its settings. Drag it to move it.	Un clic sur un widget ouvre ses réglages. Pour le déplacer, fais-le glisser.
+To move the widget, just drag it.	Pour déplacer le widget, fais-le simplement glisser.
+Drag the widget to move it. Pull a corner to resize it.	Fais glisser le widget pour le déplacer. Tire un coin pour changer sa taille.
+Show the demo	Montrer la démo
+Hide the demo	Masquer la démo
+Move over the game	Déplacer sur le jeu
+Lock in place	Verrouiller
+Hide all	Tout masquer
+Show all	Tout afficher
+More settings	Autres réglages
+Widgets in OBS	Widgets dans OBS
+Off. It switches itself on when you copy a link.	Désactivé. S'active tout seul quand tu copies un lien.
+Links for OBS	Liens pour OBS
+Press Copy next to the widget you need.	Clique sur « Copier » à côté du widget voulu.
+In OBS: Sources, plus, Browser. Paste the link into the URL field.	Dans OBS : Sources, plus, Navigateur. Colle le lien dans le champ URL.
+Set the width to 1200 and the height to 900. The spare room is transparent.	Mets la largeur à 1200 et la hauteur à 900. Le reste est transparent.
+The widget looks the same as in the program. It may be off on your own screen.	Le widget est le même que dans le programme. Il peut rester désactivé sur ton écran.
+Connect the phone to the same Wi-Fi as the PC.	Connecte le téléphone au même Wi-Fi que le PC.
+Point the phone camera at the code and open the link.	Vise le code avec l'appareil photo du téléphone et ouvre le lien.
+If Windows asks about the network, tick Private networks and press Allow.	Si Windows pose une question sur le réseau, choisis « Réseaux privés » et clique sur « Autoriser ».
+Trading Paints site	Site de Trading Paints
+There is one monitor, so nothing to choose. After plugging in another one, press Find.	Il n'y a qu'un écran, rien à choisir. Si tu en branches un autre, clique sur « Chercher ».
+Switch on Download paints and you will see the rivals' cars in their own paint on track. The downloaded paints show up here.	Active « Télécharger les livrées » et tu verras en piste les voitures des rivaux avec leur propre livrée. Les livrées téléchargées s'affichent ici.
+Join an iRacing session, and the paints of everyone in it show up here.	Rejoins une session iRacing, et les livrées de tous ses pilotes apparaîtront ici.
+Start and display	Démarrage et affichage
+Save the overlay colours under a name	Enregistrer les couleurs des overlays sous un nom
+Use the common ones	Reprendre les communes
+Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	« Déplacer sur le jeu » montre les widgets sur le bureau, et tu peux les faire glisser. « Tout masquer » les enlève aussitôt.
+This is your screen. Drag the widgets, pull a corner to resize. The names under the screen turn them on and off.	C'est ton écran. Fais glisser les widgets, tire un coin pour changer la taille. Les noms sous l'écran les activent et les désactivent.
+Widgets: Tyres, Delta, Map, Safety Rating. Tabs: Dash, Lights, Voice, Setups. Also the corner speed in Inputs.	Widgets : Pneus, Delta, Carte, Safety Rating. Onglets : Dash, Lumières, Voix, Setups. Et la vitesse en virage dans les commandes.
+Click a name to turn the widget on or off. Drag it on the screen to move it.	Clique sur un nom pour activer ou désactiver le widget. Déplace-le à la souris sur l'écran.
+Colours of this window	Couleurs de cette fenêtre
+Colours of the overlays	Couleurs des overlays
+Asphalt	Asphalte
+Flags	Drapeaux
+The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	Le drapeau dans un coin de la carte, une portion jaune avant une voiture arrêtée, et un drapeau à côté du numéro quand il est montré à une seule voiture.
+Text in the dot	Texte dans le point
+sec	s

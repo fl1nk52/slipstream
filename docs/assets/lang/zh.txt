@@ -3,8 +3,6 @@ Settings	设置
 Exit	退出
 Lock overlays	锁定悬浮窗
 Move overlays	移动悬浮窗
-Hide overlays	隐藏悬浮窗
-Show overlays	显示悬浮窗
 Hide / show all	全部隐藏 / 显示
 General	通用
 Standings	排名
@@ -17,8 +15,6 @@ Widgets	组件
 Appearance	外观
 Hotkeys	快捷键
 Updates	更新
-Widget settings	组件设置
-Program	程序
 Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	直接在 SlipStream 里显示对手的 Trading Paints 涂装，无需另开软件。
 Trading Paints	Trading Paints
 Download paints	下载涂装
@@ -28,7 +24,6 @@ Helmets and suits take more disk space	头盔和赛车服会占用更多磁盘�
 Suits	赛车服
 Delete old paints	删除旧涂装
 Files of drivers who are not in the new session are removed. Your own files are never touched.	不在新赛事中的车手文件会被删除。你自己的文件绝不会动。
-Status	状态
 Update my paints	更新我的涂装
 Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	从 Trading Paints 重新下载你所有车辆的涂装，在赛事中还会更新对手的涂装。在网站上换了涂装后点一下。
 Downloading your paints…	正在下载你的涂装…
@@ -44,7 +39,6 @@ Ready	就绪
 Downloading paints…	正在下载涂装…
 Files downloaded: {0}, drivers checked: {1} ({2})	已下载文件：{0}，已检查车手：{1}（{2}）
 Open the Trading Paints site	打开 Trading Paints 网站
-Paints on this PC	本机上的涂装
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	这是展开的涂装文件，iRacing 会把它贴到车上。自己的涂装请到 Trading Paints 网站更换。
 Paints show up once you join an iRacing session.	进入 iRacing 赛事后，涂装会显示在这里。
 No paints downloaded for this session yet.	本场赛事还没有下载涂装。
@@ -58,7 +52,6 @@ My paint	我的涂装
 Team	车队
 Show more ({0})	显示更多（{0}）
 Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	第一次带着 SlipStream 参加赛事后，你的涂装就会出现：它需要先知道你的 iRacing 会员编号。
-Tools	工具
 Set up	设置
 Paints	涂装
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	只打开屏幕上需要的组件。悬浮窗解锁时可以移动组件。
@@ -69,20 +62,10 @@ When the overlays show and how the program runs.	悬浮窗何时显示，以及�
 New versions come from GitHub.	新版本来自 GitHub。
 Race	比赛
 Car	车辆
-Info and stream	信息与直播
-Positions, gaps, best laps	名次、差距、最快圈
-Cars around you on track	赛道上你周围的车
-Fuel left and what you need to finish	剩余燃油和完赛所需燃油
-Limiter and the speed limit line	限速器和限速线
-Side bars when a car is next to you	旁边有车时显示侧条
-Pedals, wheel, gear and speed	踏板、方向盘、挡位和车速
-Where the wind comes from and how strong	风从哪里来，有多大
-Twitch, YouTube and VK	Twitch、YouTube 和 VK
 Text	文字
 For the overlays and this window	用于悬浮窗和本窗口
 Rating and licence	积分与执照
 When you click the close button	点击关闭按钮时
-When to show	何时显示
 Startup	启动
 Start with Windows	随 Windows 启动
 SlipStream starts quietly in the tray when you sign in to Windows	登录 Windows 后，SlipStream 会在时钟旁静默启动
@@ -91,7 +74,6 @@ SlipStream is running straight from the zip. Extract it to a folder and start it
 Opening…	正在打开…
 Performance	性能
 Files and reset	文件与重置
-Clicks go through to the game. Turn off to move widgets	点击会传给游戏。关闭后即可移动组件
 Hide the overlays in menus and the garage	在菜单和车库中隐藏悬浮窗
 Higher is smoother but uses more CPU	越高越流畅，但占用更多 CPU
 Usually worse for overlays, needs a restart	通常对悬浮窗更不利，需要重启
@@ -157,7 +139,6 @@ Quit the program	退出程序
 Cancel	取消
 Remember my choice	记住我的选择
 You can change it in the Hotkeys section.	可以在“快捷键”里更改。
-Window close button	窗口关闭按钮
 Ask every time	每次询问
 What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	设置窗口的 X 做什么。双击时钟旁的图标或按 {0} 可再次打开窗口。
 Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	点击按钮，然后按下组合键。Esc 取消，Backspace 或 Delete 关闭该快捷键。
@@ -175,25 +156,14 @@ Restore default hotkeys	恢复默认快捷键
 Turn snow off	停止下雪
 Turn snow on	下雪
 Streak	连续天数
-No car yet	还没有车
-Lose the streak and you drop two classes.	连续中断会降两级。
 Your car	你的车
-New car	新车
-One more race	再跑一场
-and you get the {0}!	就能得到：{0}！
-Drive it tomorrow to keep the streak.	明天再跑一次，保持连续。
-{0}. Next: {1}.	{0}。下一台：{1}。
-{0}. This is the top class.	{0}。已是最高级别。
-Great	好的
-{1} to go to {0}	再跑 {1} 得到 {0}
-This is the top class. Keep the streak!	已是最高级别。继续保持！
 in iRacing in total	iRacing 总时长
 this month	本月
 in 7 days	近 7 天
 All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	统计模拟器内的全部时间：练习、排位、比赛、车库和回放。从 {0} 开始记录，iRacing 不提供之前的时长。
 All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	统计模拟器内的全部时间：练习、排位、比赛、车库和回放。从你第一次上赛道开始。
 Best streak: {0} · this month: {1} days	最长连续：{0} · 本月：{1} 天
-Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	在 iRacing 里跑起来，先拿到 Mazda。连续越久，车越快。
+Drive in iRacing to light the flame. The longer your streak, the bigger it gets.	在 iRacing 里开车，点燃火焰。连续天数越长，火焰越大。
 You haven't driven today yet: take a run to keep the streak.	今天还没开车：上赛道跑一次，保持连续。
 Freezes {0}/{1}	保护卡 {0}/{1}
 next in {0} days	{0} 天后获得下一张
@@ -228,9 +198,7 @@ LIMIT ENDED, LIMITER OFF	限速结束，关闭限速器
 Pit line: learning…	维修区线：学习中…
 Show "limiter on" anywhere on track	在整条赛道上都显示“限速器已开”
 Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	蓝条：限速器已开。红色闪烁：进入维修区或限速区但没开限速器。绿色：已过出口线，可以关掉。车速在限速内为绿色，超过为红色。iRacing 不提供限速起点：有车进维修区时程序会学习这条线，并按赛道保存。
-Application	应用
 Language	语言
-Overlays locked	锁定悬浮窗
 Show iRacing's neutral flag as	iRacing 中立旗显示为
 Neutral	中立
 Russia	俄罗斯
@@ -238,7 +206,6 @@ Belarus	白俄罗斯
 GPU rendering	GPU 绘制
 Show only when I'm in the car	只在我上车时显示
 Table refresh rate, Hz	表格刷新率，Hz
-Inputs refresh rate, Hz	踏板刷新率，Hz
 Font	字体
 iRacing connected	iRacing 已连接
 iRacing not found, showing demo	未找到 iRacing，显示演示
@@ -251,7 +218,6 @@ Scale	缩放
 Background opacity	背景不透明度
 Font size	字号
 Align on screen	屏幕对齐
-Position and scale	位置和缩放
 In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	移动模式下：拖动悬浮窗（会吸附到边缘和中心，按住 Alt 则不吸附），拉边缘或角来缩放。鼠标移到悬浮窗上时也会出现对齐按钮。
 Left	左
 Centre ↔	居中 ↔
@@ -286,7 +252,6 @@ Enable glow	启用发光
 Upshift	升挡
 Downshift	降挡
 Missed shift	换挡过晚
-Live positions (by distance, not by timing line)	实时名次（按距离，不按计时线）
 Class headers	组别标题
 Show other classes (multiclass)	显示其他组别（多组别）
 Leaders in my class	本组领先者
@@ -328,21 +293,18 @@ Laps left in session	赛事剩余圈数
 Gap to me (+ ahead / − behind)	与我的差距（+ 前方 / − 后方）
 Gaining/losing per lap (green ▲ = I'm gaining)	每圈快慢（绿 ▲ = 更快）
 ME	我
-App colours	程序颜色
-This window only. Overlays are coloured on the Colours page.	只影响本窗口。悬浮窗的颜色在“颜色”页设置。
-Same as overlays	与悬浮窗相同
-Palette · ★ your saved ones	配色 · ★ 是你保存的
 Table style	表格样式
 Classic	经典
 Cards	卡片
 Broadcast	电视转播
 Lines	线条
-Spotter style	车侧提醒样式
+Big type	大字体
+Glass	玻璃
+Distance bars	距离条
 Capsule	胶囊
 Radar	雷达
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	排位赛和暖胎圈时不提醒，直到绿旗。
 Radar size, px	雷达大小，px
-Save current colours	保存当前颜色
 Palette name, e.g. "Night" or "Day". Same name overwrites.	配色名称，例如“夜间”或“白天”。同名会覆盖。
 Delete palette	删除配色
 Delete palette "{0}"?	删除配色“{0}”？
@@ -352,9 +314,7 @@ Black	黑色
 Green	绿色
 iRacing	iRacing
 Red	红色
-Settings look	设置外观
 Warm	暖色
-Accent (session, fuel, frames)	强调色（赛事、燃油、边框）
 Car size on the bar	侧条上的车辆大小
 Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	调大后，刻度和另一台车在侧条上被拉长，差距更容易看清
 Car length, m	车长，米
@@ -384,7 +344,6 @@ drive 1 lap	先跑 1 圈
 Bar length, px	侧条长度，px
 Bar width	侧条宽度
 Distance between bars	侧条间距
-Range, m	范围，米
 Car alongside color	颜色：旁边有车
 Overlap color	颜色：重叠
 Pedal trace	踏板曲线
@@ -445,9 +404,7 @@ The row flashes green when you pass and red when you are passed.	你超车时该
 Text size in this widget only.	只影响这个组件的字号。
 How driver names are written: full, surname, initial and so on.	姓名的写法：全名、仅姓、缩写等。
 Width of the name column. Long names are shortened, never cut mid-letter.	姓名列的宽度。过长的名字会缩写，不会从字母中间切断。
-Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	组件的位置和大小。用鼠标在移动模式下拖动最方便。
 How often gap numbers change. Less often is calmer to read.	差距多久变化一次。慢一些看起来更安稳。
-Makes the whole widget bigger or smaller.	放大或缩小整个组件。
 The top bar with session, time and lap.	显示赛事、时间和圈数的顶栏。
 Gap numbers are smoothed so they don't jump every frame.	差距会做平滑处理，不会每帧跳动。
 Seconds before a message disappears. 0: they stay.	消息几秒后消失。0：一直保留。
@@ -457,7 +414,6 @@ Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others
 Overlays hide in menus, garage and replays, and show only when you drive.	悬浮窗在菜单、车库和回放中隐藏，只在你开车时显示。
 How iRating is written: 2.4k or 2400.	iRating 的写法：2.4k 或 2400。
 How the licence is written: letter, letter with SR and so on.	执照的写法：字母、字母加 SR 等。
-When off you can drag widgets with the mouse and resize them.	关闭后，可以用鼠标拖动组件并调整大小。
 Which flag to show for drivers with iRacing's neutral flag.	使用 iRacing 中立旗的车手显示哪面旗。
 How many times per second standings and relative update. Lower is lighter on the PC.	排名和相对差距每秒刷新几次。越少对电脑越轻松。
 Fuel use is the average of the last N laps.	油耗取最近 N 圈的平均值。
@@ -509,7 +465,6 @@ could not read the window size	无法读取窗口大小
 Detect again	重新检测
 Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	不用 NVIDIA Surround 也支持三屏：主显示器左边的坐标都是负数（例如 X -1920），这很正常。在组件页面选择左、中间或右，它就会留在那台显示器上。移动模式下可以在显示器之间拖动组件，所属显示器会自动切换。
 Push-to-Pass / OTS	Push-to-Pass / OTS
-P2P or Overtake System: state, seconds left, cooldown	P2P 或 Overtake System：状态、剩余秒数、冷却
 Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	只在 iRacing 提供 P2P / OTS 数据的车上显示（IndyCar、Super Formula SF23 等）。
 PUSH TO PASS	PUSH TO PASS
 OVERTAKE SYSTEM	OVERTAKE SYSTEM
@@ -532,7 +487,6 @@ cooldown {0} s	冷却 {0} 秒
 A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	不更新程序也能添加车辆：文件 {0}（JSON：CarId、Name、Kind、TotalSec、CooldownSec、MaxActivations）。
 Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	颜色：绿色可用，蓝色使用中，橙色冷却，灰色不可用。秒数来自 iRacing（P2P_Count）。冷却从 iRacing 报告系统关闭时开始计算，按系列赛规则（SF23 约 100 秒，部分赛道 110 秒）。iRacing 不提供剩余次数：组件显示你用了几次。
 Stopped car	前方停车
-How many seconds until you reach a stopped car	到达停住车辆的秒数
 Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	只在前方有车停住或几乎停住时出现。时间是近似值：沿赛道的距离除以速度差。排位赛中不显示。
 STOPPED CAR AHEAD	前方有车停住
 off track	在赛道外
@@ -550,7 +504,6 @@ A car in the gravel or on the grass next to the track is a hazard too.	停在砂
 Show number and name	显示车号和姓名
 Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	颜色：10 秒以上白色，5-10 秒黄色，2-5 秒橙色，2 秒以下红色。以下情况不提醒：在维修区或维修区入口的车、发车后一直没动的车、暖胎圈、回放中，以及不是你在开车时。车辆需要慢至少四分之一秒。每个位置的正常速度在比赛周末里从各车学习，黄旗时不学习。
 Pace	节奏
-Average pace of the last laps against rivals	最近几圈与对手的平均节奏对比
 Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	比较最近的干净圈。同样的设置也用于相对差距和排名中的“节奏”列。
 PACE, {0} LAPS	节奏，{0} 圈
 own class	本组
@@ -581,7 +534,6 @@ The track name in the free space of the iRating line, then it isn't repeated in 
 Brake bias (BB)	刹车比例（BB）
 Track name on its own line	赛道名单独一行
 The track name under the header. Not repeated when the iRating line already shows it.	赛道名显示在标题栏下方。如果 iRating 行里已有，就不会重复。
-Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	拖动标签来调整列的顺序。点一下可打开或关闭该列。预览和组件立即变化。
 Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	拖动标签来调整标题栏顺序。点一下可打开或关闭。放不下的内容会省略。
 Default order	默认顺序
 This column is always shown, you can only move it.	这一列始终显示，只能移动。
@@ -607,7 +559,6 @@ Wet	湿滑
 Soaked	很湿
 Flooded	积水
 Rev bar	转速条
-Bar style	灯条样式
 Squares	方块
 Solid	连续条
 Dots	圆点
@@ -623,8 +574,6 @@ Shift point (red)	换挡点（红）
 Unlit light	熄灭的灯
 OBS	OBS
 Widgets in OBS as a Browser Source: no window or display capture, transparent background.	在 OBS 中作为浏览器源使用组件：无需捕获窗口或屏幕，背景透明。
-Server for OBS	OBS 服务器
-Enable	启用
 A small local server, reachable from this PC only (127.0.0.1).	一个小型本地服务器，只能从这台电脑访问（127.0.0.1）。
 Port	端口
 Change it if another program uses the port.	如果端口被其他程序占用，请更改。
@@ -636,15 +585,11 @@ Off.	已关闭。
 Running on port {0}. Sources open: {1}.	正在端口 {0} 运行。已打开的源：{1}。
 Could not start:	无法启动：
 the port is in use, pick another	端口被占用，请换一个
-Browser Source URLs	浏览器源地址
 Copy	复制
 Open	打开
-In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	在 OBS 中：来源、+、浏览器，粘贴地址，宽高留出余量（例如 1200 × 900）。组件画在左上角，背景透明。所有设置（配色、字体、列）都来自本程序，立即生效。组件不必显示在屏幕上。没有打开 OBS 源时不占资源。地址选项：?scale=1.5&opacity=0.8。
 Free: plain desktop coordinates, as before.	自由：普通桌面坐标，和以前一样。
 Chat	聊天
 Push to Pass	Push to Pass
-Limiter	限速器
-Stopped	前方停车
 Profiles	方案
 Days in a row you have been driving in iRacing.	你在 iRacing 连续开车的天数。
 Light	浅色
@@ -658,7 +603,6 @@ Over this window only, the same size as in Windows.	只在本窗口上方，大�
 Move	移动
 Lock	锁定
 Drag the overlays with the mouse right on the screen	直接在屏幕上用鼠标拖动悬浮窗
-Hide	隐藏
 Show	显示
 Hide or show all overlays at once	一次隐藏或显示所有悬浮窗
 Show the demo race on the screen while iRacing is not running	iRacing 未运行时在屏幕上显示演示比赛
@@ -677,20 +621,13 @@ Done	完成
 Show the tour again	再看一次导览
 Next	下一步
 Skip the tour	跳过导览
-Click a name to open its settings on the right. The dot turns the widget on and off.	点击名称，在右侧打开它的设置。圆点用来开关组件。
-Live preview	实时预览
-This is how the widget looks in the game. Change the settings below and see it at once.	组件在游戏里就是这样。改动下面的设置，马上就能看到。
 Demo on the screen	在屏幕上演示
 The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	预览始终播放一场虚构的比赛，设置时不需要开游戏。这个按钮把同一场比赛显示到屏幕上。
 Move and hide	移动和隐藏
-Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	“移动”把组件放到屏幕上供你拖动。“隐藏”一次收起全部。
-This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	这是你的屏幕。拖动组件，拉角调整大小，在下面打开或关闭。
 Save	保存
 Save the layout under your own name. Make as many profiles as you need.	用任意名称保存布局。需要多少方案就建多少。
 Export and import	导出和导入
 All settings and profiles in one file. Handy after reinstalling Windows.	所有设置和方案放进一个文件。重装 Windows 后很方便。
-The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	本窗口的主题、光标、字体和语言。组件的颜色在旁边的“颜色”里。
-Turn on or off	打开或关闭
 Profile	方案
 + New	+ 新建
 New profile	新方案
@@ -732,7 +669,6 @@ Profiles only	仅方案
 Profiles loaded: {0}	已载入方案：{0}
 Settings and profiles loaded	已载入设置和方案
 For the overlays. This window has its own font.	用于悬浮窗。本窗口有自己的字体。
-Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	本窗口的颜色、悬浮窗字体和语言。想全部放大，把窗口拉大即可。
 You can change it in Settings, Hotkeys.	可以在“设置 > 快捷键”里更改。
 New window	全新窗口
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	左边是组件列表，右边是实时组件和它的设置。名称旁的圆点用来开关。
@@ -758,16 +694,10 @@ The Open button in the OBS tab starts the server by itself and opens the browser
 Your old settings and widget positions are kept.	你原来的设置和组件位置都会保留。
 #i.sm.1	弱
 12 languages	12 种语言
-The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	整个程序现在还支持德语、法语、西班牙语、意大利语、葡萄牙语、荷兰语、波兰语、罗马尼亚语、中文和日语。可在窗口顶部或“外观”里选择。
-This window only. Overlays are coloured below, in the presets.	只影响本窗口。悬浮窗的颜色在下方的预设里选。
 Main colour	主色
-Save as my preset	保存为我的预设
 The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	本窗口的主题、悬浮窗预设、字体和语言。每个组件也可以在自己的页面里单独改颜色。
 Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	本窗口的主题、悬浮窗预设、字体和语言。想让窗口里的内容变大，直接拉大窗口即可。
-Overlay presets	悬浮窗预设
-A preset colours all widgets at once. Single colours are changed on the page of each widget.	一个预设会同时改变所有组件。单独的颜色在每个组件的页面里修改。
 Widgets with their own colours	有单独颜色的组件
-Reset them	全部重置
 Back to the preset colours	恢复预设颜色
 Same for all widgets	应用到所有组件
 The colours you changed here go to the other widgets too.	你在这里改过的颜色也会用到其他组件上。
@@ -802,7 +732,8 @@ Tyres	轮胎
 TYRES	轮胎
 Temperature, pressure and wear of every tyre while you drive in practice and test drive.	在练习和试车中驾驶时，显示每条轮胎的温度、胎压和磨损。
 Temperature shown	显示的温度
-Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	表面：与车内仪表显示的数值相同，每个弯道都会变化。轮胎上的小数字是内部温度，需要 5 到 7 分钟才能热起来。内部：相反，表面温度由轮胎前端的色条显示。
+Surface: the same value as on the car's dash, it jumps in every corner. The small number under the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	表面：与车内仪表显示的数值相同，每个弯道都会变化。轮胎下方的小数字是内部温度，需要 5 到 7 分钟才能热起来。内部：相反，表面温度由轮胎前端的色条显示。
+calculated	计算值
 inside	内部
 surface	表面
 Degrees	温度单位
@@ -823,17 +754,12 @@ Hotter than usual	高于平常
 Overheated tyre	轮胎过热
 Corner speed	弯道速度
 Corners	弯道
-Your speed in the corner and your record there	你在弯道中的速度和该弯的个人纪录
-Your speed in every corner and your record: the highest speed you have ever carried through it.	你在每个弯道的速度和纪录：你通过该弯时保持过的最高速度。
 CORNER {0}	弯道 {0}
 CORNERS	弯道列表
 speed	速度
 record	纪录
-difference	差值
 not counted	不计入
 Learning the track: {0} %	正在学习赛道：{0} %
-Previous corners listed	列出之前的弯道数
-Useful in sequences where corners follow one another. 0 hides the list.	适合连续弯道。0 表示隐藏列表。
 What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	计算的是弯道中的最低速度，也就是弯心速度：入弯时速度总是更高，没有参考意义。在新赛道的第一圈，SlipStream 会学习弯道的位置，因为 iRacing 不提供这项数据。因此编号可能与官方略有不同。纪录按赛道和赛车分别保存。冲出赛道或发生事故的弯道不计入纪录。
 Reset the records of this track	清除本赛道的纪录
 Reset all records	清除所有纪录
@@ -852,9 +778,7 @@ The order was checked in a simulated 24 hour race.	名次顺序已在模拟的 2
 Experimental	实验性
 Experimental features	实验性功能
 Experimental widgets	实验性组件
-Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	尚未完成：数据可能不准，也可能完全无法使用。它们会单独成组，显示在组件列表底部。
 warm-up {0} %	升温 {0} %
-There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	有一些新组件仍在开发中。现在就可以试用：在这里打开，它们会出现在组件列表底部。
 They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	它们可能显示不准确的数值，也可能有错误。可以在这里关闭，也可以在设置的“通用”页面最底部关闭。
 Recent races	最近的比赛
 Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	你的比赛会显示在这里：名次、最快圈、冠军、iRating 和 Safety Rating。SlipStream 只记录它打开时你参加的比赛。
@@ -873,14 +797,12 @@ The change covers several races in a row.	该变化包含连续几场比赛。
 The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	“连续天数”页面左侧现在会列出你最近的比赛：名次、最快圈、冠军、iRating 和 Safety Rating。前三名分别为金、银、铜色。SlipStream 只记录它打开时你参加的比赛。
 Safety Rating calculator	Safety Rating 计算器
 Safety Rating	Safety Rating
-How much Safety Rating this session gives or takes	本节比赛会增减多少 Safety Rating
 Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	你现在和完赛时的 Safety Rating：干净完赛、冲出赛道、打转或碰撞后各是多少。
 estimate	估算
 if you stop now, was {0}	现在结束的话，之前 {0}
 your rating	你的评分
 corners	弯道
 incidents	事故点
-can still take	剩余余量
 AT THE FINISH	完赛时
 IF RIGHT NOW	如果现在
 Clean from here	之后保持干净
@@ -895,7 +817,6 @@ To disqualification	距取消资格
 On the edge: {0} or {1}	临界：{0} 或 {1}
 This session counts {0} %	本节权重 {0} %
 Qualifying and warm-up are included	已计入排位和热身
-Dirt oval: less accurate	泥地椭圆：精度较低
 Safety Rating does not change here	此处 Safety Rating 不变
 iRacing sent no number of corners	iRacing 未提供弯道数
 Waiting for your licence from iRacing	等待 iRacing 的执照信息
@@ -914,7 +835,6 @@ Rating goes down	评分下降
 Close to a whole number	接近整数
 Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	有三个组件仍在开发中：轮胎、弯道和 Safety Rating。在这里打开，它们会出现在组件列表底部。
 Radio	收音机
-Internet radio with buttons right in the game	直接在游戏里操作的网络收音机
 Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	显示在游戏上方的网络收音机。用鼠标点击按钮，滚轮调节音量。
 Volume	音量
 No stations	没有电台
@@ -923,12 +843,9 @@ No signal	没有信号
 The station directory does not answer. Check your internet.	电台目录没有响应，请检查网络。
 Switched off	已关闭
 My stations	我的电台
-Add a station	添加电台
-A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	输入 Radio Browser 目录中的电台名称，或音频流的直接链接。留空搜索会显示你所在国家的热门电台。
 Find	查找
 Searching…	正在搜索…
 Nothing found.	没有找到结果。
-Empty for now. When first switched on, the radio picks popular stations of your country by itself.	目前是空的。首次打开时，收音机会自动选取你所在国家的热门电台。
 Get popular ones	获取热门电台
 Move up	上移
 Remove	移除
@@ -976,10 +893,8 @@ Paint download failed. Try again.	涂装下载失败。请重试。
 Paint download failed. Retrying in a minute.	涂装下载失败。一分钟后重试。
 Rating	评分
 Player	播放器
-Pit lane	维修区通道
 SR estimate	SR 估算
 Alerts	提醒
-Image	图片
 Pedals	踏板
 Readouts	读数
 Capsules and radar together	胶囊条和雷达同时显示
@@ -995,3 +910,588 @@ Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in t
 P2P / OTS	P2P / OTS
 Driver's view in Profiles	方案中的车手视角
 The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	组件后面的道路换成了 iRacing 中真实的车内视角。一眼就能看出每个组件挡住了什么。
+Dash	仪表
+A dash on your phone or tablet: gear, speed, revs, fuel and the cars around you. Nothing to install on the phone.	手机或平板上的仪表：挡位、速度、转速、燃油和周围的赛车。手机上无需安装任何东西。
+Dash on your phone	手机仪表
+The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. The dash cannot be reached from the internet.	手机必须与电脑连接同一个家庭 Wi-Fi，或用 USB 线连接。无法从互联网访问仪表。
+Point the phone camera at the code or open the address in its browser.	用手机相机对准二维码，或在浏览器中打开该地址。
+Running. Devices connected: {0}.	运行中。已连接设备：{0}。
+The PC is not connected to a home network.	电脑未连接到家庭网络。
+To change the style, tap the dash on the phone. Swipe sideways to turn the pages. Every device keeps its own style.	要更换样式，请点按手机上的仪表。左右滑动可切换页面。每台设备都保留自己的样式。
+New address	更换地址
+The old code stops working and connected phones are dropped.	旧代码将失效，已连接的手机会断开。
+Open the address with the code from SlipStream: the Dash tab.	请打开 SlipStream“仪表”选项卡中带代码的地址。
+#dash.w.kmh	km/h
+L	升
+#dash.w.gal	加仑
+m	米
+Fuel for	燃油可跑
+laps, in the tank	圈，油箱
+laps	圈
+To best lap	与最快圈差
+#dash.w.last	上一圈
+Best	最快圈
+#dash.w.pos	名次
+#dash.w.lap	圈数
+Add to finish	完赛需加油
+Add	加油
+To the finish	距终点
+Fuel per lap	每圈油耗
+#dash.w.uselast	上一圈
+Since the stop	进站后
+ahead and behind	前后车
+Tyres left at the last stop	上次进站时轮胎剩余
+LF	左前
+RF	右前
+LR	左后
+RR	右后
+Limit	限速
+Stopped car,	有车停下，
+#dash.w.page.race	比赛
+Nearby	附近
+#dash.w.page.fuel	燃油
+Yellow flag	黄旗
+Blue flag	蓝旗
+Red flag	红旗
+#dash.w.flag.white	最后一圈
+Black flag	黑旗
+Repairs required	需要维修
+Finish	完赛
+Big numbers	大数字
+Needle	指针
+Like in the car	与赛车相同
+Full screen	全屏
+Start	开始
+The dash fills the screen and the screen stays on. Tap the dash to change its style.	仪表将全屏显示且屏幕保持常亮。点按仪表可更换样式。
+No connection to the PC	与电脑断开连接
+Check that SlipStream is running and the phone is in the same Wi-Fi network. The dash reconnects by itself.	请确认 SlipStream 正在运行且手机在同一 Wi-Fi 中。仪表会自动重新连接。
+Waiting for iRacing	等待 iRacing
+The dash comes on as soon as you get in the car.	进入赛车后仪表会自动开启。
+Show an example	显示示例
+Dash on a phone or tablet	手机或平板上的仪表盘
+Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to your best lap. Nothing to install on the phone. Tap the screen to change the style.	把手机放在方向盘旁边，就能看到挡位、转速、车速、燃油以及与最快圈的差距。手机上无需安装任何东西。点一下屏幕即可更换样式。
+The dashes of real GT3 cars	真实GT3赛车的仪表盘
+The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	11款赛车的屏幕：Mercedes、Lamborghini、BMW、Ferrari、Porsche、McLaren、Audi、Corvette、Mustang、Aston Martin和Acura。“与赛车相同”样式会自动选用你所驾车辆的屏幕。左右滑动可切换其他页面：正赛、排位、夜间、日间。也可以在方向盘上设置两个按键。维修区限速界面会自动出现。
+How to turn the dash on	如何开启仪表盘
+Turn on the switch here and the Dash tab appears in the menu on the left of the settings. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	在这里打开开关，左侧菜单中就会出现仪表盘标签页。在那里开启它，然后用手机相机扫描二维码。电脑和手机必须在同一个Wi-Fi网络中。
+This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	这是实验性功能。iRacing不提供变速箱和刹车温度，因此这些格子为空。轮胎气压和温度只有上次进站时的数据。
+Voice	语音
+The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	观察员会主动说话：旁边的车、旗帜、危险。按住按钮提问，工程师会通过无线电回答。
+Better turn off the spotter in iRacing itself, or both will talk.	最好关掉 iRacing 自带的观察员，否则两个会同时说话。
+Cars on the left and right	左侧和右侧的车
+Repeat “still left”, seconds	重复“仍在左侧”，秒
+While the car is beside you. 0: do not repeat.	只要车还在旁边。0：不重复。
+Stopped cars, crashes and slow cars ahead, a faster class behind	前方停下的车、事故和慢车，后方更快的组别
+Works without the warning on the screen too.	不显示屏幕警告时也有效。
+Flags, start and finish	旗帜、起步和终点
+Positions, laps, incidents and who is catching whom	名次、圈速、事故分以及谁在追近谁
+Fuel and pit stop	燃油和进站
+The leader, rivals in the pits, weather and how much is left	领先者、进站的对手、天气和剩余赛程
+Like the iRacing spotter. Only phrases recorded in your pack are said.	与 iRacing 的观察员一样。只会播报你的语音包里录制过的语句。
+Gaps ahead and behind, every how many laps	每隔几圈报前后差距
+0: only when you ask the engineer.	0：只在你问工程师时。
+Engineer	工程师
+Hold the button, speak Russian, let go. The microphone is on only while the button is held.	按住按钮，说俄语，松开。只有按住按钮时麦克风才会打开。
+Speech recognition	语音识别
+Runs on your PC, the recording is not sent anywhere. One download: 160 MB, 230 MB on disk.	在你的电脑上运行，录音不会发送到任何地方。只需下载一次：160 MB，占用磁盘 230 MB。
+Download	下载
+Delete speech recognition from the disk?	从磁盘删除语音识别？
+Not downloaded, the engineer cannot hear you	尚未下载，工程师听不到你
+Downloading: {0}%	正在下载：{0}%
+Unpacking: {0}%	正在解压：{0}%
+Starting	正在启动
+Ready, the engineer is listening for the button	就绪，工程师在等你按按钮
+It did not work:	没有成功：
+Radio button	无线电按钮
+A key or any button on the wheel. Speak after the short beep.	键盘按键或方向盘上的任意按钮。听到短促提示音后再说话。
+Press a button	请按一个按钮
+Wheel button {0}	方向盘按钮 {0}
+Microphone	麦克风
+Same as Windows	与 Windows 相同
+No microphone found.	没有找到麦克风。
+Try it right here: hold the button and ask.	就在这里试试：按住按钮提问。
+Listening	正在听
+The microphone is silent. Check that the right one is selected and allowed in Windows.	麦克风没有声音。请检查选择是否正确，以及 Windows 是否允许使用。
+Heard: “{0}”	听到：“{0}”
+What to ask, in Russian: how much fuel to add, how long the fuel lasts, the gap behind, best lap of car number 44, average lap of the car in third, my position.	可以用俄语问：加多少油、油还能跑多久、后车差距、44 号车的最快圈、第三名的平均圈速、我的名次。
+Sound and voices	声音和语音
+Radio sound	无线电音效
+A light radio colour and a soft click of the button. Turn it off to hear the clean recording.	轻微的无线电音色和柔和的按键声。关闭后听到的是干净的录音。
+Your own voices	你自己的语音
+Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	在网站上录制语句，把下载的 zip 添加到这里。语音包里缺少的内容不会播报。
+Add a pack	添加语音包
+Record your own voice	录制自己的声音
+Delete the voice “{0}”?	删除语音“{0}”？
+The voice “{0}” was added, phrases: {1}	已添加语音“{0}”，语句数：{1}
+Who should speak with this voice?	谁用这个声音说话？
+This is not a voice pack	这不是语音包
+It has to be the zip downloaded from the voice recording site.	必须是从录音网站下载的 zip。
+Voices can be in any language, questions to the engineer are understood in Russian only for now. Fuel is given in litres.	语音可以是任何语言，工程师目前只能听懂俄语提问。燃油以升为单位播报。
+A spotter who talks	会说话的观察员
+He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	他会告诉你左右两侧有谁、前方有车停下、出了什么旗、什么时候进站。说什么由你选择。声音是真人录音：你自己的或朋友的。
+The engineer answers questions	工程师回答问题
+Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	按住方向盘上的按钮用俄语提问：加多少油、后车差距、44 号车的最快圈。语音在你的电脑上识别，录音不会离开电脑。
+How to turn the voices on	如何打开语音
+There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	没有内置语音：在网站上录制自己的声音，或使用朋友的语音包，在同一标签页加载 zip。支持用 12 种语言录音。
+No voice yet. Record your own or add a ready pack.	还没有语音。录制自己的声音，或添加现成的语音包。
+Wheel buttons	方向盘按键
+Next page	下一页
+Previous page	上一页
+They turn the pages of the dash: race, qualifying, night, day. The pit limiter screen comes on by itself.	用来切换仪表页面：正赛、排位、夜间、日间。维修区限速界面会自动出现。
+Press a button on the wheel	请按方向盘上的一个按键
+{0}, button {1}	{0}，按键 {1}
+Wheel	方向盘
+The phone is on the cable. Unplug it and the dash moves to Wi-Fi by itself.	手机已用线连接。拔掉后仪表会自动切换到 Wi-Fi。
+By cable: plug the phone in and turn on USB tethering (Personal Hotspot on an iPhone). The dash then uses the cable and keeps Wi-Fi as a backup.	用线连接：插上手机并打开 USB 网络共享（iPhone 为个人热点）。仪表将走数据线，Wi-Fi 作为备用。
+Use the phone's internet	使用手机的网络
+Normally off: the PC stays on its own internet. Windows asks for permission to change this.	通常关闭：电脑继续使用自己的网络。更改时 Windows 会请求许可。
+Set up the cable	设置数据线
+Windows did not get permission. Without it the PC may use the phone's internet, and the firewall may block the dash.	Windows 未获得许可。这样电脑可能会使用手机的网络，防火墙也可能拦截仪表。
+Play voices on	语音输出设备
+For example, voices in the headphones and the game on the speakers.	例如语音用耳机，游戏用音箱。
+Lights	灯光
+The lights on your wheel show revs, flags, the pit limiter and more. See on the picture how it looks.	方向盘上的灯显示转速、旗帜、维修区限速器等。图中可以看到效果。
+If the lights flicker oddly, turn them off in SimHub and in the wheel's own software: the programs fight over them.	如果灯光闪烁异常，请在 SimHub 和方向盘自带软件中关闭灯光：这些程序会互相冲突。
+Connected: {0}	已连接：{0}
+No wheel found whose lights can be controlled.	未找到可控制灯光的方向盘。
+The lights are off.	灯光已关闭。
+The rim on my Thrustmaster base is the 488 Challenge	我的 Thrustmaster 基座上装的是 488 Challenge 方向盘
+Turn this on only with that rim.	仅在使用该方向盘时开启。
+Lights on a self-made device	自制设备的灯数
+Revs	转速
+Light up earlier, rpm	提前点亮（转/分）
+0 = exactly as in the car: the revs of every car come from iRacing.	0 = 与车内完全一致：每辆车的转速来自 iRacing。
+Direction	方向
+Left to right	从左到右
+To the centre	向中间
+From the centre	从中间
+Colours	颜色
+GT3	GT3
+Frost	冰霜
+One colour	单色
+My own	自定义
+Click a light to pick its colour.	点击一个灯选择颜色。
+Time to shift	该换挡了
+Button light	按键灯
+Brightness by day	白天亮度
+Brightness at night	夜间亮度
+Changes by itself with the time of day on the track.	随赛道时间自动变化。
+Events	事件
+The higher in the list, the more important: the top one covers the others.	列表中越靠上越重要：上面的会覆盖其他。
+Black flag and repairs	黑旗与维修
+Pit limiter on	维修区限速器开启
+Car alongside	旁边有车
+ABS working	ABS 介入
+Traction control working	牵引力控制介入
+Low fuel	燃油不足
+Accelerating	加速
+Lights on your wheel	方向盘灯光
+The lights show the revs exactly as in your car, flags, the pit limiter, a car alongside, ABS, traction control and fuel. You can change the colour of every light and the brightness by day and night. When you are not driving or watch a replay, a wave runs over them.	灯光显示与你车内完全一致的转速，以及旗帜、维修区限速器、旁边的车、ABS、牵引力控制和燃油。每个灯的颜色和昼夜亮度都可调整。不驾驶或观看回放时，灯上会流过波浪。
+Which wheels	支持哪些方向盘
+Overlays	悬浮窗
+on	开
+before a loss	掉分前余量
+was {0}, 0.40 of it for crossing {1}	之前 {0}，其中 0.40 来自跨过 {1}
+Clean laps back to {0}	回到 {0} 所需干净圈数
+{0} gives licence {1} at once (with MPR)	达到 {0} 立即升 {1} 级（需满足 MPR）
+Below 1.00 the licence drops to {0}	低于 1.00 执照降为 {0}
+iRacing shows the old SR, using {0}	iRacing 尚未更新 SR，按 {0} 计算
+Average miss {0}. Compared: {1}.	平均误差 {0}。已比较：{1}。
+The Safety Rating calculator is clearer	Safety Rating 计算器更清楚了
+See how many incident points are left before a loss, how many clean laps win back what you lost, and when the licence goes up or down. Right after a race, while iRacing still shows the old rating, it counts from the new one. The widget is experimental and its numbers are estimates.	可以看到掉分前还剩多少事故点、跑多少干净圈能补回损失，以及执照何时升降。比赛刚结束、iRacing 仍显示旧评分时，会从新评分开始计算。该小组件为实验性，数值为估算。
+On the right of the widget: your speed in every corner and your record, the highest speed you have ever carried through it.	显示在组件右侧：你在每个弯道的速度和纪录，也就是你通过该弯时保持过的最高速度。
+Speed in the corner	弯中速度
+The Inputs widget now shows your speed in the corner on the right, with your record next to it. It is experimental: turn on the switch here, then the Corners section in the Inputs settings. The separate Corners widget is gone, your records are still there.	“踏板”组件现在会在右侧显示你的弯道速度，旁边是你的纪录。这是实验功能：先打开这里的开关，再到“踏板”设置的“弯道”部分开启。单独的“弯道”组件已取消，你的纪录仍然保留。
+Your own leaderboards	自制排行榜
+My leaderboard	我的排行榜
+Edit “{0}”	编辑“{0}”
+Share as a file	以文件分享
+Duplicate	复制一份
+Delete the leaderboard “{0}”?	删除排行榜“{0}”？
+This cannot be undone. If you may need it later, share it as a file first.	此操作无法撤销。如果以后还需要，请先保存为文件。
+Add from a file	从文件添加
+SlipStream leaderboard	SlipStream 排行榜
+This is not a SlipStream leaderboard, or the file is damaged.	这不是 SlipStream 排行榜，或文件已损坏。
+Paint your own	自己绘制
+Like a car livery in iRacing: the background, colours and stickers are yours, the names and times are filled in live. Pick a starting point.	就像 iRacing 里的涂装：背景、颜色和贴纸由你决定，姓名和时间实时显示。选择一个起点。
+Retro	复古
+Camouflage	伪装
+Highlighter	荧光笔
+Night	夜晚
+From scratch	空白
+Back to Standings	返回排行榜
+Back to Relative	返回相对位置
+Save “{0}”?	保存“{0}”？
+The drawing has changes that are not on the overlay yet.	绘制中有更改尚未应用到悬浮窗。
+Saved. The Standings already have the new look.	已保存。排行榜已换上新外观。
+Saved. The Relative already has the new look.	已保存。相对位置表已换上新外观。
+The file is ready to send to friends.	文件已就绪，可以发给朋友。
+The file could not be written. Check the free disk space and access to the folder.	无法写入文件。请检查磁盘空间和文件夹权限。
+The picture could not be opened. PNG, JPG and BMP work.	无法打开图片。支持 PNG、JPG 和 BMP。
+One leaderboard holds up to 300 stickers.	一个排行榜最多 300 个贴纸。
+Names and times are filled in live	姓名和时间实时显示
+The picture was updated from the file	图片已从文件更新
+Undo	撤销
+Redo	重做
+See it in the race	在比赛中查看
+Back to painting	返回绘制
+Select and move	选择和移动
+Brush	画笔
+Fill	填充
+Shape	形状
+Picture	图片
+Draw on the table with the mouse	用鼠标直接在表格上绘制
+Click a part of the table to colour it	点击表格的某个部分来上色
+Drag to draw a shape. Hold Shift for equal sides	拖动绘制形状，按住 Shift 保持等边
+Click where the picture should go	点击放置图片的位置
+Click where the text should go	点击放置文字的位置
+Show or hide	显示或隐藏
+Numbers	数字
+Pattern	图案
+Plain colour	纯色
+Stripes	条纹
+Two colours	双色
+Checkers	方格
+Contour lines	等高线
+Honeycomb	蜂窝
+Colour	颜色
+Text colour	文字颜色
+Session name	赛段名称
+Backing under numbers	数字底板
+Angle	角度
+Thickness	粗细
+Corner rounding	圆角
+Margin around	外边距
+Gap between rows	行间距
+Row shape	行的形状
+Straight	直角
+Rounded	圆角形
+Slanted	斜角
+No lines	无线条
+Lines between rows	行间线条
+Position number	名次数字
+Plain	普通
+Circle	圆形
+Slanted block	斜块
+Block	方块
+In the Relative the number shows the car class by its colour, so that colour is used.	相对位置表中，数字颜色表示车辆组别，因此使用组别颜色。
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is on the Appearance page.	显示哪些列以及顺序在小组件页面设置。数字字体是通用的，在“外观”页面设置。
+Rectangle	矩形
+Ellipse	椭圆
+Triangle	三角形
+Slanted bar	斜条
+Narrow	窄体
+Regular	常规
+Bold	粗体
+Under the numbers	数字下方
+Over the numbers	数字上方
+Another picture	更换图片
+Colours of this leaderboard	此排行榜的颜色
+Paint in Photoshop	用 Photoshop 绘制
+Save the template, paint it in any program and save it to the same file. The table updates by itself, like a car in iRacing.	保存模板，用任意软件绘制并保存到同一文件。表格会自动更新，就像 iRacing 里的赛车。
+The table follows your file: save it and the table updates by itself.	表格会跟踪你的文件：保存后自动更新。
+Save the template	保存模板
+Open your own PNG	打开自己的 PNG
+Remove the picture	移除图片
+Template saved. The guide next to it goes on a layer on top and shows where the numbers are	模板已保存。旁边的参考图请放在最上层，可看到数字的位置
+guide	参考
+Three new table styles	三种新的表格样式
+Paint your own leaderboard	绘制自己的排行榜
+Auto	自动
+Leave alone	不要动
+If your wheel was not recognised	如果没有识别出你的方向盘
+The picture shows a Simagic GT Neo as an example.	图中以 Simagic GT Neo 为例。
+ES	ES
+Not yet tested on a real wheel.	尚未在真实方向盘上测试。
+Wheel on the Moza base	Moza 基座上的方向盘
+Another	其他
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. Close Pit House first. The colours are the ones you set there.	选“自动”时，SlipStream 会询问基座上装的是哪款方向盘。手动选择时，请务必选对：发给其他方向盘的指令可能让基座卡死，直到重启。请先关闭 Pit House。颜色以在那里设置的为准。
+Rev lights on the Moza wheel	Moza 方向盘的转速灯数量
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. For Asetek, close RaceHub. Simagic wheels light up through the Alpha base with the colours set in SimPro Manager, but close the program itself. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	支持：Fanatec、Moza、Simucube、Simagic、Asetek Forte Formula Pro、Logitech G29 和 PlayStation 版 G923、Thrustmaster 488 Challenge，以及使用 SimHub USB 协议的自制设备。以上均未在真实方向盘上测试。Simucube 需要运行 Simucube Tuner，约 20 秒后灯才会亮。使用 Asetek 时请关闭 RaceHub。Simagic 方向盘通过 Alpha 基座点亮，颜色以 SimPro Manager 中的设置为准，但请关闭该程序。暂不支持 Conspit。Fanatec、Simucube、Asetek、Logitech、Alpha EVO 基座上的 Simagic 以及大多数 Moza 方向盘的型号会自动识别。如果还没有你的方向盘的图，会显示一排灯代替。
+This wheel keeps its own colours, they cannot be changed from here.	此方向盘自行保存颜色，无法在这里更改。
+Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec、Moza、Simucube、Simagic、Asetek Forte Formula Pro、Logitech、Thrustmaster 488 Challenge 和自制设备。以上均未在真实方向盘上测试：如果灯光显示不对，请告诉我们。在“灯光”标签页中开启，该页属于实验性功能。图中显示的就是你自己的方向盘，大多数型号会自动识别。
+Setups	调校
+Setup hint	调校提示
+Tell me which setup to load	提示应加载的调校
+In the garage and on the grid the right setup is shown on the screen, with a warning if another one is in the car. You load it yourself: iRacing does not let programs do that.	在车库和发车格上，屏幕会显示合适的调校；如果车上是另一个，则会发出警告。加载需要你自己操作：iRacing 不允许程序代为加载。
+Drop your setups here	把调校拖到这里
+Files (.sto), a folder or a zip. SlipStream puts them into the folder of the right car and leaves the other setups there alone.	支持 .sto 文件、文件夹或 zip。SlipStream 会把它们放进对应车辆的文件夹，不会动那里的其他调校。
+Choose files	选择文件
+iRacing setups	iRacing 调校
+Your setups will be listed here. Mark what each one is for, and SlipStream picks the one that fits.	你的调校会显示在这里。标明每个调校的用途，SlipStream 就会选出合适的。
+Qualifying	排位赛
+Long race	长距离比赛
+Practice	练习赛
+Rain	雨天
+Any weather	任何天气
+Any track	任何赛道
+Remove from this list. The file itself stays in the iRacing folder.	从此列表中移除。文件本身仍保留在 iRacing 文件夹中。
+The file is no longer in the iRacing folder, so SlipStream will not suggest it.	该文件已不在 iRacing 文件夹中，因此 SlipStream 不会推荐它。
+A long race starts at, minutes	长距离比赛起始时长（分钟）
+Such a race takes the setup marked “Long race”. Without one, a normal race setup will do.	这类比赛会选用标有“长距离比赛”的调校。没有的话，普通比赛调校也可以。
+Text size of the hint	提示文字大小
+The hint is moved together with the other widgets while they are unlocked.	解锁小组件后，提示可以和其他小组件一起移动。
+No setups in there	这里没有调校
+SlipStream needs files ending in .sto, or a zip with such files.	需要以 .sto 结尾的文件，或包含这类文件的 zip。
+No car folders yet	还没有车辆文件夹
+Go on track in iRacing once with this car: the game makes a folder for it, and the setup has a place to go.	请先在 iRacing 中驾驶这辆车上一次赛道：游戏会为它创建文件夹，调校就有地方放了。
+Files: {0}	文件数：{0}
+For which car and track?	用于哪辆车和哪条赛道？
+Part of the name as in iRacing is enough: Spa, Monza, Daytona Road. Empty = any track.	填写 iRacing 中名称的一部分即可：Spa、Monza、Daytona Road。留空 = 任何赛道。
+By the folders named after cars	按以车辆命名的文件夹
+Add setups	添加调校
+{0} is already there	{0} 已存在
+Another setup with the same name is in the SlipStream folder of this car.	这辆车的 SlipStream 文件夹中有另一个同名调校。
+Keep both	两个都保留
+Replace	替换
+Skip	跳过
+Do the same with the other files?	其余文件也这样处理吗？
+Yes, with all	是，全部
+No, ask me	否，逐个询问
+Could not copy {0}	无法复制 {0}
+Windows did not allow writing to the iRacing folder. Check that there is free space and that the folder is not write-protected.	Windows 不允许写入 iRacing 文件夹。请检查是否有可用空间，以及该文件夹是否被写保护。
+Load this setup	请加载此调校
+Wrong setup in the car	车上的调校不对
+The right setup is loaded	已加载正确的调校
+Setup	调校
+No setup for these conditions	没有适合当前条件的调校
+Garage, My Setups, folder {0}	车库，My Setups，文件夹 {0}
+Garage, My Setups	车库，My Setups
+Now: {0}	当前：{0}
+The hint is off.	提示已关闭。
+Join an iRacing session to see here which setup fits.	加入 iRacing 赛事后，这里会显示哪个调校合适。
+Everyone gets the same setup in this event, there is nothing to choose.	本场赛事所有人使用相同调校，无需选择。
+There are no setups for this car and track in the list.	列表中没有适用于这辆车和这条赛道的调校。
+The right one is loaded: {0}	已加载正确的调校：{0}
+{0} fits, but {1} is loaded	合适的是 {0}，但当前加载的是 {1}
+Which setup to load	该加载哪个调校
+Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	把调校放进“调校”标签页并标注：排位赛、比赛或长距离比赛，干地或雨天。在车库里，SlipStream 会显示正确的调校，如果车上是另一个则会提醒你。加载按钮需要你自己在车库里按下。
+Go back to version {0}	退回到版本 {0}
+For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	新版本运行不正常时使用。SlipStream 会下载旧版本并立即重启。你的设置会保留一份副本，在你手动检查更新之前，不会再提示刚退出的版本。
+SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} 连续两次启动失败。要恢复到之前的版本吗？
+You can go back to an earlier version	可以退回到旧版本
+If the program fails to start twice after an update, it offers to bring back the previous version.	如果更新后程序连续两次无法启动，它会询问是否恢复上一个版本。
+A downloaded update is now compared with the one on GitHub: a damaged file is not installed.	下载的更新现在会与 GitHub 上的文件核对：损坏的文件不会被安装。
+Stations	电台
+Catalogue	目录
+Country	国家
+Genre	风格
+Name, genre or a link to a stream	名称、风格或流媒体链接
+All countries	所有国家
+All languages	所有语言
+Every station in the list was checked and plays	列表中的电台都已检查，可以播放
+Checking which ones play…	正在检查哪些可以播放…
+silent ones hidden: {0}	已隐藏无法播放的：{0}
+More stations	更多电台
+The station plays and is now one of yours.	电台可以播放，已加入我的电台。
+This link does not play.	此链接无法播放。
+Closed for your country	在你的国家不可用
+Unsupported format	不支持的格式
+No sound device	没有声音设备
+silent	无声
+Does not play right now	目前无法播放
+Empty. Mark a station with the heart.	空的。用爱心标记电台。
+The heart takes a station off the list	点爱心可从列表移除
+Choose a country	选择国家
+Choose the language of the stations	选择电台语言
+Choose a genre	选择风格
+All genres	所有风格
+Pop	流行
+Rock	摇滚
+Dance	舞曲
+Electronic	电子
+Hip hop	嘻哈
+Jazz	爵士
+Classical	古典
+Metal	金属
+The 80s	80年代
+The 90s	90年代
+Chillout	轻松
+News	新闻
+Talk	谈话
+Country music	乡村音乐
+Empty for now. Mark stations with the heart in the catalogue or get the popular ones of your country.	暂时为空。在目录中用爱心标记电台，或添加你所在国家的热门电台。
+A radio where every station plays	每个电台都能播放的收音机
+The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	电台列表直接在收音机上打开。选择国家、语言和风格，喜欢的用爱心标记。SlipStream会先检查每个电台，所以列表里只有能播放的。以前没有声音的AAC和HLS电台现在也能听了。
+Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	拖动标签来调整列的顺序。点一下可打开或关闭该列。旁边的屏幕立即变化。
+Not finished yet: they may be wrong or not work at all.	尚未完成：可能出错，也可能完全不工作。
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off.	把鼠标移到名称上，对应的组件会在屏幕上亮起。点击可打开它的设置。开关用来启用或关闭组件。
+Your screen	你的屏幕
+This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	组件在游戏里就是这样摆放的。直接点击其中一个：它会靠近，旁边出现它的设置。
+{0} of {1} on	已开启 {0} / {1}
+They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	会增加“轮胎”和 Safety Rating 组件、“踏板”里的弯道速度，以及四个标签页：“仪表”（手机或平板）、“灯光”（方向盘 LED）、“语音”（观察员和工程师）和“调校”。
+Drag the widgets right on the screen	直接在屏幕上拖动组件
+Window	窗口
+Reset	重置
+Change	更改
+Update	更新
+Settings folder	设置文件夹
+Paints folder	涂装文件夹
+Address for the phone	手机使用的地址
+How to connect	如何连接
+Wheel lights	方向盘灯光
+You	你
+Car on your left	左侧有车
+What is the gap behind?	后面差距多少？
+Two point five	两秒五
+How much fuel do we need?	需要加多少油？
+Take twenty-one litres	加二十一升
+A new settings window	全新的设置窗口
+The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	菜单现在就是标题：点一个词，页面就会滑入。屏幕同时显示你的所有组件：点其中一个，镜头就会飞近。一切动作都很流畅，窗口关闭时不会运行任何多余的东西。
+Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	就像 iRacing 里的涂装：图案、颜色、图片、形状和画笔，姓名和时间实时显示。也可以用 Photoshop 绘制，并以文件分享。在排行榜和相对位置页面查找“自制排行榜”。
+Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	排名表和相对时间表现在可以使用大号名次并突出你自己的行、玻璃面板，或用长条显示每辆车有多近。在组件页面的屏幕下方选择。
+Turn on the switch here and the Voice tab appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	在这里打开开关，菜单中就会出现“语音”标签页。要用工程师，请在那里下载一次语音识别（160 MB）并设置无线电按钮。
+Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	“设置”里有按钮，最多可退回到前三个版本。SlipStream 会下载所选版本并重新启动，同时保留一份设置副本。
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	整个程序现在还支持德语、法语、西班牙语、意大利语、葡萄牙语、荷兰语、波兰语、罗马尼亚语、中文和日语。可在“外观”里选择。
+Subscription	订阅功能
+This is part of the SlipStream subscription	这是 SlipStream 订阅的一部分
+All widgets and the spotter work without it. With the subscription this switches on at once, and your settings are kept.	所有小部件和观察员无需订阅即可使用。订阅后此功能会立即开启，你的设置会保留。
+Learn more	了解更多
+Pedals and tables update {0} times a second, the spotter always at the full rate	踏板和表格每秒更新 {0} 次，观察员始终以全速率运行
+You can draw and save without the subscription. Your own table shows up in the race with it.	无需订阅也可以绘制和保存。订阅后，你自己的表格会显示在比赛中。
+SlipStream subscription	SlipStream 订阅
+No key yet	还没有密钥
+Active, key …{0}	有效，密钥 …{0}
+Works without the internet until {0}.	在 {0} 之前无需联网即可使用。
+The internet is needed to check the key	需要联网才能检查密钥
+The subscription has ended	订阅已结束
+There is no such key. Copy the whole key from the letter.	没有这个密钥。请从邮件中完整复制。
+The key was not accepted: the subscription has ended or it is already used on other computers.	密钥未被接受：订阅已结束，或已在其他电脑上使用。
+No answer from the server. Check the internet and try again.	服务器没有响应。请检查网络后重试。
+This key belongs to another computer.	这个密钥属于另一台电脑。
+Enter the key	输入密钥
+The key came by e-mail after the payment. Paste the whole key here.	密钥会在付款后通过邮件发送。请在这里粘贴完整密钥。
+Unlink this computer	解绑这台电脑
+This frees a place, and the key can be entered on another computer.	这样会空出一个名额，密钥就可以在另一台电脑上输入。
+Unlink	解绑
+What the subscription includes	订阅包含的内容
+Delta with your own sectors	自定义分段的时间差
+Delta	时间差
+Split the lap into as many sectors as you want and see where you lose time.	把一圈分成你想要的段数，看看时间丢在哪里。
+Sectors	分段
+Number of sectors	分段数量
+From 2 to 12. The lap is split into parts of equal length. Change the number whenever you like, your record stays.	2 到 12 段。一圈会按长度平均分段。数量可以随时修改，纪录会保留。
+Compare with	对比对象
+Record	纪录
+Session	本节
+Best sectors	最佳分段
+Bar	差距条
+Predicted and possible lap	预计圈速和可能圈速
+Predicted: how this lap ends if you drive the rest like the lap you compare with. Possible: your best sectors added up.	预计：余下路段按对比圈的速度行驶时，本圈的最终成绩。可能：你的各段最佳成绩之和。
+predicted	预计
+possible	可能
+lap	单圈
+Reset the record of this track and car	清除这条赛道和这辆车的纪录
+Your best sector	你的最佳分段
+A delta with your own sectors	自定义分段的时间差
+Track map	赛道地图
+Map	地图
+Where every car is now. When iRacing stops sending one, it drives on as a pale ring roughly where it should be.	每辆车现在的位置。当 iRacing 不再发送某辆车时，它会以淡色圆环继续行驶在大致应在的位置。
+Number	车号
+Class position	组别名次
+Seconds to the cars next to you	与邻车的秒差
+To the car ahead of you and the one behind you on the road.	赛道上你前面和后面那辆车的差距。
+Show cars that vanished	显示消失的车辆
+A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	带 ~ 的淡色圆环表示“大约在这里”：位置按该车的速度推算。超过一圈多一点仍无消息就会消失。
+Mark cars that have stopped	标出停住的车辆
+iRacing does not give programs the outline of a track. SlipStream learns it on your first lap and shows the cars on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars.	iRacing 不向程序提供赛道轮廓。SlipStream 会在你的第一圈学会它，在此之前把车辆显示在圆环上。如果车辆经常消失，请在 iRacing 中把 Max Cars 设为 63：游戏只会向程序发送这么多车。
+Learn this track again	重新学习这条赛道
+Edge of the track	赛道边缘
+Pedals of your best lap	最快圈的踏板
+Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	曲线中的淡色线：你在最快的干净圈里，在同一位置如何使用油门和刹车。在这条赛道用这辆车跑完第一个完整圈后出现。实验功能。
+A map that also shows vanished cars	也能显示消失车辆的地图
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. SlipStream learns the outline of the track on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	所有车辆在赛道上平滑移动，号码互不遮挡，并显示旗帜和进站的车辆。当 iRacing 不再发送某辆车时，它会以带 ~ 的淡色圆环继续行驶在按其速度推算的大致位置。邻车旁标有秒差，停住的车会被圈出。SlipStream 在你的第一圈学会赛道轮廓。这是实验功能：先在这里打开开关，再打开列表底部的“地图”组件。
+Your best lap's pedals in Inputs	踏板组件中的最快圈踏板
+Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	淡色线显示你在最快的干净圈里，在同一位置如何使用油门和刹车。你马上就能看出现在哪里刹车更早。这是实验功能：先在这里打开开关，再在踏板组件设置中打开“最快圈的踏板”。
+Stint	单段
+Average pace	平均速度
+Your best clean lap on this track in this car since you turned this widget on.	自打开此组件以来，你在这条赛道用这辆车跑出的最快干净圈。
+The best clean lap of this session.	本节中最快的干净圈。
+The last clean lap. Laps through the pits, with an off-track or under a full-course caution are skipped.	最近的一个干净圈。进站、冲出赛道或全场黄旗下的圈会跳过。
+The optimal lap, put together from your best sectors.	由你的最快分段拼成的理想圈。
+The best clean lap since you last left the pits: the same tyres, similar fuel.	最近一次出站以来最快的干净圈：同一套轮胎，油量相近。
+The average of your latest clean laps, two to five of them. Shows whether you keep your pace in a long race.	你最近两到五个干净圈的平均值。能看出你在长距离比赛中是否保持速度。
+Big number	大号数字
+Whole lap	整圈
+This sector	本分段
+The other one goes to the right.	另一个显示在右侧。
+Waiting for a clean lap	等待一个干净圈
+Waiting for clean sectors	等待干净的分段
+Waiting for clean laps: {0} of {1}	等待干净圈：{0} / {1}
+Counting starts at the line	从起点线开始计时
+Pits: back on the next lap	进站：下一圈恢复
+Caution: back on the next lap	黄旗：下一圈恢复
+Switching while driving	驾驶中切换
+Wheel button: what to compare with	方向盘按键：与什么比较
+Wheel button: lap or sector	方向盘按键：整圈或分段
+Delta: what to compare with	时间差：与什么比较
+Delta: lap or sector	时间差：整圈或分段
+Time only	仅时间
+A bar like in iRacing: green to the right when you are faster, red to the left when slower. Or just one number with a plus or a minus.	与 iRacing 类似的条：更快时向右变绿，更慢时向左变红。或者只显示一个带正负号的数字。
+Waiting for a lap	等待一圈
+Pits	进站
+Caution	黄旗
+SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream 按车辆在一圈中的位置自行计时，可能与官方时间略有差异。冲出赛道、发生事故或经过维修通道的圈不会成为纪录。干地和湿地共用一个纪录：下雨时请与单段比较。进站或全场黄旗下的圈不作比较。
+A bar like in iRacing, or just one number with a plus or a minus. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	与 iRacing 类似的条，或者只显示一个带正负号的数字。可与你的纪录、本节或单段最快圈、上一圈、平均速度或理想圈比较，并把一圈分成 2 到 12 个分段。驾驶中可用按键或方向盘按键切换。拖动边缘，内容会按大小重新排列。没有可比较的圈时，组件会直接说明。这是实验功能：先在这里打开开关，再打开列表底部的“时间差”组件。
+Upright bars	竖条
+List	列表
+Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	竖条并排显示：更快时向上变绿，更慢时向下变红。列表从上到下排列。
+Size to fit the content	按内容调整大小
+Pull the widget by an edge or a corner: the bar, the number and the sectors rearrange themselves to fit the new size. When there is little room, the less important things are left out first.	拖动组件的边缘或角落：条形、数字和分段会按新的大小重新排列。空间不足时，先隐藏较不重要的内容。
+The flame is back	火焰回来了
+The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	连续天数又变简单了：一团火焰和连续的天数，不再有赛车。连续越久，火焰越大。天数和保护卡的计算方式不变。
+Soft lights	柔和灯光
+Lights come and go softly, and the next one in the row grows with the revs. Each is fully lit exactly at its moment.	灯光柔和地亮起和熄灭，下一颗灯随转速逐渐变亮。每颗灯都在准确的时刻完全点亮。
+When you are not driving	不驾驶时
+Animation	动画
+In the garage, in the session menu and in replays. Without iRacing the lights stay dark.	在车库、会话菜单和回放中显示。未运行 iRacing 时灯保持熄灭。
+Wave	波浪
+Rainbow	彩虹
+Twinkle	闪烁
+Breathing	呼吸
+Animation colour	动画颜色
+Not driving	未驾驶
+Main	主要
+Place and size	位置和大小
+Coordinates	坐标
+Move right over the game	直接在游戏画面上移动
+Move on the screen	在屏幕上移动
+Zoom in	放大
+A click on a widget opens its settings. Drag it to move it.	点击组件可打开它的设置。拖动可以移动它。
+To move the widget, just drag it.	拖动组件即可移动它。
+Drag the widget to move it. Pull a corner to resize it.	拖动组件可移动它，拉动角可改变大小。
+Show the demo	显示演示
+Hide the demo	隐藏演示
+Move over the game	在游戏上移动
+Lock in place	固定
+Hide all	全部隐藏
+Show all	全部显示
+More settings	更多设置
+Widgets in OBS	OBS 中的组件
+Off. It switches itself on when you copy a link.	已关闭。复制链接时会自动打开。
+Links for OBS	OBS 链接
+Press Copy next to the widget you need.	点击所需组件旁边的“复制”。
+In OBS: Sources, plus, Browser. Paste the link into the URL field.	在 OBS 中：来源、加号、浏览器。把链接粘贴到 URL 栏。
+Set the width to 1200 and the height to 900. The spare room is transparent.	宽度设为 1200，高度设为 900。多余的部分是透明的。
+The widget looks the same as in the program. It may be off on your own screen.	组件的外观与程序中相同。在你自己的屏幕上可以不显示。
+Connect the phone to the same Wi-Fi as the PC.	让手机和电脑连接同一个 Wi-Fi。
+Point the phone camera at the code and open the link.	用手机相机对准二维码，打开链接。
+If Windows asks about the network, tick Private networks and press Allow.	如果 Windows 询问网络，请选择“专用网络”并点击“允许”。
+Trading Paints site	Trading Paints 网站
+There is one monitor, so nothing to choose. After plugging in another one, press Find.	只有一台显示器，无需选择。接上另一台后，请点击“查找”。
+Switch on Download paints and you will see the rivals' cars in their own paint on track. The downloaded paints show up here.	打开“下载涂装”，你就能在赛道上看到对手赛车自己的涂装。下载的涂装会显示在这里。
+Join an iRacing session, and the paints of everyone in it show up here.	进入 iRacing 赛事后，这里会显示所有参赛者的涂装。
+Start and display	启动与显示
+Save the overlay colours under a name	将悬浮窗颜色命名保存
+Use the common ones	恢复通用颜色
+Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	“在游戏上移动”会在桌面上显示组件，你可以拖动它们。“全部隐藏”会立即收起它们。
+This is your screen. Drag the widgets, pull a corner to resize. The names under the screen turn them on and off.	这是你的屏幕。拖动组件可移动，拉动角可改变大小。屏幕下方的名称用来打开和关闭它们。
+Widgets: Tyres, Delta, Map, Safety Rating. Tabs: Dash, Lights, Voice, Setups. Also the corner speed in Inputs.	组件：轮胎、时间差、地图、Safety Rating。标签页：仪表、灯光、语音、调校。还有“踏板”里的弯道速度。
+Click a name to turn the widget on or off. Drag it on the screen to move it.	点击名称可打开或关闭组件。在屏幕上拖动可移动它。
+Colours of this window	本窗口的颜色
+Colours of the overlays	悬浮窗的颜色
+Asphalt	沥青路面
+Flags	旗帜
+The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	地图一角显示当前旗帜，停止车辆前的路段变为黄色；只向一辆车出示的旗帜显示在其号码旁。
+Text in the dot	圆点中的文字
+sec	秒
