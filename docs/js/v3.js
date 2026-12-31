@@ -11,7 +11,7 @@
 
   /* ---------- theme: the site and the overlays take the app's light or dark look ---------- */
   /* recordings from the real app (assets/rec): light or dark, Russian or English, loaded only when shown */
-  const recSrc = k => (window.SS_BASE || '') + 'assets/' + k + '-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + (lang() === 'en' ? '-en' : '') + '.webp';
+  const recSrc = k => (window.SS_BASE || '') + 'assets/' + k + '-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + (lang() === 'en' ? '-en' : '') + '.webp?v=403';
   function recSet(im) { const v = recSrc(im.dataset.rec); if (im.getAttribute('src') !== v) im.src = v; }
   function applyTheme() {
     const light = root.dataset.theme === 'light';
