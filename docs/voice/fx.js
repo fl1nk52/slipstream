@@ -1,21 +1,32 @@
-/* Voice changer: pitch and speed (WSOLA), a 7-band equaliser, density, robot.
+/* Voice changer: pitch, throat size and manner of speech (PSOLA, or WSOLA when only pitch and speed move),
+   a 7-band equaliser, density, robot. Characters are our own, not copies of real or cartoon voices.
    VoiceFX.render(Float32Array, fx) -> Promise<Float32Array>. The recording itself is never changed. */
 window.VoiceFX = (() => {
   const SR = 48000;
   const BANDS = [[100, 'Бас'], [250, 'Объём'], [500, 'Гул'], [1000, 'Центр'], [2200, 'Речь'], [4500, 'Звон'], [9000, 'Воздух']];
-  const flat = () => ({ eq: [0, 0, 0, 0, 0, 0, 0], pitch: 0, speed: 1, dense: 0, robot: 0 });
+  const flat = () => ({ eq: [0, 0, 0, 0, 0, 0, 0], aim: 0, pitch: 0, throat: 0, speed: 1, tone: 1, shake: 0, rasp: 0, dense: 0, robot: 0 });
+  /* aim: the character's own pitch in Hz (0: the speaker's), pitch and throat: semitones, tone: 0 flat, 1 as spoken, 2 exaggerated */
   const P = (name, o) => ({ name, fx: { ...flat(), ...o } });
   const PRESETS = [
     P('Как записано', {}),
-    P('Радиоведущий', { eq: [5, 3, -3, 0, 3, 3, 3], pitch: -1, dense: .7 }),
+    P('Радиоведущий', { eq: [5, 3, -3, 0, 3, 3, 3], pitch: -1, throat: -1, dense: .7 }),
     P('Чётко в бою', { eq: [-6, -3, -2, 2, 6, 4, 0], speed: 1.12, dense: .8 }),
-    P('Бас', { eq: [8, 5, 0, -1, 1, 0, -2], pitch: -3, dense: .5 }),
-    P('Громила', { eq: [9, 4, 0, 0, 3, 2, 0], pitch: -6, speed: .94, dense: .6 }),
-    P('Мультяшный', { eq: [-6, -2, 0, 2, 3, 2, 0], pitch: 6, speed: 1.08, dense: .3 }),
-    P('Робот', { eq: [0, 0, 2, 4, 3, 0, -4], pitch: -1, dense: .8, robot: .8 }),
+    P('Бас', { eq: [8, 5, 0, -1, 1, 0, -2], pitch: -3, throat: -3, dense: .5 }),
     P('Из-под шлема', { eq: [2, 5, 5, 0, -8, -12, -14], dense: .5 }),
   ];
-  const plain = fx => !fx.pitch && fx.speed === 1 && !fx.dense && !fx.robot && fx.eq.every(v => !v);
+  const C = (name, about, o) => ({ ...P(name, o), about });
+  const CHARS = [
+    C('Рестлер', 'Низкий, мощный, с напором', { eq: [7, 4, 0, 1, 4, 2, 0], aim: 88, throat: -2.5, speed: .98, tone: 1.35, rasp: .2, dense: .9 }),
+    C('Крутой мужик', 'Хриплый, спокойный, жёсткий', { eq: [3, 3, -2, 1, 4, 3, 1], aim: 96, throat: -1, speed: .96, tone: .55, rasp: .5, dense: .8 }),
+    C('Хохотун', 'Звонкий и смешливый', { eq: [-8, -4, 0, 3, 4, 2, 0], aim: 310, throat: 4, speed: 1.1, tone: 1.6, shake: .45, dense: .5 }),
+    C('Малыш', 'Маленький и писклявый', { eq: [-8, -3, 0, 2, 3, 2, 0], aim: 350, throat: 6.5, speed: 1.05, tone: 1.2, dense: .3 }),
+    C('Великан', 'Огромный и медленный', { eq: [9, 5, 0, 0, 5, 4, 0], aim: 66, throat: -5, speed: .88, tone: .9, dense: .7 }),
+    C('Тролль', 'Рычит на каждом слове', { eq: [5, 3, 1, 1, 4, 2, 0], aim: 78, throat: -3.5, speed: .95, tone: 1.2, rasp: .9, dense: .8 }),
+    C('Дед', 'Голос дрожит', { eq: [-4, 0, 2, 3, 2, 0, -4], aim: 150, throat: 1, speed: .9, tone: 1.2, shake: .8, rasp: .3, dense: .4 }),
+    C('Дроид', 'Ровный, без эмоций', { eq: [-3, 0, 2, 4, 3, 0, -4], aim: 130, throat: 1, tone: 0, dense: .8, robot: .35 }),
+  ];
+  const psola = fx => fx.aim || fx.throat !== fx.pitch || fx.tone !== 1 || fx.shake || fx.rasp;
+  const plain = fx => !psola(fx) && !fx.pitch && fx.speed === 1 && !fx.dense && !fx.robot && fx.eq.every(v => !v);
 
   /* longer or shorter without changing the pitch: overlapping pieces placed where the wave continues best */
   function stretch(x, k) {
@@ -36,6 +47,49 @@ window.VoiceFX = (() => {
     if (r === 1) return x; const y = new Float32Array(Math.floor(x.length / r));
     for (let i = 0; i < y.length; i++) { const p = i * r, j = p | 0, f = p - j; y[i] = x[j] * (1 - f) + (j + 1 < x.length ? x[j + 1] : 0) * f; } return y;
   }
+  /* pitch of the voice every 10 ms, 0 where there is none (s, sh, silence) */
+  function track(x) {
+    const D = 6, n = Math.floor(x.length / D), d = new Float32Array(n), R = SR / D, W = 240, L0 = Math.floor(R / 420), L1 = Math.ceil(R / 65), out = [];
+    for (let i = 0; i < n; i++) { let v = 0; for (let j = 0; j < D; j++) v += x[i * D + j]; d[i] = v / D; }
+    for (let k = 0; k < 3; k++) for (let i = 0; i + 3 < n; i++) d[i] = (d[i] + d[i + 1] + d[i + 2] + d[i + 3]) / 4;   // only the low part, so a peak between two samples is not missed
+    let top = 0; for (const v of d) top = Math.max(top, Math.abs(v));
+    for (let p = 0; p < n; p += 80) {
+      const s = Math.max(0, Math.min(n - W - L1, p - (W + L1 >> 1))), c = new Float32Array(L1 + 2); let e0 = 0; if (s < 0 || n < W + L1) { out.push(0); continue; }
+      for (let i = 0; i < W; i++) e0 += d[s + i] ** 2; let best = 0;
+      for (let l = L0; l <= L1; l++) { let a = 0, e = 0; for (let i = 0; i < W; i++) { a += d[s + i] * d[s + i + l]; e += d[s + i + l] ** 2; } c[l] = a / Math.sqrt(e0 * e + 1e-9); if (c[l] > best) best = c[l]; }
+      if (best < .55 || Math.sqrt(e0 / W) < top * .03) { out.push(0); continue; }
+      let l = L0; while (c[l] < best * .87 || c[l] < c[l + 1]) l++;          // the first good peak, so the octave is right
+      const y0 = c[l - 1] || c[l], y2 = c[l + 1] || c[l], q = y0 - 2 * c[l] + y2; out.push(R / (l + (q ? (y0 - y2) / (2 * q) : 0)));
+    }
+    const m = out.map((v, i) => { const w = out.slice(Math.max(0, i - 2), i + 3).sort((a, b) => a - b); return v ? w[w.length >> 1] || v : 0; });
+    return m;
+  }
+  const median = l => { const v = l.filter(Boolean).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : 0; };
+  /* cuts the voice into single beats of the vocal cords and lays them out again: spacing gives the pitch, stretching a beat gives the throat */
+  function character(x, fx) {
+    const f0 = track(x), mid = median(f0), at = i => f0[Math.max(0, Math.min(f0.length - 1, Math.round(i / 480)))] || 0, marks = [];
+    let sign = 0; for (const v of x) sign += v ** 3; sign = sign < 0 ? -1 : 1;
+    for (let i = 0; i < x.length;) {
+      const f = at(i), T = f ? SR / f : 360; let m = i;
+      if (f) { let b = -Infinity; const a = marks.length ? i - T * .2 : i, z = marks.length ? i + T * .2 : i + T; for (let k = Math.max(0, a | 0); k < z && k < x.length; k++) if (x[k] * sign > b) { b = x[k] * sign; m = k; } }
+      if (marks.length && m <= marks.at(-1).m) m = marks.at(-1).m + (T >> 1) + 1; marks.push({ m, T, v: !!f }); i = m + T;
+    }
+    let base = mid && fx.aim ? fx.aim / mid : 1; base = Math.max(.4, Math.min(3.6, base)) * 2 ** (fx.pitch / 12);
+    const k = 2 ** (fx.throat / 12), n = Math.round(x.length / fx.speed), y = new Float32Array(n + 4000), sum = new Float32Array(n + 4000); let j = 0, odd = 0, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;
+    for (let t = 0; t < n;) {
+      const src = t * fx.speed; while (j + 1 < marks.length && Math.abs(marks[j + 1].m - src) <= Math.abs(marks[j].m - src)) j++;
+      const g = marks[j]; let step = g.T, amp = 1;
+      if (g.v) {
+        const f = SR / g.T, vib = 1 + .06 * fx.shake * Math.sin(2 * Math.PI * 6.8 * t / SR), hz = Math.max(45, Math.min(700, mid * (f / mid) ** fx.tone * base * vib)); step = SR / hz * (1 + rnd() * .09 * fx.rasp);
+        odd ^= 1; if (odd) amp = 1 - .6 * fx.rasp;
+        amp *= 1 - .22 * fx.shake * (1 + Math.sin(2 * Math.PI * 6.8 * t / SR)) / 2;
+      }
+      const h = g.v ? Math.min(g.T / k, step * 1.6) : g.T; const c = Math.round(t);
+      for (let i = Math.max(-c, Math.ceil(-h)); i <= h; i++) { const w = .5 + .5 * Math.cos(Math.PI * i / h), p = g.m + i * k, q = Math.floor(p), z = p - q; if (q < 0 || q + 1 >= x.length || c + i >= y.length) continue; y[c + i] += (x[q] * (1 - z) + x[q + 1] * z) * w * amp; sum[c + i] += w; }
+      t += step;
+    }
+    for (let i = 0; i < n; i++) if (sum[i] > 1) y[i] /= sum[i]; return y.slice(0, n);
+  }
   function filters(c, eq) {
     return BANDS.map(([f], i) => { const b = c.createBiquadFilter(); b.type = i === 0 ? 'lowshelf' : i === 6 ? 'highshelf' : 'peaking'; b.frequency.value = i === 0 ? 150 : i === 6 ? 7000 : f; b.Q.value = 1.1; b.gain.value = eq[i]; return b; });
   }
@@ -48,7 +102,8 @@ window.VoiceFX = (() => {
   }
   async function render(x, fx) {
     if (plain(fx)) return x;
-    const r = 2 ** (fx.pitch / 12); x = resample(stretch(x, r / fx.speed), r);
+    if (psola(fx)) x = character(x, fx); else { const r = 2 ** (fx.pitch / 12); x = resample(stretch(x, r / fx.speed), r); }
+    x = Float32Array.from(x, (v, i) => v * Math.min(1, i / 240, (x.length - 1 - i) / 480));   // no click where the stretched sound is cut
     const c = new OfflineAudioContext(1, x.length + 1200, SR), b = c.createBuffer(1, x.length, SR), s = c.createBufferSource(); b.getChannelData(0).set(x); s.buffer = b;
     let n = s; for (const f of filters(c, fx.eq)) { n.connect(f); n = f; }
     if (fx.robot) {
@@ -63,5 +118,5 @@ window.VoiceFX = (() => {
     const c = new OfflineAudioContext(1, 1, SR), f = Float32Array.from(freqs), m = new Float32Array(f.length), p = new Float32Array(f.length), sum = new Float32Array(f.length);
     for (const b of filters(c, eq)) { b.getFrequencyResponse(f, m, p); m.forEach((v, i) => sum[i] += 20 * Math.log10(v)); } return sum;
   }
-  return { BANDS, PRESETS, flat, plain, render, curve };
+  return { BANDS, PRESETS, CHARS, resample, track, median, flat, plain, render, curve };
 })();

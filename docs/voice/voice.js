@@ -78,16 +78,16 @@ function refresh(p) { const o = $('list').querySelector('[data-id="' + p.id + '"
 function go(i) { cur = (i + all.length) % all.length; store.set('cur-' + role, all[cur].id); drawStage(); }
 
 /* ---------- microphone ---------- */
-let lastId = null, ctx = null, stream = null, st = null, noise = .003, nextT = 0;
+let lastId = null, ctx = null, micCtx = null, stream = null, st = null, noise = .003, nextT = 0;
 async function mic() {
   if (stream && stream.active) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'NoMic' };
   stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, autoGainControl: false, noiseSuppression: $('denoise').checked, channelCount: 1, ...($('micSel').value ? { deviceId: { exact: $('micSel').value } } : {}) } });
-  ctx = ctx || new AudioContext({ sampleRate: SR }); await ctx.resume(); micList();
-  const src = ctx.createMediaStreamSource(stream), mute = ctx.createGain(); mute.gain.value = 0; mute.connect(ctx.destination);
+  micCtx = micCtx || new AudioContext(); await micCtx.resume(); micList();
+  const src = micCtx.createMediaStreamSource(stream), mute = micCtx.createGain(); mute.gain.value = 0; mute.connect(micCtx.destination);
   let tap;
-  try { await ctx.audioWorklet.addModule('worklet.js'); tap = new AudioWorkletNode(ctx, 'tap'); tap.port.onmessage = e => block(e.data); }
-  catch (e) { tap = ctx.createScriptProcessor(1024, 1, 1); tap.onaudioprocess = e => block(e.inputBuffer.getChannelData(0).slice()); }
+  try { await micCtx.audioWorklet.addModule('worklet.js'); tap = new AudioWorkletNode(micCtx, 'tap'); tap.port.onmessage = e => block(e.data); }
+  catch (e) { tap = micCtx.createScriptProcessor(1024, 1, 1); tap.onaudioprocess = e => block(e.inputBuffer.getChannelData(0).slice()); }
   src.connect(tap); tap.connect(mute);
   let awake = null; try { awake = await navigator.wakeLock.request('screen'); } catch (e) {}
   const s = stream; s.stop = () => { if (awake) awake.release().catch(() => {}); src.disconnect(); tap.disconnect(); s.getTracks().forEach(t => t.stop()); };
@@ -120,7 +120,7 @@ function block(b) {
   if (st.quiet > 32 || st.buf.length > 560) finish();            // 0.7 s of silence, or 12 s in all
 }
 function finish() {
-  const s = st; if (!s) return; const p = all[cur], pcm = s.on ? clean(join(s.buf)) : null;
+  const s = st; if (!s) return; const p = all[cur], pcm = s.on ? clean(VoiceFX.resample(join(s.buf), micCtx.sampleRate / SR)) : null;
   if (!pcm) { stopRec(); say('Ничего не записалось. Попробуй ещё раз.', true); return; }
   const clip = s.peak > .985; addTake(p, pcm, clip);
   const cont = $('auto').checked && !clip, left = all.findIndex((q, i) => i > cur && !has(q));
@@ -190,7 +190,8 @@ async function playSeq(list, done) {
 }
 
 /* ---------- equaliser: the settings are for the whole pack, the recordings stay as they were ---------- */
-let fx = Object.assign(VoiceFX.flat(), store.get('fx', {})), bypass = false; const cache = new WeakMap();
+const was = store.get('fx', {}); if (was.throat === undefined) was.throat = was.pitch || 0;   // settings saved before the throat had its own knob
+let fx = Object.assign(VoiceFX.flat(), was), bypass = false; const cache = new WeakMap();
 const NONE = VoiceFX.flat();
 function raw(t) { const [a, b] = span(t), n = b - a, f = 240, y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = t.pcm[a + i] / 32768 * Math.min(1, i / f, (n - 1 - i) / f); return y; }
 async function ready(t, all = false) {
@@ -204,10 +205,12 @@ function loopStop() { loopN++; clearTimeout(loopT); if (loop) { try { loop.src.s
 async function loopPlay() {
   const t = sample(); if (!t) return; const n = ++loopN; audio(); const v = await ready(t); if (n !== loopN) return;
   const gap = SR * .45 | 0, b = ctx.createBuffer(1, v.length + gap, SR); b.getChannelData(0).set(v);
-  const out = ctx.createGain(), src = ctx.createBufferSource(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75; src.buffer = b; src.loop = true; src.connect(an); src.connect($('radio').checked ? radioIn(out) : out); out.connect(ctx.destination);
-  const now = ctx.currentTime, old = loop, pos = old ? (now - old.t0) % old.len / old.len * b.duration : 0;
-  if (old) { try { old.src.stop(); } catch (e) {} old.out.disconnect(); }
-  src.start(now, pos); loop = { src, out, an, t0: now - pos, len: b.duration }; $('fxPlay').textContent = 'Остановить'; if (!old) meter();
+  const out = ctx.createGain(), src = ctx.createBufferSource(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75; src.buffer = b; src.loop = true; out.connect(ctx.destination);
+  const fade = ctx.createGain(); src.connect(fade); fade.connect(an); fade.connect($('radio').checked ? radioIn(out) : out);
+  const now = ctx.currentTime + .005, old = loop, pos = old ? (now - old.t0) % old.len / old.len * b.duration : 0;
+  fade.gain.setValueAtTime(0, now); fade.gain.linearRampToValueAtTime(1, now + .02);
+  if (old) { old.fade.gain.cancelScheduledValues(now); old.fade.gain.setValueAtTime(1, now); old.fade.gain.linearRampToValueAtTime(0, now + .02); try { old.src.stop(now + .03); } catch (e) {} setTimeout(() => old.out.disconnect(), 120); }
+  src.start(now, pos); loop = { src, out, an, fade, t0: now - pos, len: b.duration }; $('fxPlay').textContent = 'Остановить'; if (!old) meter();
 }
 const reloop = () => { if (!loop) return; clearTimeout(loopT); loopT = setTimeout(loopPlay, 60); };
 function fxSet(part) { Object.assign(fx, part); store.set('fx', fx); if (bypass) { bypass = false; } drawFx(); reloop(); }
@@ -220,18 +223,21 @@ const dots = VoiceFX.BANDS.map(([f, name], i) => {
   const o = svg('g', { class: 'dot', tabindex: 0, role: 'slider', 'aria-label': name + ', ' + f + ' Гц', 'aria-valuemin': -15, 'aria-valuemax': 15 }, g); svg('circle', { r: 24, class: 'hit' }, o); svg('circle', { r: 10 }, o);
   const put = v => { const eq = fx.eq.slice(); eq[i] = Math.max(-15, Math.min(15, Math.round(v * 2) / 2)); fxSet({ eq }); };
   let drag = null;
-  o.onpointerdown = e => { e.preventDefault(); o.focus(); drag = e.clientY - gy(fx.eq[i]) * g.getBoundingClientRect().height / GH; o.setPointerCapture(e.pointerId); };
+  o.onpointerdown = e => { e.preventDefault(); o.focus({ preventScroll: true }); drag = e.clientY - gy(fx.eq[i]) * g.getBoundingClientRect().height / GH; o.setPointerCapture(e.pointerId); };
   o.onpointermove = e => { if (drag !== null) { const k = g.getBoundingClientRect().height / GH; put((GH / 2 - (e.clientY - drag) / k) / (GH / 2 - 14) * DB); } };
   o.onpointerup = o.onpointercancel = () => drag = null; o.ondblclick = () => put(0);
+  o.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // the page must not scroll under the finger
   o.onkeydown = e => { const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); put(fx.eq[i] + d); } else if (e.key === '0' || e.key === 'Home') { e.preventDefault(); put(0); } };
   return o;
 });
-const KN = [['pitch', 'Высота', -8, 8, .5, v => v ? (v > 0 ? '+' : '−') + String(Math.abs(v)).replace('.', ',') : '0'], ['speed', 'Скорость', .7, 1.5, .02, v => Math.round(v * 100) + '%'], ['dense', 'Плотность', 0, 1, .05, v => Math.round(v * 100) + '%'], ['robot', 'Робот', 0, 1, .05, v => Math.round(v * 100) + '%']];
+const semi = v => v ? (v > 0 ? '+' : '−') + String(Math.abs(v)).replace('.', ',') : '0', pc = v => Math.round(v * 100) + '%';
+const KN = [['pitch', 'Высота', -12, 12, .5, semi], ['throat', 'Тембр', -8, 8, .5, semi], ['speed', 'Скорость', .7, 1.5, .02, v => Math.round(v * 100) + '%'], ['tone', 'Интонация', 0, 2, .05, pc], ['shake', 'Дрожь', 0, 1, .05, pc], ['rasp', 'Хрип', 0, 1, .05, pc], ['dense', 'Плотность', 0, 1, .05, v => Math.round(v * 100) + '%'], ['robot', 'Робот', 0, 1, .05, v => Math.round(v * 100) + '%']];
 const knobs = KN.map(([k, name, a, b, step, show]) => {
   const l = el('label', name + ' '), v = el('output'), i = el('input'); i.type = 'range'; i.id = 'fx-' + k; i.min = a; i.max = b; i.step = step; i.oninput = () => fxSet({ [k]: +i.value }); l.append(v, i); $('knobs').append(l);
   return () => { i.value = fx[k]; v.textContent = show(fx[k]); };
 });
-VoiceFX.PRESETS.forEach(p => { const b = el('button', p.name); b.onclick = () => { fxSet(JSON.parse(JSON.stringify(p.fx))); if (!loop) loopPlay(); }; $('presets').append(b); });
+const looks = [[VoiceFX.CHARS, $('chars')], [VoiceFX.PRESETS, $('presets')]];
+for (const [l, box] of looks) l.forEach(p => { const b = el('button', p.name); if (p.about) b.append(el('span', p.about)); b.onclick = () => { fxSet(JSON.parse(JSON.stringify(p.fx))); if (!loop) { stopRec(); stopPlay(); loopPlay(); } }; box.append(b); });
 function drawFx() {
   gw = g.clientWidth || gw || 600; g.setAttribute('viewBox', '0 0 ' + gw + ' ' + GH);
   const c = VoiceFX.curve(fx.eq, freqs), d = freqs.map((f, i) => (i ? 'L' : 'M') + gx(f).toFixed(1) + ',' + gy(Math.max(-DB, Math.min(DB, c[i]))).toFixed(1)).join('');
@@ -239,12 +245,12 @@ function drawFx() {
   dots.forEach((o, i) => { o.setAttribute('transform', 'translate(' + gx(VoiceFX.BANDS[i][0]).toFixed(1) + ',' + gy(fx.eq[i]).toFixed(1) + ')'); o.setAttribute('aria-valuenow', fx.eq[i]); });
   $('bands').replaceChildren(...VoiceFX.BANDS.map(([f, name], i) => { const s = el('span', name); s.style.left = gx(f) / gw * 100 + '%'; s.append(el('b', fx.eq[i] ? (fx.eq[i] > 0 ? '+' : '−') + String(Math.abs(fx.eq[i])).replace('.', ',') : '0')); return s; }));
   knobs.forEach(f => f()); const now = JSON.stringify(fx);
-  [...$('presets').children].forEach((b, i) => b.setAttribute('aria-pressed', now === JSON.stringify(VoiceFX.PRESETS[i].fx)));
+  for (const [l, box] of looks) [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', now === JSON.stringify(l[i].fx)));
   $('fxCmp').setAttribute('aria-pressed', bypass); $('fxCmp').disabled = VoiceFX.plain(fx); g.classList.toggle('off', bypass); fxHint();
 }
 function fxHint() {
   const t = sample(); $('fxPlay').disabled = !t;
-  $('fxMsg').textContent = !t ? 'Запиши хотя бы одну фразу, и здесь можно будет менять её голос.' : t.baked ? 'Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.' : bypass ? 'Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.' : $('radio').checked && fx.eq.some((v, i) => v && (i < 2 || i > 4)) ? 'Через рацию баса и верхов почти не слышно. Выключи её, чтобы услышать разницу.' : 'Тяни точки вверх и вниз. Настройка действует на весь пак, сами записи не портятся.';
+  $('fxMsg').textContent = !t ? 'Запиши хотя бы одну фразу, и здесь можно будет менять её голос.' : t.baked ? 'Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.' : bypass ? 'Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.' : $('radio').checked && fx.eq.some((v, i) => v && (i < 2 || i > 4)) ? 'Через рацию баса и верхов почти не слышно. Выключи её, чтобы услышать разницу.' : 'Настройка действует на весь пак, сами записи не портятся.';
 }
 function meter() {
   if (!loop) { gSpec.setAttribute('d', ''); return; }
@@ -271,6 +277,7 @@ function drawCut() {
     svg('rect', { x: -22, y: 0, width: 44, height: 64, class: 'hit' }, h); svg('rect', { x: side === 'a' ? 0 : -5, y: 0, width: 5, height: 64, rx: 2 }, h);
     const move = v => { const [x, y] = span(t), min = Math.min(n, SR * .08); if (side === 'a') t.a = Math.round(Math.max(0, Math.min(y - min, v))); else t.b = Math.round(Math.min(n, Math.max(x + min, v))); };
     const done = () => { keep(key(p)); const r = $('list').querySelector('[data-id="' + p.id + '"]'); if (r) { r.replaceWith(rowFor(p)); $('list').querySelector('[data-id="' + p.id + '"]').classList.add('cur'); } drawCut(); };
+    h.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
     h.onpointerdown = e => {
       e.preventDefault(); const box = s.getBoundingClientRect();
       const mv = ev => { move((ev.clientX - box.left) / box.width * n); h.setAttribute('transform', 'translate(' + (side === 'a' ? span(t)[0] : span(t)[1]) / n * cutW + ',0)'); };
@@ -362,6 +369,7 @@ async function openPack(file) {
       if (l.length) { takes[p.id] = l; keep(p.id); n++; }
     }
     if (!$('name').value && j.name) { $('name').value = String(j.name).slice(0, 40); store.set('name', $('name').value); }
+    if (j.fx && VoiceFX.plain(fx)) { const f0 = VoiceFX.flat(); for (const k in f0) if (k === 'eq' ? Array.isArray(j.fx.eq) && j.fx.eq.length === 7 && j.fx.eq.every(Number.isFinite) : Number.isFinite(j.fx[k])) f0[k] = j.fx[k]; fxSet(f0); }
     drawList(); $('outMsg').textContent = n ? 'Из пака добавлено: ' + n + ' ' + plural(n, 'фраза', 'фразы', 'фраз') + '. То, что уже было записано здесь, не тронуто.' : 'Новых фраз в паке нет: всё это уже записано здесь.';
   } catch (e) { $('outMsg').textContent = 'Это не похоже на пак голосов. Нужен zip, скачанный с этой страницы.'; }
 }

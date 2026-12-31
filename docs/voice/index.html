@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Запись голоса инженера</title>
-<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, the voice can be changed with an equaliser, pitch, speed and ready presets, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
+<meta name="claude:search" content="Voice pack recorder for a racing engineer and spotter in Russian. The page shows big subtitles, the person reads them into the microphone, each take is cut and levelled in the browser, the voice can be changed with an equaliser, pitch, speed and ready characters such as a wrestler, a giggling cartoon or a giant, then the pack is saved as a zip of audio files. Voice booth, teleprompter, audio recorder, dark and light look.">
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=4">
+<link rel="stylesheet" href="voice.css?v=5">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -56,7 +56,10 @@
     </div>
   </section>
 
-  <section class="fx" aria-label="Эквалайзер">
+  <section class="fx" aria-label="Каверы голоса и эквалайзер">
+    <h2>Каверы голоса</h2>
+    <p>Говоришь сам, а звучит персонаж. Нажми на любого и послушай свою фразу.</p>
+    <div class="chars" id="chars" role="group" aria-label="Персонажи"></div>
     <h2>Эквалайзер</h2>
     <div class="alts" id="presets" role="group" aria-label="Готовые голоса"></div>
     <div class="graph"><svg id="eq" role="group" aria-label="Частоты"></svg><div class="bands" id="bands" aria-hidden="true"></div></div>
@@ -80,7 +83,7 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=4"></script>
-<script src="voice.js?v=4"></script>
+<script src="fx.js?v=5"></script>
+<script src="voice.js?v=5"></script>
 </body>
 </html>
