@@ -8,6 +8,7 @@ html[data-theme="light"] { --bg: #DFE0E2; --card: #F4F4F5; --hov: #CFD0D3; --k: 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--uif); overflow-x: clip; }
+.wait body { visibility: hidden; }
 button, input, select { font: inherit; color: inherit; }
 button { min-height: 46px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--hov); cursor: pointer; }
 button:hover:not(:disabled) { background: var(--k); }
@@ -18,6 +19,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px max(16px, 3vw); }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 22px; }
+header select { min-height: 46px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--card); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .m1 { fill: var(--ink); } .m2 { fill: var(--k); }
 
 .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: var(--card); border-radius: 6px; }

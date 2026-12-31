@@ -8,11 +8,27 @@
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=11">
+<link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/voice/?lang=ru">
+<link rel="alternate" hreflang="en" href="https://slipstream-overlay.com/voice/?lang=en">
+<link rel="alternate" hreflang="de" href="https://slipstream-overlay.com/voice/?lang=de">
+<link rel="alternate" hreflang="es" href="https://slipstream-overlay.com/voice/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://slipstream-overlay.com/voice/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://slipstream-overlay.com/voice/?lang=it">
+<link rel="alternate" hreflang="pt" href="https://slipstream-overlay.com/voice/?lang=pt">
+<link rel="alternate" hreflang="nl" href="https://slipstream-overlay.com/voice/?lang=nl">
+<link rel="alternate" hreflang="zh-Hans" href="https://slipstream-overlay.com/voice/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://slipstream-overlay.com/voice/?lang=tw">
+<link rel="alternate" hreflang="ja" href="https://slipstream-overlay.com/voice/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://slipstream-overlay.com/voice/?lang=ko">
+<link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/voice/">
+<link rel="stylesheet" href="voice.css?v=12">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
-  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // the text is replaced for other languages: do not flash the Russian one
+  document.documentElement.classList.add('wait'); setTimeout(() => document.documentElement.classList.remove('wait'), 3000); }
 </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3998487507822384" crossorigin="anonymous" id="adsjs"></script>
 </head>
 <body>
 <header>
@@ -20,6 +36,7 @@
     <svg viewBox="0 0 24 22" width="26" height="24" aria-hidden="true"><path d="M7,1 H24 L22,6 H5 Z" class="m2"/><path d="M4.5,8.5 H21.5 L19.5,13.5 H2.5 Z" class="m1"/><path d="M2,16 H16.5 L14.5,21 H0 Z" class="m2"/></svg>
     <span>SlipStream</span>
   </a>
+  <select id="lang" aria-label="Язык / Language"></select>
 </header>
 
 <div class="page">
@@ -87,7 +104,7 @@
     <ol>
       <li><b>Запиши</b>Читай крупный текст в микрофон. Хватит и пары десятков фраз: отметь «Только главное», и останутся самые нужные.</li>
       <li><b>Настрой</b>Поправь звук эквалайзером или выбери персонажа. Настройка ложится сразу на весь пак.</li>
-      <li><b>Скачай</b>Получится один файл zip. Открой в SlipStream вкладку «Голос» и добавь его туда.</li>
+      <li><b>Скачай</b>Получится один файл zip. Открой в SlipStream вкладку «Голос» и добавь его туда. Вкладка появится в версии 2.10.0.</li>
     </ol>
   </section>
 
@@ -109,7 +126,7 @@
     <details><summary><b>Можно остановиться и продолжить завтра?</b></summary><p>Да, записи останутся в этом браузере на этом устройстве. Если почистить данные браузера, они пропадут, поэтому скачивай пак время от времени. С него можно продолжить и на другом устройстве: кнопка «Продолжить свой пак».</p></details>
     <details><summary><b>Как записать чище?</b></summary><p>Держи микрофон на ладонь от рта, выключи музыку и вентилятор. Говори чуть громче обычного: в гонке шумно. Если слышен гул комнаты, включи «Убирать шум комнаты».</p></details>
     <details><summary><b>Можно дать пак другу?</b></summary><p>Да, это обычный файл: отправь его, и друг добавит его у себя. Записывай свой голос или голос человека, который согласен.</p></details>
-    <details id="privacy"><summary><b>Что с моими данными?</b></summary><p>Записи и настройки хранятся только в твоём браузере. На сервер они не отправляются, регистрации нет.</p><p>На странице может быть реклама Google. Google и его партнёры используют файлы cookie, чтобы показывать рекламу с учётом прошлых посещений этого и других сайтов. Отключить это можно в <a href="https://adssettings.google.com" target="_blank" rel="noopener">настройках рекламы Google</a>. Подробнее: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">как Google использует данные</a>. К микрофону и записям реклама доступа не имеет.</p></details>
+    <details id="privacy"><summary><b>Что с моими данными?</b></summary><p>Записи и настройки хранятся только в твоём браузере. На сервер они не отправляются, регистрации нет.</p><p>На странице может быть реклама Google. Google и его партнёры используют файлы cookie, чтобы показывать рекламу с учётом прошлых посещений этого и других сайтов. К микрофону и записям реклама доступа не имеет.</p><p class="links"><a href="https://adssettings.google.com" target="_blank" rel="noopener">Отключить персональную рекламу</a><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Как Google использует данные</a></p></details>
   </section>
 
   <aside class="adm" id="adB" hidden></aside>
@@ -117,7 +134,7 @@
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="fx.js?v=11"></script>
-<script src="voice.js?v=11"></script>
+<script src="fx.js?v=12"></script>
+<script src="voice.js?v=12"></script>
 </body>
 </html>
