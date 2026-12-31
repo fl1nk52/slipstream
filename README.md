@@ -25,11 +25,44 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/overview-light.webp"><img src="screenshots/w2/overview-dark.webp" width="900" alt="SlipStream в игре"></picture><br><sub>Так SlipStream выглядит в игре: все виджеты живые, сняты из самой программы</sub></p>
 
+### Новое в 3.0
+Функции с пометкой «экспериментально» работают, но ещё дорабатываются. Они включаются внизу страницы «Настройки».
+
+<h3 align="center">Споттер и инженер, которые говорят <sup>экспериментально</sup></h3>
+<p align="center">Споттер говорит, кто слева и справа, про стоящую машину впереди, флаги, позиции, топливо и пит. Ты выбираешь, о чём ему говорить. Инженера можно спросить самому: зажми кнопку на руле и спроси про топливо, отрыв или круги соперника. Речь распознаётся на твоём компьютере и никуда не отправляется. Звучат записи живых людей: <a href="https://slipstream-overlay.com/voice/">запиши голос сам или попроси друга</a>, на любом из 12 языков. Вопросы инженеру пока только по-русски.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/voice-light.webp"><img src="screenshots/w2/voice-dark.webp" width="900" alt="Голос"></picture></p>
+
+<h3 align="center">Приборка на телефоне и планшете <sup>экспериментально</sup></h3>
+<p align="center">Своя приборка или приборка твоей машины со всеми страницами и экраном пит-лимитера. Страницы листаются кнопками на руле. Подключение по кабелю или по Wi-Fi.</p>
+<p align="center"><img src="screenshots/w2/dash.webp" width="760" alt="Приборка на телефоне"></p>
+
+<h3 align="center">Карта трассы <sup>экспериментально</sup></h3>
+<p align="center">Где сейчас каждая машина: номера в кружках, цвета классов, флаги, кто в боксах и секунды до соседей. Контуры 214 трасс iRacing уже внутри, остальные программа запоминает за первый круг.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/map-light.webp"><img src="screenshots/w2/map-dark.webp" alt="Карта трассы"></picture></p>
+
+<h3 align="center">Дельта <sup>экспериментально</sup></h3>
+<p align="center">Полоса, цифра и плашка с секторами: три отдельных оверлея, каждый на своём месте. Секторов столько, сколько хочешь. Сравнение с рекордом, лучшим кругом сессии или стинта, прошлым кругом, темпом или идеальным кругом.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/delta-light.webp"><img src="screenshots/w2/delta-dark.webp" alt="Дельта"></picture></p>
+
+<h3 align="center">Свой лидерборд</h3>
+<p align="center">Раскрась таблицу как ливрею: узоры, цвета, картинки, фигуры и кисть. Имена и времена подставляет программа. Рисовать можно и в Photoshop.</p>
+<p align="center"><img src="screenshots/w2/leaderboard.webp" width="900" alt="Редактор лидерборда"></p>
+
+<h3 align="center">Подсветка руля <sup>экспериментально</sup></h3>
+<p align="center">Диоды показывают обороты, флаги, пит-лимитер, машину сбоку, ABS, TC и топливо. Fanatec, Moza, Simucube, Simagic, Asetek, Logitech, Thrustmaster и самодельные устройства.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/leds-light.webp"><img src="screenshots/w2/leds-dark.webp" width="900" alt="Подсветка руля"></picture></p>
+
+<h3 align="center">Подсказка сетапа <sup>экспериментально</sup></h3>
+<p align="center">Отметь, какой сетап для дождя, квалификации или длинной гонки. В гараже SlipStream покажет нужный.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/setups-light.webp"><img src="screenshots/w2/setups-dark.webp" width="900" alt="Сетапы"></picture></p>
+
+Ещё в 3.0: педали лучшего круга поверх твоих и скорость в повороте в «Инпутах», калькулятор Safety Rating (всё это экспериментально), возврат на прежнюю версию кнопкой в «Обновлениях». Полный список в [описании релиза](https://github.com/fl1nk52/slipstream/releases/tag/v3.0.0).
+
 ### Виджеты
 Каждый виджет ниже снят из самой программы на демо-гонке. Светлая или тёмная версия показывается по теме твоего GitHub.
 
 <h3 align="center">Таблица</h3>
-<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, темп за последние 3/5/10 чистых кругов, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. Внизу твой прогноз iRating после гонки, например «iRating 2540 (+67)»; дельты соперников можно скрыть. Четыре стиля таблицы: Классика, Карточки, Эфир и Линии.</p>
+<p align="center">Позиции, +/- от старта, номер, флаг, имя, логотип марки, лицензия, iRating и прогноз iRating после гонки, отставание, интервал, «ко мне» с трендом, лучший и последний круг, темп за последние 3/5/10 чистых кругов, стинт, пит, флаги. Мультикласс отдельными блоками, SOF и число пилотов. Плавная анимация обгонов. Внизу твой прогноз iRating после гонки, например «iRating 2540 (+67)»; дельты соперников можно скрыть. Шесть стилей: Классика, Карточки, Эфир, Крупный, Стекло и Дистанция, а ещё можно нарисовать свой.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/standings-light.webp"><img src="screenshots/w2/standings-dark.webp" alt="Таблица"></picture></p>
 
 <h3 align="center">Релатив</h3>
@@ -49,7 +82,7 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 </tr></table>
 
 <h3 align="center">Инпуты</h3>
-<p align="center">График газа, тормоза и сцепления, ABS и TC на графике, руль, передача и скорость, подсветка переключений. Рисуется каждый кадр, плавно даже на 240 Гц.</p>
+<p align="center">График газа, тормоза и сцепления один к одному с педалями, ABS и TC на графике, руль, передача и скорость, подсветка переключений. Рисуется каждый кадр, плавно даже на 240 Гц.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/inputs-light.webp"><img src="screenshots/w2/inputs-dark.webp" alt="Инпуты"></picture></p>
 
 <h3 align="center">Пит-лимитер</h3>
@@ -73,7 +106,7 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/wind-light.webp"><img src="screenshots/w2/wind-dark.webp" alt="Ветер"></picture></p>
 
 <h3 align="center">Магнитола</h3>
-<p align="center">Интернет-радио прямо поверх игры. Ручка включает звук и меняет громкость, шесть кнопок станций, на дисплее станция и песня. Всё нажимается мышкой, не выходя из игры. Станции ищутся по названию в каталоге Radio Browser.</p>
+<p align="center">Интернет-радио прямо поверх игры. Ручка включает звук и меняет громкость, на дисплее станция и песня, список станций открывается на самом виджете. Станции выбираются по стране, языку и жанру, каждую программа сначала проверяет. Всё нажимается мышкой, не выходя из игры.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radio-light.webp"><img src="screenshots/w2/radio-dark.webp" alt="Магнитола"></picture></p>
 
 <h3 align="center">Чат стрима</h3>
@@ -81,8 +114,9 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/chat-light.webp"><img src="screenshots/w2/chat-dark.webp" alt="Чат стрима"></picture></p>
 
 ### Приложение
-Все настройки в одном окне: слева список виджетов, справа живое превью, ниже настройки и цвета этого виджета. Светлая и тёмная тема, профили раскладок, ливреи Trading Paints, OBS.
+Все настройки в одном окне с меню сверху. Вид на экран живой: виджеты можно двигать прямо на нём. Светлая и тёмная тема, профили раскладок, ливреи Trading Paints, OBS.
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/window-light.webp"><img src="screenshots/w2/window-dark.webp" width="900" alt="Окно SlipStream"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/profiles-light.webp"><img src="screenshots/w2/profiles-dark.webp" width="900" alt="Профили"></picture></p>
 
 ### Возможности
 - Всё настраивается: колонки, шапки, размеры, прозрачность, шрифт, точность времени, анимации.
@@ -91,7 +125,7 @@ SlipStream: оверлей для iRacing со светлой и тёмной т
 - **12 языков интерфейса:** русский, английский, немецкий, французский, испанский, итальянский, португальский, нидерландский, польский, румынский, китайский и японский. При первом запуске язык берётся из Windows.
 - **Три монитора без NVIDIA Surround:** мониторы находятся сами, каждому виджету можно выбрать левый, центральный или правый экран, позиции сохраняются.
 - **OBS Browser Source:** у каждого виджета свой локальный адрес с прозрачным фоном для стрима, размер и прозрачность настраиваются.
-- **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины.
+- **Автообновление:** программа сама скачивает новую версию и ставит её, когда ты вышел из машины. Если новая не понравилась, можно вернуться на одну из трёх прежних.
 
 ### Установка
 1. Скачай `SlipStream.exe` из [последнего релиза](https://github.com/fl1nk52/slipstream/releases/latest).
@@ -118,11 +152,44 @@ Widgets are drawn directly, so it barely touches your CPU, and inputs stay smoot
 
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/overview-light-en.webp"><img src="screenshots/w2/overview-dark-en.webp" width="900" alt="SlipStream in game"></picture><br><sub>SlipStream in game: every widget is live, captured from the app itself</sub></p>
 
+### New in 3.0
+Features marked "experimental" work but are still being improved. Switch them on at the bottom of the Settings page.
+
+<h3 align="center">A spotter and an engineer who talk <sup>experimental</sup></h3>
+<p align="center">The spotter tells you who is left and right, about a stopped car ahead, flags, positions, fuel and pit stops. You choose what he says. The engineer answers questions: hold a button on your wheel and ask about fuel, gaps or another car's laps. Speech is recognised on your PC and never leaves it. The voices are recordings of real people: <a href="https://slipstream-overlay.com/voice/">record your own or ask a friend</a>, in any of 12 languages. Questions to the engineer are in Russian only for now.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/voice-light-en.webp"><img src="screenshots/w2/voice-dark-en.webp" width="900" alt="Voice"></picture></p>
+
+<h3 align="center">A dash on your phone or tablet <sup>experimental</sup></h3>
+<p align="center">Our own dash or the dash of your car with all its pages and a pit limiter screen. Turn the pages with buttons on your wheel. Connects by cable or over Wi-Fi.</p>
+<p align="center"><img src="screenshots/w2/dash-en.webp" width="760" alt="Phone dash"></p>
+
+<h3 align="center">Track map <sup>experimental</sup></h3>
+<p align="center">Where every car is right now: numbers in circles, class colours, flags, who is in the pits and the seconds to the cars around you. Outlines of 214 iRacing layouts are built in, any other track is learned on the first lap.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/map-light-en.webp"><img src="screenshots/w2/map-dark-en.webp" alt="Track map"></picture></p>
+
+<h3 align="center">Delta <sup>experimental</sup></h3>
+<p align="center">A bar, a number and a sector panel: three separate overlays, each in its own place. As many sectors as you want. Compare with your record, the best lap of the session or stint, the last lap, your pace or the ideal lap.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/delta-light-en.webp"><img src="screenshots/w2/delta-dark-en.webp" alt="Delta"></picture></p>
+
+<h3 align="center">Your own leaderboard</h3>
+<p align="center">Paint the standings like a livery: patterns, colours, pictures, shapes and a brush. Names and times are filled in live. You can paint in Photoshop too.</p>
+<p align="center"><img src="screenshots/w2/leaderboard-en.webp" width="900" alt="Leaderboard editor"></p>
+
+<h3 align="center">Wheel lights <sup>experimental</sup></h3>
+<p align="center">The LEDs show revs, flags, the pit limiter, a car alongside, ABS, TC and fuel. Fanatec, Moza, Simucube, Simagic, Asetek, Logitech, Thrustmaster and DIY devices.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/leds-light-en.webp"><img src="screenshots/w2/leds-dark-en.webp" width="900" alt="Wheel lights"></picture></p>
+
+<h3 align="center">Which setup to load <sup>experimental</sup></h3>
+<p align="center">Mark which setup is for rain, qualifying or a long race. In the garage SlipStream shows the right one.</p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/setups-light-en.webp"><img src="screenshots/w2/setups-dark-en.webp" width="900" alt="Setups"></picture></p>
+
+Also in 3.0: your best lap's pedals under your own and corner speed in Inputs, a Safety Rating calculator (all experimental), and going back to an earlier version with a button on the Updates page. The full list is in the [release notes](https://github.com/fl1nk52/slipstream/releases/tag/v3.0.0).
+
 ### Widgets
 Every widget below is captured from the app itself on the demo race. The light or dark version follows your GitHub theme.
 
 <h3 align="center">Standings</h3>
-<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, pace over the last 3/5/10 clean laps, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations. Your projected iRating after the race in the footer, like "iRating 2540 (+67)"; other drivers' deltas can be hidden. Four table styles: Classic, Cards, Broadcast and Lines.</p>
+<p align="center">Position, gained/lost since start, number, flag, name, car brand logo, licence, iRating and projected iRating change, gap, interval, gap to you with trend, best and last lap, pace over the last 3/5/10 clean laps, stint, pit, flags. Multiclass blocks, SOF and driver count. Smooth overtake animations. Your projected iRating after the race in the footer, like "iRating 2540 (+67)"; other drivers' deltas can be hidden. Six styles: Classic, Cards, Broadcast, Big type, Glass and Distance bars, or paint your own.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/standings-light-en.webp"><img src="screenshots/w2/standings-dark-en.webp" alt="Standings"></picture></p>
 
 <h3 align="center">Relative</h3>
@@ -142,7 +209,7 @@ Every widget below is captured from the app itself on the demo race. The light o
 </tr></table>
 
 <h3 align="center">Inputs</h3>
-<p align="center">Throttle, brake and clutch trace, ABS and TC on the trace, steering wheel, gear and speed, shift glow. Drawn every frame, smooth even at 240 Hz.</p>
+<p align="center">Throttle, brake and clutch trace, one to one with your pedals, ABS and TC on the trace, steering wheel, gear and speed, shift glow. Drawn every frame, smooth even at 240 Hz.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/inputs-light-en.webp"><img src="screenshots/w2/inputs-dark-en.webp" alt="Inputs"></picture></p>
 
 <h3 align="center">Pit limiter</h3>
@@ -166,7 +233,7 @@ Every widget below is captured from the app itself on the demo race. The light o
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/wind-light-en.webp"><img src="screenshots/w2/wind-dark-en.webp" alt="Wind"></picture></p>
 
 <h3 align="center">Radio</h3>
-<p align="center">Internet radio right over the game. The knob switches it on and sets the volume, six station buttons, the display shows the station and the song. Everything is clicked with the mouse without leaving the game. Find stations by name in the Radio Browser directory.</p>
+<p align="center">Internet radio right over the game. The knob switches it on and sets the volume, the display shows the station and the song, and the station list opens on the widget itself. Pick stations by country, language and genre; each one is checked first. Everything is clicked with the mouse without leaving the game.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/radio-light-en.webp"><img src="screenshots/w2/radio-dark-en.webp" alt="Radio"></picture></p>
 
 <h3 align="center">Stream chat</h3>
@@ -174,8 +241,9 @@ Every widget below is captured from the app itself on the demo race. The light o
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/chat-light-en.webp"><img src="screenshots/w2/chat-dark-en.webp" alt="Stream chat"></picture></p>
 
 ### The app
-Every setting in one window: the widget list on the left, a live preview on the right, the settings and colours of that widget below it. Light and dark theme, layout profiles, Trading Paints liveries, OBS.
+Every setting in one window with the menu on top. The view of your screen is live: drag the widgets right on it. Light and dark theme, layout profiles, Trading Paints liveries, OBS.
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/window-light-en.webp"><img src="screenshots/w2/window-dark-en.webp" width="900" alt="SlipStream window"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="screenshots/w2/profiles-light-en.webp"><img src="screenshots/w2/profiles-dark-en.webp" width="900" alt="Profiles"></picture></p>
 
 ### Features
 - Everything is configurable: columns, headers, size, opacity, font, time precision, animations.
@@ -184,7 +252,7 @@ Every setting in one window: the widget list on the left, a live preview on the 
 - **12 UI languages:** Russian, English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. On the first start the language follows Windows.
 - **Three monitors without NVIDIA Surround:** monitors are found automatically, each widget can go on the left, centre or right screen, positions are saved.
 - **OBS Browser Source:** every widget has its own local address with a transparent background for streaming, with adjustable size and opacity.
-- **Auto-update:** downloads new versions by itself and installs them when you are out of the car.
+- **Auto-update:** downloads new versions by itself and installs them when you are out of the car. If you don't like the new one, go back to any of the three before it.
 
 ### Install
 1. Download `SlipStream.exe` from the [latest release](https://github.com/fl1nk52/slipstream/releases/latest).
@@ -204,4 +272,4 @@ If SlipStream is useful to you, you can support the author:
 
 ---
 
-<sub>Not affiliated with iRacing.com Motorsport Simulations. Car brand logos are trademarks of their owners.</sub>
+<sub>Not affiliated with iRacing.com Motorsport Simulations. Car brand logos are trademarks of their owners. Track outlines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</sub>
