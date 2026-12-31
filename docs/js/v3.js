@@ -198,7 +198,27 @@
         min: () => { win.classList.add('closed'); $('#dOpen').hidden = false; },
         max: () => win.classList.toggle('max'),
       });
-      const head = $('.w2-head', win); if (head) drag(head, win, winMove);
+      /* the window moves by its title bar (the 3.0 shell calls it .w3-head), a double click maximises it */
+      const head = $('.w3-head', win) || $('.w2-head', win);
+      if (head) { drag(head, win, winMove); head.addEventListener('dblclick', e => { if (!e.target.closest('button')) win.classList.toggle('max'); }); }
+      /* and is resized by its edges and corners, like a real window */
+      ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].forEach(d => {
+        const h = document.createElement('i'); h.className = 'd-rs ' + d; win.appendChild(h);
+        drag(h, win, {
+          start: () => { const r = winMove.start(); win.classList.add('sizing'); return r; },
+          move: (r, dx, dy) => {
+            if (win.classList.contains('max')) return;
+            const MW = 720, MH = 450;
+            let l = r.left, t = r.top, w = r.width, hh = r.height;
+            if (d.includes('e')) w = Math.max(MW, Math.min(innerWidth - l, r.width + dx));
+            if (d.includes('s')) hh = Math.max(MH, Math.min(innerHeight - t, r.height + dy));
+            if (d.includes('w')) { w = Math.max(MW, Math.min(r.right, r.width - dx)); l = r.right - w; }
+            if (d.includes('n')) { hh = Math.max(MH, Math.min(r.bottom, r.height - dy)); t = r.bottom - hh; }
+            win.style.left = l + 'px'; win.style.top = t + 'px'; win.style.width = w + 'px'; win.style.height = hh + 'px';
+          },
+          end: () => win.classList.remove('sizing')
+        });
+      });
     }
     $$('.dw', demo).forEach(w => { w.dataset.l = w.style.left; w.dataset.t = w.style.top; });
     /* the window: close to "tray", drag by its title bar */
@@ -210,7 +230,7 @@
         e.preventDefault(); handle.setPointerCapture(e.pointerId);
         const sx = e.clientX, sy = e.clientY, start = onMove.start();
         const mv = ev => onMove.move(start, ev.clientX - sx, ev.clientY - sy);
-        const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); };
+        const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); onMove.end && onMove.end(); };
         handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up);
       });
     }
@@ -331,7 +351,16 @@
   }
   function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; }
 
-  function loop() { drawCursor(); requestAnimationFrame(loop); }
+  /* inside the demo the system cursor is used: resize arrows show, and no full-screen trail is redrawn on every mouse move */
+  function loop() {
+    requestAnimationFrame(loop);
+    if (root.classList.contains('demo-on')) {
+      if (!loop.off) { loop.off = true; root.classList.remove('has-cur'); cur.classList.remove('live'); tctx.clearRect(0, 0, trail.width, trail.height); pts.length = 0; }
+      return;
+    }
+    if (loop.off) { loop.off = false; root.classList.add('has-cur'); }
+    drawCursor();
+  }
   if (useCur) requestAnimationFrame(loop);
 
   applyTheme();

@@ -116,7 +116,7 @@
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=402';
+    const B = window.SS_BASE || '', V = '?v=403';
     const root = E('div', 'ssapp w3'); host.appendChild(root);
     const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
     root.append(head, menu, body);
@@ -131,7 +131,8 @@
       const k = Math.max(0.5, Math.min(2.2, Math.floor(Math.min(w / 1280, h / 800) * 100) / 100));
       const nw = Math.round(w / k), nh = Math.round(h / k), was = root.offsetHeight;
       K = k; root.style.transform = 'scale(' + k + ')'; root.style.width = nw + 'px'; root.style.height = nh + 'px';
-      if (Math.abs(was - nh) > 1 && view(cur) !== 'g') rebuildView();
+      /* while the window is being resized only the scale follows; the page is laid out again once it stops */
+      if (Math.abs(was - nh) > 1 && view(cur) !== 'g') { clearTimeout(fit.t); fit.t = setTimeout(rebuildView, 160); }
     }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(host);
 
