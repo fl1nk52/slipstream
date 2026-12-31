@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
-<link href="../css/v3.css?v=347" rel="stylesheet"/>
+<link href="../css/v3.css?v=348" rel="stylesheet"/>
 <link href="../css/app.css?v=382" rel="stylesheet"/>
 <script>
   (function () {
@@ -145,7 +145,7 @@
 <h2 class="big"><span>Скачать</span></h2>
 <ol class="steps">
 <li><b>1</b><p><span>Положи SlipStream.exe в свою папку и запусти.</span></p></li>
-<li><b>2</b><p><span>Если Windows покажет SmartScreen: «Подробнее», затем «Выполнить в любом случае».</span></p></li>
+<li><b>2</b><p><span>Если Windows покажет синее окно: «Подробнее», затем «Выполнить в любом случае».</span> <button class="lnk" id="ssdShow" type="button"><span>Показать на картинке</span></button></p></li>
 <li><b>3</b><p><span>iRacing в режиме Borderless или Windowed. Расставь виджеты и катайся.</span></p></li>
 </ol>
 <a class="btn ink xl pc" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
@@ -183,11 +183,37 @@
 <button class="d-open" hidden="" id="dOpen"><span>Открыть настройки</span></button>
 <div class="d-exit"><button id="dExit"><span>Выйти из демо</span></button></div>
 </div>
-<div class="toast" id="toast"><span>Загрузка началась. Запусти SlipStream.exe из своей папки.</span></div>
+<dialog aria-labelledby="ssdH" class="ssd" id="ssd">
+<button aria-label="Close" class="ssd-x" data-close="" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3,3 L13,13 M13,3 L3,13"></path></svg></button>
+<p class="kick" id="ssdOn"><span>Загрузка началась</span></p>
+<h2 class="mid" id="ssdH"><span>Если Windows покажет синее окно</span></h2>
+<p class="ssd-p"><span>Запусти скачанный SlipStream.exe. Windows может показать такое окно: у программы пока нет платной подписи издателя. Нужно нажать две кнопки.</span></p>
+<div class="ssw">
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Система Windows защитила ваш компьютер</span></strong>
+<p><span>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span></p>
+<p><u class="hit"><span>Подробнее</span></u></p>
+<div class="ssw-b"><i><span>Не выполнять</span></i></div>
+</div>
+<figcaption><b>1</b><span>Нажми «Подробнее»</span></figcaption>
+</figure>
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Система Windows защитила ваш компьютер</span></strong>
+<p><span>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span></p>
+<p><span>Приложение: SlipStream.exe<br/>Издатель: Неизвестный издатель</span></p>
+<div class="ssw-b"><i class="hit"><span>Выполнить в любом случае</span></i><i><span>Не выполнять</span></i></div>
+</div>
+<figcaption><b>2</b><span>Нажми «Выполнить в любом случае»</span></figcaption>
+</figure>
+</div>
+<button class="btn ink" data-close="" type="button"><span>Понятно</span></button>
+</dialog>
 <script src="../js/app-data.js?v=381"></script>
 <script src="../js/wlive.js?v=381"></script>
 <script src="../js/app.js?v=381"></script>
-<script src="../js/v3.js?v=382"></script>
+<script src="../js/v3.js?v=383"></script>
 <script defer="" src="../js/snow3.js?v=322"></script>
 </body>
 </html>

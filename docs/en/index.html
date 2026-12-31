@@ -35,7 +35,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link as="font" crossorigin="" href="../assets/fonts/SlipStreamDisplay.ttf" rel="preload" type="font/ttf"/>
-<link href="../css/v3.css?v=347" rel="stylesheet"/>
+<link href="../css/v3.css?v=348" rel="stylesheet"/>
 <link href="../css/app.css?v=382" rel="stylesheet"/>
 <script>
   (function () {
@@ -145,7 +145,7 @@
 <h2 class="big"><span>Download</span></h2>
 <ol class="steps">
 <li><b>1</b><p><span>Put SlipStream.exe in its own folder and run it.</span></p></li>
-<li><b>2</b><p><span>If Windows shows SmartScreen: "More info", then "Run anyway".</span></p></li>
+<li><b>2</b><p><span>If Windows shows a blue window: "More info", then "Run anyway".</span> <button class="lnk" id="ssdShow" type="button"><span>Show me</span></button></p></li>
 <li><b>3</b><p><span>iRacing in Borderless or Windowed. Place the widgets and drive.</span></p></li>
 </ol>
 <a class="btn ink xl pc" data-dl="" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe">
@@ -183,11 +183,37 @@
 <button class="d-open" hidden="" id="dOpen"><span>Open settings</span></button>
 <div class="d-exit"><button id="dExit"><span>Exit demo</span></button></div>
 </div>
-<div class="toast" id="toast"><span>Download started. Run SlipStream.exe from its own folder.</span></div>
+<dialog aria-labelledby="ssdH" class="ssd" id="ssd">
+<button aria-label="Close" class="ssd-x" data-close="" type="button"><svg aria-hidden="true" viewbox="0 0 16 16"><path d="M3,3 L13,13 M13,3 L3,13"></path></svg></button>
+<p class="kick" id="ssdOn"><span>Download started</span></p>
+<h2 class="mid" id="ssdH"><span>If Windows shows a blue window</span></h2>
+<p class="ssd-p"><span>Run the SlipStream.exe you downloaded. Windows may show this window because the app does not have a paid publisher signature yet. It takes two clicks.</span></p>
+<div class="ssw">
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Windows protected your PC</span></strong>
+<p><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+<p><u class="hit"><span>More info</span></u></p>
+<div class="ssw-b"><i><span>Don't run</span></i></div>
+</div>
+<figcaption><b>1</b><span>Click "More info"</span></figcaption>
+</figure>
+<figure>
+<div aria-hidden="true" class="ssw-w">
+<strong><span>Windows protected your PC</span></strong>
+<p><span>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+<p><span>App: SlipStream.exe<br/>Publisher: Unknown publisher</span></p>
+<div class="ssw-b"><i class="hit"><span>Run anyway</span></i><i><span>Don't run</span></i></div>
+</div>
+<figcaption><b>2</b><span>Click "Run anyway"</span></figcaption>
+</figure>
+</div>
+<button class="btn ink" data-close="" type="button"><span>Got it</span></button>
+</dialog>
 <script src="../js/app-data.js?v=381"></script>
 <script src="../js/wlive.js?v=381"></script>
 <script src="../js/app.js?v=381"></script>
-<script src="../js/v3.js?v=382"></script>
+<script src="../js/v3.js?v=383"></script>
 <script defer="" src="../js/snow3.js?v=322"></script>
 </body>
 </html>

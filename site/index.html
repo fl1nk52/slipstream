@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SlipStreamDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/v3.css?v=347">
+<link rel="stylesheet" href="css/v3.css?v=348">
 <link rel="stylesheet" href="css/app.css?v=382">
 <script>
   (function () {
@@ -153,7 +153,7 @@
       <h2 class="big"><span data-ru>Скачать</span><span data-en>Download</span></h2>
       <ol class="steps">
         <li><b>1</b><p><span data-ru>Положи SlipStream.exe в свою папку и запусти.</span><span data-en>Put SlipStream.exe in its own folder and run it.</span></p></li>
-        <li><b>2</b><p><span data-ru>Если Windows покажет SmartScreen: «Подробнее», затем «Выполнить в любом случае».</span><span data-en>If Windows shows SmartScreen: "More info", then "Run anyway".</span></p></li>
+        <li><b>2</b><p><span data-ru>Если Windows покажет синее окно: «Подробнее», затем «Выполнить в любом случае».</span><span data-en>If Windows shows a blue window: "More info", then "Run anyway".</span> <button class="lnk" type="button" id="ssdShow"><span data-ru>Показать на картинке</span><span data-en>Show me</span></button></p></li>
         <li><b>3</b><p><span data-ru>iRacing в режиме Borderless или Windowed. Расставь виджеты и катайся.</span><span data-en>iRacing in Borderless or Windowed. Place the widgets and drive.</span></p></li>
       </ol>
       <a class="btn ink xl pc" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
@@ -194,12 +194,38 @@
   <div class="d-exit"><button id="dExit"><span data-ru>Выйти из демо</span><span data-en>Exit demo</span></button></div>
 </div>
 
-<div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
+<dialog class="ssd" id="ssd" aria-labelledby="ssdH">
+  <button class="ssd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3,3 L13,13 M13,3 L3,13"/></svg></button>
+  <p class="kick" id="ssdOn"><span data-ru>Загрузка началась</span><span data-en>Download started</span></p>
+  <h2 class="mid" id="ssdH"><span data-ru>Если Windows покажет синее окно</span><span data-en>If Windows shows a blue window</span></h2>
+  <p class="ssd-p"><span data-ru>Запусти скачанный SlipStream.exe. Windows может показать такое окно: у программы пока нет платной подписи издателя. Нужно нажать две кнопки.</span><span data-en>Run the SlipStream.exe you downloaded. Windows may show this window because the app does not have a paid publisher signature yet. It takes two clicks.</span></p>
+  <div class="ssw">
+    <figure>
+      <div class="ssw-w" aria-hidden="true">
+        <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
+        <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+        <p><u class="hit"><span data-ru>Подробнее</span><span data-en>More info</span></u></p>
+        <div class="ssw-b"><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
+      </div>
+      <figcaption><b>1</b><span data-ru>Нажми «Подробнее»</span><span data-en>Click "More info"</span></figcaption>
+    </figure>
+    <figure>
+      <div class="ssw-w" aria-hidden="true">
+        <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
+        <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+        <p><span data-ru>Приложение: SlipStream.exe<br>Издатель: Неизвестный издатель</span><span data-en>App: SlipStream.exe<br>Publisher: Unknown publisher</span></p>
+        <div class="ssw-b"><i class="hit"><span data-ru>Выполнить в любом случае</span><span data-en>Run anyway</span></i><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
+      </div>
+      <figcaption><b>2</b><span data-ru>Нажми «Выполнить в любом случае»</span><span data-en>Click "Run anyway"</span></figcaption>
+    </figure>
+  </div>
+  <button class="btn ink" type="button" data-close><span data-ru>Понятно</span><span data-en>Got it</span></button>
+</dialog>
 
 <script src="js/app-data.js?v=381"></script>
 <script src="js/wlive.js?v=381"></script>
 <script src="js/app.js?v=381"></script>
-<script src="js/v3.js?v=382"></script>
+<script src="js/v3.js?v=383"></script>
 <script src="js/snow3.js?v=322" defer></script>
 </body>
 </html>
