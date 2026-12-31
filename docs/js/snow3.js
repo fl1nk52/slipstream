@@ -7,7 +7,8 @@
   back.className = 'snow-back'; front.className = 'snow-front';
   document.body.prepend(back); document.body.appendChild(front);
   const bg = back.getContext('2d'), fg = front.getContext('2d');
-  const SEL = '.btn, .lw, .panel, .steps li, .window .still, .alt a, .blist li.on';
+  const opt = window.SS_SNOW || {};       // the voice page: { sel: what it settles on, hold: () => true while recording }
+  const SEL = opt.sel || '.btn, .lw, .panel, .steps li, .window .still, .alt a, .blist li.on';
   const BIN = 3, MAXH = 9;
   let W = 0, H = 0, dpr = 1, flakes = [], falls = [], piles = new Map(), last = 0, on = true, raf = 0;
 
@@ -65,6 +66,7 @@
   function frame(t) {
     raf = requestAnimationFrame(frame);
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    if (opt.hold && opt.hold()) return;
     if (root.classList.contains('demo-on')) { bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H); return; }
     const light = root.dataset.theme === 'light';
     const col = light ? '255,255,255' : '235,238,245';
