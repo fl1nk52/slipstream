@@ -76,7 +76,7 @@ h2 { margin: 0 0 14px; font: 400 clamp(28px, 3vw, 36px)/1 var(--disp); text-tran
 .cut svg { display: block; width: 100%; height: 64px; margin-top: 6px; overflow: visible; }
 .won, .woff { stroke-width: 3; stroke-linecap: round; stroke: var(--ink); } .woff { stroke: var(--off); }
 .grip { cursor: ew-resize; touch-action: none; fill: var(--red); } .hit { fill: transparent; } .grip rect, .dot circle { touch-action: none; }
-.fx > p { margin: 0 0 14px; color: var(--tx2); } .fx h2 + .alts { margin-top: 0; }
+.fx > p { margin: 0 0 14px; color: var(--tx2); } .fx .alts { margin: 14px 0 18px; } .fx details { border-color: var(--hov); }
 .chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; margin: 0 0 30px; }
 .chars button { padding: 12px 16px; text-align: left; font: 400 26px/1.1 var(--disp); text-transform: uppercase; }
 .chars span { display: block; margin-top: 4px; font: 400 15px/1.3 var(--uif); text-transform: none; color: var(--tx2); }

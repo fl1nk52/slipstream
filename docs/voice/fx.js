@@ -67,12 +67,16 @@ window.VoiceFX = (() => {
   const median = l => { const v = l.filter(Boolean).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : 0; };
   /* cuts the voice into single beats of the vocal cords and lays them out again: spacing gives the pitch, stretching a beat gives the throat */
   function character(x, fx) {
-    const f0 = track(x), mid = median(f0), at = i => f0[Math.max(0, Math.min(f0.length - 1, Math.round(i / 480)))] || 0, marks = [];
+    const f0 = track(x), mid = median(f0), at = i => { const p = Math.max(0, Math.min(f0.length - 1, i / 480)), a = f0[Math.floor(p)], b = f0[Math.min(f0.length - 1, Math.ceil(p))], z = p % 1; return a && b ? a * (1 - z) + b * z : z < .5 ? a : b; }, marks = [];
     let sign = 0; for (const v of x) sign += v ** 3; sign = sign < 0 ? -1 : 1;
     for (let i = 0; i < x.length;) {
       const f = at(i), T = f ? SR / f : 360; let m = i;
-      if (f) { let b = -Infinity; const a = marks.length ? i - T * .2 : i, z = marks.length ? i + T * .2 : i + T; for (let k = Math.max(0, a | 0); k < z && k < x.length; k++) if (x[k] * sign > b) { b = x[k] * sign; m = k; } }
-      if (marks.length && m <= marks.at(-1).m) m = marks.at(-1).m + (T >> 1) + 1; marks.push({ m, T, v: !!f }); i = m + T;
+      const last = marks.at(-1);
+      if (f && last && last.v) {          // the beat that looks most like the one before: steadier than looking for a peak
+        const h = T * .75 | 0, r = Math.max(4, T * .12 | 0); let b = -Infinity;
+        for (let k = i - r; k <= i + r; k++) { let c = 0, e = 1e-9; for (let q = -h; q <= h; q += 3) { const u = x[last.m + q] || 0, v = x[k + q] || 0; c += u * v; e += v * v; } c /= Math.sqrt(e); if (c > b) { b = c; m = k; } }
+      } else if (f) { let b = -Infinity; for (let k = i; k < i + T && k < x.length; k++) if (x[k] * sign > b) { b = x[k] * sign; m = k; } }
+      if (marks.length && m <= marks.at(-1).m) m = marks.at(-1).m + (T >> 1) + 1; marks.push({ m, T, v: !!f }); i = Math.round(m + T);
     }
     let base = mid && fx.aim ? fx.aim / mid : 1; base = Math.max(.4, Math.min(3.6, base)) * 2 ** (fx.pitch / 12);
     const k = 2 ** (fx.throat / 12), n = Math.round(x.length / fx.speed), y = new Float32Array(n + 4000), sum = new Float32Array(n + 4000); let j = 0, odd = 0, seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;
@@ -84,8 +88,8 @@ window.VoiceFX = (() => {
         odd ^= 1; if (odd) amp = 1 - .6 * fx.rasp;
         amp *= 1 - .22 * fx.shake * (1 + Math.sin(2 * Math.PI * 6.8 * t / SR)) / 2;
       }
-      const h = g.v ? Math.min(g.T / k, step * 1.6) : g.T; const c = Math.round(t);
-      for (let i = Math.max(-c, Math.ceil(-h)); i <= h; i++) { const w = .5 + .5 * Math.cos(Math.PI * i / h), p = g.m + i * k, q = Math.floor(p), z = p - q; if (q < 0 || q + 1 >= x.length || c + i >= y.length) continue; y[c + i] += (x[q] * (1 - z) + x[q + 1] * z) * w * amp; sum[c + i] += w; }
+      const h = g.v ? Math.min(g.T / k, step * 1.6) : g.T; const c = Math.floor(t), fr = t - c;
+      for (let i = Math.max(-c, Math.ceil(-h)); i <= h; i++) { const w = .5 + .5 * Math.cos(Math.PI * Math.min(1, Math.abs(i - fr) / h)), p = g.m + (i - fr) * k, q = Math.floor(p), z = p - q; if (q < 0 || q + 1 >= x.length || c + i >= y.length) continue; y[c + i] += (x[q] * (1 - z) + x[q + 1] * z) * w * amp; sum[c + i] += w; }
       t += step;
     }
     for (let i = 0; i < n; i++) if (sum[i] > 1) y[i] /= sum[i]; return y.slice(0, n);
@@ -93,15 +97,19 @@ window.VoiceFX = (() => {
   function filters(c, eq) {
     return BANDS.map(([f], i) => { const b = c.createBiquadFilter(); b.type = i === 0 ? 'lowshelf' : i === 6 ? 'highshelf' : 'peaking'; b.frequency.value = i === 0 ? 150 : i === 6 ? 7000 : f; b.Q.value = 1.1; b.gain.value = eq[i]; return b; });
   }
-  /* same loudness for every phrase, whatever the settings */
-  function level(x) {
-    let m = 0, pk = 0; const h = 480; for (let i = 0; i + h <= x.length; i += h) { let s = 0; for (let j = i; j < i + h; j++) s += x[j] * x[j]; m = Math.max(m, Math.sqrt(s / h)); }
-    let s = 0, c = 0; for (const v of x) { const a = Math.abs(v); if (a > m * .1) { s += v * v; c++; } if (a > pk) pk = a; }
-    if (!c || !pk) return x; const g = Math.min(.12 / Math.sqrt(s / c), .92 / pk), f = 240, y = new Float32Array(x.length);
-    for (let i = 0; i < x.length; i++) y[i] = x[i] * g * Math.min(1, i / f, (x.length - 1 - i) / f); return y;
+  /* loudness as the ear hears it: bass counts little, so turning the bass up does not push everything else down */
+  function loud(x) {
+    const w = new Float32Array(x.length); let lp = 0; for (let i = 0; i < x.length; i++) { lp += (x[i] - lp) * .038; w[i] = x[i] - lp; }
+    let m = 0; const h = 480, e = []; for (let i = 0; i + h <= w.length; i += h) { let s = 0; for (let j = i; j < i + h; j++) s += w[j] * w[j]; e.push(s / h); m = Math.max(m, s / h); }
+    const on = e.filter(v => v > m * .02); return on.length ? Math.sqrt(on.reduce((s, v) => s + v, 0) / on.length) : 0;
+  }
+  /* back to the loudness of the recording, never over the top */
+  function level(x, want) {
+    const now = loud(x); let pk = 0; for (const v of x) pk = Math.max(pk, Math.abs(v)); if (!now || !pk) return x;
+    const g = Math.min(want / now, .92 / pk), f = 240; return Float32Array.from(x, (v, i) => v * g * Math.min(1, i / f, (x.length - 1 - i) / f));
   }
   async function render(x, fx) {
-    if (plain(fx)) return x;
+    if (plain(fx)) return x; const want = loud(x);
     if (psola(fx)) x = character(x, fx); else { const r = 2 ** (fx.pitch / 12); x = resample(stretch(x, r / fx.speed), r); }
     x = Float32Array.from(x, (v, i) => v * Math.min(1, i / 240, (x.length - 1 - i) / 480));   // no click where the stretched sound is cut
     const c = new OfflineAudioContext(1, x.length + 1200, SR), b = c.createBuffer(1, x.length, SR), s = c.createBufferSource(); b.getChannelData(0).set(x); s.buffer = b;
@@ -111,7 +119,7 @@ window.VoiceFX = (() => {
       osc.connect(ring.gain); osc.start(); n.connect(dry); n.connect(ring); ring.connect(amt); dry.connect(sum); amt.connect(sum); n = sum;
     }
     if (fx.dense) { const k = c.createDynamicsCompressor(); k.threshold.value = -18 - 22 * fx.dense; k.ratio.value = 1 + 9 * fx.dense; k.knee.value = 8; k.attack.value = .004; k.release.value = .09; n.connect(k); n = k; }
-    n.connect(c.destination); s.start(); return level((await c.startRendering()).getChannelData(0));
+    n.connect(c.destination); s.start(); return level((await c.startRendering()).getChannelData(0), want);
   }
   /* loudness in dB at each frequency, for the picture */
   function curve(eq, freqs) {

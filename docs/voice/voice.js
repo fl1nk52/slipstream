@@ -92,7 +92,7 @@ async function mic() {
   catch (e) { tap = micCtx.createScriptProcessor(1024, 1, 1); tap.onaudioprocess = e => block(e.inputBuffer.getChannelData(0).slice()); }
   src.connect(tap); tap.connect(mute);
   let awake = null; try { awake = await navigator.wakeLock.request('screen'); } catch (e) {}
-  const s = stream; s.stop = () => { if (awake) awake.release().catch(() => {}); src.disconnect(); tap.disconnect(); s.getTracks().forEach(t => t.stop()); };
+  const s = stream; s.stop = () => { if (awake) awake.release().catch(() => {}); src.disconnect(); tap.disconnect(); micCtx.suspend(); s.getTracks().forEach(t => t.stop()); };
   s.getTracks()[0].onended = () => { if (st) { stopRec(); say('Микрофон отключился. Проверь его и нажми «Записать».', true); } };
 }
 /* microphone and speaker: names are known only after the person has allowed the microphone once */
@@ -136,7 +136,7 @@ function finish() {
   stopRec(); $('say').classList.add('ok');
   say(clip ? 'Слишком громко, голос хрипит. Отодвинься от микрофона и запиши ещё раз, а этот дубль удали в списке.' : $('auto').checked ? 'Записано. Дальше незаписанных фраз нет.' : 'Записано. Запиши ещё дубль, и программа будет чередовать их.', clip);
 }
-function stopRec() { clearTimeout(nextT); st = null; level(0); $('stage').classList.remove('live'); $('rec').textContent = 'Записать'; if (stream) { stream.stop(); stream = null; } }
+function stopRec() { clearTimeout(nextT); clearTimeout(loopT); st = null; level(0); $('stage').classList.remove('live'); $('rec').textContent = 'Записать'; if (stream) { stream.stop(); stream = null; } }
 let busy = false;
 async function toggle() {
   if (busy) return;
@@ -213,14 +213,14 @@ async function loopPlay() {
   const t = sample(); if (!t) return; const n = ++loopN; audio(); const v = await ready(t); if (n !== loopN) return;
   const gap = SR * .45 | 0, b = ctx.createBuffer(1, v.length + gap, SR); b.getChannelData(0).set(v);
   const out = ctx.createGain(), src = ctx.createBufferSource(), an = ctx.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = .75; src.buffer = b; src.loop = true; out.connect(ctx.destination);
-  const fade = ctx.createGain(); src.connect(fade); fade.connect(an); fade.connect($('radio').checked ? radioIn(out) : out);
+  const fade = ctx.createGain(); src.connect(fade); fade.connect(an); fade.connect($('radio2').checked ? radioIn(out) : out);
   const now = ctx.currentTime + .005, old = loop, pos = old ? (now - old.t0) % old.len / old.len * b.duration : 0;
   fade.gain.setValueAtTime(0, now); fade.gain.linearRampToValueAtTime(1, now + .02);
   if (old) { old.fade.gain.cancelScheduledValues(now); old.fade.gain.setValueAtTime(1, now); old.fade.gain.linearRampToValueAtTime(0, now + .02); try { old.src.stop(now + .03); } catch (e) {} setTimeout(() => old.out.disconnect(), 120); }
   src.start(now, pos); loop = { src, out, an, fade, t0: now - pos, len: b.duration }; $('fxPlay').textContent = 'Остановить'; if (!old) meter();
 }
 const reloop = () => { if (!loop) return; clearTimeout(loopT); loopT = setTimeout(loopPlay, 60); };
-function fxSet(part) { Object.assign(fx, part); store.set('fx', fx); if (bypass) { bypass = false; } drawFx(); reloop(); }
+function fxSet(part) { Object.assign(fx, part); store.set('fx', fx); bypass = false; drawFx(); if (loop) reloop(); else if (!st && sample()) { clearTimeout(loopT); loopT = setTimeout(() => { stopPlay(); loopPlay(); }, 60); } }   // a touched setting is heard at once
 
 const NS = 'http://www.w3.org/2000/svg', F0 = 55, F1 = 14000, DB = 18, GH = 240;
 const svg = (t, a, to) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); to && to.append(e); return e; };
@@ -257,7 +257,7 @@ function drawFx() {
 }
 function fxHint() {
   const t = sample(); $('fxPlay').disabled = !t;
-  $('fxMsg').textContent = !t ? 'Запиши хотя бы одну фразу, и здесь можно будет менять её голос.' : t.baked ? 'Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.' : bypass ? 'Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.' : $('radio').checked && fx.eq.some((v, i) => v && (i < 2 || i > 4)) ? 'Через рацию баса и верхов почти не слышно. Выключи её, чтобы услышать разницу.' : 'Настройка действует на весь пак, сами записи не портятся.';
+  $('fxMsg').textContent = !t ? 'Запиши хотя бы одну фразу, и здесь можно будет менять её голос.' : t.baked ? 'Эта фраза из открытого пака, голос в ней уже изменён. Эквалайзер её не трогает, запиши фразу заново.' : bypass ? 'Сейчас слышно запись без изменений. В пак пойдёт изменённый голос.' : $('radio2').checked ? 'Так это прозвучит в гонке. Баса и верхов через рацию почти не слышно.' : 'Настройка действует на весь пак, сами записи не портятся.';
 }
 function meter() {
   if (!loop) { gSpec.setAttribute('d', ''); return; }
@@ -267,8 +267,8 @@ function meter() {
 }
 $('fxPlay').onclick = () => { if (loop) return stopPlay(); stopRec(); stopPlay(); loopPlay(); };
 $('fxCmp').onclick = () => { bypass = !bypass; drawFx(); reloop(); };
-$('fxReset').onclick = () => { const was = JSON.parse(JSON.stringify(fx)); fxSet(VoiceFX.flat()); const u = el('button', 'Вернуть'); u.onclick = () => fxSet(was); $('fxMsg').textContent = 'Настройки сброшены. '; $('fxMsg').append(u); };
-$('radio2').onchange = () => { $('radio').checked = $('radio2').checked; $('radio').onchange(); };
+$('fxReset').onclick = () => { const was = JSON.parse(JSON.stringify(fx)), on = !!loop; fxSet(VoiceFX.flat()); if (!on) clearTimeout(loopT); const u = el('button', 'Вернуть'); u.onclick = () => fxSet(was); $('fxMsg').textContent = 'Настройки сброшены. '; $('fxMsg').append(u); };
+$('radio2').onchange = () => { fxHint(); reloop(); };
 const fxRo = new ResizeObserver(() => { if (g.clientWidth && g.clientWidth !== gw) drawFx(); }); fxRo.observe(g);
 
 /* ---------- cut the edges of the last take by hand ---------- */
@@ -430,7 +430,7 @@ $('openBtn').onclick = () => $('packFile').click(); $('packFile').onchange = () 
 const setOwn = v => { const p = all[cur], k = key(p); if (v && v !== p.text) own[k] = v; else delete own[k]; store.set('own', own); refresh(p); say(has(p) ? 'Текст изменён. Старая запись осталась: удали её в списке, если не нужна.' : IDLE); };
 $('edit').onsubmit = e => { e.preventDefault(); setOwn($('editText').value.trim()); }; $('editReset').onclick = () => setOwn('');
 $('denoise').onchange = () => { store.set('denoise', $('denoise').checked); stopRec(); };
-$('auto').onchange = () => store.set('auto', $('auto').checked); $('radio').onchange = () => { store.set('radio', $('radio').checked); $('radio2').checked = $('radio').checked; fxHint(); reloop(); }; $('name').oninput = () => store.set('name', $('name').value);
+$('auto').onchange = () => store.set('auto', $('auto').checked); $('radio').onchange = () => { store.set('radio', $('radio').checked); }; $('name').oninput = () => store.set('name', $('name').value);
 addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !all.length || /^(INPUT|SUMMARY|SELECT|g)$/.test(e.target.tagName) && e.target.type !== 'checkbox') return;
   const onBtn = e.target.tagName === 'BUTTON' && e.target !== $('rec');
@@ -443,7 +443,7 @@ addEventListener('keyup', e => { if (e.code === 'Space' && e.target === $('rec')
 addEventListener('pagehide', stopRec);
 
 (async () => {
-  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('radio2').checked = $('radio').checked; $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
+  $('core').checked = store.get('core', true); $('auto').checked = store.get('auto', true); $('radio').checked = store.get('radio', true); micList(); $('denoise').checked = store.get('denoise', false); drawFx(); $('name').value = store.get('name', '');
   try { const j = await (await fetch('phrases.json')).json(); every = j.groups; answers = j.answers; } catch (e) { $('say').textContent = 'Фразы не загрузились'; return say('Обнови страницу.', true); }
   db = await openDb(); await loadDb(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   $('rec').disabled = false;
