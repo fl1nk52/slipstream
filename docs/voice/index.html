@@ -8,7 +8,7 @@
 <meta name="description" content="Запиши свой голос для гоночного инженера и споттера SlipStream: читай субтитры в микрофон и скачай готовый пак голосов.">
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="voice.css?v=2">
+<link rel="stylesheet" href="voice.css?v=3">
 <script>
 { let t = null; try { t = localStorage.getItem('ss-theme'); } catch (e) {}
   document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
@@ -26,27 +26,32 @@
 <aside class="ad" id="adL" hidden></aside>
 <main>
   <h1>Запиши свой голос</h1>
-  <div class="roles" role="group" aria-label="Чей голос записываем"><button id="rSpot" aria-pressed="true">Споттер</button><button id="rEng" aria-pressed="false">Инженер по рации</button></div>
+  <div class="roles" role="group" aria-label="Чей голос записываем"><button id="rSpot" aria-pressed="true">Споттер</button><button id="rEng" aria-pressed="false">Ответы по рации</button></div>
   <p class="about" id="about"></p>
 
   <section class="stage" id="stage" aria-label="Запись">
     <div class="meta"><span id="when"></span><span id="count"></span></div>
     <p class="say" id="say" aria-live="polite">Загружаю фразы</p>
+    <div class="alts" id="alts" role="group" aria-label="Варианты текста"></div>
     <p class="full" id="full"></p>
     <form id="edit" hidden><input id="editText" maxlength="120" aria-label="Свой текст фразы"><button>Сохранить</button><button type="button" id="editReset">Вернуть как было</button></form>
     <div class="lamps" id="lamps" aria-hidden="true"></div>
     <p class="status" id="status" role="status">Нажми «Записать» и читай фразу. Когда замолчишь, запись остановится сама.</p>
     <div class="ctl">
       <button class="rec" id="rec" disabled>Записать</button>
+      <button id="redo" disabled>Переписать</button>
       <button id="play" disabled>Прослушать</button>
       <button id="prev">Назад</button>
       <button id="next">Дальше</button>
-      <button id="own">Сказать по-своему</button>
+      <button id="own">Другой текст</button>
+      <button id="fileBtn">Загрузить звук</button><input type="file" id="file" accept="audio/*" hidden>
     </div>
     <div class="opts">
+      <label><input type="checkbox" id="core" checked> Только главное</label>
       <label><input type="checkbox" id="auto" checked> Сразу к следующей фразе</label>
       <label><input type="checkbox" id="radio" checked> Слушать через рацию</label>
       <label><input type="checkbox" id="denoise"> Убирать шум комнаты</label>
+      <label id="micBox" hidden>Микрофон <select id="micSel"><option value="">Как в системе</option></select></label>
     </div>
   </section>
 
@@ -55,14 +60,16 @@
     <button id="demo" disabled>Послушать как в гонке</button>
     <label class="nm">Название пака <input id="name" maxlength="40" placeholder="Например, Саня"></label>
     <button class="ink" id="save" disabled>Скачать пак</button>
+    <button id="openBtn">Продолжить свой пак</button><input type="file" id="packFile" accept=".zip" hidden>
     <p id="outMsg" role="status">Записывать всё не обязательно: чего нет в паке, скажет стандартный голос. Записи хранятся только в этом браузере и никуда не отправляются.</p>
   </section>
 
   <section class="list" id="list" aria-label="Все фразы"></section>
-  <p class="foot">Клавиши: пробел записывает и останавливает, Enter включает запись, стрелки листают фразы.</p>
+  <p class="foot">Клавиши: пробел записывает и останавливает, Backspace переписывает последнюю, Enter включает запись, стрелки листают фразы.</p>
+  <div id="park" hidden><form class="own" id="ownForm"><label>Что сказать <input id="ownText" maxlength="120" placeholder="Например, жми, он рядом!"></label><label>Когда <select id="ownAt"></select></label><button class="ink">Добавить</button></form></div>
 </main>
 <aside class="ad" id="adR" hidden></aside>
 </div>
-<script src="voice.js?v=2"></script>
+<script src="voice.js?v=3"></script>
 </body>
 </html>

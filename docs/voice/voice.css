@@ -8,7 +8,7 @@ html[data-theme="light"] { --bg: #DFE0E2; --card: #F4F4F5; --hov: #CFD0D3; --k: 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--uif); overflow-x: clip; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { min-height: 46px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--hov); cursor: pointer; }
 button:hover:not(:disabled) { background: var(--k); }
 button:disabled { opacity: .4; cursor: default; }
@@ -54,13 +54,22 @@ h1 { margin: 6px 0 16px; font: 400 clamp(32px, 4vw, 44px)/1 var(--disp); text-tr
 #edit input { flex: 1 1 260px; }
 input[maxlength] { min-height: 46px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--hov); }
 
-.out { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: end; gap: 14px 20px; padding: 26px 0; }
+.out { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: end; gap: 14px 20px; padding: 26px 0; }
 .tot { display: flex; align-items: baseline; gap: 10px; }
 .tot b { font: 400 64px/.8 var(--disp); }
 .nm { display: grid; gap: 4px; color: var(--dim); font-size: 15px; }
 .nm input { background: var(--card); color: var(--ink); font-size: 17px; width: 100%; }
 .out p { grid-column: 1 / -1; margin: 0; max-width: 78ch; color: var(--dim); }
 @media (max-width: 760px) { .out { grid-template-columns: 1fr 1fr; } .out > * { grid-column: 1 / -1; } .out .tot { grid-column: 1; } .out #demo { grid-column: 2; padding: 0 8px; } }
+
+.alts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.alts [aria-pressed=true] { background: var(--ink); color: var(--oni); }
+select { min-height: 44px; max-width: 100%; padding: 0 10px; border: 0; border-radius: 6px; background: var(--hov); }
+.own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 10px 16px; padding-bottom: 14px; }
+.own label { display: grid; gap: 4px; color: var(--dim); font-size: 15px; }
+.own input, .own select { width: 100%; min-height: 46px; background: var(--card); color: var(--ink); font-size: 17px; }
+.rm { min-height: 44px; padding: 0 12px; background: none; color: var(--dim); font-size: 15px; }
+@media (max-width: 640px) { .own { grid-template-columns: 1fr; } }
 
 details { border-top: 2px solid var(--hov); }
 summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 14px 0; cursor: pointer; list-style: none; }
