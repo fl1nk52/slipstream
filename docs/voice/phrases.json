@@ -456,7 +456,7 @@
     },
     {
      "id": "incident",
-     "text": "Инцидент",
+     "text": "Словил инцидент",
      "when": "Начислили инцидент",
      "en": "Incident"
     },
@@ -833,7 +833,7 @@
     },
     {
      "id": "extended",
-     "text": "Гонку продлили",
+     "text": "Овертайм, гонку продлили",
      "when": "Жёлтый перед самым финишем",
      "en": "The race is extended",
      "soon": 1
@@ -870,13 +870,13 @@
    "phrases": [
     {
      "id": "lap_best",
-     "text": "Лучший круг!",
+     "text": "Новый личник!",
      "when": "Личный рекорд круга",
-     "en": "Personal best!"
+     "en": "New PB!"
     },
     {
      "id": "lap_fastest",
-     "text": "Быстрейший в гонке!",
+     "text": "Быстрейший круг гонки!",
      "when": "Лучше всех на трассе",
      "en": "Fastest lap of the race!"
     },
@@ -888,7 +888,7 @@
     },
     {
      "id": "pos_lost",
-     "text": "Потеряли позицию",
+     "text": "Минус позиция",
      "when": "Тебя обогнали",
      "en": "We lost a position"
     },
@@ -966,19 +966,19 @@
     },
     {
      "id": "top_10",
-     "text": "Ты в десятке",
+     "text": "Ты в топ-десять",
      "when": "Ты среди первых десяти",
      "en": "You're in the top ten"
     },
     {
      "id": "top_20",
-     "text": "Ты в двадцатке",
+     "text": "Ты в топ-двадцать",
      "when": "Ты среди первых двадцати",
      "en": "You're in the top twenty"
     },
     {
      "id": "podium",
-     "text": "Мы в тройке",
+     "text": "Мы в призах",
      "when": "Ты в первой тройке",
      "en": "Podium position"
     },
@@ -990,13 +990,13 @@
     },
     {
      "id": "do_better",
-     "text": "Можем лучше, жми",
+     "text": "Можем лучше, дави",
      "when": "Гонка подходит к концу",
      "en": "We can do better"
     },
     {
      "id": "halfway",
-     "text": "Половина гонки позади",
+     "text": "Полгонки позади",
      "when": "Полпути до финиша",
      "en": "Halfway"
     },
@@ -1014,13 +1014,13 @@
     },
     {
      "id": "great_job",
-     "text": "Отличная работа",
+     "text": "Красава, отличная гонка",
      "when": "После финиша",
-     "en": "Great job"
+     "en": "Mega job"
     },
     {
      "id": "next_time",
-     "text": "В следующий раз повезёт",
+     "text": "Ничего, в следующей затащим",
      "when": "После финиша",
      "en": "Get them next time"
     },
@@ -1038,27 +1038,27 @@
     },
     {
      "id": "end_warmup",
-     "text": "Разминка окончена",
+     "text": "Вармап окончен",
      "when": "Конец сессии",
      "en": "Warmup over"
     },
     {
      "id": "q_next",
-     "text": "Следующий круг в зачёт",
+     "text": "Следующий круг боевой",
      "when": "Квалификация: прогревочный круг",
-     "en": "Next lap counts"
+     "en": "Next one's your flyer"
     },
     {
      "id": "q_first",
-     "text": "Первый зачётный круг",
+     "text": "Первый боевой круг",
      "when": "Квалификация",
-     "en": "First qualifying lap"
+     "en": "First flying lap"
     },
     {
      "id": "q_second",
-     "text": "Второй зачётный круг",
+     "text": "Второй боевой круг",
      "when": "Квалификация",
-     "en": "Second qualifying lap"
+     "en": "Second flying lap"
     },
     {
      "id": "new_leader",
@@ -1080,27 +1080,27 @@
     },
     {
      "id": "sof",
-     "text": "Средний рейтинг гонки",
-     "when": "Дальше скажут число",
-     "en": "Strength of field"
+     "text": "СОФ лобби",
+     "when": "Средний рейтинг лобби, дальше число",
+     "en": "Lobby SOF is"
     },
     {
      "id": "sof_high",
-     "text": "Соперники сильные",
+     "text": "Лобби сильное, будет жарко",
      "when": "Ты среди младших по рейтингу",
-     "en": "Tough field"
+     "en": "Stacked lobby"
     },
     {
      "id": "sof_mid",
-     "text": "Соперники нашего уровня",
+     "text": "Лобби нашего уровня",
      "when": "Ты в середине по рейтингу",
-     "en": "Evenly matched field"
+     "en": "Even lobby"
     },
     {
      "id": "sof_low",
-     "text": "Ты здесь один из сильнейших",
+     "text": "Ты в топе этого лобби",
      "when": "Рейтинг выше, чем у большинства",
-     "en": "You're one of the strongest"
+     "en": "You're one of the quick ones here"
     },
     {
      "id": "lap_slow",
@@ -1118,16 +1118,16 @@
     },
     {
      "id": "push",
-     "text": "Жми!",
+     "text": "Пуш, пуш!",
      "when": "Надо прибавить",
-     "en": "Keep digging",
+     "en": "Push, push!",
      "soon": 1
     },
     {
      "id": "won_maybe",
-     "text": "Похоже, мы выиграли",
+     "text": "Похоже, затащили",
      "when": "Ждём подтверждения",
-     "en": "Looks like we won",
+     "en": "I think we've got it",
      "soon": 1
     },
     {
@@ -1162,10 +1162,10 @@
    "phrases": [
     {
      "id": "pit_now",
-     "text": "На пит!",
+     "text": "Бокс, бокс!",
      "when": "Заезжать на этом круге",
      "core": 1,
-     "en": "Pit now!"
+     "en": "Box, box!"
     },
     {
      "id": "pit_limiter",
@@ -1175,14 +1175,14 @@
     },
     {
      "id": "fuel_low",
-     "text": "Топлива мало",
+     "text": "Бенза мало",
      "when": "До финиша может не хватить",
      "core": 1,
      "en": "Low fuel"
     },
     {
      "id": "fuel_ok",
-     "text": "Топлива хватит до финиша",
+     "text": "Бенза хватит до финиша",
      "when": "Дозаправка не нужна",
      "core": 1,
      "en": "Fuel is good to the end"
@@ -1219,25 +1219,25 @@
     },
     {
      "id": "pit_go",
-     "text": "Готово, поехали!",
+     "text": "Готово, погнали!",
      "when": "Пит-стоп закончен",
      "en": "Pit stop done, go"
     },
     {
      "id": "fuel_out",
-     "text": "Топливо кончилось",
+     "text": "Бак сухой",
      "when": "Бак пуст",
      "en": "Out of fuel"
     },
     {
      "id": "fuel_close",
-     "text": "Топлива впритык",
+     "text": "Бенза впритык",
      "when": "До финиша едва хватит",
-     "en": "Fuel will be close at the finish"
+     "en": "Fuel's going to be tight"
     },
     {
      "id": "fuel_one_more",
-     "text": "Нужна ещё одна заправка",
+     "text": "Нужен ещё один стоп за бензом",
      "when": "До финиша не доехать",
      "en": "One more fuel stop needed"
     },
@@ -1249,7 +1249,7 @@
     },
     {
      "id": "pit_window",
-     "text": "Окно пит-стопа открыто",
+     "text": "Пит-окно открыто",
      "when": "Можно заезжать",
      "en": "Pit window is open",
      "soon": 1
@@ -1263,7 +1263,7 @@
     },
     {
      "id": "fueled",
-     "text": "Заправили, готово",
+     "text": "Залили, готово",
      "when": "Бак залит",
      "en": "Fueled up and ready",
      "soon": 1
@@ -1323,9 +1323,9 @@
     },
     {
      "id": "dq",
-     "text": "Дисквалификация",
+     "text": "Всё, дисква",
      "when": "Гонка для тебя закончена",
-     "en": "Disqualified"
+     "en": "We're DQ'd"
     },
     {
      "id": "dq_inc",
@@ -1342,14 +1342,14 @@
     },
     {
      "id": "pen_drive",
-     "text": "Штраф, проезд через пит",
+     "text": "Штраф, драйв-тру",
      "when": "Штраф: проехать пит-лейн без остановки",
      "en": "Drive-through penalty",
      "soon": 1
     },
     {
      "id": "pen_stop",
-     "text": "Штраф, остановка в боксе",
+     "text": "Штраф, стоп-энд-гоу",
      "when": "Остановиться в боксе и уехать",
      "en": "Stop-and-go penalty",
      "soon": 1
@@ -1517,7 +1517,7 @@
     },
     {
      "id": "del_games",
-     "text": "Круги не в зачёт, хватит хитрить",
+     "text": "Круги не в зачёт, хватит химичить",
      "when": "Квалификация: круги не в зачёт",
      "en": "Laps deleted, no more games",
      "soon": 1
@@ -1575,51 +1575,51 @@
    "phrases": [
     {
      "id": "ty_dry",
-     "text": "Ты на сухих",
+     "text": "Ты на сликах",
      "when": "Какие шины сейчас",
-     "en": "You're on dries"
+     "en": "You're on slicks"
     },
     {
      "id": "ty_wet",
-     "text": "Ты на дождевых",
+     "text": "Ты на дождях",
      "when": "Какие шины сейчас",
      "en": "You're on wets"
     },
     {
      "id": "ty_inter",
-     "text": "Ты на промежуточных",
+     "text": "Ты на интерах",
      "when": "Какие шины сейчас",
-     "en": "You're on intermediates"
+     "en": "You're on inters"
     },
     {
      "id": "ty_hard",
-     "text": "Ты на жёстких",
+     "text": "Ты на харде",
      "when": "Какие шины сейчас",
      "en": "You're on hards"
     },
     {
      "id": "ty_med",
-     "text": "Ты на средних",
+     "text": "Ты на медиуме",
      "when": "Какие шины сейчас",
      "en": "You're on mediums"
     },
     {
      "id": "ty_soft",
-     "text": "Ты на мягких",
+     "text": "Ты на софте",
      "when": "Какие шины сейчас",
      "en": "You're on softs"
     },
     {
      "id": "ty_want_dry",
-     "text": "Ставим сухие?",
+     "text": "Ставим слики?",
      "when": "Трасса подсыхает",
-     "en": "Want dry tires?"
+     "en": "Want slicks?"
     },
     {
      "id": "ty_want_wet",
-     "text": "Ставим дождевые?",
+     "text": "Ставим дожди?",
      "when": "Начинается дождь",
-     "en": "Want rain tires?"
+     "en": "Want wets?"
     },
     {
      "id": "ty_sets",
@@ -1691,9 +1691,9 @@
     },
     {
      "id": "ty_worn",
-     "text": "Шины изношены",
+     "text": "Шины убиты",
      "when": "Пора менять",
-     "en": "Tires are worn",
+     "en": "Tires are cooked",
      "soon": 1
     },
     {
@@ -1705,9 +1705,9 @@
     },
     {
      "id": "ty_quali",
-     "text": "Ты на квалификационных",
+     "text": "Ты на квальных",
      "when": "Какие шины сейчас",
-     "en": "You're on qualifying tires",
+     "en": "You're on quali tires",
      "soon": 1
     },
     {
@@ -1747,16 +1747,16 @@
     },
     {
      "id": "ty_q_start",
-     "text": "Стартуем на квалификационных",
+     "text": "Стартуем на квальных",
      "when": "Так требует правило",
-     "en": "Starting on your qualifying compound",
+     "en": "Starting on your quali compound",
      "soon": 1
     },
     {
      "id": "ty_q_back",
-     "text": "Вернули квалификационный состав",
+     "text": "Вернули квальный состав",
      "when": "Так требует правило",
-     "en": "Forced back to the qualifying compound",
+     "en": "Forced back to the quali compound",
      "soon": 1
     },
     {
@@ -1777,15 +1777,15 @@
    "phrases": [
     {
      "id": "hot_water",
-     "text": "Вода перегрелась",
+     "text": "Вода кипит",
      "when": "Высокая температура воды",
-     "en": "Water temperature is high"
+     "en": "Water's cooking"
     },
     {
      "id": "hot_oil",
-     "text": "Масло перегрелось",
+     "text": "Масло кипит",
      "when": "Высокая температура масла",
-     "en": "Oil temperature is high"
+     "en": "Oil's cooking"
     },
     {
      "id": "rep_must",
@@ -1807,14 +1807,14 @@
     },
     {
      "id": "dam_front",
-     "text": "Повреждён перед",
+     "text": "Морда разбита",
      "when": "Что сломалось",
-     "en": "Front damage",
+     "en": "Nose is damaged",
      "soon": 1
     },
     {
      "id": "dam_rear",
-     "text": "Повреждена корма",
+     "text": "Корма разбита",
      "when": "Что сломалось",
      "en": "Rear damage",
      "soon": 1
@@ -1849,7 +1849,7 @@
     },
     {
      "id": "dam_many",
-     "text": "Машина побита со всех сторон",
+     "text": "Машина побита по кругу",
      "when": "Повреждений несколько",
      "en": "Damage in several areas",
      "soon": 1
@@ -1863,7 +1863,7 @@
     },
     {
      "id": "dam_wing_f_off",
-     "text": "Переднего крыла нет",
+     "text": "Переднее крыло оторвало",
      "when": "Оторвало",
      "en": "Front wing is gone",
      "soon": 1
@@ -1877,21 +1877,21 @@
     },
     {
      "id": "dam_wing_r_off",
-     "text": "Заднего крыла нет",
+     "text": "Заднее крыло оторвало",
      "when": "Оторвало",
      "en": "Rear wing is gone",
      "soon": 1
     },
     {
      "id": "dam_ok",
-     "text": "Повреждения небольшие",
+     "text": "Помяло слегка, едем",
      "when": "Можно ехать дальше",
      "en": "Damage isn't bad",
      "soon": 1
     },
     {
      "id": "dam_bad",
-     "text": "Повреждения серьёзные",
+     "text": "Машину сильно побило",
      "when": "Скорее всего, нужен ремонт",
      "en": "Damage is bad",
      "soon": 1
@@ -1905,16 +1905,16 @@
     },
     {
      "id": "eng_trouble",
-     "text": "Проблемы с мотором",
+     "text": "Мотор не тянет",
      "when": "Тяга пропадает",
      "en": "Engine trouble",
      "soon": 1
     },
     {
      "id": "eng_blown",
-     "text": "Мотор сгорел",
+     "text": "Мотор умер",
      "when": "Дальше не поедем",
-     "en": "The engine blew up",
+     "en": "The engine's toast",
      "soon": 1
     },
     {
@@ -2090,9 +2090,9 @@
     },
     {
      "id": "wx_heavy",
-     "text": "Скоро сильный дождь",
+     "text": "Скоро ливень",
      "when": "Прогноз",
-     "en": "Heavy rain soon",
+     "en": "Big rain soon",
      "soon": 1
     },
     {
@@ -2134,7 +2134,7 @@
    "phrases": [
     {
      "id": "ack",
-     "text": "Понял",
+     "text": "Принял",
      "when": "Подтверждение",
      "core": 1,
      "ask": "Скажи отрыв через круг",
@@ -2225,7 +2225,7 @@
     },
     {
      "id": "fuel_not_ok",
-     "text": "Топлива до финиша не хватит",
+     "text": "Бенза до финиша не хватит",
      "when": "Нужна дозаправка",
      "ask": "А если не заезжать, доедем?",
      "en": "Not enough fuel to finish"
@@ -2285,11 +2285,11 @@
     },
     {
      "id": "fuel_left",
-     "text": "Топлива осталось на",
+     "text": "Бенза осталось на",
      "when": "Дальше: «четыре круга»",
      "core": 1,
      "ask": "Сколько осталось топлива?",
-     "full": "Топлива осталось на четыре круга",
+     "full": "Бенза осталось на четыре круга",
      "en": "Fuel left for"
     },
     {
@@ -2947,7 +2947,7 @@
     "num_4",
     "laps_2"
    ],
-   "text": "Топлива осталось на четыре круга"
+   "text": "Бенза осталось на четыре круга"
   },
   {
    "ask": [
@@ -2956,7 +2956,7 @@
    "say": [
     "fuel_ok"
    ],
-   "text": "Топлива хватит до финиша"
+   "text": "Бенза хватит до финиша"
   },
   {
    "ask": [
@@ -2965,7 +2965,7 @@
    "say": [
     "fuel_not_ok"
    ],
-   "text": "Топлива до финиша не хватит"
+   "text": "Бенза до финиша не хватит"
   },
   {
    "ask": [
