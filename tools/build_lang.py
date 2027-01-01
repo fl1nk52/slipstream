@@ -33,6 +33,23 @@ META = {
         locale='en_US', alt_locale='ru_RU'),
 }
 
+# Cloudflare Web Analytics: free, no cookies. Paste the site token here (the "token" value of the
+# snippet Cloudflare shows) and rebuild. Empty = no counter and no note about it on the pages.
+STATS_TOKEN = ''
+STATS_NOTE = {'ru': 'Посещения считает Cloudflare Web Analytics, без cookies.',
+              'en': 'Visits are counted by Cloudflare Web Analytics, without cookies.'}
+
+def add_stats(soup, lang):
+    if not STATS_TOKEN:
+        return
+    if not re.fullmatch(r'[0-9a-f]{32}', STATS_TOKEN):
+        raise SystemExit('STATS_TOKEN must be 32 hex characters')
+    p = soup.new_tag('p'); p.string = STATS_NOTE[lang]
+    soup.find('footer').append(p)
+    soup.body.append(soup.new_tag('script', attrs={
+        'defer': '', 'src': 'https://static.cloudflareinsights.com/beacon.min.js',
+        'data-cf-beacon': '{"token": "%s"}' % STATS_TOKEN}))
+
 def alternates():
     return (f'<link rel="alternate" hreflang="ru" href="{URL}ru/">\n'
             f'<link rel="alternate" hreflang="en" href="{URL}en/">\n'
@@ -73,6 +90,7 @@ def build(lang):
         if src and 'width' not in im.attrs and f.is_file():
             w, h = Image.open(f).size
             im['width'], im['height'] = str(w), str(h)
+    add_stats(soup, lang)
     out = str(soup)
     # one fixed language: drop the auto-pick, keep the touch check
     out = re.sub(r"var s = null;.*?document\.documentElement\.lang = [^;]*;",
