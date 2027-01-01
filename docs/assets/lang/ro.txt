@@ -3,8 +3,6 @@ Settings	Setări
 Exit	Ieșire
 Lock overlays	Blochează overlay-urile
 Move overlays	Mută overlay-urile
-Hide overlays	Ascunde overlay-urile
-Show overlays	Arată overlay-urile
 Hide / show all	Ascunde / arată tot
 General	General
 Standings	Clasament
@@ -17,8 +15,6 @@ Widgets	Widgeturi
 Appearance	Aspect
 Hotkeys	Scurtături
 Updates	Actualizări
-Widget settings	Setările widgeturilor
-Program	Program
 Rivals' Trading Paints liveries right in SlipStream, no separate app needed.	Vopsirile Trading Paints ale adversarilor direct în SlipStream, fără altă aplicație.
 Trading Paints	Trading Paints
 Download paints	Descarcă vopsirile
@@ -28,7 +24,6 @@ Helmets and suits take more disk space	Căștile și combinezoanele ocupă mai m
 Suits	Combinezoane
 Delete old paints	Șterge vopsirile vechi
 Files of drivers who are not in the new session are removed. Your own files are never touched.	Fișierele piloților care nu sunt în sesiunea nouă se șterg. Fișierele tale nu sunt atinse niciodată.
-Status	Stare
 Update my paints	Actualizează vopsirile mele
 Downloads your paints for every car from Trading Paints again, and in a session the rivals' too. Press it after changing a paint on the site.	Descarcă din nou vopsirile tale pentru toate mașinile de pe Trading Paints, iar într-o sesiune și pe cele ale adversarilor. Apasă după ce schimbi o vopsire pe site.
 Downloading your paints…	Se descarcă vopsirile tale…
@@ -44,7 +39,6 @@ Ready	Gata
 Downloading paints…	Se descarcă vopsirile…
 Files downloaded: {0}, drivers checked: {1} ({2})	Fișiere descărcate: {0}, piloți verificați: {1} ({2})
 Open the Trading Paints site	Deschide site-ul Trading Paints
-Paints on this PC	Vopsirile de pe acest PC
 This is the paint file laid flat: iRacing wraps it around the car. Change your own paint on the Trading Paints site.	Așa arată fișierul vopsirii desfășurat, iRacing îl înfășoară pe mașină. Pe a ta o schimbi pe site-ul Trading Paints.
 Paints show up once you join an iRacing session.	Vopsirile apar când intri într-o sesiune iRacing.
 No paints downloaded for this session yet.	Încă nu s-au descărcat vopsiri pentru sesiunea asta.
@@ -58,31 +52,19 @@ My paint	Vopsirea mea
 Team	Echipă
 Show more ({0})	Arată mai multe ({0})
 Your paints show up after your first session with SlipStream: that's how it learns your iRacing member number.	Vopsirile tale apar după prima sesiune cu SlipStream: așa află numărul tău de membru iRacing.
-Tools	Instrumente
 Set up	Setează
 Paints	Vopsiri
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	Pornește doar ce ai nevoie pe ecran. Widgeturile se pot muta cât timp overlay-urile sunt deblocate.
-Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	Culorile acestei ferestre, fontul și limba. Pentru text mai mare, mărește fereastra.
 The overlay palette and every one of its colours.	Paleta overlay-urilor și fiecare culoare din ea.
 Click a combination and press a new one. If it is taken, you will be told.	Apasă pe o combinație și introdu una nouă. Dacă e deja folosită, afli imediat.
 When the overlays show and how the program runs.	Când se văd overlay-urile și cum funcționează programul.
 New versions come from GitHub.	Versiunile noi vin de pe GitHub.
 Race	Cursă
 Car	Mașină
-Info and stream	Informații și live
-Positions, gaps, best laps	Poziții, distanțe, cele mai bune tururi
-Cars around you on track	Mașinile din jurul tău pe circuit
-Fuel left and what you need to finish	Cât combustibil a rămas și cât îți trebuie până la final
-Limiter and the speed limit line	Limitatorul și linia limitei de viteză
-Side bars when a car is next to you	Bare laterale când e o mașină lângă tine
-Pedals, wheel, gear and speed	Pedale, volan, treaptă și viteză
-Where the wind comes from and how strong	De unde bate vântul și cât de tare
-Twitch, YouTube and VK	Twitch, YouTube și VK
 Text	Text
 For the overlays and this window	Pentru overlay-uri și această fereastră
 Rating and licence	Rating și licență
 When you click the close button	Când apeși pe butonul de închidere
-When to show	Când se arată
 Startup	Pornire
 Start with Windows	Pornește odată cu Windows
 SlipStream starts quietly in the tray when you sign in to Windows	SlipStream pornește discret lângă ceas când intri în Windows
@@ -91,7 +73,6 @@ SlipStream is running straight from the zip. Extract it to a folder and start it
 Opening…	Se deschide…
 Performance	Performanță
 Files and reset	Fișiere și resetare
-Clicks go through to the game. Turn off to move widgets	Clicurile trec în joc. Oprește ca să muți widgeturile
 Hide the overlays in menus and the garage	Ascunde overlay-urile în meniuri și garaj
 Higher is smoother but uses more CPU	Mai mult e mai fluid, dar consumă mai mult CPU
 Usually worse for overlays, needs a restart	De obicei mai rău pentru overlay-uri, cere repornire
@@ -157,7 +138,6 @@ Quit the program	Ieși din program
 Cancel	Anulează
 Remember my choice	Ține minte alegerea
 You can change it in the Hotkeys section.	Poți schimba asta la Scurtături.
-Window close button	Butonul de închidere al ferestrei
 Ask every time	Întreabă de fiecare dată
 What the settings window's X does. From the tray, open the window again by double-clicking the icon or with {0}.	Ce face X-ul ferestrei de setări. O redeschizi cu dublu clic pe pictograma de lângă ceas sau cu {0}.
 Click a button, then press the combination. Esc cancels, Backspace or Delete turns the hotkey off.	Apasă pe un buton, apoi introdu combinația. Esc anulează, Backspace sau Delete oprește scurtătura.
@@ -175,25 +155,14 @@ Restore default hotkeys	Restabilește scurtăturile inițiale
 Turn snow off	Oprește ninsoarea
 Turn snow on	Să ningă
 Streak	Serie
-No car yet	Încă fără mașină
-Lose the streak and you drop two classes.	Dacă pierzi seria, cobori două clase.
 Your car	Mașina ta
-New car	Mașină nouă
-One more race	Încă o cursă
-and you get the {0}!	și primești: {0}!
-Drive it tomorrow to keep the streak.	Condu mâine ca să păstrezi seria.
-{0}. Next: {1}.	{0}. Urmează: {1}.
-{0}. This is the top class.	{0}. Este cea mai înaltă clasă.
-Great	Super
-{1} to go to {0}	{1} până la {0}
-This is the top class. Keep the streak!	Este cea mai înaltă clasă. Păstrează seria!
 in iRacing in total	în iRacing în total
 this month	luna asta
 in 7 days	în 7 zile
 All time in the sim counts: practice, qualifying, races, garage and replays. Recorded since {0}: iRacing does not tell the hours before that.	Se numără tot timpul din simulator: antrenamente, calificări, curse, garaj și reluări. Înregistrat din {0}, iRacing nu spune orele de dinainte.
 All time in the sim counts: practice, qualifying, races, garage and replays. It starts with your first drive.	Se numără tot timpul din simulator: antrenamente, calificări, curse, garaj și reluări. Începe cu prima ta ieșire.
 Best streak: {0} · this month: {1} days	Cea mai bună serie: {0} · luna asta: {1} zile
-Drive in iRacing to get the Mazda. The longer your streak, the faster the car.	Condu în iRacing ca să primești Mazda. Cu cât seria e mai lungă, cu atât mașina e mai rapidă.
+Drive in iRacing to light the flame. The longer your streak, the bigger it gets.	Condu în iRacing și flacăra se aprinde. Cu cât seria e mai lungă, cu atât e mai mare.
 You haven't driven today yet: take a run to keep the streak.	Azi nu ai condus încă: fă o ieșire ca să păstrezi seria.
 Freezes {0}/{1}	Jokere {0}/{1}
 next in {0} days	următorul în {0} zile
@@ -228,9 +197,7 @@ LIMIT ENDED, LIMITER OFF	SFÂRȘIT LIMITĂ, LIMITATOR OPRIT
 Pit line: learning…	Linia boxelor: se învață…
 Show "limiter on" anywhere on track	Arată «limitator pornit» peste tot pe circuit
 Blue banner: limiter on. Flashing red: pit entry or speed-limit zone without the limiter. Green: past the exit line, limiter can go off. Speed is green at or under the limit, red above. iRacing does not report where the limit starts, so it is learned when any car enters pit road and kept per track.	Bandă albastră: limitator pornit. Roșu intermitent: intrarea la boxe sau zona cu limită fără limitator. Verde: ai trecut de linia de ieșire, îl poți opri. Viteza e verde până la limită și roșie peste ea. iRacing nu spune unde începe limita: linia se învață când o mașină intră la boxe și se păstrează pentru fiecare circuit.
-Application	Aplicație
 Language	Limbă
-Overlays locked	Overlay-uri blocate
 Show iRacing's neutral flag as	Steagul neutru iRacing apare ca
 Neutral	Neutru
 Russia	Rusia
@@ -238,7 +205,6 @@ Belarus	Belarus
 GPU rendering	Desenare cu GPU
 Show only when I'm in the car	Arată doar când sunt în mașină
 Table refresh rate, Hz	Actualizarea tabelelor, Hz
-Inputs refresh rate, Hz	Actualizarea pedalelor, Hz
 Font	Font
 iRacing connected	iRacing conectat
 iRacing not found, showing demo	iRacing nu a fost găsit, se arată demo
@@ -251,7 +217,6 @@ Scale	Scară
 Background opacity	Opacitatea fundalului
 Font size	Mărimea textului
 Align on screen	Aliniază pe ecran
-Position and scale	Poziție și scară
 In move mode: drag an overlay (snaps to screen edges and centre, hold Alt to disable), drag an edge or corner to scale. Alignment buttons also appear on the overlay when you hover it.	În modul mutare: trage overlay-ul (se prinde de margini și de centru, cu Alt nu se prinde), trage de o margine sau de un colț pentru scară. Butoanele de aliniere apar și pe overlay când treci peste el.
 Left	Stânga
 Centre ↔	Centru ↔
@@ -286,7 +251,6 @@ Enable glow	Pornește strălucirea
 Upshift	Treaptă sus
 Downshift	Treaptă jos
 Missed shift	Schimbare târzie
-Live positions (by distance, not by timing line)	Poziții în direct (după distanță, nu la linie)
 Class headers	Titlurile claselor
 Show other classes (multiclass)	Arată celelalte clase (multiclasă)
 Leaders in my class	Fruntașii clasei mele
@@ -328,21 +292,18 @@ Laps left in session	Tururi rămase în sesiune
 Gap to me (+ ahead / − behind)	Distanța până la mine (+ în față / − în spate)
 Gaining/losing per lap (green ▲ = I'm gaining)	Câștig/pierdere pe tur (verde ▲ = câștig)
 ME	EU
-App colours	Culorile programului
-This window only. Overlays are coloured on the Colours page.	Doar fereastra asta. Overlay-urile se colorează în pagina Culori.
-Same as overlays	Ca overlay-urile
-Palette · ★ your saved ones	Paletă · ★ salvate de tine
 Table style	Stilul tabelului
 Classic	Clasic
 Cards	Carduri
 Broadcast	TV
 Lines	Linii
-Spotter style	Stilul spotterului
+Big type	Cifre mari
+Glass	Sticlă
+Distance bars	Bare de distanță
 Capsule	Capsulă
 Radar	Radar
 The spotter stays quiet in qualifying and on the pace lap, until the green flag.	Spotterul tace în calificări și în turul de formare, până la steagul verde.
 Radar size, px	Mărimea radarului, px
-Save current colours	Salvează culorile actuale
 Palette name, e.g. "Night" or "Day". Same name overwrites.	Numele paletei, de exemplu «Noapte» sau «Zi». Același nume o înlocuiește.
 Delete palette	Șterge paleta
 Delete palette "{0}"?	Ștergi paleta «{0}»?
@@ -352,9 +313,7 @@ Black	Negru
 Green	Verde
 iRacing	iRacing
 Red	Roșu
-Settings look	Aspectul setărilor
 Warm	Cald
-Accent (session, fuel, frames)	Accent (sesiune, combustibil, rame)
 Car size on the bar	Mărimea mașinii pe bară
 Bigger: the marks and the other car stretch along the bar, the gap reads more precisely	Mai mare: marcajele și cealaltă mașină se întind pe bară și distanța se citește mai ușor
 Car length, m	Lungimea mașinii, m
@@ -384,7 +343,6 @@ drive 1 lap	fă 1 tur
 Bar length, px	Lungimea barelor, px
 Bar width	Lățimea barelor
 Distance between bars	Distanța dintre bare
-Range, m	Rază, m
 Car alongside color	Culoare: mașină alături
 Overlap color	Culoare: suprapunere
 Pedal trace	Graficul pedalelor
@@ -445,9 +403,7 @@ The row flashes green when you pass and red when you are passed.	Rândul se lumi
 Text size in this widget only.	Mărimea textului doar în acest widget.
 How driver names are written: full, surname, initial and so on.	Cum sunt scrise numele: complet, doar numele de familie, inițială și așa mai departe.
 Width of the name column. Long names are shortened, never cut mid-letter.	Lățimea coloanei cu nume. Cele lungi se prescurtează, nu sunt tăiate la jumătatea literei.
-Where the widget is now and its scale. Easiest to move it with the mouse in move mode.	Unde stă widgetul și ce scară are. Cel mai ușor îl muți cu mouse-ul în modul mutare.
 How often gap numbers change. Less often is calmer to read.	Cât de des se schimbă distanțele. Mai rar se citește mai liniștit.
-Makes the whole widget bigger or smaller.	Mărește sau micșorează tot widgetul.
 The top bar with session, time and lap.	Bara de sus cu sesiunea, timpul și turul.
 Gap numbers are smoothed so they don't jump every frame.	Distanțele sunt netezite ca să nu sară la fiecare cadru.
 Seconds before a message disappears. 0: they stay.	Secunde până dispare un mesaj. 0: rămâne.
@@ -457,7 +413,6 @@ Draw overlays on the GPU. Smoother on some PCs, causes stutter in game on others
 Overlays hide in menus, garage and replays, and show only when you drive.	Overlay-urile se ascund în meniuri, garaj și reluări și se văd doar când conduci.
 How iRating is written: 2.4k or 2400.	Cum se scrie iRating: 2.4k sau 2400.
 How the licence is written: letter, letter with SR and so on.	Cum se scrie licența: literă, literă cu SR și așa mai departe.
-When off you can drag widgets with the mouse and resize them.	Când e oprit, poți trage widgeturile cu mouse-ul și le poți schimba mărimea.
 Which flag to show for drivers with iRacing's neutral flag.	Ce steag se arată la piloții cu steagul neutru iRacing.
 How many times per second standings and relative update. Lower is lighter on the PC.	De câte ori pe secundă se actualizează clasamentul și relativul. Mai rar e mai ușor pentru PC.
 Fuel use is the average of the last N laps.	Consumul e media ultimelor N tururi.
@@ -509,7 +464,6 @@ could not read the window size	mărimea ferestrei nu a putut fi citită
 Detect again	Detectează din nou
 Three monitors work without NVIDIA Surround too: anything left of the main monitor has negative coordinates (for example X -1920), that is normal. On a widget's page pick Left, Centre or Right and it stays on that monitor. In move mode you can drag widgets between monitors: the monitor switches by itself.	Trei monitoare merg și fără NVIDIA Surround: tot ce e în stânga celui principal are coordonate negative (de exemplu X -1920), e normal. În pagina widgetului alege Stânga, Centru sau Dreapta și va rămâne pe acel monitor. În modul mutare poți trage widgeturile între monitoare, monitorul se schimbă singur.
 Push-to-Pass / OTS	Push-to-Pass / OTS
-P2P or Overtake System: state, seconds left, cooldown	P2P sau Overtake System: stare, secunde rămase, reîncărcare
 Shown only on cars for which iRacing publishes P2P / OTS data (IndyCar, Super Formula SF23 and similar).	Apare doar la mașinile pentru care iRacing publică date P2P / OTS (IndyCar, Super Formula SF23 și altele asemănătoare).
 PUSH TO PASS	PUSH TO PASS
 OVERTAKE SYSTEM	OVERTAKE SYSTEM
@@ -532,7 +486,6 @@ cooldown {0} s	reîncărcare {0} s
 A new car can be added without an app update: file {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).	Se poate adăuga o mașină fără actualizarea programului: fișierul {0} (JSON: CarId, Name, Kind, TotalSec, CooldownSec, MaxActivations).
 Colours: green available, blue active, orange cooldown, grey unavailable. Seconds come from iRacing (P2P_Count). The cooldown timer runs from the moment iRacing reports the system off, for the series rule (SF23 about 100 s, 110 s on some tracks). iRacing does not publish activations left: the widget shows how many times you used it.	Culori: verde disponibil, albastru activ, portocaliu reîncărcare, gri indisponibil. Secundele vin de la iRacing (P2P_Count). Reîncărcarea se numără din momentul în care iRacing anunță sistemul oprit, după regula seriei (SF23 circa 100 s, 110 s pe unele circuite). iRacing nu publică activările rămase: widgetul arată de câte ori l-ai folosit.
 Stopped car	Mașină oprită
-How many seconds until you reach a stopped car	Secunde până la o mașină oprită
 Appears only when a car ahead is stopped or crawling. The time is approximate: distance along the track divided by the speed difference. Not shown in qualifying.	Apare doar când o mașină din față e oprită sau aproape oprită. Timpul e aproximativ: distanța pe circuit împărțită la diferența de viteză. Nu apare în calificări.
 STOPPED CAR AHEAD	MAȘINĂ OPRITĂ ÎN FAȚĂ
 off track	în afara pistei
@@ -550,7 +503,6 @@ A car in the gravel or on the grass next to the track is a hazard too.	O mașin�
 Show number and name	Arată numărul și numele
 Colours: over 10 s white, 5-10 s yellow, 2-5 s orange, under 2 s red. Never fires for cars in the pit lane, pit entry or pit stall, for cars that have not moved since the start, during formation laps, in replays, or when you are not the one driving. The car must be slow for at least a quarter of a second. The normal speed at each spot is learnt from the cars themselves over the weekend and not under yellow.	Culori: peste 10 s alb, 5-10 s galben, 2-5 s portocaliu, sub 2 s roșu. Niciodată pentru mașinile de la boxe sau de la intrarea în ele, pentru cele care nu s-au mișcat de la start, în tururile de formare, în reluări sau când nu conduci tu. Mașina trebuie să fie lentă cel puțin un sfert de secundă. Viteza normală din fiecare loc se învață de la mașini în timpul weekendului, nu sub steag galben.
 Pace	Ritm
-Average pace of the last laps against rivals	Ritmul mediu al ultimelor tururi față de adversari
 Comparison over the last clean laps. The same settings drive the Pace column in Relative and Standings.	Comparația ultimelor tururi curate. Aceleași setări sunt valabile pentru coloana Ritm din relativ și clasament.
 PACE, {0} LAPS	RITM, {0} TURURI
 own class	clasa mea
@@ -581,7 +533,6 @@ The track name in the free space of the iRating line, then it isn't repeated in 
 Brake bias (BB)	Repartizarea frânei (BB)
 Track name on its own line	Numele circuitului pe rândul lui
 The track name under the header. Not repeated when the iRating line already shows it.	Numele circuitului sub antet. Nu se repetă dacă e deja în rândul iRating.
-Drag the chips to change the column order. Click a chip to turn the column on or off. The preview above and the widget itself update at once.	Trage etichetele ca să schimbi ordinea coloanelor. Un clic pornește sau oprește coloana. Previzualizarea și widgetul se schimbă imediat.
 Drag the chips to change the header order. Click one to turn it on or off. What doesn't fit the width is left out.	Trage etichetele ca să schimbi ordinea antetului. Un clic pornește sau oprește. Ce nu încape pe lățime e omis.
 Default order	Ordinea inițială
 This column is always shown, you can only move it.	Coloana asta se vede mereu, o poți doar muta.
@@ -607,7 +558,6 @@ Wet	Ud
 Soaked	Foarte ud
 Flooded	Inundat
 Rev bar	Turometru
-Bar style	Stilul barei
 Squares	Pătrate
 Solid	Continuă
 Dots	Puncte
@@ -623,8 +573,6 @@ Shift point (red)	Punct de schimbare (roșu)
 Unlit light	Lumină stinsă
 OBS	OBS
 Widgets in OBS as a Browser Source: no window or display capture, transparent background.	Widgeturile în OBS ca sursă de browser: fără captură de fereastră sau de ecran, cu fundal transparent.
-Server for OBS	Server pentru OBS
-Enable	Pornește
 A small local server, reachable from this PC only (127.0.0.1).	Un mic server local, accesibil doar de pe acest PC (127.0.0.1).
 Port	Port
 Change it if another program uses the port.	Schimbă-l dacă alt program folosește portul.
@@ -636,15 +584,11 @@ Off.	Oprit.
 Running on port {0}. Sources open: {1}.	Merge pe portul {0}. Surse deschise: {1}.
 Could not start:	Pornirea nu a reușit:
 the port is in use, pick another	portul e ocupat, alege altul
-Browser Source URLs	Adrese pentru sursa de browser
 Copy	Copiază
 Open	Deschide
-In OBS: Sources, +, Browser, paste the URL, set width and height with room to spare (e.g. 1200 × 900). The widget is drawn in the top-left corner on a transparent background. Every widget setting (palette, font, columns) is the same as in the app and changes at once. The widget does not have to be on screen. While no OBS source is open there is no load at all. URL options: ?scale=1.5&opacity=0.8.	În OBS: Surse, +, Browser, lipește adresa, pune lățimea și înălțimea cu rezervă (de exemplu 1200 × 900). Widgetul e desenat în stânga sus pe fundal transparent. Toate setările (paletă, font, coloane) sunt cele din program și se schimbă imediat. Widgetul nu trebuie să fie pe ecran. Fără nicio sursă OBS deschisă nu consumă nimic. Opțiuni în adresă: ?scale=1.5&opacity=0.8.
 Free: plain desktop coordinates, as before.	Liber: coordonate obișnuite de desktop, ca înainte.
 Chat	Chat
 Push to Pass	Push to Pass
-Limiter	Limitator
-Stopped	Oprită
 Profiles	Profiluri
 Days in a row you have been driving in iRacing.	Câte zile la rând ai condus în iRacing.
 Light	Luminos
@@ -658,7 +602,6 @@ Over this window only, the same size as in Windows.	Doar peste fereastra asta, l
 Move	Mută
 Lock	Blochează
 Drag the overlays with the mouse right on the screen	Trage overlay-urile cu mouse-ul direct pe ecran
-Hide	Ascunde
 Show	Arată
 Hide or show all overlays at once	Ascunde sau arată toate overlay-urile odată
 Show the demo race on the screen while iRacing is not running	Arată cursa demo pe ecran cât timp iRacing nu e pornit
@@ -677,20 +620,13 @@ Done	Gata
 Show the tour again	Arată din nou turul
 Next	Mai departe
 Skip the tour	Sari peste tur
-Click a name to open its settings on the right. The dot turns the widget on and off.	Apasă pe un nume ca să-i deschizi setările în dreapta. Punctul pornește și oprește widgetul.
-Live preview	Previzualizare live
-This is how the widget looks in the game. Change the settings below and see it at once.	Așa arată widgetul în joc. Schimbă setările de mai jos și vezi imediat.
 Demo on the screen	Demo pe ecran
 The preview always shows a made-up race, so the game is not needed to set things up. This button shows that race on the screen too.	Previzualizarea arată mereu o cursă inventată, nu ai nevoie de joc ca să setezi totul. Butonul acesta arată cursa și pe ecran.
 Move and hide	Mută și ascunde
-Move puts the widgets on your screen so you can drag them. Hide takes them all away at once.	Mută pune widgeturile pe ecran ca să le poți trage. Ascunde le scoate pe toate odată.
-This is your screen. Drag the widgets, pull a corner to resize, and turn them on and off below.	Acesta e ecranul tău. Trage widgeturile, trage de un colț pentru mărime, pornește-le și oprește-le mai jos.
 Save	Salvează
 Save the layout under your own name. Make as many profiles as you need.	Salvează aranjamentul cu orice nume vrei. Fă câte profiluri ai nevoie.
 Export and import	Export și import
 All settings and profiles in one file. Handy after reinstalling Windows.	Toate setările și profilurile într-un fișier. Util după reinstalarea Windows.
-The theme of this window, cursor, font and language. Widget colours are next to it, in Colors.	Tema acestei ferestre, cursorul, fontul și limba. Culorile widgeturilor sunt alături, la Culori.
-Turn on or off	Pornește sau oprește
 Profile	Profil
 + New	+ Nou
 New profile	Profil nou
@@ -732,8 +668,6 @@ Profiles only	Doar profilurile
 Profiles loaded: {0}	Profiluri încărcate: {0}
 Settings and profiles loaded	Setări și profiluri încărcate
 For the overlays. This window has its own font.	Pentru overlay-uri. Fereastra asta are fontul ei.
-Colours of this window, the overlay font and the language. To make everything here bigger, stretch the window.	Culorile acestei ferestre, fontul overlay-urilor și limba. Ca să mărești tot, lărgește fereastra.
-You can change it in Settings, Hotkeys.	Poți schimba asta în Setări, Scurtături.
 New window	Fereastră nouă
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Widgeturile în stânga, widgetul live și setările lui în dreapta. Punctul de lângă nume îl pornește și îl oprește.
 The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	Radarul e rescris: mașinile de lângă tine stau mai aproape, ca pe circuit, și nu mai trec prin tine. Spotterul tace în calificări și în turul de formare.
@@ -758,20 +692,13 @@ The Open button in the OBS tab starts the server by itself and opens the browser
 Your old settings and widget positions are kept.	Setările tale vechi și locurile widgeturilor rămân.
 #i.sm.1	Ușor
 12 languages	12 limbi
-The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours at the top of the window or in Appearance.	Tot programul și în germană, franceză, spaniolă, italiană, portugheză, neerlandeză, poloneză, română, chineză și japoneză. Alege limba sus în fereastră sau la Aspect.
-This window only. Overlays are coloured below, in the presets.	Doar această fereastră. Overlay-urile se colorează mai jos, din presetări.
 Main colour	Culoarea principală
-Save as my preset	Salvează ca presetarea mea
-The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Tema acestei ferestre, presetări pentru overlay-uri, fontul și limba. Fiecare widget are și culorile lui, pe pagina sa.
-Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Tema acestei ferestre, presetări pentru overlay-uri, font și limbă. Ca totul să fie mai mare, întinde fereastra.
-Overlay presets	Presetări pentru overlay-uri
-A preset colours all widgets at once. Single colours are changed on the page of each widget.	O presetare colorează toate widgeturile deodată. Culorile separate se schimbă pe pagina fiecărui widget.
+The theme of this window, colours for the overlays and the font. The language stands in the part before, Main. Each widget also has its own colours on its page.	Tema acestei ferestre, culori pentru overlay-uri și fontul. Limba este în partea dinainte, „Principal”. Fiecare widget are și culorile lui, pe pagina sa.
 Widgets with their own colours	Widgeturi cu culori proprii
-Reset them	Resetează
 Back to the preset colours	Înapoi la culorile presetării
 Same for all widgets	La fel la toate widgeturile
 The colours you changed here go to the other widgets too.	Culorile schimbate aici ajung și la celelalte widgeturi.
-Only this widget changes. The rest comes from the preset on the Appearance page.	Se schimbă doar acest widget. Restul vine din presetarea de pe pagina Aspect.
+Only this widget changes. The rest comes from the preset in Settings, Appearance.	Se schimbă doar acest widget. Restul vine din presetarea din Setări, Aspect.
 Undo this colour	Anulează această culoare
 Bar background	Fundalul barei
 Dial	Cadran
@@ -802,7 +729,8 @@ Tyres	Anvelope
 TYRES	ANVELOPE
 Temperature, pressure and wear of every tyre while you drive in practice and test drive.	Temperatura, presiunea și uzura fiecărei anvelope în timp ce conduci la antrenamente și în test drive.
 Temperature shown	Temperatura afișată
-Surface: the same value as on the car's dash, it jumps in every corner. The small number on the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Suprafață: aceeași valoare ca pe afișajul mașinii, se schimbă în fiecare viraj. Numărul mic de pe anvelopă este temperatura din interior, care crește în 5 până la 7 minute. Interior: invers, suprafața este banda din fața anvelopei.
+Surface: the same value as on the car's dash, it jumps in every corner. The small number under the tyre is the temperature inside, it takes 5 to 7 minutes to warm up. Inside: the other way round, the surface is the strip at the front of the tyre.	Suprafață: aceeași valoare ca pe afișajul mașinii, se schimbă în fiecare viraj. Numărul mic de sub anvelopă este temperatura din interior, care crește în 5 până la 7 minute. Interior: invers, suprafața este banda din fața anvelopei.
+calculated	calculată
 inside	interior
 surface	suprafață
 Degrees	Grade
@@ -823,17 +751,12 @@ Hotter than usual	Mai caldă decât de obicei
 Overheated tyre	Anvelopă supraîncălzită
 Corner speed	Viteza în viraje
 Corners	Viraje
-Your speed in the corner and your record there	Viteza ta în viraj și recordul tău acolo
-Your speed in every corner and your record: the highest speed you have ever carried through it.	Viteza ta în fiecare viraj și recordul: cea mai mare viteză cu care l-ai parcurs.
 CORNER {0}	VIRAJ {0}
 CORNERS	VIRAJE
 speed	viteză
 record	record
-difference	diferență
 not counted	nu contează
 Learning the track: {0} %	Învăț pista: {0} %
-Previous corners listed	Viraje anterioare în listă
-Useful in sequences where corners follow one another. 0 hides the list.	Util la virajele legate. 0 ascunde lista.
 What counts is the lowest speed in the corner, at the apex: on the way in it is always higher and says nothing. On the first lap of a new track SlipStream learns where the corners are, because iRacing does not send that. Numbers can therefore differ a little from the official ones. Records are kept for every track and car. A corner with an off-track or an incident is no record.	Contează cea mai mică viteză din viraj, la apex: la intrare e mereu mai mare și nu spune nimic. În primul tur pe o pistă nouă, SlipStream învață unde sunt virajele, pentru că iRacing nu trimite asta. De aceea numerele pot diferi puțin de cele oficiale. Recordurile se păstrează pentru fiecare pistă și mașină. Un viraj cu ieșire de pe pistă sau incident nu e record.
 Reset the records of this track	Șterge recordurile acestei piste
 Reset all records	Șterge toate recordurile
@@ -852,9 +775,7 @@ The order was checked in a simulated 24 hour race.	Ordinea a fost verificată î
 Experimental	Experimentale
 Experimental features	Funcții experimentale
 Experimental widgets	Widgeturi experimentale
-Not finished yet: they may be wrong or not work at all. They appear in their own group at the bottom of the widget list.	Încă neterminate: pot greși sau pot să nu funcționeze deloc. Apar într-un grup separat, în partea de jos a listei de widgeturi.
 warm-up {0} %	încălzire {0} %
-There are new widgets still in the works. You can try them now: turn them on here, and they appear at the bottom of the widget list.	Există widgeturi noi la care încă se lucrează. Le poți încerca deja: activează-le aici și vor apărea în partea de jos a listei de widgeturi.
 They may show inaccurate values or have bugs. Turn them off here or in the settings: General, at the very bottom.	Pot afișa valori inexacte sau pot avea erori. Le poți dezactiva aici sau în setări: General, chiar jos.
 Recent races	Ultimele curse
 Your races will appear here: place, best lap, winner, iRating and Safety Rating. SlipStream records the ones you drive while it is open.	Aici vor apărea cursele tale: locul, cel mai bun tur, câștigătorul, iRating și Safety Rating. SlipStream le înregistrează pe cele pe care le conduci cât timp este deschis.
@@ -873,14 +794,12 @@ The change covers several races in a row.	Schimbarea cuprinde mai multe curse la
 The Streak tab now lists your recent races on the left: place, best lap, winner, iRating and Safety Rating. The top three places are gold, silver and bronze. SlipStream records the races you drive while it is open.	Fila „Serie” arată acum în stânga ultimele curse: locul, cel mai bun tur, câștigătorul, iRating și Safety Rating. Primele trei locuri sunt aur, argint și bronz. SlipStream înregistrează cursele pe care le conduci cât timp este deschis.
 Safety Rating calculator	Calculator Safety Rating
 Safety Rating	Safety Rating
-How much Safety Rating this session gives or takes	Cât Safety Rating aduce sau ia această sesiune
 Your Safety Rating right now and at the finish: after a clean run, an off-track, a spin or a contact.	Safety Rating-ul tău acum și la sosire: cursă curată, ieșire de pe pistă, tete-a-queue sau contact.
 estimate	estimare
 if you stop now, was {0}	dacă te oprești acum, era {0}
 your rating	ratingul tău
 corners	viraje
 incidents	incidente
-can still take	rezervă
 AT THE FINISH	LA SOSIRE
 IF RIGHT NOW	DACĂ ACUM
 Clean from here	Curat de aici
@@ -895,7 +814,6 @@ To disqualification	Până la descalificare
 On the edge: {0} or {1}	La limită: {0} sau {1}
 This session counts {0} %	Această sesiune contează {0} %
 Qualifying and warm-up are included	Calificări și încălzire incluse
-Dirt oval: less accurate	Oval de pământ: mai puțin precis
 Safety Rating does not change here	Aici Safety Rating nu se schimbă
 iRacing sent no number of corners	iRacing nu a trimis numărul de viraje
 Waiting for your licence from iRacing	Aștept licența de la iRacing
@@ -914,7 +832,6 @@ Rating goes down	Ratingul scade
 Close to a whole number	Aproape de un întreg
 Three widgets are still in the works: Tyres, Corners and Safety Rating. Turn them on here and they appear at the bottom of the widget list.	La trei widgeturi încă se lucrează: Anvelope, Viraje și Safety Rating. Activează-le aici și vor apărea în partea de jos a listei de widgeturi.
 Radio	Radio
-Internet radio with buttons right in the game	Radio pe internet cu butoane direct în joc
 Internet radio right over the game. Click the buttons with the mouse, the wheel changes the volume.	Radio pe internet peste joc. Apasă butoanele cu mouse-ul, rotița schimbă volumul.
 Volume	Volum
 No stations	Niciun post
@@ -923,12 +840,9 @@ No signal	Fără semnal
 The station directory does not answer. Check your internet.	Catalogul de posturi nu răspunde. Verifică internetul.
 Switched off	Oprit
 My stations	Posturile mele
-Add a station	Adaugă un post
-A station name from the Radio Browser directory or a direct link to a stream. An empty search shows popular stations of your country.	Numele unui post din catalogul Radio Browser sau un link direct către stream. O căutare goală arată posturile populare din țara ta.
 Find	Caută
 Searching…	Se caută…
 Nothing found.	Nu s-a găsit nimic.
-Empty for now. When first switched on, the radio picks popular stations of your country by itself.	Deocamdată e gol. La prima pornire, radioul alege singur posturi populare din țara ta.
 Get popular ones	Ia posturile populare
 Move up	Mai sus
 Remove	Elimină
@@ -959,7 +873,6 @@ My incidents	Incidentele mele
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Punctele tale de incident și câte mai sunt până la un drive-through (DT) și până la descalificare (DQ), dacă în cursă există astfel de limite. În cursele pe echipe se numără toată echipa. Numărul devine roșu la 4 sau mai puțin.
 Incidents in the relative	Incidente în relativ
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Un rând arată incidentele tale și câte mai sunt până la un drive-through și până la descalificare. În cursele pe echipe apare și totalul echipei. Se activează în setările relativului: Incidentele mele, sus sau jos.
-With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	Cu acest comutator, SlipStream se conectează și la Le Mans Ultimate și ACC. În LMU, pornește Enable Plugins în setările jocului și repornește-l.
 {0} connected	{0} conectat
 ACC: rival data switched on, restart ACC once	ACC: datele adversarilor pornite, repornește ACC o dată
 Le Mans Ultimate and ACC	Le Mans Ultimate și ACC
@@ -976,10 +889,8 @@ Paint download failed. Try again.	Descărcarea vopsirilor a eșuat. Încearcă d
 Paint download failed. Retrying in a minute.	Descărcarea vopsirilor a eșuat. Se reîncearcă peste un minut.
 Rating	Rating
 Player	Player
-Pit lane	Linia boxelor
 SR estimate	Calcul SR
 Alerts	Avertizări
-Image	Imagine
 Pedals	Pedale
 Readouts	Indicatoare
 Capsules and radar together	Capsule și radar împreună
@@ -995,3 +906,799 @@ Versions 2.7.1, 2.7.2 and 2.7.3 lost ten languages and some of the pictures in t
 P2P / OTS	P2P / OTS
 Driver's view in Profiles	Vederea pilotului în profiluri
 The road behind the widgets is replaced by a real view from the car in iRacing. You see at once what every widget covers.	În locul drumului din spatele widgeturilor este acum o vedere reală din mașină în iRacing. Vezi imediat ce acoperă fiecare widget.
+Dash	Dash
+A dash on your phone or tablet: gear, speed, revs, fuel and the cars around you. Nothing to install on the phone.	Un dash pe telefon sau tabletă: treaptă, viteză, turații, combustibil și mașinile din jur. Nu trebuie instalat nimic pe telefon.
+Dash on your phone	Dash pe telefon
+The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. The dash cannot be reached from the internet.	Telefonul trebuie să fie în aceeași rețea Wi-Fi ca PC-ul sau conectat prin cablu USB. Dash-ul nu este accesibil din internet.
+Point the phone camera at the code or open the address in its browser.	Îndreaptă camera spre cod sau deschide adresa în browser.
+Running. Devices connected: {0}.	Funcționează. Dispozitive conectate: {0}.
+The PC is not connected to a home network.	PC-ul nu este conectat la o rețea locală.
+To change the look on one device only, tap the dash on it. Swipe sideways to turn the pages.	Ca să schimbi aspectul doar pe un dispozitiv, atinge dash-ul pe el. Glisează în lateral ca să schimbi pagina.
+What to show	Ce se afișează
+Like in the car: the dash of the car you are driving right now, picked by itself.	Ca în mașină: dash-ul mașinii pe care o conduci chiar acum. Se alege singur.
+New address	Adresă nouă
+The old code stops working and connected phones are dropped.	Codul vechi nu mai funcționează, iar telefoanele conectate sunt deconectate.
+Open the address with the code from SlipStream: Devices, then Dash.	Deschide adresa cu codul din SlipStream: Dispozitive, apoi Dash.
+#dash.w.kmh	km/h
+L	l
+#dash.w.gal	gal
+m	m
+Fuel for	Benzină pentru
+laps, in the tank	tururi, în rezervor
+laps	tururi
+To best lap	Față de cel mai bun
+#dash.w.last	Ultimul
+Best	Cel mai bun
+#dash.w.pos	Poziție
+#dash.w.lap	Tur
+Add to finish	De adăugat
+Add	Adaugă
+To the finish	Până la final
+Fuel per lap	Consum pe tur
+#dash.w.uselast	Ultimul tur
+Since the stop	De la oprire
+ahead and behind	în față și în spate
+Tyres left at the last stop	Pneuri la ultima oprire
+LF	SF
+RF	DF
+LR	SS
+RR	DS
+Limit	Limită
+Stopped car,	Mașină oprită,
+#dash.w.page.race	Cursă
+Nearby	În jur
+#dash.w.page.fuel	Combustibil
+Yellow flag	Steag galben
+Blue flag	Steag albastru
+Red flag	Steag roșu
+#dash.w.flag.white	Ultimul tur
+Black flag	Steag negru
+Repairs required	Reparație obligatorie
+Finish	Sosire
+Like in the car	Ca în mașină
+Full screen	Ecran complet
+Start	Start
+The dash fills the screen and the screen stays on. Tap the dash to change its style.	Dash-ul umple ecranul, iar ecranul rămâne aprins. Atinge dash-ul ca să schimbi stilul.
+No connection to the PC	Fără conexiune cu PC-ul
+Check that SlipStream is running and the phone is in the same Wi-Fi network. The dash reconnects by itself.	Verifică dacă SlipStream rulează și telefonul e în aceeași rețea Wi-Fi. Dash-ul se reconectează singur.
+Waiting for iRacing	Se așteaptă iRacing
+The dash comes on as soon as you get in the car.	Dash-ul pornește imediat ce urci în mașină.
+Show an example	Arată un exemplu
+Dash on a phone or tablet	Bord pe telefon sau tabletă
+Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to your best lap. Nothing to install on the phone. Tap the screen to change the style.	Pune telefonul lângă volan și vezi treapta, turația, viteza, combustibilul și diferența față de cel mai bun tur. Nu trebuie instalat nimic pe telefon. Atinge ecranul ca să schimbi stilul.
+The dashes of real GT3 cars	Bordurile mașinilor GT3 reale
+The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	Ecranele a 11 mașini: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin și Acura. Stilul „Ca în mașină” îl alege singur pe cel al mașinii tale. Glisează în lateral pentru celelalte pagini: cursă, calificări, noapte, zi. Poți seta și două butoane de pe volan. Ecranul limitatorului de la boxe apare singur.
+How to turn the dash on	Cum pornești bordul
+Turn on the switch here and Dash appears under Devices in the menu. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Pornește comutatorul aici și în meniu, la Dispozitive, apare Dash. Pornește-l acolo și îndreaptă camera telefonului spre cod. PC-ul și telefonul trebuie să fie în aceeași rețea Wi-Fi.
+This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	Este o funcție experimentală. iRacing nu dă temperatura cutiei de viteze și a frânelor, așa că acele căsuțe rămân goale. Presiunea și temperatura anvelopelor se știu doar de la ultima oprire.
+Voice	Voce
+The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	Spotterul vorbește singur: cine e lângă tine, steaguri, pericole. Inginerul răspunde prin radio când ții apăsat un buton și întrebi.
+Better turn off the spotter in iRacing itself, or both will talk.	Mai bine oprește spotterul din iRacing, altfel vor vorbi amândoi.
+Cars on the left and right	Mașini la stânga și la dreapta
+Repeat “still left”, seconds	Repetă „încă la stânga”, secunde
+While the car is beside you. 0: do not repeat.	Cât timp mașina e lângă tine. 0: nu repeta.
+Stopped cars, crashes and slow cars ahead, a faster class behind	Mașini oprite, accidente și mașini lente în față, clasă mai rapidă în spate
+Flags, start and finish	Steaguri, start și sosire
+Positions, laps, incidents and who is catching whom	Poziții, tururi, incidente și cine pe cine ajunge
+Fuel and pit stop	Combustibil și oprire la boxe
+The leader, rivals in the pits, weather and how much is left	Liderul, rivalii la boxe, vremea și cât a mai rămas
+Gaps ahead and behind, every how many laps	Distanțe în față și în spate, la câte tururi
+0: only when you ask the engineer.	0: doar când întrebi inginerul.
+Engineer	Inginer
+Speech recognition	Recunoaștere vocală
+Runs on your PC, the recording is not sent anywhere. One download: {0} MB, {1} MB on disk.	Rulează pe PC-ul tău, înregistrarea nu este trimisă nicăieri. O singură descărcare: {0} MB, {1} MB pe disc.
+Download	Descarcă
+Delete speech recognition from the disk?	Ștergi recunoașterea vocală de pe disc?
+Downloading: {0}%	Se descarcă: {0}%
+Unpacking: {0}%	Se despachetează: {0}%
+Starting	Pornește
+Ready, the engineer is listening for the button	Gata, inginerul așteaptă butonul
+It did not work:	Nu a mers:
+Radio button	Buton radio
+A key or any button on the wheel. Speak after the short beep.	O tastă sau orice buton de pe volan. Vorbește după semnalul scurt.
+Press a button	Apasă un buton
+Wheel button {0}	Butonul de volan {0}
+Microphone	Microfon
+Same as Windows	Ca în Windows
+No microphone found.	Nu s-a găsit niciun microfon.
+Try it right here: hold the button and ask.	Încearcă chiar aici: ține butonul și întreabă.
+Listening	Ascult
+The microphone is silent. Check that the right one is selected and allowed in Windows.	Microfonul e mut. Verifică dacă e ales cel bun și dacă e permis în Windows.
+Heard: “{0}”	Am auzit: „{0}”
+Ask in Russian in your own words, for example:	Întreabă în rusă cu propriile cuvinte, de exemplu:
+Sound and voices	Sunet și voci
+Radio sound	Sunet de radio
+A generated voice sounds like a real pit radio, a voice recorded by a person gets a light radio colour. Turn it off to hear the clean recording.	O voce generată sună ca o stație radio adevărată de la boxe, iar una înregistrată de un om primește o ușoară nuanță de radio. Oprește-l ca să auzi înregistrarea curată.
+Your own voices	Vocile tale
+Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	Înregistrează frazele pe site și adaugă aici fișierul zip descărcat. Ce lipsește din pachet nu se spune.
+Add a pack	Adaugă un pachet
+Record your own voice	Înregistrează-ți vocea
+Delete the voice “{0}”?	Ștergi vocea „{0}”?
+The voice “{0}” was added, phrases: {1}	Vocea „{0}” a fost adăugată, fraze: {1}
+Who should speak with this voice?	Cine să vorbească cu vocea asta?
+This is not a voice pack	Acesta nu e un pachet de voce
+It has to be the zip downloaded from the voice recording site.	Trebuie să fie fișierul zip descărcat de pe site-ul de înregistrare.
+Voices can be in any language, questions to the engineer are understood in Russian and English. Fuel is given in litres.	Vocile pot fi în orice limbă, inginerul înțelege întrebări în rusă și engleză. Combustibilul este dat în litri.
+A spotter who talks	Un spotter care vorbește
+He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	Îți spune cine e la stânga și la dreapta, că o mașină stă în față, ce steag e afișat și când să intri la boxe. Tu alegi despre ce vorbește. Vocea e o înregistrare reală: a ta sau a unui prieten.
+The engineer answers questions	Inginerul răspunde la întrebări
+Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	Ține apăsat un buton de pe volan și întreabă în rusă: cât combustibil să pui, distanța în spate, cel mai bun tur al mașinii numărul 44. Vorbirea e recunoscută pe PC-ul tău, iar înregistrarea nu pleacă de acolo.
+How to turn the voices on	Cum pornești vocile
+There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	Nu există voce inclusă: înregistreaz-o pe a ta pe site sau ia pachetul unui prieten și încarcă fișierul zip în aceeași filă. Poți înregistra în 12 limbi.
+Wheel buttons	Butoane pe volan
+Next page	Pagina următoare
+Previous page	Pagina anterioară
+They turn the pages of the dash: race, qualifying, night, day. The pit limiter screen comes on by itself.	Schimbă paginile dash-ului: cursă, calificări, noapte, zi. Ecranul limitatorului de la boxe apare singur.
+Press a button on the wheel	Apasă un buton de pe volan
+{0}, button {1}	{0}, butonul {1}
+Wheel	Volan
+The phone is on the cable. Unplug it and the dash moves to Wi-Fi by itself.	Telefonul este pe cablu. Dacă îl scoți, dash-ul trece singur pe Wi-Fi.
+By cable: plug the phone in and turn on USB tethering (Personal Hotspot on an iPhone). The dash then uses the cable and keeps Wi-Fi as a backup.	Prin cablu: conectează telefonul și pornește tethering-ul USB (pe iPhone, Hotspot personal). Dash-ul folosește cablul, iar Wi-Fi rămâne de rezervă.
+Use the phone's internet	Folosește internetul telefonului
+Normally off: the PC stays on its own internet. Windows asks for permission to change this.	De obicei oprit: PC-ul rămâne pe internetul lui. Windows cere permisiunea pentru schimbare.
+Set up the cable	Configurează cablul
+Windows did not get permission. Without it the PC may use the phone's internet, and the firewall may block the dash.	Windows nu a primit permisiunea. Fără ea, PC-ul poate folosi internetul telefonului, iar firewall-ul poate bloca dash-ul.
+Play voices on	Unde se aud vocile
+For example, voices in the headphones and the game on the speakers.	De exemplu, vocile în căști, iar jocul în boxe.
+Lights	Lumini
+The lights on your wheel show revs, flags, the pit limiter and more. See on the picture how it looks.	Luminile de pe volan arată turația, steagurile, limitatorul de la boxe și altele. Vezi în desen cum arată.
+If the lights flicker oddly, turn them off in SimHub and in the wheel's own software: the programs fight over them.	Dacă luminile clipesc ciudat, oprește-le în SimHub și în programul volanului: programele se încurcă între ele.
+Connected: {0}	Conectat: {0}
+No wheel found whose lights can be controlled.	Nu s-a găsit niciun volan ale cărui lumini pot fi controlate.
+The lights are off.	Luminile sunt oprite.
+The rim on my Thrustmaster base is the 488 Challenge	Pe baza mea Thrustmaster este volanul 488 Challenge
+Turn this on only with that rim.	Activează numai cu acest volan.
+Lights on a self-made device	Lumini pe dispozitivul făcut în casă
+Revs	Turație
+Light up earlier, rpm	Aprinde mai devreme, rot/min
+0 = exactly as in the car: the revs of every car come from iRacing.	0 = exact ca în mașină: turațiile fiecărei mașini vin din iRacing.
+Direction	Direcție
+Left to right	De la stânga la dreapta
+To the centre	Spre centru
+From the centre	Dinspre centru
+Colours	Culori
+GT3	GT3
+Frost	Ger
+One colour	O culoare
+My own	Ale mele
+Click a light to pick its colour.	Apasă pe o lumină ca să-i alegi culoarea.
+Time to shift	E timpul să schimbi treapta
+Button light	Lumina butoanelor
+Brightness by day	Luminozitate ziua
+Brightness at night	Luminozitate noaptea
+Changes by itself with the time of day on the track.	Se schimbă singură după ora de pe pistă.
+Events	Evenimente
+The higher in the list, the more important: the top one covers the others.	Cu cât e mai sus în listă, cu atât e mai important: cel de sus le acoperă pe celelalte.
+Black flag and repairs	Steag negru și reparații
+Pit limiter on	Limitator de boxe pornit
+Car alongside	Mașină alături
+ABS working	ABS în acțiune
+Traction control working	Control de tracțiune în acțiune
+Low fuel	Combustibil puțin
+Accelerating	Accelerare
+Lights on your wheel	Lumini pe volan
+The lights show the revs exactly as in your car, flags, the pit limiter, a car alongside, ABS, traction control and fuel. You can change the colour of every light and the brightness by day and night. When you are not driving or watch a replay, a wave runs over them.	Luminile arată turația exact ca în mașina ta, steagurile, limitatorul de boxe, o mașină alături, ABS, controlul tracțiunii și combustibilul. Poți schimba culoarea fiecărei lumini și luminozitatea ziua și noaptea. Când nu conduci sau urmărești o reluare, un val trece peste ele.
+Which wheels	Ce volane
+Overlays	Overlay-uri
+on	pornit
+before a loss	până la pierdere
+was {0}, 0.40 of it for crossing {1}	era {0}, din care 0.40 pentru {1}
+Clean laps back to {0}	Tururi curate înapoi la {0}
+{0} gives licence {1} at once (with MPR)	{0} aduce imediat licența {1} (cu MPR)
+Below 1.00 the licence drops to {0}	Sub 1.00 licența scade la {0}
+iRacing shows the old SR, using {0}	iRacing arată vechiul SR, folosesc {0}
+Average miss {0}. Compared: {1}.	Eroare medie {0}. Comparații: {1}.
+The Safety Rating calculator is clearer	Calculatorul Safety Rating e mai clar
+See how many incident points are left before a loss, how many clean laps win back what you lost, and when the licence goes up or down. Right after a race, while iRacing still shows the old rating, it counts from the new one. The widget is experimental and its numbers are estimates.	Vezi câte puncte de incident rămân până la pierdere, câte tururi curate recuperează pierderea și când licența urcă sau coboară. Imediat după cursă, cât timp iRacing arată vechiul rating, calculul pornește de la cel nou. Widgetul e experimental, iar cifrele sunt estimări.
+On the right of the widget: your speed in every corner and your record, the highest speed you have ever carried through it.	În dreapta widgetului: viteza ta în fiecare viraj și recordul, cea mai mare viteză cu care l-ai parcurs.
+Speed in the corner	Viteza în viraj
+The Inputs widget now shows your speed in the corner on the right, with your record next to it. It is experimental: turn on the switch here, then the Corners section in the Inputs settings. The separate Corners widget is gone, your records are still there.	Widgetul „Pedale” arată acum în dreapta viteza ta în viraj, cu recordul alături. Este experimental: pornește comutatorul aici, apoi secțiunea „Viraje” din setările „Pedale”. Widgetul separat „Viraje” nu mai există, recordurile tale s-au păstrat.
+Your own leaderboards	Clasamentele tale
+My leaderboard	Clasamentul meu
+Edit “{0}”	Editează „{0}”
+Share as a file	Trimite ca fișier
+Duplicate	Duplică
+Delete the leaderboard “{0}”?	Ștergi clasamentul „{0}”?
+This cannot be undone. If you may need it later, share it as a file first.	Nu se poate anula. Dacă s-ar putea să ai nevoie de el, salvează-l mai întâi într-un fișier.
+Add from a file	Adaugă din fișier
+SlipStream leaderboard	Clasament SlipStream
+This is not a SlipStream leaderboard, or the file is damaged.	Acesta nu este un clasament SlipStream sau fișierul este deteriorat.
+Paint your own	Creează-l pe al tău
+Like a car livery in iRacing: the background, colours and stickers are yours, the names and times are filled in live. Pick a starting point.	Ca un livery în iRacing: fundalul, culorile și autocolantele sunt ale tale, iar numele și timpii apar în direct. Alege de unde începi.
+Retro	Retro
+Camouflage	Camuflaj
+Highlighter	Marker
+Night	Noapte
+From scratch	De la zero
+Back to Standings	Înapoi la clasament
+Back to Relative	Înapoi la relativ
+Save “{0}”?	Salvezi „{0}”?
+The drawing has changes that are not on the overlay yet.	Desenul are modificări care nu sunt încă pe overlay.
+Saved. The Standings already have the new look.	Salvat. Clasamentul are deja noul aspect.
+Saved. The Relative already has the new look.	Salvat. Relativul are deja noul aspect.
+The file is ready to send to friends.	Fișierul e gata de trimis prietenilor.
+The file could not be written. Check the free disk space and access to the folder.	Fișierul nu a putut fi scris. Verifică spațiul pe disc și accesul la dosar.
+The picture could not be opened. PNG, JPG and BMP work.	Imaginea nu a putut fi deschisă. Merg PNG, JPG și BMP.
+One leaderboard holds up to 300 stickers.	Un clasament poate avea până la 300 de autocolante.
+Names and times are filled in live	Numele și timpii apar în direct
+The picture was updated from the file	Imaginea a fost actualizată din fișier
+Undo	Anulează
+Redo	Refă
+See it in the race	Vezi în cursă
+Back to painting	Înapoi la desen
+Select and move	Selectează și mută
+Brush	Pensulă
+Fill	Umplere
+Shape	Formă
+Picture	Imagine
+Draw on the table with the mouse	Desenează pe tabel cu mouse-ul
+Click a part of the table to colour it	Apasă pe o parte a tabelului ca să o colorezi
+Drag to draw a shape. Hold Shift for equal sides	Trage ca să desenezi o formă. Shift păstrează laturile egale
+Click where the picture should go	Apasă unde vrei imaginea
+Click where the text should go	Apasă unde vrei textul
+Show or hide	Arată sau ascunde
+Numbers	Cifre
+Pattern	Model
+Plain colour	O culoare
+Stripes	Dungi
+Two colours	Două culori
+Checkers	Carouri
+Contour lines	Curbe de nivel
+Honeycomb	Fagure
+Colour	Culoare
+Text colour	Culoarea textului
+Session name	Numele sesiunii
+Backing under numbers	Strat sub cifre
+Angle	Unghi
+Thickness	Grosime
+Corner rounding	Colțuri rotunjite
+Margin around	Margine în jur
+Gap between rows	Spațiu între rânduri
+Row shape	Forma rândurilor
+Straight	Drepte
+Rounded	Rotunjite
+Slanted	Înclinate
+No lines	Fără linii
+Lines between rows	Linii între rânduri
+Position number	Numărul poziției
+Plain	Simplu
+Circle	Cerc
+Slanted block	Bloc înclinat
+Block	Bloc
+In the Relative the number shows the car class by its colour, so that colour is used.	În relativ, culoarea numărului arată clasa mașinii, deci se folosește ea.
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is in Settings, Appearance.	Coloanele și ordinea lor se aleg pe pagina widgetului. Fontul cifrelor este comun și se află în Setări, Aspect.
+Rectangle	Dreptunghi
+Ellipse	Elipsă
+Triangle	Triunghi
+Slanted bar	Bară înclinată
+Narrow	Îngust
+Regular	Normal
+Bold	Aldin
+Under the numbers	Sub cifre
+Over the numbers	Peste cifre
+Another picture	Altă imagine
+Colours of this leaderboard	Culorile acestui clasament
+Paint in Photoshop	Pictează în Photoshop
+Save the template, paint it in any program and save it to the same file. The table updates by itself, like a car in iRacing.	Salvează șablonul, pictează-l în orice program și salvează în același fișier. Tabelul se actualizează singur, ca o mașină în iRacing.
+The table follows your file: save it and the table updates by itself.	Tabelul urmărește fișierul tău: salvează-l și se actualizează singur.
+Save the template	Salvează șablonul
+Open your own PNG	Deschide PNG-ul tău
+Remove the picture	Elimină imaginea
+Template saved. The guide next to it goes on a layer on top and shows where the numbers are	Șablon salvat. Ghidul de lângă el se pune pe un strat deasupra și arată unde sunt cifrele
+guide	ghid
+Three new table styles	Trei stiluri noi de tabel
+Paint your own leaderboard	Creează-ți propriul clasament
+Auto	Auto
+Leave alone	Nu atinge
+If your wheel was not recognised	Dacă volanul tău nu a fost recunoscut
+How to turn the lights on	Cum aprinzi luminile
+Who made your base or wheel?	Ce marcă este baza sau volanul tău?
+Self-made	Făcut acasă
+Connect the base to the PC by USB and switch it on.	Conectează baza la PC prin USB și pornește-o.
+Its power button must glow red: that is the PC mode.	Butonul ei de pornire trebuie să fie roșu: acesta este modul PC.
+Connect the wheel to the PC by USB.	Conectează volanul la PC prin USB.
+Connect the device to the PC by USB.	Conectează dispozitivul la PC prin USB.
+You do not need to close {0}, active pedals work as usual. While it is open, it shows the revs on the wheel itself, and the waves and flags of SlipStream are off.	Nu trebuie să închizi {0}, pedalele active funcționează ca de obicei. Cât timp este deschis, el arată turația pe volan, iar valurile și steagurile SlipStream sunt oprite.
+There is no need to close the Fanatec app.	Nu trebuie să închizi aplicația Fanatec.
+Choose the colours of the lights in SimPro Manager.	Alege culorile luminilor în SimPro Manager.
+Open Simucube Tuner and keep it open: the lights go through it. They come on after about 20 seconds.	Deschide Simucube Tuner și lasă-l deschis: luminile trec prin el. Se aprind după aproximativ 20 de secunde.
+Tell the program which rim you have: the base does not say. Only the 488 Challenge lights up.	Spune-i programului ce volan ai: baza nu îl anunță. Se aprinde doar 488 Challenge.
+Enter how many lights the device has.	Scrie câte lumini are dispozitivul.
+There is no need to close SimHub, but turn off the lights of this wheel in it.	Nu trebuie să închizi SimHub, dar oprește în el luminile acestui volan.
+SimHub is open. If the lights flicker, turn off the lights of this wheel in it.	SimHub este deschis. Dacă luminile pâlpâie, oprește în el luminile acestui volan.
+Turn on “{0}” at the top of this tab.	Pornește „{0}” în partea de sus a acestei file.
+SlipStream sees: {0}	SlipStream vede: {0}
+Looking for the wheel, this takes up to 30 seconds.	Caut volanul, durează până la 30 de secunde.
+Press the button and watch the wheel: the whole row lights up for 5 seconds.	Apasă butonul și uită-te la volan: tot rândul se aprinde pentru 5 secunde.
+Light them up	Aprinde luminile
+Yes, they are on	Da, s-au aprins
+No, still dark	Nu, tot stinse
+The lights stay dark	Luminile rămân stinse
+Hide these steps	Ascunde pașii
+Still dark? Check one by one	Tot stinse? Verifică pe rând
+{0} has the lights now. There is nothing to close.	Acum {0} controlează luminile. Nu trebuie să închizi nimic.
+Is SimHub open? Turn off the lights of this wheel in it. You do not need to close SimHub itself.	SimHub este deschis? Oprește în el luminile acestui volan. Nu trebuie să închizi SimHub.
+Update the driver and the firmware in the Fanatec app. Not every Fanatec wheel has lights.	Actualizează driverul și firmware-ul în aplicația Fanatec. Nu toate volanele Fanatec au lumini.
+While Pit House is open, it lights the wheel: check in it that the lights show revs (RPM). If it is closed, wait a minute. Wheel not recognised? Choose it at the bottom of this tab.	Cât timp Pit House este deschis, el controlează luminile: verifică în el dacă arată turația (RPM). Dacă este închis, așteaptă un minut. Volanul nu a fost recunoscut? Alege-l în josul acestei file.
+The wheel must be on an Alpha EVO or Alpha U base. Other bases and a wheel on a USB cable are not supported yet.	Volanul trebuie să fie pe o bază Alpha EVO sau Alpha U. Alte baze și volanele pe cablu USB nu sunt încă acceptate.
+Update Simucube Tuner to version 3.2 or later. After changing the wheel, wait half a minute.	Actualizează Simucube Tuner la versiunea 3.2 sau mai nouă. După ce schimbi volanul, așteaptă o jumătate de minut.
+Only the Forte Formula Pro is supported so far.	Deocamdată este acceptat doar Forte Formula Pro.
+The G29 and the G923 for PlayStation are supported. If the program does not see them, move the PlayStation switch on the wheel to its other position.	Sunt acceptate G29 și G923 pentru PlayStation. Dacă programul nu le vede, mută comutatorul PlayStation de pe volan în cealaltă poziție.
+Other Thrustmaster rims are not supported yet, even those with lights.	Alte volane Thrustmaster nu sunt încă acceptate, nici măcar cele cu lumini.
+The device must speak SimHub's “Standard HID” protocol.	Dispozitivul trebuie să folosească protocolul SimHub „Standard HID”.
+Plug the USB straight into the PC, without a hub, and restart SlipStream.	Conectează USB direct la PC, fără hub, și repornește SlipStream.
+No luck? Copy the report and send it to us on Discord: it shows what the program has found. There is no personal data in it.	Tot nu merge? Copiază raportul și trimite-ni-l pe Discord: arată ce a găsit programul. Nu conține date personale.
+Copy the report	Copiază raportul
+The picture shows the {0} as an example.	Imaginea arată {0} ca exemplu.
+Wheel lights step by step	Luminile volanului, pas cu pas
+Lights, under Devices, now has steps with pictures for your own wheel: what to plug in and where to click. Pit House and SimPro Manager can stay open, so active pedals keep working. One button lights up the whole row, and if the wheel stays dark, the program tells you what to check. Lights are experimental and may not work. They appear once you turn on the experimental features: Settings, Experimental.	Pagina Lumini din Dispozitive are acum pași cu imagini pentru volanul tău: ce conectezi și unde apeși. Pit House și SimPro Manager pot rămâne deschise, deci pedalele active funcționează în continuare. Un buton aprinde tot rândul, iar dacă volanul rămâne stins, programul îți spune ce să verifici. Luminile sunt experimentale și poate nu funcționează. Apar după ce pornești funcțiile experimentale: Setări, partea „Experimentale”.
+ES	ES
+Not yet tested on a real wheel.	Încă netestat pe un volan real.
+Wheel on the Moza base	Volanul de pe baza Moza
+Another	Altul
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. While Pit House is open, it has the lights. The colours are the ones you set there.	Cu „Auto”, SlipStream întreabă baza ce volan are. Dacă alegi manual, alege-l pe cel corect: comenzile pentru alt volan pot bloca baza până o repornești. Cât timp Pit House este deschis, el controlează luminile. Culorile sunt cele setate acolo.
+Rev lights on the Moza wheel	LED-uri de turație pe volanul Moza
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. While the wheel's own program is open (Pit House, SimPro Manager, RaceHub, FanaLab), it has the lights. Simagic wheels light up through the Alpha base. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Compatibile: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 și G923 pentru PlayStation, Thrustmaster 488 Challenge și dispozitive făcute în casă cu protocolul USB SimHub. Nimic din toate acestea nu a fost testat încă pe volane reale. Pentru Simucube trebuie să ruleze Simucube Tuner, luminile se aprind după circa 20 de secunde. Cât timp programul volanului este deschis (Pit House, SimPro Manager, RaceHub, FanaLab), el controlează luminile. Volanele Simagic se aprind prin baza Alpha. Conspit nu este încă compatibil. Modelul se recunoaște singur la Fanatec, Simucube, Asetek, Logitech, Simagic pe o bază Alpha EVO și la majoritatea volanelor Moza. Dacă încă nu există un desen al volanului tău, vezi în locul lui un rând de lumini.
+This wheel keeps its own colours, they cannot be changed from here.	Acest volan își păstrează propriile culori, de aici nu pot fi schimbate.
+Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge și dispozitive făcute în casă. Nimic din toate acestea nu a fost testat încă pe volane reale: dacă ceva se aprinde greșit, scrie-ne. Se activează în fila „Lumini”, care face parte din funcțiile experimentale. Imaginea arată volanul tău, majoritatea modelelor se recunosc singure.
+Setups	Setupuri
+Setup hint	Sugestie de setup
+Tell me which setup to load	Spune-mi ce setup să încarc
+In the garage and on the grid the right setup is shown on the screen, with a warning if another one is in the car. You load it yourself: iRacing does not let programs do that.	În garaj și pe grilă apare pe ecran setupul potrivit, cu un avertisment dacă în mașină este altul. Îl încarci tu: iRacing nu le permite programelor să facă asta.
+Drop your setups here	Trage aici setupurile tale
+Files (.sto), a folder or a zip. SlipStream puts them into the folder of the right car and leaves the other setups there alone.	Fișiere (.sto), un dosar sau un zip. SlipStream le pune în dosarul mașinii potrivite și nu se atinge de celelalte setupuri.
+Choose files	Alege fișiere
+iRacing setups	Setupuri iRacing
+Your setups will be listed here. Mark what each one is for, and SlipStream picks the one that fits.	Aici vor apărea setupurile tale. Marchează la ce folosește fiecare, iar SlipStream îl alege pe cel potrivit.
+Qualifying	Calificări
+Long race	Cursă lungă
+Practice	Antrenament
+Rain	Ploaie
+Any weather	Orice vreme
+Any track	Orice circuit
+Remove from this list. The file itself stays in the iRacing folder.	Elimină din această listă. Fișierul rămâne în dosarul iRacing.
+The file is no longer in the iRacing folder, so SlipStream will not suggest it.	Fișierul nu mai este în dosarul iRacing, așa că SlipStream nu îl va propune.
+A long race starts at, minutes	Cursă lungă de la, minute
+Such a race takes the setup marked “Long race”. Without one, a normal race setup will do.	Pentru o astfel de cursă se ia setupul marcat „Cursă lungă”. Dacă lipsește, merge și unul obișnuit de cursă.
+Text size of the hint	Mărimea textului sugestiei
+The hint is moved together with the other widgets while they are unlocked.	Sugestia se mută împreună cu celelalte widgeturi cât timp sunt deblocate.
+No setups in there	Aici nu sunt setupuri
+SlipStream needs files ending in .sto, or a zip with such files.	SlipStream are nevoie de fișiere terminate în .sto sau de un zip care le conține.
+No car folders yet	Încă nu există dosare de mașini
+Go on track in iRacing once with this car: the game makes a folder for it, and the setup has a place to go.	Ieși o dată pe circuit în iRacing cu această mașină: jocul îi creează dosarul, iar setupul va avea unde să stea.
+Files: {0}	Fișiere: {0}
+For which car and track?	Pentru ce mașină și ce circuit?
+Part of the name as in iRacing is enough: Spa, Monza, Daytona Road. Empty = any track.	Ajunge o parte din nume, ca în iRacing: Spa, Monza, Daytona Road. Gol = orice circuit.
+By the folders named after cars	După dosarele cu nume de mașini
+Add setups	Adaugă setupuri
+{0} is already there	{0} există deja
+Another setup with the same name is in the SlipStream folder of this car.	În dosarul SlipStream al acestei mașini este alt setup cu același nume.
+Keep both	Păstrează ambele
+Replace	Înlocuiește
+Skip	Omite
+Do the same with the other files?	Fac la fel cu celelalte fișiere?
+Yes, with all	Da, cu toate
+No, ask me	Nu, întreabă-mă
+Could not copy {0}	Nu s-a putut copia {0}
+Windows did not allow writing to the iRacing folder. Check that there is free space and that the folder is not write-protected.	Windows nu a permis scrierea în dosarul iRacing. Verifică dacă există spațiu liber și dacă dosarul nu este protejat la scriere.
+Load this setup	Încarcă acest setup
+Wrong setup in the car	Alt setup în mașină
+The right setup is loaded	Setupul potrivit este încărcat
+Setup	Setup
+No setup for these conditions	Niciun setup pentru aceste condiții
+Garage, My Setups, folder {0}	Garaj, My Setups, dosarul {0}
+Garage, My Setups	Garaj, My Setups
+Now: {0}	Acum: {0}
+The hint is off.	Sugestia este oprită.
+Join an iRacing session to see here which setup fits.	Intră într-o sesiune iRacing și vei vedea aici ce setup se potrivește.
+Everyone gets the same setup in this event, there is nothing to choose.	La acest eveniment toți au același setup, nu este nimic de ales.
+There are no setups for this car and track in the list.	În listă nu sunt setupuri pentru această mașină și acest circuit.
+The right one is loaded: {0}	Este încărcat cel potrivit: {0}
+{0} fits, but {1} is loaded	Se potrivește {0}, dar este încărcat {1}
+Which setup to load	Ce setup să încarci
+Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	Pune setupurile în fila Setupuri și marchează-le: calificări, cursă sau cursă lungă, uscat sau ploaie. În garaj, SlipStream îl arată pe cel potrivit și te avertizează dacă în mașină este altul. Butonul de încărcare din garaj îl apeși tu.
+For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	Dacă versiunea nouă merge prost. SlipStream o descarcă pe cea veche și repornește imediat. Se păstrează o copie a setărilor, iar versiunea părăsită nu mai este propusă până când nu cauți tu actualizări.
+SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} nu a reușit să pornească de două ori. Revii la versiunea anterioară?
+You can go back to an earlier version	Poți reveni la o versiune anterioară
+If the program fails to start twice after an update, it offers to bring back the previous version.	Dacă după o actualizare programul nu pornește de două ori, îți propune să revii la versiunea anterioară.
+A downloaded update is now compared with the one on GitHub: a damaged file is not installed.	Actualizarea descărcată este acum comparată cu cea de pe GitHub: un fișier deteriorat nu se instalează.
+Stations	Posturi
+Catalogue	Catalog
+Country	Țară
+Genre	Gen
+Name, genre or a link to a stream	Nume, gen sau link către un flux
+All countries	Toate țările
+All languages	Toate limbile
+Every station in the list was checked and plays	Toate posturile din listă sunt verificate și merg
+Checking which ones play…	Verific care merg…
+silent ones hidden: {0}	mute ascunse: {0}
+More stations	Mai multe posturi
+The station plays and is now one of yours.	Postul merge și este acum printre ale tale.
+This link does not play.	Acest link nu merge.
+Closed for your country	Blocat în țara ta
+Unsupported format	Format nesuportat
+No sound device	Niciun dispozitiv audio
+silent	mut
+Does not play right now	Nu merge acum
+Empty. Mark a station with the heart.	Gol. Marchează un post cu inima.
+The heart takes a station off the list	Inima scoate postul din listă
+Choose a country	Alege o țară
+Choose the language of the stations	Alege limba posturilor
+Choose a genre	Alege un gen
+All genres	Toate genurile
+Pop	Pop
+Rock	Rock
+Dance	Dance
+Electronic	Electronică
+Hip hop	Hip hop
+Jazz	Jazz
+Classical	Clasică
+Metal	Metal
+The 80s	Anii 80
+The 90s	Anii 90
+Chillout	Chillout
+News	Știri
+Talk	Dezbateri
+Country music	Country
+Empty for now. Mark stations with the heart in the catalogue or get the popular ones of your country.	Deocamdată gol. Marchează posturi cu inima în catalog sau ia-le pe cele populare din țara ta.
+A radio where every station plays	Un radio în care fiecare post merge
+The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	Lista de posturi se deschide direct pe radio. Alege țara, limba și genul și marchează cu inima ce îți place. SlipStream verifică întâi fiecare post, așa că în listă sunt doar cele care merg. Se aud acum și posturile AAC și HLS care înainte tăceau.
+Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	Trage etichetele ca să schimbi ordinea coloanelor. Un clic pornește sau oprește coloana. Ecranul de alături se schimbă imediat.
+Not finished yet: they may be wrong or not work at all.	Încă neterminate: pot greși sau pot să nu meargă deloc.
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off. What is off waits in the last row.	Treci peste un nume și widgetul lui se luminează pe ecran. Apasă ca să-i deschizi setările. Comutatorul pornește și oprește widgetul. Cele oprite sunt sub ultimul rând.
+Your screen	Ecranul tău
+This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	Așa stau widgeturile în joc. Apasă pe unul chiar aici: se apropie, iar setările lui apar alături.
+They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	Adaugă widgeturile Anvelope și Safety Rating, viteza în viraj la Pedale și patru file: Dash (telefon sau tabletă), Lumini (LED-urile volanului), Voce (spotter și inginer) și Setupuri.
+Drag the widgets right on the screen	Trage widgeturile direct pe ecran
+Window	Fereastră
+Reset	Resetează
+Change	Schimbă
+Update	Actualizează
+Settings folder	Dosarul setărilor
+Paints folder	Dosarul livery-urilor
+Address for the phone	Adresa pentru telefon
+How to connect	Cum te conectezi
+Wheel lights	Luminile volanului
+Car on your left	Mașină în stânga
+What is the gap behind?	Ce distanță e în spate?
+Two point five	Două virgulă cinci
+How much fuel do we need?	Cât combustibil ne trebuie?
+Take twenty-one litres	Pune douăzeci și unu de litri
+A new settings window	O fereastră nouă de setări
+The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	Meniul este acum titlul: apasă pe un cuvânt și pagina lui intră lin. Ecranul arată toate widgeturile tale deodată: apasă pe unul și camera zboară spre el. Totul se mișcă lin, iar cu fereastra închisă nu rulează nimic în plus.
+Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	Ca un livery în iRacing: modele, culori, imagini, forme și o pensulă, iar numele și timpii apar în direct. Poți picta și în Photoshop și trimite rezultatul ca fișier. Caută „Clasamentele tale” pe paginile clasamentului și relativului.
+Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	Clasamentul și relative pot avea acum poziții mari cu rândul tău evidențiat, un panou de sticlă sau bare care arată cât de aproape este fiecare mașină. Alege sub ecran, pe pagina widgetului.
+Turn on the switch here and Spotter appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Pornește comutatorul de aici și „Spotter” apare în meniu. Pentru inginer, descarcă acolo o dată recunoașterea vocală (160 MB) și alege butonul radio.
+Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	În Setări sunt butoane pentru cel mult trei versiuni anterioare. SlipStream o descarcă pe cea aleasă și repornește, iar o copie a setărilor se păstrează.
+The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	Tot programul și în germană, franceză, spaniolă, italiană, portugheză, neerlandeză, poloneză, română, chineză și japoneză. Alege limba la Aspect.
+Subscription	Cu abonament
+This is part of the SlipStream subscription	Face parte din abonamentul SlipStream
+All widgets and the spotter work without it. With the subscription this switches on at once, and your settings are kept.	Toate widgeturile și spotterul funcționează și fără el. Cu abonamentul, funcția pornește imediat, iar setările se păstrează.
+Learn more	Află mai multe
+Pedals and tables update {0} times a second, the spotter always at the full rate	Pedalele și tabelele se actualizează de {0} ori pe secundă, spotterul mereu la frecvența maximă
+You can draw and save without the subscription. Your own table shows up in the race with it.	Poți desena și salva fără abonament. Cu abonamentul, tabelul tău apare în cursă.
+SlipStream subscription	Abonament SlipStream
+No key yet	Încă nu există o cheie
+Active, key …{0}	Activ, cheia …{0}
+Works without the internet until {0}.	Funcționează fără internet până la {0}.
+The internet is needed to check the key	E nevoie de internet pentru a verifica cheia
+The subscription has ended	Abonamentul s-a încheiat
+There is no such key. Copy the whole key from the letter.	Nu există o astfel de cheie. Copiaz-o în întregime din e-mail.
+The key was not accepted: the subscription has ended or it is already used on other computers.	Cheia nu a fost acceptată: abonamentul s-a încheiat sau este deja folosită pe alte calculatoare.
+No answer from the server. Check the internet and try again.	Serverul nu răspunde. Verifică internetul și încearcă din nou.
+This key belongs to another computer.	Această cheie aparține altui calculator.
+Enter the key	Introdu cheia
+The key came by e-mail after the payment. Paste the whole key here.	Cheia a venit prin e-mail după plată. Lipește-o aici în întregime.
+Unlink this computer	Dezleagă acest calculator
+This frees a place, and the key can be entered on another computer.	Se eliberează un loc, iar cheia poate fi introdusă pe alt calculator.
+Unlink	Dezleagă
+What the subscription includes	Ce include abonamentul
+Delta with your own sectors	Delta cu sectoarele tale
+Delta	Delta
+Split the lap into as many sectors as you want and see where you lose time.	Împarte turul în câte sectoare vrei și vezi unde pierzi timp.
+Sectors	Sectoare
+Number of sectors	Numărul de sectoare
+From 2 to 12. The lap is split into parts of equal length. Change the number whenever you like, your record stays.	De la 2 la 12. Turul se împarte în părți de lungime egală. Poți schimba numărul oricând, recordul rămâne.
+Compare with	Compară cu
+Record	Record
+Session	Sesiune
+Best sectors	Cele mai bune sectoare
+Bar	Bară
+Predicted and possible lap	Turul estimat și cel posibil
+Predicted: how this lap ends if you drive the rest like the lap you compare with. Possible: your best sectors added up.	Estimat: cum se termină acest tur dacă mergi în continuare ca în turul de comparație. Posibil: suma celor mai bune sectoare ale tale.
+predicted	estimat
+possible	posibil
+lap	tur
+Reset the record of this track and car	Șterge recordul pentru acest circuit și această mașină
+Your best sector	Cel mai bun sector al tău
+A delta with your own sectors	Un delta cu sectoarele tale
+Track map	Harta circuitului
+Map	Hartă
+Where every car is now. When iRacing stops sending one, it drives on as a pale ring roughly where it should be.	Unde se află acum fiecare mașină. Când iRacing nu o mai transmite, ea merge mai departe ca un inel palid cam acolo unde ar trebui să fie.
+Number	Număr
+Class position	Poziția în clasă
+Seconds to the cars next to you	Secunde până la vecini
+To the car ahead of you and the one behind you on the road.	Până la mașina din fața ta și cea din spatele tău pe pistă.
+Show cars that vanished	Arată mașinile dispărute
+A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	Un inel palid cu ~ înseamnă „cam aici”: locul este calculat din ritmul mașinii. După puțin peste un tur fără semne de viață dispare.
+Mark cars that have stopped	Marchează mașinile oprite
+Most tracks are drawn from the first second. A track SlipStream has no outline for is learned on your first lap, and the cars are shown on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars. Track outlines: © OpenStreetMap contributors, ODbL.	Cele mai multe circuite sunt desenate din prima secundă. Dacă un contur lipsește, SlipStream îl învață în primul tău tur și până atunci arată mașinile pe un inel. Dacă mașinile dispar des, pune Max Cars pe 63 în iRacing: jocul trimite programelor doar atâtea mașini. Contururi: © contribuitorii OpenStreetMap, ODbL.
+Learn this track again	Învață din nou acest circuit
+Edge of the track	Marginea pistei
+Pedals of your best lap	Pedalele din cel mai bun tur
+Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	Linii palide pe grafic: cum ai folosit accelerația și frâna în același loc în cel mai bun tur curat al tău. Apar după primul tur complet pe acest circuit cu această mașină. Experimental.
+A map that also shows vanished cars	O hartă care arată și mașinile dispărute
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. Most iRacing tracks are drawn from the first second, the rest are learned on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Toate mașinile alunecă lin pe pistă, numerele nu se acoperă niciodată, iar steagurile și mașinile de la boxe sunt afișate. Când iRacing nu mai transmite o mașină, ea merge mai departe ca un inel palid cu ~ cam acolo unde o pune ritmul ei. Vecinii au diferența în secunde, iar mașinile oprite sunt încercuite. Cele mai multe circuite din iRacing sunt desenate din prima secundă, restul sunt învățate în primul tău tur. Este experimental: pornește comutatorul aici, apoi widgetul „Hartă” din josul listei.
+Your best lap's pedals in Inputs	Pedalele din cel mai bun tur în Pedale
+Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	Linii palide arată cum ai folosit accelerația și frâna în același loc în cel mai bun tur curat al tău. Vezi imediat unde frânezi acum mai devreme. Este experimental: pornește comutatorul aici, apoi „Pedalele din cel mai bun tur” în setările widgetului Pedale.
+Stint	Stint
+Average pace	Ritm mediu
+Your best clean lap on this track in this car since you turned this widget on.	Cel mai bun tur curat al tău pe acest circuit cu această mașină de când ai pornit acest widget.
+The best clean lap of this session.	Cel mai bun tur curat din această sesiune.
+The last clean lap. Laps through the pits, with an off-track or under a full-course caution are skipped.	Ultimul tur curat. Tururile prin boxe, cu ieșire de pe pistă sau sub neutralizare sunt sărite.
+The optimal lap, put together from your best sectors.	Turul optim, alcătuit din cele mai bune sectoare ale tale.
+The best clean lap since you last left the pits: the same tyres, similar fuel.	Cel mai bun tur curat de la ultima ieșire din boxe: aceleași pneuri, combustibil asemănător.
+The average of your latest clean laps, two to five of them. Shows whether you keep your pace in a long race.	Media ultimelor tale tururi curate, de la două la cinci. Arată dacă îți ții ritmul într-o cursă lungă.
+Big number	Numărul mare
+Whole lap	Tot turul
+This sector	Acest sector
+Waiting for clean sectors	Aștept sectoare curate
+Waiting for clean laps: {0} of {1}	Aștept tururi curate: {0} din {1}
+Counting starts at the line	Numărătoarea începe la linie
+Pits: back on the next lap	Boxe: reia în turul următor
+Caution: back on the next lap	Neutralizare: reia în turul următor
+Wheel button: what to compare with	Buton pe volan: cu ce compar
+Wheel button: lap or sector	Buton pe volan: tur sau sector
+Delta: what to compare with	Delta: cu ce compar
+Delta: lap or sector	Delta: tur sau sector
+Waiting for a lap	Aștept un tur
+Pits	Boxe
+Caution	Neutralizare
+SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream măsoară singur timpul, după locul mașinii pe tur. Poate diferi puțin de cel oficial. Un tur cu ieșire de pe pistă, incident sau linia boxelor nu devine record. Există un singur record pentru uscat și ud: pe ploaie compară cu stintul. Un tur prin boxe sau sub neutralizare nu este comparat.
+A bar like in iRacing, the number and the panel with the sectors stand apart: drag each one where you like, stretch it and switch off what you do not need. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	O bară ca în iRacing, cifra și panoul cu sectoare stau separat: pune fiecare parte unde vrei, întinde-o și oprește ce nu îți trebuie. Compară cu recordul tău, cel mai bun tur al sesiunii sau al stintului, ultimul tur, ritmul tău mediu sau turul optim și împarte turul în câte sectoare vrei, de la 2 la 12. Comută în timpul mersului cu o tastă sau un buton de pe volan. Trage-l de o margine și se rearanjează după mărime. Cât timp nu există un tur de comparat, widgetul o spune. Este experimental: pornește comutatorul aici, apoi widgetul „Delta” din josul listei.
+Upright bars	Coloane
+List	Listă
+Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	Coloanele stau una lângă alta: verde în sus când ești mai rapid, roșu în jos când ești mai lent. Lista merge de sus în jos.
+Size to fit the content	Potrivește după conținut
+The flame is back	Flacăra a revenit
+The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	Seria e din nou simplă: o flacără și zilele tale la rând, fără mașină. Flacăra crește odată cu seria. Zilele și jokerele se numără ca înainte.
+Soft lights	Lumină lină
+Lights come and go softly, and the next one in the row grows with the revs. Each is fully lit exactly at its moment.	LED-urile se aprind și se sting lin, iar următorul crește odată cu turația. Fiecare este complet aprins exact la momentul lui.
+When you are not driving	Când nu conduci
+Animation	Animație
+In the garage, in the session menu and in replays. Without iRacing the lights stay dark.	În garaj, în meniul sesiunii și în reluări. Fără iRacing, LED-urile rămân stinse.
+Wave	Val
+Rainbow	Curcubeu
+Twinkle	Sclipire
+Breathing	Respirație
+Animation colour	Culoarea animației
+Not driving	Nu conduci
+Main	Principal
+Place and size	Loc și mărime
+Coordinates	Coordonate
+Move right over the game	Mută direct peste joc
+Move on the screen	Mută pe ecran
+Zoom in	Apropie
+A click on a widget opens its settings. Drag it to move it.	Un clic pe un widget îi deschide setările. Ca să-l muți, trage-l cu mouse-ul.
+To move the widget, just drag it.	Ca să muți widgetul, trage-l cu mouse-ul.
+Drag the widget to move it. Pull a corner to resize it.	Trage widgetul ca să-l muți. Trage de un colț ca să-i schimbi mărimea.
+Show the demo	Arată demo
+Hide the demo	Ascunde demo
+Move over the game	Mută peste joc
+Lock in place	Fixează
+Hide all	Ascunde tot
+Show all	Arată tot
+More settings	Alte setări
+Widgets in OBS	Widgeturi în OBS
+Off. It switches itself on when you copy a link.	Oprit. Pornește singur când copiezi un link.
+Links for OBS	Linkuri pentru OBS
+Press Copy next to the widget you need.	Apasă „Copiază” lângă widgetul dorit.
+In OBS: Sources, plus, Browser. Paste the link into the URL field.	În OBS: Surse, plus, Browser. Lipește linkul în câmpul URL.
+Set the width to 1200 and the height to 900. The spare room is transparent.	Pune lățimea 1200 și înălțimea 900. Restul e transparent.
+The widget looks the same as in the program. It may be off on your own screen.	Widgetul arată la fel ca în program. Pe ecranul tău poate fi oprit.
+Connect the phone to the same Wi-Fi as the PC.	Conectează telefonul la aceeași rețea Wi-Fi ca PC-ul.
+Point the phone camera at the code and open the link.	Îndreaptă camera telefonului spre cod și deschide linkul.
+If Windows asks about the network, tick Private networks and press Allow.	Dacă Windows întreabă despre rețea, bifează „Rețele private” și apasă „Permite”.
+Trading Paints site	Site-ul Trading Paints
+There is one monitor, so nothing to choose. After plugging in another one, press Find.	E un singur monitor, nu ai ce alege. Dacă mai conectezi unul, apasă „Caută”.
+Switch on Download paints and you will see the rivals' cars in their own paint on track. The downloaded paints show up here.	Pornește „Descarcă vopsirile” și vei vedea pe pistă mașinile adversarilor în vopsirea lor. Vopsirile descărcate apar aici.
+Join an iRacing session, and the paints of everyone in it show up here.	Intră într-o sesiune iRacing și aici apar vopsirile tuturor celor din ea.
+Start and display	Pornire și afișare
+Save the overlay colours under a name	Salvează culorile overlay-urilor sub un nume
+Use the common ones	Folosește-le pe cele comune
+Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	„Mută peste joc” arată widgeturile pe desktop și le poți trage. „Ascunde tot” le ia de acolo imediat.
+This is your screen. Drag the widgets, pull a corner to resize. Click the name of a widget to turn it on or off.	Acesta e ecranul tău. Trage widgeturile, trage de un colț ca să schimbi mărimea. Apasă pe numele unui widget ca să îl pornești sau să îl oprești.
+Click a name to turn the widget on or off. Drag it on the screen to move it.	Clic pe un nume ca să pornești sau să oprești widgetul. Pe ecran, trage-l ca să-l muți.
+Colours of this window	Culorile acestei ferestre
+Colours of the overlays	Culorile overlay-urilor
+Asphalt	Asfalt
+Flags	Steaguri
+The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	Steagul într-un colț al hărții, o porțiune galbenă înaintea unei mașini oprite și un steag lângă număr când este arătat unei singure mașini.
+Text in the dot	Text în punct
+sec	s
+Sector panel	Panou cu sectoare
+The bar, the number and the panel stand apart: drag, stretch and switch off each one by itself.	Bara, cifra și panoul stau separat: fiecare poate fi mutat, întins și oprit de sine stătător.
+Size of the bar	Mărimea barei
+Size of the number	Mărimea cifrei
+Size of the panel	Mărimea panoului
+Delta: bar	Delta: bară
+Delta: number	Delta: cifră
+Delta: sectors	Delta: sectoare
+Like in iRacing: green to the right when you are faster, red to the left when slower.	Ca în iRacing: verde spre dreapta când ești mai rapid, roșu spre stânga când ești mai lent.
+The other one is on the panel.	Celălalt este pe panou.
+Pull the bar, the number or the panel by an edge or a corner and it rearranges itself to fit the new size. When there is little room, the less important things on the panel are left out first.	Trage bara, cifra sau panoul de o margine sau de un colț și se rearanjează după noua mărime. Când e puțin loc, de pe panou dispare întâi ce e mai puțin important.
+The number	Numărul
+Pedals 1 to 1 in Inputs	Pedale 1 la 1 în Inputs
+A pedal on the floor is now always 100% in the trace. Before, SlipStream showed what the car got, and in some cars that was less than your foot gave. The green of the throttle is brighter too.	O pedală apăsată până la capăt este acum mereu 100% pe grafic. Înainte SlipStream arăta ce primea mașina, iar la unele mașini este mai puțin decât apasă piciorul. Și verdele accelerației este mai viu.
+from the start line	de la linia de start
+Lap with an off	Tur cu ieșire
+Best lap of iRacing	Cel mai bun tur iRacing
+The dash of your own car	Bordul mașinii tale
+On a phone or tablet there are now two choices: our dash, or the one in the car you are driving. It is picked automatically. 68 dashes are drawn: GT3, GT4, GTP, LMP, open wheel, NASCAR, oval and dirt. Where we have no exact one yet, the closest is shown.	Pe telefon sau tabletă sunt acum doar două variante: bordul nostru sau cel din mașina pe care o conduci. Este ales automat. Sunt desenate 68 de borduri: GT3, GT4, GTP, LMP, monoposturi, NASCAR, oval și pe pământ. Unde încă nu avem unul exact, îl arătăm pe cel mai apropiat.
+Go back	Revino
+Tabs	File
+Other games	Alte jocuri
+In LMU, switch on Enable Plugins in the game settings and restart it.	În LMU, pornește Enable Plugins în setările jocului și repornește-l.
+Radio hotkeys	Scurtături pentru radio
+Delta hotkeys	Scurtături pentru delta
+Dash buttons on the wheel	Butoane pe volan pentru dash
+You can change it in Settings, Main.	Poți schimba asta în Setări, Principal.
+Settings in order	Setări puse în ordine
+The Settings tab now has five parts: Main, Appearance, Hotkeys, Experimental and More settings. Nothing is gone and your choices are kept.	Fila „Setări” are acum cinci părți: Principal, Aspect, Scurtături, Experimentale și Alte setări. Nimic nu a dispărut, iar alegerile tale au rămas.
+Your streak is in the flame	Seria ta este la flacără
+The flame and your days in a row always stand at the top of the window. Click it to open the streak page.	Flacăra și zilele la rând stau mereu sus în fereastră. Apasă pe ea ca să deschizi pagina seriei.
+Found where you look for it	Acolo unde o cauți
+Inputs: Pedals of your best lap moved to Readouts.	Pedale: „Pedalele din cel mai bun tur” este acum la „Indicatoare”.
+Delta: Compare with moved to Main, the hotkeys have a part of their own.	Delta: „Compară cu” este acum la „Principal”, iar scurtăturile au partea lor.
+The back button of the mouse returns to the part of the settings you came from.	Butonul înapoi al mouse-ului te duce la partea din setări din care ai venit.
+Ask in English in your own words, for example:	Întreabă în engleză cu propriile cuvinte, de exemplu:
+Question language	Limba întrebărilor
+Tells you himself when fuel is short and it is time to box	Te anunță singur când nu ajunge combustibilul și e timpul să intri la boxe
+The voice “{0}” has no words for: {1}	Vocii „{0}” îi lipsesc cuvintele pentru: {1}
+gaps	distanțe
+fuel	combustibil
+when to box	când să intri la boxe
+position, laps and times	poziție, tururi și timpi
+numbers	numere
+short replies	răspunsuri scurte
+The engineer cannot answer: no voice is chosen	Inginerul nu poate răspunde: nicio voce aleasă
+The engineer cannot hear you: speech recognition is not downloaded	Inginerul nu te aude: recunoașterea vocală nu este descărcată
+The engineer cannot hear you: speech recognition did not start	Inginerul nu te aude: recunoașterea vocală nu a pornit
+You cannot ask the engineer: no radio button is set	Nu poți întreba inginerul: niciun buton radio setat
+One second, speech recognition is still starting	O secundă, recunoașterea vocală încă pornește
+Hold the button while you talk	Ține butonul cât vorbești
+Did not catch that, say it again	Nu am înțeles, repetă
+The engineer’s voice has no words for this	Vocea inginerului nu are cuvinte pentru asta
+SlipStream, Spotter, the Engineer page	SlipStream, Spotter, pagina Inginer
+Box now, no fuel for another lap	Intră acum la boxe, nu ajunge combustibilul pentru încă un tur
+Box next lap	Intră la boxe turul următor
+Save fuel, it falls just short of the finish	Economisește combustibil, lipsește puțin până la final
+Fuel is short, box soon	Combustibil insuficient, la boxe în curând
+The engineer answers and warns you himself	Inginerul răspunde și te avertizează singur
+Ask in your own words, in English or Russian: the gap behind, what lap to box, am I catching him. When fuel is short he tells you himself: three laps before, one lap before and right at the pit entry. The Engineer page in Spotter shows step by step what he needs to answer.	Întreabă cu cuvintele tale, în engleză sau rusă: distanța din spate, în ce tur să intri la boxe, dacă îl ajung. Când nu ajunge combustibilul, îți spune singur: cu trei tururi înainte, cu un tur înainte și chiar la intrarea la boxe. Pagina Inginer din Spotter arată pas cu pas de ce are nevoie ca să răspundă.
+Community	Comunitate
+My things	Ale mele
+From others	De la alții
+Overlay	Overlay
+Leaderboard	Clasament
+My screen now	Ecranul meu acum
+My colours now	Culorile mele acum
+{0} by {1}	{0} de {1}
+Share it	Distribuie
+Use it	Folosește
+How to share	Cum distribui
+Pick a card and save it as a file.	Alege un card și salvează-l într-un fișier.
+Send the file to a friend or post it in our Discord.	Trimite fișierul unui prieten sau pune-l pe Discordul nostru.
+They drop the file on this tab, see the picture and use it.	Prietenul trage fișierul în această filă, vede imaginea și îl folosește.
+Your chat channels and wheel buttons are never put into the file.	Canalele tale de chat și butoanele volanului nu ajung niciodată în fișier.
+A file from a friend	Fișier de la un prieten
+Find files in our Discord	Găsește fișiere pe Discordul nostru
+Only places, colours, pictures and the setup are taken from a file. It cannot run a program, and your own profiles stay as they are.	Din fișier se iau doar poziții, culori, imagini și setupul. Nu poate porni niciun program, iar profilurile tale rămân cum sunt.
+Drop a friend’s file here	Trage aici fișierul unui prieten
+You see what it looks like first, and use it only if you like it.	Vezi mai întâi cum arată și îl folosești doar dacă îți place.
+Let go of the file here	Eliberează fișierul aici
+SlipStream community files	Fișiere ale comunității SlipStream
+Title	Titlu
+Your nickname	Porecla ta
+A few words, if you like	Câteva cuvinte, dacă vrei
+I made this setup myself. Bought setups and those of others must not be shared.	Am făcut chiar eu acest setup. Setupurile cumpărate sau ale altora nu pot fi distribuite.
+Save the file	Salvează fișierul
+The file is ready	Fișierul este gata
+You can send {0} to a friend or post it in our Discord.	Poți trimite {0} unui prieten sau îl poți pune pe Discordul nostru.
+Show in folder	Arată în dosar
+Open Discord	Deschide Discord
+Could not save the file	Fișierul nu a putut fi salvat
+This file cannot be used	Acest fișier nu este potrivit
+SlipStream needs a .slipshare or .leaderboard file. This one is damaged or is something else.	SlipStream are nevoie de un fișier .slipshare sau .leaderboard. Acesta este deteriorat sau este altceva.
+It is too large for a SlipStream file.	Este prea mare pentru un fișier SlipStream.
+It was made in a newer version. Update SlipStream and try again.	A fost făcut într-o versiune mai nouă. Actualizează SlipStream și încearcă din nou.
+This is a full copy of the settings of a PC. You can bring back your own copy on the Profiles tab.	Este o copie completă a setărilor unui PC. Îți poți recupera propria copie din fila Profiluri.
+Windows did not allow reading it.	Windows nu a permis citirea lui.
+Which colours do you want?	Ce culori vrei?
+You get a new profile. Your own profiles and colours are kept.	Primești un profil nou. Profilurile și culorile tale se păstrează.
+The author’s	Ale autorului
+Where do you want it?	Unde îl vrei?
+In both	În ambele
+Done, it is the profile “{0}”.	Gata, este profilul „{0}”.
+Done, the colours “{0}” are in Settings, Appearance too.	Gata, culorile „{0}” sunt și în Setări, Aspect.
+Done, the leaderboard “{0}” is in place.	Gata, clasamentul „{0}” este pus.
+Done. Load it in iRacing: {0}.	Gata. Încarcă-l în iRacing: {0}.
+Could not put it in place	Nu a putut fi aplicat
+Remove “{0}” from the list?	Elimini „{0}” din listă?
+What you already use stays.	Ce folosești deja rămâne.
+Community: share your overlay	Comunitate: distribuie overlay-ul tău
+A new tab. Overlays, leaderboards and colours of other drivers stand in a feed, one button puts them on your screen. Yours is published just as easily. Nothing to download, and the server takes only what SlipStream itself makes. Setups can be shared as a file.	O filă nouă. Overlay-urile, clasamentele și culorile altor piloți stau într-o listă, iar un buton le pune pe ecranul tău. Pe ale tale le publici la fel de ușor. Nu descarci nimic, iar serverul acceptă doar ce creează SlipStream. Setup-urile se pot trimite ca fișier.
+Without a voice he stays silent. Add your own on the page “Sound and voices”.	Fără voce tace. Pe a ta o adaugi pe pagina „Sunet și voci”.
+Download a ready voice, {0} MB	Descarcă o voce gata făcută, {0} MB
+Download failed, try again	Descărcarea nu a reușit, încearcă din nou
+This voice is generated. Heard a mistake or a bad phrase? Write to us on Discord and we will fix it.	Această voce este generată de calculator. Ai auzit o greșeală sau o frază ciudată? Scrie-ne pe Discord și o corectăm.
+Last phrase: {0}	Ultima frază: {0}
+Ready voices for the spotter and the engineer	Voci gata făcute pentru spotter și inginer
+Do not want to record your own? Press Download a ready voice in Spotter: you get a spotter and an engineer, two different voices, in Russian and English for now. Common phrases come in several versions. The voices are generated, so if you hear a mistake, write to us on Discord. Packs recorded by people work as before.	Nu vrei să înregistrezi vocea ta? În Spotter apasă „Descarcă o voce gata făcută”: primești un spotter și un inginer, două voci diferite deocamdată în rusă și engleză. Frazele frecvente au mai multe variante. Vocile sunt generate de calculator, așa că, dacă auzi o greșeală, scrie-ne pe Discord. Pachetele înregistrate de oameni funcționează ca înainte.
+Devices	Dispozitive
+Garage	Garaj
+{0} more	Încă {0}
+Show fewer	Arată mai puține
+See it in the browser	Vezi în browser
+A shorter menu	Un meniu mai scurt
+Eight words in the menu instead of eleven. Dash and Lights are in Devices, Voice is now called Spotter, Setups and Paints are in Garage, Appearance is in Settings.	Opt cuvinte în meniu în loc de unsprezece. Dash și Lumini sunt în Dispozitive, Voce se numește acum Spotter, Setupuri și Vopsiri sunt în Garaj, iar Aspect în Setări.
+Less in the way	Mai puțină aglomerație
+Widgets that are off wait behind one line: in the list, in the profiles and among the links for OBS. The settings of Lights, Spotter, Setups and Paints appear once you switch them on.	Widgeturile oprite așteaptă în spatele unui rând: în listă, în profiluri și printre linkurile pentru OBS. Setările pentru Lumini, Spotter, Setupuri și Vopsiri apar după ce le pornești.
+Says who is on your left and right, warns about crashes, flags and fuel.	Spune cine este în stânga și în dreapta ta și avertizează despre accidente, steaguri și combustibil.
+Answers your questions aloud: gaps, fuel, which lap to box.	Îți răspunde cu voce tare: diferențe, combustibil, în ce tur să intri la boxe.
+Feed	Noutăți
+Leaderboards	Clasamente
+Publish	Publică
+Save as a file	Salvează ca fișier
+Published	Publicat
+Take down	Retrage
+Used by {0}	Folosit de {0}
+Waiting for a check	Așteaptă verificarea
+Hidden after reports	Ascuns după raportări
+Show more	Arată mai mult
+Try again	Încearcă din nou
+Loading…	Se încarcă…
+No connection	Fără conexiune
+The server does not answer. Check your internet and try again.	Serverul nu răspunde. Verifică internetul și încearcă din nou.
+Nothing here yet	Încă nu e nimic aici
+Publish your overlay and be the first.	Publică overlay-ul tău și fii primul.
+This has been taken down.	Acesta a fost retras.
+Everybody will see this. Links are not allowed.	Îl vor vedea toți. Linkurile nu sunt permise.
+The drawing has pictures in it, so a person looks at it first.	Desenul conține imagini, așa că mai întâi îl privește un om.
+Sending…	Se trimite…
+Published, everybody can see it now.	Publicat, acum îl pot vedea toți.
+Sent. It appears in the feed after a check.	Trimis. Va apărea după verificare.
+Not published	Nu s-a publicat
+The server did not accept it. Update SlipStream and try again.	Serverul nu l-a acceptat. Actualizează SlipStream și încearcă din nou.
+Links are not allowed in the title, the nickname and the texts.	Linkurile nu sunt permise în titlu, poreclă și texte.
+Exactly the same is published already.	Exact același lucru este deja publicat.
+That is enough for today. You can go on tomorrow.	Ajunge pentru azi. Mâine poți continua.
+This was removed from the feed before and cannot be published again.	Acesta a fost retras și nu mai poate fi publicat.
+You can no longer publish. Write to us in Discord.	Nu mai poți publica. Scrie-ne pe Discord.
+The pictures in the drawing are too large.	Imaginile din desen sunt prea mari.
+Take “{0}” out of the feed?	Retragi „{0}”?
+Whoever already uses it keeps it.	Cine îl folosește deja îl păstrează.
+Report	Raportează
+Report this?	Raportezi asta?
+After several reports it leaves the feed until it is checked.	După mai multe raportări dispare până la verificare.
+Thank you, we will look at it.	Mulțumim, ne uităm.
+The spotter speaks	Spotterul vorbește
+The engineer answers	Inginerul răspunde
+What to talk about	Despre ce vorbește
+Hazards	Pericole
+Your race	Cursa ta
+The rest of the race	Restul cursei
+The spotter on the screen	Spotterul pe ecran
+The voice of the spotter	Vocea spotterului
+Click a phrase to hear it.	Apasă pe o frază ca s-o auzi.
+How to set it up	Cum îl setezi
+Try it	Probă
+Clear on your left	Stânga liberă
+Stopped car ahead	Mașină oprită în față
+Ready voice	Voce gata
+Voices	Voci
+Sound	Sunet
+experimental, may not work	experimental, poate să nu meargă
+The spotter in clear order	Spotterul, pus în ordine
+Spotter now has three pages: Spotter, Engineer, Sound and voices. The main things stand first, the engineer is set up in four steps, and what they say can be clicked and heard. No Spotter in the menu? Turn on the experimental features: Settings, Experimental.	Spotter are acum trei pagini: Spotter, Inginer, Sunet și voci. Ce contează stă primul, inginerul se setează în patru pași, iar frazele pot fi apăsate și ascultate. Nu vezi Spotter în meniu? Pornește funcțiile experimentale: Setări, partea „Experimentale”.
+Final lap	Ultimul tur

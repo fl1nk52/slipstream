@@ -18,8 +18,8 @@ META = {
              'споттер, инпуты, пит-лимитер, ветер, Push-to-Pass, темп, профили раскладок, '
              'чат Twitch, YouTube и VK для стримеров. Один небольшой .exe.',
         og_title='SlipStream: оверлей для iRacing',
-        og_desc='Таблица, релатив, топливо, споттер, инпуты, пит-лимитер и ветер в одном '
-                'небольшом .exe для Windows. Плавно до 240 Гц.',
+        og_desc='Споттер с голосом, карта трассы, своя дельта, приборка на телефоне и подсветка руля. '
+                'Таблица в шести стилях, релатив, топливо и новое окно настроек в одном .exe для Windows.',
         locale='ru_RU', alt_locale='en_US'),
     'en': dict(
         title='SlipStream: iRacing overlay, a RaceLab alternative. Relative, fuel, spotter',
@@ -28,8 +28,8 @@ META = {
              'calculator, spotter, inputs, pit limiter, wind, Push-to-Pass, pace, layout profiles '
              'and a Twitch, YouTube and VK stream chat in one small exe.',
         og_title='SlipStream, an overlay for iRacing',
-        og_desc='Standings, relative, fuel, spotter, inputs, pit limiter and wind in one small '
-                'Windows exe. Smooth at 240 Hz.',
+        og_desc='A talking spotter, track map, your own delta, a phone dash and wheel lights. '
+                'Standings in six styles, relative, fuel and a new settings window in one Windows exe.',
         locale='en_US', alt_locale='ru_RU'),
 }
 
@@ -76,6 +76,9 @@ def build(lang):
     meta('property', 'og:locale', m['locale'])
     meta('property', 'og:locale:alternate', m['alt_locale'])
     meta('property', 'og:url', f'{URL}{lang}/')
+    # the file name changes with each new picture: Discord keeps a picture by its address
+    meta('property', 'og:image', f'{URL}assets/og-3-{lang}.jpg')
+    meta('name', 'twitter:image', f'{URL}assets/og-3-{lang}.jpg')
     soup.find('link', rel='canonical')['href'] = f'{URL}{lang}/'
     # width/height from the real files so the layout does not jump while images load
     from PIL import Image
@@ -113,9 +116,9 @@ def build_root():
 <meta property="og:url" content="{URL}">
 <meta property="og:title" content="{META['en']['og_title']}">
 <meta property="og:description" content="{META['en']['og_desc']}">
-<meta property="og:image" content="{URL}assets/og.jpg">
+<meta property="og:image" content="{URL}assets/og-3-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{URL}assets/og.jpg">
+<meta name="twitter:image" content="{URL}assets/og-3-en.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>
@@ -143,6 +146,10 @@ def build_sitemap():
                   for h, p in (('ru', 'ru/'), ('en', 'en/'), ('x-default', '')))
     urls = ''.join(f'\n  <url>\n    <loc>{URL}{p}</loc>\n    <lastmod>{d}</lastmod>{alt}\n  </url>'
                    for p in ('ru/', 'en/'))
+    # the voice booth (docs/voice) is not built here: its languages are taken from its own page
+    v = re.findall(r'hreflang="([^"]+)" href="([^"]+/voice/[^"]*)"', (DOCS / 'voice' / 'index.html').read_text(encoding='utf-8'))
+    urls += (f'\n  <url>\n    <loc>{URL}voice/</loc>\n    <lastmod>{d}</lastmod>'
+             + ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in v) + '\n  </url>')
     (DOCS / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n', encoding='utf-8')

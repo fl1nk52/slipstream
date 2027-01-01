@@ -11,7 +11,7 @@
 
   /* ---------- theme: the site and the overlays take the app's light or dark look ---------- */
   /* recordings from the real app (assets/rec): light or dark, Russian or English, loaded only when shown */
-  const recSrc = k => (window.SS_BASE || '') + 'assets/' + k + '-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + (lang() === 'en' ? '-en' : '') + '.webp';
+  const recSrc = k => (window.SS_BASE || '') + 'assets/' + k + '-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + (lang() === 'en' ? '-en' : '') + '.webp?v=405';
   function recSet(im) { const v = recSrc(im.dataset.rec); if (im.getAttribute('src') !== v) im.src = v; }
   function applyTheme() {
     const light = root.dataset.theme === 'light';
@@ -43,11 +43,15 @@
       const ex = (j.assets || []).find(x => x.name === 'SlipStream.exe'); if (ex) $$('[data-size]').forEach(e => e.textContent = Math.round(ex.size / 1048576));
     }).catch(() => {});
 
-  /* ---------- reveal, download toast ---------- */
+  /* ---------- reveal, help after the download ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   $$('.try, .dl h2, .dl .steps, .dl .btn.xl, .rl').forEach(el => { el.classList.add('rv'); io.observe(el); });
-  const toast = $('#toast'); let toastT;
-  $$('[data-dl]').forEach(a => a.addEventListener('click', () => { toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 4200); }));
+  // the file downloads by the link itself; the dialog tells what to do with the blue Windows window
+  const ssd = $('#ssd');
+  const help = started => { $('#ssdOn').hidden = !started; if (ssd.showModal && !ssd.open) ssd.showModal(); };
+  $$('[data-dl]').forEach(a => a.addEventListener('click', () => help(true)));
+  $('#ssdShow').addEventListener('click', () => help(false));
+  ssd.addEventListener('click', e => { if (e.target === ssd || e.target.closest('[data-close]')) ssd.close(); });
 
   /* ---------- live widget cards: the app's own drawing on canvas, the demo race ---------- */
   if (window.SSW && A) {
@@ -112,11 +116,18 @@
     const win = $('#dWin'), note = $('#dNote');
     let noteT;
     function say(ru, en) { note.textContent = lang() === 'en' ? en : ru; note.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove('show'), 2200); }
-    function open() { demo.hidden = false; root.classList.add('demo-on'); startApp(); setTimeout(() => say('Включай виджеты точками справа от названий', 'Turn widgets on with the dots next to the names'), 700); }
+    function open() { demo.hidden = false; root.classList.add('demo-on'); startApp();
+      /* the window comes up like the app's: a short spring from a little smaller */
+      const host = $('#dWin');
+      if (host && host.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) host.animate([{ opacity: 0, transform: 'translateY(18px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1.18,.36,1)' });
+      /* once the demo covers the page, the page stops drawing: its recordings and live cards would take frames from the window */
+      clearTimeout(open.t); open.t = setTimeout(() => { if (!demo.hidden) root.classList.add('demo-full'); }, 600);
+      setTimeout(() => say('Включай виджеты переключателями справа от названий', 'Turn widgets on with the switches next to the names'), 700); }
     function close(toDownload) {
       if (demo.classList.contains('out')) return;
       /* jump while the demo still covers the page, then fade it out: no visible scrolling or jerk */
       
+      clearTimeout(open.t); root.classList.remove('demo-full');
       demo.classList.add('out');
       setTimeout(() => { demo.hidden = true; demo.classList.remove('out'); root.classList.remove('demo-on'); }, 450);
     }
@@ -187,7 +198,27 @@
         min: () => { win.classList.add('closed'); $('#dOpen').hidden = false; },
         max: () => win.classList.toggle('max'),
       });
-      const head = $('.w2-head', win); if (head) drag(head, win, winMove);
+      /* the window moves by its title bar (the 3.0 shell calls it .w3-head), a double click maximises it */
+      const head = $('.w3-head', win) || $('.w2-head', win);
+      if (head) { drag(head, win, winMove); head.addEventListener('dblclick', e => { if (!e.target.closest('button')) win.classList.toggle('max'); }); }
+      /* and is resized by its edges and corners, like a real window */
+      ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].forEach(d => {
+        const h = document.createElement('i'); h.className = 'd-rs ' + d; win.appendChild(h);
+        drag(h, win, {
+          start: () => { const r = winMove.start(); win.classList.add('sizing'); return r; },
+          move: (r, dx, dy) => {
+            if (win.classList.contains('max')) return;
+            const MW = 720, MH = 450;
+            let l = r.left, t = r.top, w = r.width, hh = r.height;
+            if (d.includes('e')) w = Math.max(MW, Math.min(innerWidth - l, r.width + dx));
+            if (d.includes('s')) hh = Math.max(MH, Math.min(innerHeight - t, r.height + dy));
+            if (d.includes('w')) { w = Math.max(MW, Math.min(r.right, r.width - dx)); l = r.right - w; }
+            if (d.includes('n')) { hh = Math.max(MH, Math.min(r.bottom, r.height - dy)); t = r.bottom - hh; }
+            win.style.left = l + 'px'; win.style.top = t + 'px'; win.style.width = w + 'px'; win.style.height = hh + 'px';
+          },
+          end: () => win.classList.remove('sizing')
+        });
+      });
     }
     $$('.dw', demo).forEach(w => { w.dataset.l = w.style.left; w.dataset.t = w.style.top; });
     /* the window: close to "tray", drag by its title bar */
@@ -199,7 +230,7 @@
         e.preventDefault(); handle.setPointerCapture(e.pointerId);
         const sx = e.clientX, sy = e.clientY, start = onMove.start();
         const mv = ev => onMove.move(start, ev.clientX - sx, ev.clientY - sy);
-        const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); };
+        const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); onMove.end && onMove.end(); };
         handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up);
       });
     }
@@ -320,7 +351,16 @@
   }
   function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, a).toFixed(3)})`; }
 
-  function loop() { drawCursor(); requestAnimationFrame(loop); }
+  /* inside the demo the system cursor is used: resize arrows show, and no full-screen trail is redrawn on every mouse move */
+  function loop() {
+    requestAnimationFrame(loop);
+    if (root.classList.contains('demo-on')) {
+      if (!loop.off) { loop.off = true; root.classList.remove('has-cur'); cur.classList.remove('live'); tctx.clearRect(0, 0, trail.width, trail.height); pts.length = 0; }
+      return;
+    }
+    if (loop.off) { loop.off = false; root.classList.add('has-cur'); }
+    drawCursor();
+  }
   if (useCur) requestAnimationFrame(loop);
 
   applyTheme();

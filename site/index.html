@@ -14,24 +14,24 @@
 <meta property="og:url" content="https://slipstream-overlay.com/">
 <meta property="og:title" content="SlipStream, an overlay for iRacing">
 <meta property="og:description" content="Standings, relative, fuel, spotter, inputs, pit limiter and wind in one small Windows exe.">
-<meta property="og:image" content="https://slipstream-overlay.com/assets/og.jpg">
+<meta property="og:image" content="https://slipstream-overlay.com/assets/og-3-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://slipstream-overlay.com/assets/og.jpg">
+<meta name="twitter:image" content="https://slipstream-overlay.com/assets/og-3-en.jpg">
 <meta name="theme-color" content="#0E0E10">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":["SlipStream overlay for iRacing","RaceLab alternative for iRacing"],"description":"Lightweight overlay for iRacing: standings and relative in four styles, fuel calculator, capsule and radar spotter, inputs with rev lights, pit limiter, wind, Push-to-Pass, stopped car warning, pace, stream chat, overlay profiles, OBS sources and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest","image":"https://slipstream-overlay.com/assets/og.jpg","inLanguage":["ru","en"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlipStream","alternateName":["SlipStream overlay for iRacing","RaceLab alternative for iRacing"],"description":"Lightweight overlay for iRacing: standings and relative in six styles, fuel calculator, capsule and radar spotter, inputs with rev lights, pit limiter, wind, Push-to-Pass, stopped car warning, pace, internet radio, stream chat, overlay profiles, OBS sources and Trading Paints liveries.","applicationCategory":"GameApplication","operatingSystem":"Windows 10, Windows 11","url":"https://slipstream-overlay.com/","downloadUrl":"https://github.com/fl1nk52/slipstream/releases/latest","image":"https://slipstream-overlay.com/assets/og-3-en.jpg","inLanguage":["ru","en"]}
 </script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/SlipStreamDisplay.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/v3.css?v=347">
-<link rel="stylesheet" href="css/app.css?v=382">
+<link rel="stylesheet" href="css/v3.css?v=350">
+<link rel="stylesheet" href="css/app.css?v=404">
 <script>
   (function () {
     var s = null; try { s = localStorage.getItem('ss-lang'); } catch (e) {}
@@ -73,14 +73,16 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-t">
-        <p class="kick"><span data-ru>Оверлей для iRacing</span><span data-en>Overlay for iRacing</span></p>
+        <p class="kick"><span data-ru>Оверлей для iRacing · SlipStream 3.0</span><span data-en>Overlay for iRacing · SlipStream 3.0</span></p>
         <h1 class="rise"><span data-ru><b><i>Только</i></b><b><i>то, что</i></b><b><i>нужно</i></b><b><i>в гонке</i></b></span><span data-en><b><i>Only</i></b><b><i>what you</i></b><b><i>need in</i></b><b><i>a race</i></b></span></h1>
         <p class="lead"><span data-ru>Двенадцать живых виджетов в одном небольшом exe для Windows. Плавно даже на 240 Гц.</span><span data-en>Twelve live widgets in one small Windows exe. Smooth even at 240 Hz.</span></p>
         <div class="cta">
           <a class="btn ink" href="#download"><span data-ru>Скачать</span><span data-en>Download</span></a>
           <a class="btn ghost pc demo-btn" href="#window" data-demo><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5,2.5 H14.5 V11.5 H1.5 Z M6.5,4.8 L10.3,7 L6.5,9.2 Z M5.5,14 H10.5"/></svg><span data-ru>Открыть демо приложения</span><span data-en>Open the app demo</span></a>
+          <a class="btn ghost voice-btn" href="../voice/?lang=ru" data-ru><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Записать свой голос</span></a>
+          <a class="btn ghost voice-btn" href="../voice/" data-en><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Record your voice</span></a>
         </div>
-        <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v2.8.1</b> · <b data-size>67</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
+        <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v3.0.0</b> · <b data-size>67</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
       </div>
       <div class="lw hero-w wipe-in"><img class="rec" data-rec="rec/standings" alt="" width="1584" height="1100"></div>
     </div>
@@ -92,7 +94,7 @@
         <div class="try-t">
           <p class="kick"><span data-ru>Демо прямо в браузере</span><span data-en>Demo right in the browser</span></p>
           <h2 class="big"><span data-ru>Попробуй<br>без установки</span><span data-en>Try it<br>without installing</span></h2>
-          <p class="lead"><span data-ru>Настоящее окно SlipStream: включай виджеты, меняй стиль и цвета, двигай их по экрану. Всё видно сразу.</span><span data-en>The real SlipStream window: turn widgets on, change styles and colours, move them around the screen. You see it all at once.</span></p>
+          <p class="lead"><span data-ru>Новое окно SlipStream 3.0: включай виджеты, выбирай стиль и цвета, двигай их прямо на картинке экрана. Всё видно сразу.</span><span data-en>The new SlipStream 3.0 window: turn widgets on, pick styles and colours, move them right on the picture of your screen. You see it all at once.</span></p>
           <button class="btn xl try-go pc" id="tryYes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4,2.5 L13,8 L4,13.5 Z"/></svg><span data-ru>Открыть демо</span><span data-en>Open the demo</span></button>
           <p class="phone"><span data-ru>Демо работает на компьютере.</span><span data-en>The demo runs on a computer.</span></p>
         </div>
@@ -107,14 +109,14 @@
         <div class="tl">
           <p class="kick"><span data-ru>Коротко об оверлее</span><span data-en>The overlay in short</span></p>
           <ol class="blist" id="blist">
-            <li data-w="standings" data-h="560"><span data-ru>Таблица</span><span data-en>Standings</span><em data-ru>Все машины по классам: отставания, iRating, лицензия, лучший круг. Четыре стиля таблицы.</em><em data-en>Every car by class: gaps, iRating, licence, best lap. Four table styles.</em></li>
+            <li data-w="standings" data-h="560"><span data-ru>Таблица</span><span data-en>Standings</span><em data-ru>Все машины по классам: отставания, iRating, лицензия, лучший круг. Шесть стилей: классика, карточки, эфир, крупный, стекло и полоски дистанции. Или нарисуй свою таблицу.</em><em data-en>Every car by class: gaps, iRating, licence, best lap. Six styles: Classic, Cards, Broadcast, Big type, Glass and Distance bars. Or draw your own leaderboard.</em></li>
             <li data-w="relative" data-h="420"><span data-ru>Релатив</span><span data-en>Relative</span><em data-ru>Машины рядом по трассе и отрыв до сотых. Обогнанные на круг красные, обогнавшие тебя синие. Можно вывести свои инциденты и сколько осталось до DT и DQ.</em><em data-en>The cars around you on track, gaps in hundredths. Lapped cars are red, cars a lap up are blue. It can also show your incidents and how many are left to DT and DQ.</em></li>
             <li data-w="fuel" data-h="380"><span data-ru>Топливо</span><span data-en>Fuel</span><em data-ru>Расход за круг, на сколько кругов хватит и сколько залить, чтобы доехать до финиша.</em><em data-en>Use per lap, laps left in the tank and how much to add to reach the finish.</em></li>
             <li data-w="inputs" data-h="260"><span data-ru>Инпуты</span><span data-en>Inputs</span><em data-ru>Газ, тормоз и руль на графике, передача и полоска оборотов. Сверху вода, масло и отрыв до соседей.</em><em data-en>Throttle, brake and steering in the trace, gear and the rev bar. On top: water, oil and the gaps around you.</em></li>
             <li data-w="spotter" data-h="320"><span data-ru>Споттер</span><span data-en>Spotter</span><em data-ru>Радар, капсулы у центра экрана или оба сразу: сразу видно, где соседняя машина.</em><em data-en>The radar, capsules near the centre, or both at once: you see at once where the next car is.</em></li>
             <li data-w="wind" data-h="300"><span data-ru>Ветер</span><span data-en>Wind</span><em data-ru>Откуда дует относительно машины и с какой силой.</em><em data-en>Where the wind blows from relative to your car, and how hard.</em></li>
             <li data-w="pace" data-h="320"><span data-ru>Темп</span><span data-en>Pace</span><em data-ru>Твой темп против соседей по кругам: кто быстрее и насколько.</em><em data-en>Your pace against the cars around you, lap by lap.</em></li>
-            <li data-w="radio" data-h="300"><span data-ru>Магнитола</span><span data-en>Radio</span><em data-ru>Интернет-радио прямо поверх игры: ручка громкости, шесть станций, название песни. Всё нажимается мышкой, не выходя из игры.</em><em data-en>Internet radio right over the game: a volume knob, six stations, the song title. Everything is clicked with the mouse without leaving the game.</em></li>
+            <li data-w="radio" data-h="300"><span data-ru>Магнитола</span><span data-en>Radio</span><em data-ru>Интернет-радио поверх игры. Станции по стране, языку и жанру, в списке только те, что играют. Всё нажимается мышкой, не выходя из игры.</em><em data-en>Internet radio over the game. Stations by country, language and genre, and the list shows only the ones that play. Everything is clicked with the mouse without leaving the game.</em></li>
             <li data-w="chat" data-h="360"><span data-ru>Чат</span><span data-en>Chat</span><em data-ru>Чат Twitch, YouTube и VK прямо поверх игры, для стримеров.</em><em data-en>Twitch, YouTube and VK chat over the game, for streamers.</em></li>
             <li data-w="pit" data-h="300"><span data-ru>Пит-лимитер</span><span data-en>Pit limiter</span><em data-ru>Где начинается пит-лейн и когда можно выключить лимитер.</em><em data-en>Where pit road starts and when you can turn the limiter off.</em></li>
             <li data-w="p2p" data-h="280"><span>Push to Pass</span><em data-ru>Сколько осталось P2P или Overtake и когда можно жать снова.</em><em data-en>How much P2P or Overtake is left and when you can press it again.</em></li>
@@ -134,9 +136,16 @@
     <p><span data-ru>Ищешь замену RaceLab или другой оверлей для iRacing? В SlipStream всё главное для гонки: релатив, таблица, топливо, споттер с радаром и инпуты. Один небольшой .exe, без аккаунтов и регистрации, настройки в одном окне.</span><span data-en>Looking for a RaceLab alternative or another iRacing overlay? SlipStream has what matters in a race: relative, standings, fuel, a radar spotter and inputs. One small exe, no account or sign-up, every setting in one window.</span></p>
   </section>
 
+  <section class="wrap rl rv" id="voice">
+    <h2 class="mid"><span data-ru>Свой голос в гонке</span><span data-en>Your own voice in the race</span></h2>
+    <p><span data-ru>Прочитай фразы споттера в микрофон прямо в браузере и скачай свой голосовой пак. Можно записать себя или друга. В программе голоса появятся с версии 3.0.</span><span data-en>Read the spotter’s phrases into the microphone right in the browser and download your own voice pack. Record yourself or a friend. Voices come to the app in version 3.0.</span></p>
+    <a class="btn ink voice-btn" href="../voice/?lang=ru" data-ru><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Записать свой голос</span></a>
+    <a class="btn ink voice-btn" href="../voice/" data-en><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8,1.5 A2.3,2.3 0 0 1 10.3,3.8 V7.4 A2.3,2.3 0 0 1 5.7,7.4 V3.8 A2.3,2.3 0 0 1 8,1.5 Z M3.2,7.2 A4.8,4.8 0 0 0 12.8,7.2 M8,12 V14.5"/></svg><span>Record your voice</span></a>
+  </section>
+
   <section class="wrap rl rv" id="triple">
-    <h2 class="mid"><span data-ru>Три монитора без <b class="nv">NVIDIA</b> Surround</span><span data-en>Triple screens without <b class="nv">NVIDIA</b> Surround</span></h2>
-    <p><span data-ru>SlipStream сам находит экраны, и каждый виджет можно поставить на левый, центральный или правый. С Surround, Eyefinity и широким экраном 32:9 тоже работает.</span><span data-en>SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with Surround, Eyefinity and 32:9 ultrawides too.</span></p>
+    <h2 class="mid"><span data-ru>Три монитора на <b class="nv">NVIDIA</b> и <b class="amd">AMD</b></span><span data-en>Triple screens on <b class="nv">NVIDIA</b> and <b class="amd">AMD</b></span></h2>
+    <p><span data-ru>Работает без NVIDIA Surround и AMD Eyefinity: SlipStream сам находит экраны, и каждый виджет можно поставить на левый, центральный или правый. Если они включены, тоже работает, как и широкий экран 32:9.</span><span data-en>No NVIDIA Surround or AMD Eyefinity needed: SlipStream finds the screens itself, and each widget can go on the left, centre or right one. Works with them turned on and with 32:9 ultrawides too.</span></p>
   </section>
 
   <section class="dl" id="download">
@@ -144,38 +153,13 @@
       <h2 class="big"><span data-ru>Скачать</span><span data-en>Download</span></h2>
       <ol class="steps">
         <li><b>1</b><p><span data-ru>Положи SlipStream.exe в свою папку и запусти.</span><span data-en>Put SlipStream.exe in its own folder and run it.</span></p></li>
-        <li><b>2</b><p><span data-ru>Если Windows покажет синее окно, нажми «Подробнее», затем «Выполнить в любом случае». Как это выглядит, показано ниже.</span><span data-en>If Windows shows a blue warning window, click "More info", then "Run anyway". See the picture below.</span></p></li>
+        <li><b>2</b><p><span data-ru>Если Windows покажет синее окно: «Подробнее», затем «Выполнить в любом случае».</span><span data-en>If Windows shows a blue window: "More info", then "Run anyway".</span> <button class="lnk" type="button" id="ssdShow"><span data-ru>Показать на картинке</span><span data-en>Show me</span></button></p></li>
         <li><b>3</b><p><span data-ru>iRacing в режиме Borderless или Windowed. Расставь виджеты и катайся.</span><span data-en>iRacing in Borderless or Windowed. Place the widgets and drive.</span></p></li>
       </ol>
       <a class="btn ink xl pc" href="https://github.com/fl1nk52/slipstream/releases/latest/download/SlipStream.exe" data-dl>
         <span><span data-ru>Скачать SlipStream</span><span data-en>Download SlipStream</span></span></a>
-      <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v2.8.1</b> · <b data-size>67</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
+      <p class="dmeta pc"><span data-ru>Версия</span><span data-en>Version</span> <b data-version>v3.0.0</b> · <b data-size>67</b> <span data-ru>МБ</span><span data-en>MB</span> · Windows 10 / 11</p>
       <p class="phone"><span data-ru>SlipStream работает на Windows. Чтобы скачать, открой сайт с компьютера.</span><span data-en>SlipStream runs on Windows. Open this site on your PC to download.</span></p>
-      <p class="unof"><span data-ru>Неофициальная программа, не связана с iRacing.</span><span data-en>Unofficial app, not affiliated with iRacing.</span></p>
-      <div class="ssw">
-        <div class="ssw-t">
-          <h3><span data-ru>Синее окно Windows</span><span data-en>The blue Windows warning</span></h3>
-          <p><span data-ru>Windows показывает его для новых программ без платной подписи издателя. У SlipStream её пока нет. Скачивай программу только здесь или с нашего GitHub.</span><span data-en>Windows shows it for new apps without a paid publisher signature, and SlipStream does not have one yet. Download the app only from here or from our GitHub.</span></p>
-        </div>
-        <figure>
-          <div class="ssw-w" aria-hidden="true">
-            <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
-            <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
-            <p><u class="hit"><span data-ru>Подробнее</span><span data-en>More info</span></u></p>
-            <div class="ssw-b"><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
-          </div>
-          <figcaption><b>1</b><span data-ru>Нажми «Подробнее»</span><span data-en>Click "More info"</span></figcaption>
-        </figure>
-        <figure>
-          <div class="ssw-w" aria-hidden="true">
-            <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
-            <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
-            <p><span data-ru>Приложение: SlipStream.exe<br>Издатель: Неизвестный издатель</span><span data-en>App: SlipStream.exe<br>Publisher: Unknown publisher</span></p>
-            <div class="ssw-b"><i class="hit"><span data-ru>Выполнить в любом случае</span><span data-en>Run anyway</span></i><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
-          </div>
-          <figcaption><b>2</b><span data-ru>Нажми «Выполнить в любом случае»</span><span data-en>Click "Run anyway"</span></figcaption>
-        </figure>
-      </div>
       <div class="alt">
         <a href="https://github.com/fl1nk52/slipstream" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
         <a href="https://discord.gg/cHj5M7EyY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span data-ru>Discord: баги и идеи</span><span data-en>Discord: bugs and ideas</span></a>
@@ -210,12 +194,38 @@
   <div class="d-exit"><button id="dExit"><span data-ru>Выйти из демо</span><span data-en>Exit demo</span></button></div>
 </div>
 
-<div class="toast" id="toast"><span data-ru>Загрузка началась. Запусти SlipStream.exe из своей папки.</span><span data-en>Download started. Run SlipStream.exe from its own folder.</span></div>
+<dialog class="ssd" id="ssd" aria-labelledby="ssdH">
+  <button class="ssd-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3,3 L13,13 M13,3 L3,13"/></svg></button>
+  <p class="kick" id="ssdOn"><span data-ru>Загрузка началась</span><span data-en>Download started</span></p>
+  <h2 class="mid" id="ssdH"><span data-ru>Если Windows покажет синее окно</span><span data-en>If Windows shows a blue window</span></h2>
+  <p class="ssd-p"><span data-ru>Запусти скачанный SlipStream.exe. Windows может показать такое окно: у программы пока нет платной подписи издателя. Нужно нажать две кнопки.</span><span data-en>Run the SlipStream.exe you downloaded. Windows may show this window because the app does not have a paid publisher signature yet. It takes two clicks.</span></p>
+  <div class="ssw">
+    <figure>
+      <div class="ssw-w" aria-hidden="true">
+        <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
+        <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+        <p><u class="hit"><span data-ru>Подробнее</span><span data-en>More info</span></u></p>
+        <div class="ssw-b"><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
+      </div>
+      <figcaption><b>1</b><span data-ru>Нажми «Подробнее»</span><span data-en>Click "More info"</span></figcaption>
+    </figure>
+    <figure>
+      <div class="ssw-w" aria-hidden="true">
+        <strong><span data-ru>Система Windows защитила ваш компьютер</span><span data-en>Windows protected your PC</span></strong>
+        <p><span data-ru>Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения, которое может подвергнуть компьютер риску.</span><span data-en>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</span></p>
+        <p><span data-ru>Приложение: SlipStream.exe<br>Издатель: Неизвестный издатель</span><span data-en>App: SlipStream.exe<br>Publisher: Unknown publisher</span></p>
+        <div class="ssw-b"><i class="hit"><span data-ru>Выполнить в любом случае</span><span data-en>Run anyway</span></i><i><span data-ru>Не выполнять</span><span data-en>Don't run</span></i></div>
+      </div>
+      <figcaption><b>2</b><span data-ru>Нажми «Выполнить в любом случае»</span><span data-en>Click "Run anyway"</span></figcaption>
+    </figure>
+  </div>
+  <button class="btn ink" type="button" data-close><span data-ru>Понятно</span><span data-en>Got it</span></button>
+</dialog>
 
-<script src="js/app-data.js?v=381"></script>
-<script src="js/wlive.js?v=381"></script>
-<script src="js/app.js?v=381"></script>
-<script src="js/v3.js?v=382"></script>
-<script src="js/snow3.js?v=322" defer></script>
+<script src="js/app-data.js?v=401"></script>
+<script src="js/wlive.js?v=401"></script>
+<script src="js/app.js?v=405"></script>
+<script src="js/v3.js?v=406"></script>
+<script src="js/snow3.js?v=325" defer></script>
 </body>
 </html>

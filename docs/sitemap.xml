@@ -14,4 +14,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://slipstream-overlay.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/"/>
   </url>
+  <url>
+    <loc>https://slipstream-overlay.com/voice/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://slipstream-overlay.com/voice/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slipstream-overlay.com/voice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slipstream-overlay.com/voice/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://slipstream-overlay.com/voice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://slipstream-overlay.com/voice/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://slipstream-overlay.com/voice/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://slipstream-overlay.com/voice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://slipstream-overlay.com/voice/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://slipstream-overlay.com/voice/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://slipstream-overlay.com/voice/?lang=tw"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://slipstream-overlay.com/voice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://slipstream-overlay.com/voice/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://slipstream-overlay.com/voice/"/>
+  </url>
 </urlset>
