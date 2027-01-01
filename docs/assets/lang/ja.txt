@@ -55,7 +55,6 @@ Your paints show up after your first session with SlipStream: that's how it lear
 Set up	設定する
 Paints	リバリー
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	画面に必要なものだけオンにしましょう。オーバーレイの固定を外すとウィジェットを動かせます。
-Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	このウィンドウの色、フォント、言語。文字を大きくするにはウィンドウを広げてください。
 The overlay palette and every one of its colours.	オーバーレイの配色と、それぞれの色。
 Click a combination and press a new one. If it is taken, you will be told.	キーをクリックして、新しい組み合わせを押します。使用中の場合はお知らせします。
 When the overlays show and how the program runs.	オーバーレイを表示するタイミングとアプリの動作。
@@ -669,7 +668,6 @@ Profiles only	プロファイルのみ
 Profiles loaded: {0}	読み込んだプロファイル: {0}
 Settings and profiles loaded	設定とプロファイルを読み込みました
 For the overlays. This window has its own font.	オーバーレイ用です。このウィンドウには専用のフォントがあります。
-You can change it in Settings, Hotkeys.	「設定」の「ショートカット」で変更できます。
 New window	新しいウィンドウ
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	左にウィジェットの一覧、右に動くウィジェットとその設定。名前の横の点でオン / オフします。
 The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	レーダーを作り直しました。横の車が実際のコースと同じように近くに見え、自分の車をすり抜けなくなりました。予選とフォーメーションラップでは表示しません。
@@ -695,13 +693,12 @@ Your old settings and widget positions are kept.	これまでの設定とウィ�
 #i.sm.1	弱
 12 languages	12の言語
 Main colour	メインの色
-The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	このウィンドウのテーマ、オーバーレイのプリセット、フォント、言語。各ウィジェットの色はそれぞれのページで変えられます。
-Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	このウィンドウのテーマ、オーバーレイのプリセット、フォント、言語。全体を大きくしたいときはウィンドウを広げてください。
+The theme of this window, colours for the overlays and the font. The language stands in the part before, Main. Each widget also has its own colours on its page.	このウィンドウのテーマ、オーバーレイの色、フォント。言語はひとつ前の「基本」にあります。各ウィジェットの色はそれぞれのページで変えられます。
 Widgets with their own colours	個別の色があるウィジェット
 Back to the preset colours	プリセットの色に戻す
 Same for all widgets	すべてのウィジェットに適用
 The colours you changed here go to the other widgets too.	ここで変えた色をほかのウィジェットにも使います。
-Only this widget changes. The rest comes from the preset on the Appearance page.	変わるのはこのウィジェットだけです。ほかの色は「外観」のプリセットのままです。
+Only this widget changes. The rest comes from the preset in Settings, Appearance.	変わるのはこのウィジェットだけです。ほかの色は「設定」の「外観」のプリセットのままです。
 Undo this colour	この色を元に戻す
 Bar background	バーの背景
 Dial	文字盤
@@ -876,7 +873,6 @@ My incidents	自分のインシデント
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	自分のインシデントポイントと、ドライブスルー（DT）と失格（DQ）までの残りを表示します（レースに上限がある場合）。チームレースではチーム全体で数えます。残り4以下で数字が赤くなります。
 Incidents in the relative	「前後の車」にインシデント
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	1行で自分のインシデントと、ドライブスルーと失格までの残りがわかります。チームレースではチームの合計も表示します。「前後の車」の設定の「自分のインシデント」で、上か下を選んでオンにします。
-With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	このスイッチをオンにすると、SlipStream は Le Mans Ultimate と ACC にも接続します。LMU ではゲーム設定で Enable Plugins をオンにして再起動してください。
 {0} connected	{0} 接続済み
 ACC: rival data switched on, restart ACC once	ACC: ライバルのデータをオンにしました。ACC を一度再起動してください
 Le Mans Ultimate and ACC	Le Mans Ultimate と ACC
@@ -917,10 +913,12 @@ The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. 
 Point the phone camera at the code or open the address in its browser.	スマホのカメラをコードに向けるか、ブラウザーでアドレスを開いてください。
 Running. Devices connected: {0}.	動作中。接続中の機器：{0}。
 The PC is not connected to a home network.	PCが家庭内ネットワークに接続されていません。
-To change the style, tap the dash on the phone. Swipe sideways to turn the pages. Every device keeps its own style.	スタイルの変更はスマホのダッシュをタップ。横にスワイプするとページが切り替わります。機器ごとに保存されます。
+To change the look on one device only, tap the dash on it. Swipe sideways to turn the pages.	1台だけ表示を変えるには、その機器のダッシュをタップ。横にスワイプするとページが切り替わります。
+What to show	表示するもの
+Like in the car: the dash of the car you are driving right now, picked by itself.	実車と同じ：今運転している車のダッシュを自動で表示します。
 New address	アドレスを変更
 The old code stops working and connected phones are dropped.	以前のコードは無効になり、接続中のスマホは切断されます。
-Open the address with the code from SlipStream: the Dash tab.	SlipStreamの「ダッシュ」タブにあるコード付きアドレスを開いてください。
+Open the address with the code from SlipStream: Devices, then Dash.	SlipStreamの「デバイス」の「ダッシュ」にあるコード付きアドレスを開いてください。
 #dash.w.kmh	km/h
 L	L
 #dash.w.gal	gal
@@ -957,8 +955,6 @@ Red flag	レッドフラッグ
 Black flag	ブラックフラッグ
 Repairs required	修理が必要
 Finish	フィニッシュ
-Big numbers	大きな数字
-Needle	針
 Like in the car	実車と同じ
 Full screen	全画面
 Start	開始
@@ -973,7 +969,7 @@ Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to y
 The dashes of real GT3 cars	実車GT3のダッシュ
 The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	11台のディスプレイ：Mercedes、Lamborghini、BMW、Ferrari、Porsche、McLaren、Audi、Corvette、Mustang、Aston Martin、Acura。「実車と同じ」スタイルなら、乗っている車の画面が自動で選ばれます。横にスワイプすると別のページ（レース、予選、夜、昼）に切り替わります。ホイールのボタンを2つ割り当てることもできます。ピットリミッターの画面は自動で表示されます。
 How to turn the dash on	ダッシュの使い方
-Turn on the switch here and the Dash tab appears in the menu on the left of the settings. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	ここのスイッチをオンにすると、左のメニューにダッシュのタブが出ます。そこでオンにして、スマホのカメラでコードを読み取ってください。PCとスマホは同じWi-Fiに接続してください。
+Turn on the switch here and Dash appears under Devices in the menu. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	ここのスイッチをオンにすると、メニューの「デバイス」に「ダッシュ」が出ます。そこでオンにして、スマホのカメラでコードを読み取ってください。PCとスマホは同じWi-Fiに接続してください。
 This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	これは実験的な機能です。iRacingはギアボックスとブレーキの温度を出さないため、その欄は空のままです。タイヤの空気圧と温度は前回のピットストップ時の値です。
 Voice	音声
 The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	スポッターは自分から話します：横にいる車、フラッグ、危険。ボタンを押しながら質問すると、エンジニアが無線で答えます。
@@ -982,21 +978,17 @@ Cars on the left and right	左右の車
 Repeat “still left”, seconds	「まだ左」を繰り返す間隔（秒）
 While the car is beside you. 0: do not repeat.	車が横にいる間。0：繰り返さない。
 Stopped cars, crashes and slow cars ahead, a faster class behind	前方の停止車両、事故、遅い車、後方の速いクラス
-Works without the warning on the screen too.	画面の警告を表示していなくても動作します。
 Flags, start and finish	フラッグ、スタート、フィニッシュ
 Positions, laps, incidents and who is catching whom	順位、ラップ、インシデント、追い上げの状況
 Fuel and pit stop	燃料とピットストップ
 The leader, rivals in the pits, weather and how much is left	首位の車、ライバルのピット、天気、残り距離
-Like the iRacing spotter. Only phrases recorded in your pack are said.	iRacing のスポッターと同じです。パックに録音したフレーズだけを話します。
 Gaps ahead and behind, every how many laps	前後の差を伝える間隔（周）
 0: only when you ask the engineer.	0：エンジニアに聞いたときだけ。
 Engineer	エンジニア
-Hold the button, speak Russian, let go. The microphone is on only while the button is held.	ボタンを押したままロシア語で話し、離します。マイクはボタンを押している間だけオンになります。
 Speech recognition	音声認識
-Runs on your PC, the recording is not sent anywhere. One download: 160 MB, 230 MB on disk.	あなたのPCで動作し、録音はどこにも送信されません。ダウンロードは一度だけ：160 MB、ディスク上は230 MB。
+Runs on your PC, the recording is not sent anywhere. One download: {0} MB, {1} MB on disk.	あなたのPC上で動作し、録音はどこにも送信されません。ダウンロードは1回だけ：{0} MB、ディスク上は{1} MB。
 Download	ダウンロード
 Delete speech recognition from the disk?	音声認識をディスクから削除しますか？
-Not downloaded, the engineer cannot hear you	未ダウンロード。エンジニアには聞こえません
 Downloading: {0}%	ダウンロード中：{0}%
 Unpacking: {0}%	展開中：{0}%
 Starting	起動中
@@ -1013,10 +1005,10 @@ Try it right here: hold the button and ask.	ここで試せます：ボタンを
 Listening	聞いています
 The microphone is silent. Check that the right one is selected and allowed in Windows.	マイクから音が入りません。正しいマイクか、Windowsで許可されているか確認してください。
 Heard: “{0}”	聞き取った内容：「{0}」
-What to ask, in Russian: how much fuel to add, how long the fuel lasts, the gap behind, best lap of car number 44, average lap of the car in third, my position.	ロシア語で質問できること：給油量、燃料がどれだけもつか、後ろとの差、44号車のベストラップ、3位の車の平均ラップ、自分の順位。
+Ask in Russian in your own words, for example:	ロシア語で自由に質問できます。例：
 Sound and voices	サウンドと音声
 Radio sound	無線の音
-A light radio colour and a soft click of the button. Turn it off to hear the clean recording.	軽い無線風の音色と、ボタンの柔らかいクリック音。オフにすると元の録音のまま聞こえます。
+A generated voice sounds like a real pit radio, a voice recorded by a person gets a light radio colour. Turn it off to hear the clean recording.	生成された声は本物のピット無線のように聞こえ、人が録音した声には軽い無線風の音色が付きます。オフにすると元の録音のまま聞こえます。
 Your own voices	自分の音声
 Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	サイトでフレーズを録音し、ダウンロードしたzipをここに追加します。パックにないフレーズは読み上げられません。
 Add a pack	パックを追加
@@ -1026,14 +1018,13 @@ The voice “{0}” was added, phrases: {1}	音声「{0}」を追加しました
 Who should speak with this voice?	この声で話すのは？
 This is not a voice pack	これは音声パックではありません
 It has to be the zip downloaded from the voice recording site.	音声録音サイトからダウンロードしたzipが必要です。
-Voices can be in any language, questions to the engineer are understood in Russian only for now. Fuel is given in litres.	音声はどの言語でも使えますが、エンジニアへの質問は今のところロシア語のみです。燃料はリットルで伝えます。
+Voices can be in any language, questions to the engineer are understood in Russian and English. Fuel is given in litres.	音声はどの言語でもかまいません。エンジニアへの質問はロシア語と英語に対応しています。燃料はリットルで伝えます。
 A spotter who talks	話すスポッター
 He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	左右の車、前方の停止車両、出ているフラッグ、ピットのタイミングを伝えます。何を話すかは選べます。声は本物の録音です：自分の声や友達の声。
 The engineer answers questions	エンジニアが質問に答える
 Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	ステアリングのボタンを押しながらロシア語で質問します：給油量、後ろとの差、44号車のベストラップ。音声はあなたのPCで認識され、録音が外に出ることはありません。
 How to turn the voices on	音声をオンにする方法
 There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	内蔵の音声はありません：サイトで自分の声を録音するか、友達のパックを使い、同じタブでzipを読み込みます。12 言語で録音できます。
-No voice yet. Record your own or add a ready pack.	音声はまだありません。自分の声を録音するか、完成したパックを追加してください。
 Wheel buttons	ホイールのボタン
 Next page	次のページ
 Previous page	前のページ
@@ -1175,7 +1166,7 @@ Circle	円
 Slanted block	斜めブロック
 Block	ブロック
 In the Relative the number shows the car class by its colour, so that colour is used.	相対表では数字の色が車のクラスを表すため、その色が使われます。
-Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is on the Appearance page.	表示する列と順番はウィジェットのページで設定します。数字のフォントは共通で、「外観」ページにあります。
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is in Settings, Appearance.	表示する列と順番はウィジェットのページで設定します。数字のフォントは共通で、「設定」の「外観」にあります。
 Rectangle	四角形
 Ellipse	楕円
 Triangle	三角形
@@ -1200,14 +1191,54 @@ Paint your own leaderboard	自分だけの順位表を描こう
 Auto	自動
 Leave alone	触らない
 If your wheel was not recognised	ステアリングが認識されなかった場合
-The picture shows a Simagic GT Neo as an example.	図は例として Simagic GT Neo を表示しています。
+How to turn the lights on	ライトのつけ方
+Who made your base or wheel?	ベースまたはホイールのメーカーは？
+Self-made	自作
+Connect the base to the PC by USB and switch it on.	ベースを USB で PC に接続し、電源を入れます。
+Its power button must glow red: that is the PC mode.	電源ボタンが赤く光っていれば PC モードです。
+Connect the wheel to the PC by USB.	ホイールを USB で PC に接続します。
+Connect the device to the PC by USB.	デバイスを USB で PC に接続します。
+You do not need to close {0}, active pedals work as usual. While it is open, it shows the revs on the wheel itself, and the waves and flags of SlipStream are off.	{0} を閉じる必要はありません。アクティブペダルは普段どおり動きます。開いている間は {0} 自身がホイールに回転数を表示し、SlipStream のウェーブやフラッグは消えます。
+There is no need to close the Fanatec app.	Fanatec アプリを閉じる必要はありません。
+Choose the colours of the lights in SimPro Manager.	SimPro Manager でライトの色を選びます。
+Open Simucube Tuner and keep it open: the lights go through it. They come on after about 20 seconds.	Simucube Tuner を開いたままにします。ライトはこれを通して動き、約 20 秒後に点灯します。
+Tell the program which rim you have: the base does not say. Only the 488 Challenge lights up.	使っているホイールを指定します。ベースからは分かりません。光るのは 488 Challenge だけです。
+Enter how many lights the device has.	デバイスのライトの数を入力します。
+There is no need to close SimHub, but turn off the lights of this wheel in it.	SimHub を閉じる必要はありませんが、SimHub 側でこのホイールのライトをオフにしてください。
+SimHub is open. If the lights flicker, turn off the lights of this wheel in it.	SimHub が開いています。ライトがちらつく場合は、SimHub 側でこのホイールのライトをオフにしてください。
+Turn on “{0}” at the top of this tab.	このタブの上にある「{0}」をオンにします。
+SlipStream sees: {0}	SlipStream が認識：{0}
+Looking for the wheel, this takes up to 30 seconds.	ホイールを探しています。最大 30 秒かかります。
+Press the button and watch the wheel: the whole row lights up for 5 seconds.	ボタンを押してホイールを見てください。列全体が 5 秒間光ります。
+Light them up	ライトを点灯
+Yes, they are on	はい、光りました
+No, still dark	いいえ、光りません
+The lights stay dark	ライトがつかない
+Hide these steps	手順を隠す
+Still dark? Check one by one	まだつかない？順番に確認
+{0} has the lights now. There is nothing to close.	現在は {0} がライトを制御しています。何も閉じる必要はありません。
+Is SimHub open? Turn off the lights of this wheel in it. You do not need to close SimHub itself.	SimHub が開いていますか？SimHub 側でこのホイールのライトをオフにしてください。SimHub 自体を閉じる必要はありません。
+Update the driver and the firmware in the Fanatec app. Not every Fanatec wheel has lights.	Fanatec アプリでドライバーとファームウェアを更新します。ライトのない Fanatec ホイールもあります。
+While Pit House is open, it lights the wheel: check in it that the lights show revs (RPM). If it is closed, wait a minute. Wheel not recognised? Choose it at the bottom of this tab.	Pit House が開いている間は Pit House がライトを制御します。回転数（RPM）表示になっているか確認してください。閉じている場合は 1 分待ちます。ホイールが認識されない場合は、このタブの下で選んでください。
+The wheel must be on an Alpha EVO or Alpha U base. Other bases and a wheel on a USB cable are not supported yet.	ホイールは Alpha EVO か Alpha U のベースに付いている必要があります。ほかのベースや USB ケーブル接続のホイールにはまだ対応していません。
+Update Simucube Tuner to version 3.2 or later. After changing the wheel, wait half a minute.	Simucube Tuner をバージョン 3.2 以降に更新します。ホイールを交換したら 30 秒ほど待ってください。
+Only the Forte Formula Pro is supported so far.	今のところ対応しているのは Forte Formula Pro だけです。
+The G29 and the G923 for PlayStation are supported. If the program does not see them, move the PlayStation switch on the wheel to its other position.	対応しているのは G29 と PlayStation 版 G923 です。認識されない場合は、ホイールの PlayStation スイッチをもう一方の位置に切り替えてください。
+Other Thrustmaster rims are not supported yet, even those with lights.	ほかの Thrustmaster ホイールは、ライト付きでもまだ対応していません。
+The device must speak SimHub's “Standard HID” protocol.	デバイスは SimHub の「Standard HID」プロトコルに対応している必要があります。
+Plug the USB straight into the PC, without a hub, and restart SlipStream.	USB をハブを使わず PC に直接挿し、SlipStream を再起動します。
+No luck? Copy the report and send it to us on Discord: it shows what the program has found. There is no personal data in it.	解決しませんか？レポートをコピーして Discord で送ってください。プログラムが見つけたものが分かります。個人情報は含まれません。
+Copy the report	レポートをコピー
+The picture shows the {0} as an example.	図は例として {0} を表示しています。
+Wheel lights step by step	ホイールのライトを順番に設定
+Lights, under Devices, now has steps with pictures for your own wheel: what to plug in and where to click. Pit House and SimPro Manager can stay open, so active pedals keep working. One button lights up the whole row, and if the wheel stays dark, the program tells you what to check. Lights are experimental and may not work. They appear once you turn on the experimental features: Settings, Experimental.	「デバイス」の「ライト」に、お使いのホイール向けの絵付きの手順ができました。何をつなぎ、どこを押すかが分かります。Pit House と SimPro Manager は開いたままでよいので、アクティブペダルも動き続けます。ボタンひとつで列全体が点灯し、光らないときは確認することを教えてくれます。ライトは実験的な機能で、動かない場合があります。「設定」の「試験中」で実験的な機能をオンにすると表示されます。
 ES	ES
 Not yet tested on a real wheel.	実際のステアリングではまだ確認していません。
 Wheel on the Moza base	Moza ベースのステアリング
 Another	その他
-With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. Close Pit House first. The colours are the ones you set there.	「自動」では、付いているステアリングを SlipStream がベースに問い合わせます。手動で選ぶ場合は、正しいものを選んでください。別のステアリング用の命令を送ると、再起動するまでベースが固まることがあります。先に Pit House を閉じてください。色は Pit House で設定したものになります。
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. While Pit House is open, it has the lights. The colours are the ones you set there.	「自動」では、付いているステアリングを SlipStream がベースに問い合わせます。手動で選ぶ場合は、正しいものを選んでください。別のステアリング用の命令を送ると、再起動するまでベースが固まることがあります。Pit House が開いている間は Pit House がライトを制御します。色は Pit House で設定したものになります。
 Rev lights on the Moza wheel	Moza ステアリングの回転数ライトの数
-Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. For Asetek, close RaceHub. Simagic wheels light up through the Alpha base with the colours set in SimPro Manager, but close the program itself. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	対応機種：Fanatec、Moza、Simucube、Simagic、Asetek Forte Formula Pro、Logitech G29 と PlayStation 版 G923、Thrustmaster 488 Challenge、SimHub の USB プロトコルを使う自作機器。いずれも実際のステアリングではまだ確認していません。Simucube は Simucube Tuner の起動が必要で、約 20 秒後に点灯します。Asetek では RaceHub を閉じてください。Simagic は Alpha ベース経由で、SimPro Manager で設定した色に光ります。SimPro Manager 自体は閉じてください。Conspit にはまだ対応していません。Fanatec、Simucube、Asetek、Logitech、Alpha EVO ベースの Simagic、そしてほとんどの Moza ステアリングは機種が自動で認識されます。お使いのステアリングの絵がまだない場合は、代わりにランプの列が表示されます。
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. While the wheel's own program is open (Pit House, SimPro Manager, RaceHub, FanaLab), it has the lights. Simagic wheels light up through the Alpha base. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	対応機種：Fanatec、Moza、Simucube、Simagic、Asetek Forte Formula Pro、Logitech G29 と PlayStation 版 G923、Thrustmaster 488 Challenge、SimHub の USB プロトコルを使う自作機器。いずれも実際のステアリングではまだ確認していません。Simucube は Simucube Tuner の起動が必要で、約 20 秒後に点灯します。ホイールのプログラム（Pit House, SimPro Manager, RaceHub, FanaLab）が開いている間は、そのプログラムがライトを制御します。Simagic は Alpha ベース経由で光ります。Conspit にはまだ対応していません。Fanatec、Simucube、Asetek、Logitech、Alpha EVO ベースの Simagic、そしてほとんどの Moza ステアリングは機種が自動で認識されます。お使いのステアリングの絵がまだない場合は、代わりにランプの列が表示されます。
 This wheel keeps its own colours, they cannot be changed from here.	このステアリングは色を自分で保存しているため、ここからは変更できません。
 Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec、Moza、Simucube、Simagic、Asetek Forte Formula Pro、Logitech、Thrustmaster 488 Challenge、自作機器。いずれも実際のステアリングではまだ確認していません。光り方がおかしいときはご連絡ください。実験的機能の「ライト」タブでオンにできます。図にはお使いのステアリングが表示され、ほとんどの機種は自動で認識されます。
 Setups	セットアップ
@@ -1266,7 +1297,6 @@ The right one is loaded: {0}	正しいものが入っています: {0}
 {0} fits, but {1} is loaded	合うのは {0} ですが、{1} が入っています
 Which setup to load	どのセットアップを読み込むか
 Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	「セットアップ」タブにセットアップを入れ、予選、レース、長いレース、ドライ、雨の印を付けます。ガレージで SlipStream が合うものを示し、別のものが入っていれば警告します。読み込みボタンはガレージで自分で押します。
-Go back to version {0}	バージョン {0} に戻す
 For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	新しいバージョンの調子が悪いときに使います。SlipStream が前のバージョンをダウンロードしてすぐに再起動します。設定のコピーは残り、戻す前のバージョンは手動で更新を確認するまで再び提案されません。
 SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} は2回続けて起動に失敗しました。前のバージョンに戻しますか？
 You can go back to an earlier version	以前のバージョンに戻せます
@@ -1315,10 +1345,9 @@ A radio where every station plays	どの局もちゃんと鳴るラジオ
 The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	放送局の一覧がラジオの上で直接開きます。国、言語、ジャンルを選び、気に入った局はハートで登録できます。SlipStreamが先に各局を確認するため、一覧には再生できる局だけが並びます。以前は無音だったAACやHLSの局も聴けるようになりました。
 Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	ラベルをドラッグして列の順番を変えます。クリックで列をオン / オフ。隣の画面もすぐに変わります。
 Not finished yet: they may be wrong or not work at all.	まだ未完成です。間違った値が出たり、動かないこともあります。
-Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off.	名前にマウスを合わせると、画面上のウィジェットが光ります。クリックで設定が開き、スイッチでオン / オフできます。
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off. What is off waits in the last row.	名前にマウスを合わせると、画面上のウィジェットが光ります。クリックで設定が開き、スイッチでオン / オフできます。オフのものは最後の行の下にあります。
 Your screen	あなたの画面
 This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	ゲーム内ではウィジェットはこのように並びます。ここで直接クリックすると近づき、横に設定が出ます。
-{0} of {1} on	{1} 個中 {0} 個オン
 They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	「タイヤ」と Safety Rating のウィジェット、「ペダル」のコーナー速度、そして 4 つのタブが増えます。「ダッシュ」（スマホやタブレット）、「ライト」（ホイールの LED）、「音声」（スポッターとエンジニア）、「セットアップ」です。
 Drag the widgets right on the screen	画面上のウィジェットを直接ドラッグ
 Window	ウィンドウ
@@ -1330,7 +1359,6 @@ Paints folder	ペイントフォルダー
 Address for the phone	スマホ用アドレス
 How to connect	接続のしかた
 Wheel lights	ホイールのライト
-You	あなた
 Car on your left	左に車
 What is the gap behind?	後ろとの差は？
 Two point five	2 秒 5
@@ -1340,7 +1368,7 @@ A new settings window	新しい設定ウィンドウ
 The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	メニューそのものが見出しになりました。言葉をクリックするとページが滑り込みます。画面には全ウィジェットが並び、クリックするとカメラが寄ります。動きはすべて滑らかで、ウィンドウを閉じている間は余計なものは何も動きません。
 Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	iRacing のカーペイントのように、模様、色、画像、図形、ブラシで自由に描けます。名前とタイムは自動で表示されます。Photoshop でも描けて、ファイルで共有できます。順位表と相対表のページの「自作の順位表」からどうぞ。
 Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	順位表とリラティブで、大きな順位と自分の行の強調、ガラス風パネル、各車との近さを示すバーを選べるようになりました。ウィジェットのページの画面の下で選べます。
-Turn on the switch here and the Voice tab appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	ここのスイッチをオンにすると、メニューに「音声」タブが表示されます。エンジニアを使うには、そこで音声認識（160 MB）を一度ダウンロードし、無線ボタンを設定します。
+Turn on the switch here and Spotter appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	ここのスイッチをオンにすると、メニューに「スポッター」が表示されます。エンジニアを使うには、そこで音声認識（160 MB）を一度ダウンロードし、無線ボタンを設定します。
 Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	「設定」に、最大3つ前までのバージョンに戻るボタンがあります。選んだバージョンをSlipStreamがダウンロードして再起動し、設定のコピーも残ります。
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	アプリ全体がドイツ語、フランス語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、ルーマニア語、中国語、日本語にも対応しました。「外観」で選べます。
 Subscription	サブスク限定
@@ -1394,13 +1422,13 @@ To the car ahead of you and the one behind you on the road.	コース上であ�
 Show cars that vanished	消えた車を表示する
 A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	~ の付いた薄いリングは「だいたいここ」という意味です。位置はその車のペースから計算します。1周と少しのあいだ動きが確認できないと消えます。
 Mark cars that have stopped	止まっている車を強調する
-iRacing does not give programs the outline of a track. SlipStream learns it on your first lap and shows the cars on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars.	iRacing はプログラムにコースの形を渡しません。SlipStream は最初の1周で形を覚え、それまでは車をリング上に表示します。車がよく消える場合は、iRacing の Max Cars を 63 にしてください。ゲームはその台数までしかプログラムに送りません。
+Most tracks are drawn from the first second. A track SlipStream has no outline for is learned on your first lap, and the cars are shown on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars. Track outlines: © OpenStreetMap contributors, ODbL.	ほとんどのコースは最初の1秒から形が表示されます。形がないコースは、SlipStream が最初の1周で覚え、それまでは車をリング上に表示します。車がよく消える場合は、iRacing の Max Cars を 63 にしてください。ゲームはその台数までしかプログラムに送りません。コースの形：© OpenStreetMap contributors、ODbL。
 Learn this track again	このコースを学習し直す
 Edge of the track	コースの縁
 Pedals of your best lap	ベストラップのペダル
 Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	グラフの薄い線は、最も速いクリーンラップで同じ場所のアクセルとブレーキをどう使ったかを示します。このコースとこの車で最初の1周を走り終えると表示されます。実験的な機能です。
 A map that also shows vanished cars	消えた車も表示するマップ
-Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. SlipStream learns the outline of the track on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	すべての車がコース上を滑らかに動き、番号は重ならず、フラッグとピットの車も表示します。iRacing が車の情報を送らなくなると、~ の付いた薄いリングとして、ペースから計算したおおよその位置を走り続けます。隣の車には秒差が付き、止まっている車は輪で囲まれます。SlipStream は最初の1周でコースの形を覚えます。実験的な機能です。ここでスイッチを入れ、リストの一番下の「マップ」ウィジェットを有効にしてください。
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. Most iRacing tracks are drawn from the first second, the rest are learned on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	すべての車がコース上を滑らかに動き、番号は重ならず、フラッグとピットの車も表示します。iRacing が車の情報を送らなくなると、~ の付いた薄いリングとして、ペースから計算したおおよその位置を走り続けます。隣の車には秒差が付き、止まっている車は輪で囲まれます。iRacing のほとんどのコースは最初の1秒から形が表示され、残りは最初の1周で覚えます。実験的な機能です。ここでスイッチを入れ、リストの一番下の「マップ」ウィジェットを有効にしてください。
 Your best lap's pedals in Inputs	ペダルにベストラップのペダルを表示
 Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	薄い線は、最も速いクリーンラップで同じ場所のアクセルとブレーキをどう使ったかを示します。今どこで早くブレーキを踏んでいるかがすぐにわかります。実験的な機能です。ここでスイッチを入れ、ペダルの設定で「ベストラップのペダル」を有効にしてください。
 Stint	スティント
@@ -1414,30 +1442,24 @@ The average of your latest clean laps, two to five of them. Shows whether you ke
 Big number	大きい数字
 Whole lap	1周全体
 This sector	このセクター
-The other one goes to the right.	もう一方は右側に表示されます。
-Waiting for a clean lap	クリーンラップを待っています
 Waiting for clean sectors	クリーンなセクターを待っています
 Waiting for clean laps: {0} of {1}	クリーンラップを待っています: {0} / {1}
 Counting starts at the line	スタートラインから計測します
 Pits: back on the next lap	ピット: 次の周から再開
 Caution: back on the next lap	コーション: 次の周から再開
-Switching while driving	走行中の切り替え
 Wheel button: what to compare with	ステアリングのボタン: 比較する相手
 Wheel button: lap or sector	ステアリングのボタン: ラップかセクター
 Delta: what to compare with	デルタ: 比較する相手
 Delta: lap or sector	デルタ: ラップかセクター
-Time only	タイムのみ
-A bar like in iRacing: green to the right when you are faster, red to the left when slower. Or just one number with a plus or a minus.	iRacing のようなバーです。速ければ右に緑、遅ければ左に赤で伸びます。プラスかマイナスの付いた数字だけにもできます。
 Waiting for a lap	ラップ待ち
 Pits	ピット
 Caution	コーション
 SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream はコース上の車の位置から自分でタイムを計ります。公式タイムと少し違うことがあります。コースオフ、インシデント、ピットレーンのあった周は記録になりません。記録はドライとウェットで共通です。雨のときはスティントと比較してください。ピットを通った周とフルコースコーションの周は比較しません。
-A bar like in iRacing, or just one number with a plus or a minus. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	iRacing のようなバー、またはプラスかマイナスの付いた数字だけの表示です。自分の記録、セッションやスティントのベスト、前のラップ、平均ペース、理想のラップと比較でき、1周を2から12までの好きな数のセクターに分けられます。走行中にキーやステアリングのボタンで切り替えられます。端を引っ張ると、サイズに合わせて並び替わります。比較するラップがまだないときは、そう表示します。実験的な機能です。ここでスイッチを入れ、リストの一番下の「デルタ」ウィジェットを有効にしてください。
+A bar like in iRacing, the number and the panel with the sectors stand apart: drag each one where you like, stretch it and switch off what you do not need. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	iRacing のようなバー、数字、セクターのパネルは別々です。それぞれ好きな場所に動かして大きさを変え、いらないものは消せます。自分の記録、セッションやスティントのベスト、前のラップ、平均ペース、理想のラップと比較でき、1周を2から12までの好きな数のセクターに分けられます。走行中にキーやステアリングのボタンで切り替えられます。端を引っ張ると、サイズに合わせて並び替わります。比較するラップがまだないときは、そう表示します。実験的な機能です。ここでスイッチを入れ、リストの一番下の「デルタ」ウィジェットを有効にしてください。
 Upright bars	縦の棒
 List	リスト
 Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	縦の棒は横に並びます。速ければ上に緑、遅ければ下に赤で伸びます。リストは上から下に並びます。
 Size to fit the content	内容に合わせたサイズ
-Pull the widget by an edge or a corner: the bar, the number and the sectors rearrange themselves to fit the new size. When there is little room, the less important things are left out first.	ウィジェットの端や角を引っ張ると、バー、数字、セクターが新しいサイズに合わせて並び替わります。狭いときは、重要度の低いものから省かれます。
 The flame is back	炎が帰ってきました
 The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	連続記録がまたシンプルになりました。炎と連続日数だけで、車はありません。記録が伸びるほど炎も大きくなります。日数とお助けの数え方は以前と同じです。
 Soft lights	なめらかな光
@@ -1485,8 +1507,7 @@ Start and display	起動と表示
 Save the overlay colours under a name	オーバーレイの色に名前を付けて保存
 Use the common ones	共通の色に戻す
 Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	「ゲームの上で動かす」でデスクトップにウィジェットが出て、ドラッグできます。「すべて隠す」ですぐに消えます。
-This is your screen. Drag the widgets, pull a corner to resize. The names under the screen turn them on and off.	これがあなたの画面です。ウィジェットをドラッグで移動し、角を引っぱってサイズを変えます。画面の下の名前でオンとオフを切り替えます。
-Widgets: Tyres, Delta, Map, Safety Rating. Tabs: Dash, Lights, Voice, Setups. Also the corner speed in Inputs.	ウィジェット：タイヤ、デルタ、マップ、Safety Rating。タブ：ダッシュ、ライト、音声、セットアップ。「ペダル」のコーナー速度も増えます。
+This is your screen. Drag the widgets, pull a corner to resize. Click the name of a widget to turn it on or off.	これがあなたの画面です。ウィジェットをドラッグで移動し、角を引っぱってサイズを変えます。ウィジェットの名前をクリックするとオンとオフが切り替わります。
 Click a name to turn the widget on or off. Drag it on the screen to move it.	名前をクリックするとオンとオフが切り替わります。画面の上ではドラッグで動かせます。
 Colours of this window	このウィンドウの色
 Colours of the overlays	オーバーレイの色
@@ -1495,3 +1516,189 @@ Flags	フラッグ
 The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	マップの隅に現在のフラッグ、停止車両の手前に黄色の区間、1台だけに出されたフラッグはその番号の横に表示します。
 Text in the dot	点の中の文字
 sec	秒
+Sector panel	セクターパネル
+The bar, the number and the panel stand apart: drag, stretch and switch off each one by itself.	バー、数字、パネルは別々です。それぞれ単独で動かし、伸ばし、消せます。
+Size of the bar	バーの大きさ
+Size of the number	数字の大きさ
+Size of the panel	パネルの大きさ
+Delta: bar	デルタ：バー
+Delta: number	デルタ：数字
+Delta: sectors	デルタ：セクター
+Like in iRacing: green to the right when you are faster, red to the left when slower.	iRacing と同じように、速ければ右に緑、遅ければ左に赤で伸びます。
+The other one is on the panel.	もう一方はパネルに表示されます。
+Pull the bar, the number or the panel by an edge or a corner and it rearranges itself to fit the new size. When there is little room, the less important things on the panel are left out first.	バー、数字、パネルの端か角を引っぱると、新しい大きさに合わせて並び直します。場所が足りないときは、パネルから重要でないものが先に消えます。
+The number	数字
+Pedals 1 to 1 in Inputs	Inputs のペダルが 1 対 1 に
+A pedal on the floor is now always 100% in the trace. Before, SlipStream showed what the car got, and in some cars that was less than your foot gave. The green of the throttle is brighter too.	ペダルを床まで踏むと、グラフは必ず 100% になります。これまでは車が受け取った値を表示していて、車によっては足で踏んだ量より小さくなっていました。アクセルの緑も明るくなりました。
+from the start line	スタートラインから
+Lap with an off	コースアウトした周
+Best lap of iRacing	iRacing のベストラップ
+The dash of your own car	自分の車と同じダッシュボード
+On a phone or tablet there are now two choices: our dash, or the one in the car you are driving. It is picked automatically. 68 dashes are drawn: GT3, GT4, GTP, LMP, open wheel, NASCAR, oval and dirt. Where we have no exact one yet, the closest is shown.	スマホやタブレットでは選択肢が二つになりました。私たちのダッシュボードか、今乗っている車のダッシュボードです。自動で選ばれます。68種類のダッシュボードを描きました：GT3、GT4、GTP、LMP、フォーミュラ、NASCAR、オーバル、ダート。まだ正確なものがない場合は、いちばん近いものを表示します。
+Go back	戻す
+Tabs	タブ
+Other games	ほかのゲーム
+In LMU, switch on Enable Plugins in the game settings and restart it.	LMU ではゲーム設定で Enable Plugins をオンにして再起動してください。
+Radio hotkeys	ラジオのショートカット
+Delta hotkeys	デルタのショートカット
+Dash buttons on the wheel	ダッシュ用のホイールボタン
+You can change it in Settings, Main.	「設定」の「基本」で変更できます。
+Settings in order	整理された設定
+The Settings tab now has five parts: Main, Appearance, Hotkeys, Experimental and More settings. Nothing is gone and your choices are kept.	「設定」タブは「基本」「外観」「ショートカット」「試験中」「その他の設定」の5つに分かれました。なくなった機能はなく、選んだ内容もそのままです。
+Your streak is in the flame	連続記録は炎の横に
+The flame and your days in a row always stand at the top of the window. Click it to open the streak page.	炎と連続日数はいつもウィンドウの上に表示されます。炎をクリックすると連続記録のページが開きます。
+Found where you look for it	探す場所にあります
+Inputs: Pedals of your best lap moved to Readouts.	ペダル：「ベストラップのペダル」は「表示項目」に移りました。
+Delta: Compare with moved to Main, the hotkeys have a part of their own.	デルタ：「比較する相手」は「基本」に移り、ショートカットは専用の項目になりました。
+The back button of the mouse returns to the part of the settings you came from.	マウスの戻るボタンで、さっきまで見ていた設定の項目に戻ります。
+Ask in English in your own words, for example:	英語で自由に質問できます。例：
+Question language	質問の言語
+Tells you himself when fuel is short and it is time to box	燃料が足りずピットに入るべき時は自分から知らせます
+The voice “{0}” has no words for: {1}	音声「{0}」には次の言葉がありません：{1}
+gaps	ギャップ
+fuel	燃料
+when to box	ピットイン
+position, laps and times	順位、周回、タイム
+numbers	数字
+short replies	短い返事
+The engineer cannot answer: no voice is chosen	エンジニアは答えられません：音声が選ばれていません
+The engineer cannot hear you: speech recognition is not downloaded	エンジニアに聞こえません：音声認識がダウンロードされていません
+The engineer cannot hear you: speech recognition did not start	エンジニアに聞こえません：音声認識が起動しませんでした
+You cannot ask the engineer: no radio button is set	エンジニアに質問できません：無線ボタンが未設定です
+One second, speech recognition is still starting	少々お待ちください。音声認識を起動中です
+Hold the button while you talk	話している間はボタンを押し続けてください
+Did not catch that, say it again	聞き取れませんでした。もう一度どうぞ
+The engineer’s voice has no words for this	エンジニアの音声にこの言葉がありません
+SlipStream, Spotter, the Engineer page	SlipStream「スポッター」の「エンジニア」ページ
+Box now, no fuel for another lap	今すぐピットへ。もう1周分の燃料がありません
+Box next lap	次の周でピットへ
+Save fuel, it falls just short of the finish	燃料を節約して。ゴールまで少し足りません
+Fuel is short, box soon	燃料が足りません。まもなくピットへ
+The engineer answers and warns you himself	エンジニアが答え、自分からも警告
+Ask in your own words, in English or Russian: the gap behind, what lap to box, am I catching him. When fuel is short he tells you himself: three laps before, one lap before and right at the pit entry. The Engineer page in Spotter shows step by step what he needs to answer.	英語かロシア語で自由に質問できます。後ろとのギャップ、何周目にピットに入るか、前の車に追いついているか。燃料が足りない時は自分から知らせます：3周前、1周前、そしてピット入口の直前に。「スポッター」の「エンジニア」ページで、応答に必要なものを順番に確認できます。
+Community	コミュニティ
+My things	自分のもの
+From others	ほかの人から
+Overlay	オーバーレイ
+Leaderboard	順位表
+My screen now	今の自分の画面
+My colours now	今の自分の色
+{0} by {1}	{0}、作者: {1}
+Share it	共有する
+Use it	使う
+How to share	共有のしかた
+Pick a card and save it as a file.	カードを選んでファイルに保存します。
+Send the file to a friend or post it in our Discord.	ファイルを友だちに送るか、SlipStream の Discord に投稿します。
+They drop the file on this tab, see the picture and use it.	相手はこのタブにファイルをドロップし、画像を見てから使えます。
+Your chat channels and wheel buttons are never put into the file.	チャットのチャンネルやステアリングのボタンはファイルに入りません。
+A file from a friend	友だちからのファイル
+Find files in our Discord	Discord でファイルを探す
+Only places, colours, pictures and the setup are taken from a file. It cannot run a program, and your own profiles stay as they are.	ファイルから取り込むのは位置、色、画像、セットアップだけです。プログラムが実行されることはなく、自分のプロファイルもそのまま残ります。
+Drop a friend’s file here	友だちのファイルをここにドロップ
+You see what it looks like first, and use it only if you like it.	まず見た目を確認して、気に入ったら使えます。
+Let go of the file here	ここでファイルを放してください
+SlipStream community files	SlipStream コミュニティのファイル
+Title	タイトル
+Your nickname	ニックネーム
+A few words, if you like	ひとこと（任意）
+I made this setup myself. Bought setups and those of others must not be shared.	このセットアップは自分で作りました。購入したものや他人のものは共有できません。
+Save the file	ファイルを保存
+The file is ready	ファイルができました
+You can send {0} to a friend or post it in our Discord.	{0} を友だちに送るか、SlipStream の Discord に投稿できます。
+Show in folder	フォルダーで表示
+Open Discord	Discord を開く
+Could not save the file	ファイルを保存できませんでした
+This file cannot be used	このファイルは使えません
+SlipStream needs a .slipshare or .leaderboard file. This one is damaged or is something else.	.slipshare または .leaderboard ファイルが必要です。このファイルは壊れているか、別の種類です。
+It is too large for a SlipStream file.	SlipStream のファイルとしては大きすぎます。
+It was made in a newer version. Update SlipStream and try again.	新しいバージョンで作られています。SlipStream を更新してからもう一度お試しください。
+This is a full copy of the settings of a PC. You can bring back your own copy on the Profiles tab.	これは PC の設定をまるごとコピーしたものです。自分のコピーは「プロファイル」タブで戻せます。
+Windows did not allow reading it.	Windows が読み取りを許可しませんでした。
+Which colours do you want?	どちらの色にしますか？
+You get a new profile. Your own profiles and colours are kept.	新しいプロファイルが追加されます。自分のプロファイルと色は残ります。
+The author’s	作者の色
+Where do you want it?	どこで使いますか？
+In both	両方
+Done, it is the profile “{0}”.	完了しました。プロファイル「{0}」です。
+Done, the colours “{0}” are in Settings, Appearance too.	完了しました。色「{0}」は「設定」の「外観」にもあります。
+Done, the leaderboard “{0}” is in place.	完了しました。順位表「{0}」を使っています。
+Done. Load it in iRacing: {0}.	完了しました。iRacing で読み込んでください: {0}
+Could not put it in place	適用できませんでした
+Remove “{0}” from the list?	「{0}」をリストから外しますか？
+What you already use stays.	すでに使っているものは残ります。
+Community: share your overlay	コミュニティ: オーバーレイを共有しよう
+A new tab. Overlays, leaderboards and colours of other drivers stand in a feed, one button puts them on your screen. Yours is published just as easily. Nothing to download, and the server takes only what SlipStream itself makes. Setups can be shared as a file.	新しいタブです。ほかのドライバーのオーバーレイ、リーダーボード、配色がフィードに並び、ボタン一つで自分の画面に入ります。自分のものも同じように簡単に公開できます。ダウンロードは不要で、サーバーはSlipStreamが作ったものだけを受け付けます。セットアップはファイルで共有できます。
+Without a voice he stays silent. Add your own on the page “Sound and voices”.	音声がないと話しません。自分の音声は「サウンドと音声」ページで追加できます。
+Download a ready voice, {0} MB	用意された音声をダウンロード（{0} MB）
+Download failed, try again	ダウンロードに失敗しました。もう一度試す
+This voice is generated. Heard a mistake or a bad phrase? Write to us on Discord and we will fix it.	この音声は自動生成です。間違いや不自然なフレーズがあれば、Discord で教えてください。修正します。
+Last phrase: {0}	最後のフレーズ：{0}
+Ready voices for the spotter and the engineer	スポッターとエンジニアの用意された音声
+Do not want to record your own? Press Download a ready voice in Spotter: you get a spotter and an engineer, two different voices, in Russian and English for now. Common phrases come in several versions. The voices are generated, so if you hear a mistake, write to us on Discord. Packs recorded by people work as before.	自分で録音したくないときは、「スポッター」で「用意された音声をダウンロード」を押してください。スポッターとエンジニア、別々の声が届きます（今のところロシア語と英語のみ）。よく使うフレーズには複数のバージョンがあります。声は自動生成なので、間違いに気づいたら Discord で知らせてください。人が録音したパックはこれまでどおり使えます。
+Devices	デバイス
+Garage	ガレージ
+{0} more	ほか {0} 個
+Show fewer	折りたたむ
+See it in the browser	ブラウザーで見る
+A shorter menu	メニューが短くなりました
+Eight words in the menu instead of eleven. Dash and Lights are in Devices, Voice is now called Spotter, Setups and Paints are in Garage, Appearance is in Settings.	メニューの項目は11個から8個になりました。ダッシュとライトは「デバイス」に、「音声」は「スポッター」という名前に、セットアップとリバリーは「ガレージ」に、外観は「設定」にあります。
+Less in the way	見た目がすっきり
+Widgets that are off wait behind one line: in the list, in the profiles and among the links for OBS. The settings of Lights, Spotter, Setups and Paints appear once you switch them on.	オフのウィジェットは1行にまとまりました。一覧でも、プロファイルでも、OBS用リンクでも同じです。ライト、スポッター、セットアップ、リバリーの設定は、オンにすると表示されます。
+Says who is on your left and right, warns about crashes, flags and fuel.	左右にいる車を伝え、クラッシュ、フラッグ、燃料を知らせます。
+Answers your questions aloud: gaps, fuel, which lap to box.	質問に声で答えます。ギャップ、燃料、何周目にピットへ入るか。
+Feed	フィード
+Leaderboards	リーダーボード
+Publish	公開する
+Save as a file	ファイルに保存
+Published	公開中
+Take down	取り下げる
+Used by {0}	使用: {0}
+Waiting for a check	確認待ち
+Hidden after reports	報告により非表示
+Show more	もっと見る
+Try again	もう一度
+Loading…	読み込み中…
+No connection	接続できません
+The server does not answer. Check your internet and try again.	サーバーが応答しません。インターネット接続を確認して、もう一度お試しください。
+Nothing here yet	まだ何もありません
+Publish your overlay and be the first.	あなたのオーバーレイを最初に公開しましょう。
+This has been taken down.	これは取り下げられました。
+Everybody will see this. Links are not allowed.	全員に表示されます。リンクは使えません。
+The drawing has pictures in it, so a person looks at it first.	図に画像が含まれているため、先に人が確認します。
+Sending…	送信中…
+Published, everybody can see it now.	公開しました。全員が見られます。
+Sent. It appears in the feed after a check.	送信しました。確認後にフィードに表示されます。
+Not published	公開されませんでした
+The server did not accept it. Update SlipStream and try again.	サーバーが受け付けませんでした。SlipStreamを更新して、もう一度お試しください。
+Links are not allowed in the title, the nickname and the texts.	タイトル、ニックネーム、文字にリンクは使えません。
+Exactly the same is published already.	まったく同じものがすでに公開されています。
+That is enough for today. You can go on tomorrow.	今日はここまでです。明日また公開できます。
+This was removed from the feed before and cannot be published again.	これは以前フィードから削除されたため、再公開できません。
+You can no longer publish. Write to us in Discord.	公開できなくなりました。Discordでご連絡ください。
+The pictures in the drawing are too large.	図の画像が大きすぎます。
+Take “{0}” out of the feed?	「{0}」をフィードから取り下げますか？
+Whoever already uses it keeps it.	すでに使っている人の手元には残ります。
+Report	報告する
+Report this?	これを報告しますか？
+After several reports it leaves the feed until it is checked.	報告が複数あると、確認されるまでフィードから外れます。
+Thank you, we will look at it.	ありがとうございます。確認します。
+The spotter speaks	スポッターが話す
+The engineer answers	エンジニアが答える
+What to talk about	話す内容
+Hazards	危険
+Your race	自分のレース
+The rest of the race	レース全体
+The spotter on the screen	画面のスポッター
+The voice of the spotter	スポッターの声
+Click a phrase to hear it.	フレーズをクリックすると聞けます。
+How to set it up	設定のしかた
+Try it	試す
+Clear on your left	左クリア
+Stopped car ahead	前方に停止車両
+Ready voice	用意された音声
+Voices	音声
+Sound	サウンド
+experimental, may not work	実験的、動かない場合あり
+The spotter in clear order	分かりやすくなったスポッター
+Spotter now has three pages: Spotter, Engineer, Sound and voices. The main things stand first, the engineer is set up in four steps, and what they say can be clicked and heard. No Spotter in the menu? Turn on the experimental features: Settings, Experimental.	「スポッター」は「スポッター」「エンジニア」「サウンドと音声」の3ページになりました。大事なものが最初にあり、エンジニアは4つの手順で設定でき、フレーズはクリックして聞けます。メニューに「スポッター」がないときは、「設定」の「試験中」で実験的な機能をオンにしてください。
+Final lap	ファイナルラップ

@@ -384,3 +384,28 @@
 .w3-pw.drag { cursor: grabbing; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
 .w3-look .pf, .w3-th img.pf { transition: box-shadow .25s cubic-bezier(.22,1.18,.36,1); }
 .w3-body.in > * { animation: none; }
+/* 3.0.1: flame in the title bar, parts of the settings, "Ещё N", the Community tab */
+.w3-flame { height: 36px; padding: 0 12px 0 8px; margin-right: 10px; border: 0; background: none; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; color: var(--tx); font: 700 17px/1 var(--uif); }
+.w3-flame .ic { width: 19px; height: 19px; fill: currentColor; stroke: none; opacity: .85; }
+.w3-flame:hover { background: var(--btn); }
+.w3 .w3-part { margin: 0; }
+.sa-sel { height: 38px; min-width: 190px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--btn); color: var(--tx); font: 400 16px var(--uif); }
+.sa-nav { cursor: pointer; } .sa-nav .chev { width: 16px; height: 16px; color: var(--dim); stroke-width: 1.9; }
+.w3-wr.w3-more { border: 0; background: none; padding: 0; width: 100%; text-align: left; justify-content: flex-start; }
+.w3-wr.w3-more > span { flex: none; color: var(--k5); }
+.w3-wr.w3-more .chev { margin: 3px 0 0 10px; color: var(--k5); transform: rotate(0); }
+.w3-chip.w3-more { border-style: dashed; }
+.w3-chip.w3-more .chev, .w3-more.small .chev { width: 14px; height: 14px; stroke-width: 1.9; }
+.w3-more.small { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px; border: 0; background: none; padding: 0; color: var(--dim); font: 400 15px var(--uif); }
+.w3-cm .w3-screen.cm { width: 100%; height: auto; aspect-ratio: 16 / 9; position: relative; }
+.w3-cmbig { display: block; width: 100%; border-radius: 12px; }
+.w3-h1 { font: 700 34px/1.1 var(--disp); color: var(--tx); margin: 22px 0 6px; }
+.w3-big { height: 56px; min-width: 220px; margin-top: 22px; border-radius: 12px !important; font: 700 22px/1 var(--disp) !important; }
+.w3-cm .sa-seg { margin-bottom: 14px; }
+.w3-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-bottom: 18px; }
+.w3-card { border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--dim); font-size: 13.5px; }
+.w3-card img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); transition: transform .18s cubic-bezier(.22,1.18,.36,1); }
+.w3-card.on img { box-shadow: 0 0 0 3px var(--tx); } .w3-card.on { color: var(--tx); }
+.w3-card:hover img { transform: translateY(-2px); }
+.w3-drop { display: grid; place-content: center; text-align: center; aspect-ratio: 16 / 9; border: 2px dashed var(--line); border-radius: 14px; padding: 30px; }
+.w3-drop .w3-h1 { margin-top: 0; }
