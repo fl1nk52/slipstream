@@ -55,7 +55,6 @@ Your paints show up after your first session with SlipStream: that's how it lear
 Set up	Instellen
 Paints	Lakken
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	Zet alleen aan wat je op het scherm nodig hebt. Widgets kun je verplaatsen zolang de overlays los staan.
-Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	Kleuren van dit venster, lettertype en taal. Maak het venster groter voor grotere tekst.
 The overlay palette and every one of its colours.	Het palet van de overlays en elke kleur daarin.
 Click a combination and press a new one. If it is taken, you will be told.	Klik op een combinatie en druk een nieuwe in. Is die al bezet, dan hoor je dat.
 When the overlays show and how the program runs.	Wanneer de overlays te zien zijn en hoe het programma werkt.
@@ -669,7 +668,6 @@ Profiles only	Alleen profielen
 Profiles loaded: {0}	Profielen geladen: {0}
 Settings and profiles loaded	Instellingen en profielen geladen
 For the overlays. This window has its own font.	Voor de overlays. Dit venster heeft een eigen lettertype.
-You can change it in Settings, Hotkeys.	Je kunt dit veranderen bij Instellingen, Sneltoetsen.
 New window	Nieuw venster
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Links de widgets, rechts de live widget met zijn instellingen. De stip naast de naam zet hem aan en uit.
 The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	De radar is herschreven: auto's naast je staan dichterbij, zoals op de baan, en rijden niet meer door je heen. De spotter zwijgt in kwalificatie en opwarmronde.
@@ -695,13 +693,12 @@ Your old settings and widget positions are kept.	Je oude instellingen en de plek
 #i.sm.1	Licht
 12 languages	12 talen
 Main colour	Hoofdkleur
-The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Het thema van dit venster, presets voor de overlays, lettertype en taal. Elke widget heeft ook eigen kleuren op zijn pagina.
-Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Thema van dit venster, presets voor overlays, lettertype en taal. Alles groter? Rek het venster gewoon uit.
+The theme of this window, colours for the overlays and the font. The language stands in the part before, Main. Each widget also has its own colours on its page.	Het thema van dit venster, kleuren voor de overlays en het lettertype. De taal staat in het deel ervoor, ‘Algemeen’. Elke widget heeft ook eigen kleuren op zijn pagina.
 Widgets with their own colours	Widgets met eigen kleuren
 Back to the preset colours	Terug naar de presetkleuren
 Same for all widgets	Ook voor alle widgets
 The colours you changed here go to the other widgets too.	De kleuren die je hier hebt gewijzigd, krijgen de andere widgets ook.
-Only this widget changes. The rest comes from the preset on the Appearance page.	Alleen deze widget verandert. De rest komt uit de preset op de pagina Uiterlijk.
+Only this widget changes. The rest comes from the preset in Settings, Appearance.	Alleen deze widget verandert. De rest komt uit de preset in Instellingen, Uiterlijk.
 Undo this colour	Deze kleur ongedaan maken
 Bar background	Achtergrond van de balk
 Dial	Wijzerplaat
@@ -876,7 +873,6 @@ My incidents	Mijn incidenten
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Je incidentpunten en hoeveel er nog over zijn tot een drive-through (DT) en tot diskwalificatie (DQ), als de race zulke limieten heeft. In een teamrace telt het hele team. Het getal wordt rood bij 4 of minder.
 Incidents in the relative	Incidenten in het relatief
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Eén regel toont je incidenten en hoeveel er nog over zijn tot een drive-through en tot diskwalificatie. In een teamrace staat ook het teamtotaal erbij. Zet het aan in de instellingen van het relatief: Mijn incidenten, boven of onder.
-With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	Met deze schakelaar maakt SlipStream ook verbinding met Le Mans Ultimate en ACC. Zet in LMU Enable Plugins aan in de spelinstellingen en start het spel opnieuw.
 {0} connected	{0} verbonden
 ACC: rival data switched on, restart ACC once	ACC: gegevens van tegenstanders aangezet, start ACC één keer opnieuw
 Le Mans Ultimate and ACC	Le Mans Ultimate en ACC
@@ -917,10 +913,12 @@ The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. 
 Point the phone camera at the code or open the address in its browser.	Richt de camera op de code of open het adres in de browser.
 Running. Devices connected: {0}.	Actief. Verbonden apparaten: {0}.
 The PC is not connected to a home network.	De pc is niet verbonden met een thuisnetwerk.
-To change the style, tap the dash on the phone. Swipe sideways to turn the pages. Every device keeps its own style.	Tik op het dash op de telefoon om de stijl te wijzigen. Veeg opzij om te bladeren. Elk apparaat onthoudt zijn eigen stijl.
+To change the look on one device only, tap the dash on it. Swipe sideways to turn the pages.	Tik op het dash op één apparaat om alleen daar het uiterlijk te wijzigen. Veeg opzij om te bladeren.
+What to show	Wat tonen
+Like in the car: the dash of the car you are driving right now, picked by itself.	Zoals in de auto: het dash van de auto waarin je nu rijdt. Het wordt vanzelf gekozen.
 New address	Nieuw adres
 The old code stops working and connected phones are dropped.	De oude code werkt niet meer en verbonden telefoons worden verbroken.
-Open the address with the code from SlipStream: the Dash tab.	Open het adres met de code uit SlipStream: tabblad Dash.
+Open the address with the code from SlipStream: Devices, then Dash.	Open het adres met de code uit SlipStream: Apparaten, dan Dash.
 #dash.w.kmh	km/u
 L	l
 #dash.w.gal	gal
@@ -957,8 +955,6 @@ Red flag	Rode vlag
 Black flag	Zwarte vlag
 Repairs required	Reparatie nodig
 Finish	Finish
-Big numbers	Grote cijfers
-Needle	Naald
 Like in the car	Zoals in de auto
 Full screen	Volledig scherm
 Start	Start
@@ -973,7 +969,7 @@ Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to y
 The dashes of real GT3 cars	De dashes van echte GT3-auto's
 The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	De schermen van 11 auto's: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin en Acura. De stijl 'Zoals in de auto' kiest vanzelf die van jouw auto. Veeg opzij voor de andere pagina’s: race, kwalificatie, nacht, dag. Je kunt er ook twee knoppen op je stuur voor instellen. Het scherm van de pitlimiter verschijnt vanzelf.
 How to turn the dash on	Zo zet je de dash aan
-Turn on the switch here and the Dash tab appears in the menu on the left of the settings. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Zet de schakelaar hier aan en links in het menu verschijnt het tabblad van de dash. Zet hem daar aan en richt de camera van je telefoon op de code. De pc en de telefoon moeten in hetzelfde wifinetwerk zitten.
+Turn on the switch here and Dash appears under Devices in the menu. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Zet de schakelaar hier aan en in het menu verschijnt Dash onder Apparaten. Zet hem daar aan en richt de camera van je telefoon op de code. De pc en de telefoon moeten in hetzelfde wifinetwerk zitten.
 This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	Dit is een experimentele functie. iRacing geeft geen temperatuur van versnellingsbak en remmen, dus die vakjes blijven leeg. Bandenspanning en bandentemperatuur zijn alleen bekend van de laatste pitstop.
 Voice	Stem
 The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	De spotter praat vanzelf: wie naast je zit, vlaggen, gevaren. De engineer antwoordt via de radio als je een knop vasthoudt en iets vraagt.
@@ -982,21 +978,17 @@ Cars on the left and right	Auto's links en rechts
 Repeat “still left”, seconds	‘Nog links’ herhalen, seconden
 While the car is beside you. 0: do not repeat.	Zolang de auto naast je zit. 0: niet herhalen.
 Stopped cars, crashes and slow cars ahead, a faster class behind	Stilstaande auto's, crashes en langzame auto's vooruit, snellere klasse achter je
-Works without the warning on the screen too.	Werkt ook zonder de waarschuwing op het scherm.
 Flags, start and finish	Vlaggen, start en finish
 Positions, laps, incidents and who is catching whom	Posities, ronden, incidenten en wie wie inhaalt
 Fuel and pit stop	Brandstof en pitstop
 The leader, rivals in the pits, weather and how much is left	De leider, rivalen in de pits, het weer en hoeveel er nog over is
-Like the iRacing spotter. Only phrases recorded in your pack are said.	Zoals de spotter van iRacing. Alleen zinnen uit jouw pakket worden gezegd.
 Gaps ahead and behind, every how many laps	Afstand voor en achter, om de hoeveel ronden
 0: only when you ask the engineer.	0: alleen als je het de engineer vraagt.
 Engineer	Engineer
-Hold the button, speak Russian, let go. The microphone is on only while the button is held.	Houd de knop vast, spreek Russisch, laat los. De microfoon staat alleen aan zolang je de knop vasthoudt.
 Speech recognition	Spraakherkenning
-Runs on your PC, the recording is not sent anywhere. One download: 160 MB, 230 MB on disk.	Werkt op je eigen pc, de opname gaat nergens heen. Eén download: 160 MB, 230 MB op schijf.
+Runs on your PC, the recording is not sent anywhere. One download: {0} MB, {1} MB on disk.	Draait op je pc, de opname wordt nergens heen gestuurd. Eén download: {0} MB, {1} MB op schijf.
 Download	Downloaden
 Delete speech recognition from the disk?	Spraakherkenning van de schijf verwijderen?
-Not downloaded, the engineer cannot hear you	Niet gedownload, de engineer hoort je niet
 Downloading: {0}%	Downloaden: {0}%
 Unpacking: {0}%	Uitpakken: {0}%
 Starting	Start op
@@ -1013,10 +1005,10 @@ Try it right here: hold the button and ask.	Probeer het hier: houd de knop vast 
 Listening	Ik luister
 The microphone is silent. Check that the right one is selected and allowed in Windows.	De microfoon is stil. Kijk of de juiste is gekozen en of hij in Windows is toegestaan.
 Heard: “{0}”	Gehoord: ‘{0}’
-What to ask, in Russian: how much fuel to add, how long the fuel lasts, the gap behind, best lap of car number 44, average lap of the car in third, my position.	Wat je in het Russisch kunt vragen: hoeveel brandstof erbij, hoe lang de brandstof duurt, de afstand achter, beste ronde van auto nummer 44, gemiddelde ronde van de auto op plek drie, mijn positie.
+Ask in Russian in your own words, for example:	Vraag in het Russisch in je eigen woorden, bijvoorbeeld:
 Sound and voices	Geluid en stemmen
 Radio sound	Radiogeluid
-A light radio colour and a soft click of the button. Turn it off to hear the clean recording.	Een lichte radioklank en een zachte klik van de knop. Zet uit om de schone opname te horen.
+A generated voice sounds like a real pit radio, a voice recorded by a person gets a light radio colour. Turn it off to hear the clean recording.	Een gegenereerde stem klinkt als een echte pitradio, een door een mens opgenomen stem krijgt een lichte radioklank. Zet uit om de schone opname te horen.
 Your own voices	Je eigen stemmen
 Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	Neem de zinnen op de site op en voeg hier de gedownloade zip toe. Wat in het pakket ontbreekt, wordt niet gezegd.
 Add a pack	Pakket toevoegen
@@ -1026,14 +1018,13 @@ The voice “{0}” was added, phrases: {1}	Stem ‘{0}’ toegevoegd, zinnen: {
 Who should speak with this voice?	Wie moet met deze stem praten?
 This is not a voice pack	Dit is geen stempakket
 It has to be the zip downloaded from the voice recording site.	Het moet de zip van de opnamesite zijn.
-Voices can be in any language, questions to the engineer are understood in Russian only for now. Fuel is given in litres.	Stemmen kunnen in elke taal, de engineer begrijpt vragen voorlopig alleen in het Russisch. Brandstof wordt in liters gezegd.
+Voices can be in any language, questions to the engineer are understood in Russian and English. Fuel is given in litres.	Stemmen kunnen in elke taal zijn, de engineer begrijpt vragen in het Russisch en Engels. Brandstof wordt in liters genoemd.
 A spotter who talks	Een spotter die praat
 He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	Hij zegt wie er links en rechts zit, dat er een auto stilstaat, welke vlag er is en wanneer je moet pitten. Jij kiest waar hij over praat. De stem is echt opgenomen: die van jou of van een vriend.
 The engineer answers questions	De engineer beantwoordt vragen
 Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	Houd een knop op je stuur vast en vraag in het Russisch: hoeveel brandstof erbij, de afstand achter, de beste ronde van auto nummer 44. Spraak wordt op je pc herkend, de opname verlaat hem nooit.
 How to turn the voices on	Zo zet je de stemmen aan
 There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	Er is geen ingebouwde stem: neem de jouwe op de site op of gebruik het pakket van een vriend en laad de zip op hetzelfde tabblad. Opnemen kan in 12 talen.
-No voice yet. Record your own or add a ready pack.	Nog geen stem. Neem je eigen stem op of voeg een kant-en-klaar pakket toe.
 Wheel buttons	Knoppen op het stuur
 Next page	Volgende pagina
 Previous page	Vorige pagina
@@ -1175,7 +1166,7 @@ Circle	Cirkel
 Slanted block	Schuin blok
 Block	Blok
 In the Relative the number shows the car class by its colour, so that colour is used.	In Relative toont de kleur van het nummer de klasse van de auto, dus die kleur wordt gebruikt.
-Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is on the Appearance page.	Welke kolommen je ziet en in welke volgorde, stel je in op de pagina van de widget. Het lettertype van de cijfers is gedeeld en staat op de pagina Uiterlijk.
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is in Settings, Appearance.	Welke kolommen je ziet en in welke volgorde, stel je in op de pagina van de widget. Het lettertype van de cijfers is gedeeld en staat in Instellingen, Uiterlijk.
 Rectangle	Rechthoek
 Ellipse	Ellips
 Triangle	Driehoek
@@ -1200,14 +1191,54 @@ Paint your own leaderboard	Ontwerp je eigen klassement
 Auto	Auto
 Leave alone	Niet aankomen
 If your wheel was not recognised	Als je stuur niet is herkend
-The picture shows a Simagic GT Neo as an example.	De afbeelding toont een Simagic GT Neo als voorbeeld.
+How to turn the lights on	Zo zet je de lichtjes aan
+Who made your base or wheel?	Van welk merk is je base of je stuur?
+Self-made	Zelfgebouwd
+Connect the base to the PC by USB and switch it on.	Sluit de base via USB aan op de pc en zet hem aan.
+Its power button must glow red: that is the PC mode.	De aan-uitknop moet rood branden: dat is de pc-modus.
+Connect the wheel to the PC by USB.	Sluit het stuur via USB aan op de pc.
+Connect the device to the PC by USB.	Sluit het apparaat via USB aan op de pc.
+You do not need to close {0}, active pedals work as usual. While it is open, it shows the revs on the wheel itself, and the waves and flags of SlipStream are off.	Je hoeft {0} niet te sluiten, actieve pedalen werken gewoon door. Zolang het open is, toont het zelf het toerental op het stuur en staan de golven en vlaggen van SlipStream uit.
+There is no need to close the Fanatec app.	Je hoeft de Fanatec-app niet te sluiten.
+Choose the colours of the lights in SimPro Manager.	Kies de kleuren van de lichtjes in SimPro Manager.
+Open Simucube Tuner and keep it open: the lights go through it. They come on after about 20 seconds.	Open Simucube Tuner en laat het open: de lichtjes lopen daarlangs. Na ongeveer 20 seconden gaan ze aan.
+Tell the program which rim you have: the base does not say. Only the 488 Challenge lights up.	Vertel het programma welk stuur je hebt: de base zegt dat niet. Alleen de 488 Challenge geeft licht.
+Enter how many lights the device has.	Geef op hoeveel lichtjes het apparaat heeft.
+There is no need to close SimHub, but turn off the lights of this wheel in it.	Je hoeft SimHub niet te sluiten, maar zet daarin de lichtjes van dit stuur uit.
+SimHub is open. If the lights flicker, turn off the lights of this wheel in it.	SimHub is open. Knipperen de lichtjes, zet dan in SimHub de lichtjes van dit stuur uit.
+Turn on “{0}” at the top of this tab.	Zet “{0}” bovenaan dit tabblad aan.
+SlipStream sees: {0}	SlipStream ziet: {0}
+Looking for the wheel, this takes up to 30 seconds.	Het stuur wordt gezocht, dat duurt tot 30 seconden.
+Press the button and watch the wheel: the whole row lights up for 5 seconds.	Druk op de knop en kijk naar het stuur: de hele rij brandt 5 seconden.
+Light them up	Lichtjes testen
+Yes, they are on	Ja, ze branden
+No, still dark	Nee, nog donker
+The lights stay dark	De lichtjes blijven uit
+Hide these steps	Stappen verbergen
+Still dark? Check one by one	Nog donker? Loop dit na
+{0} has the lights now. There is nothing to close.	{0} bestuurt nu de lichtjes. Je hoeft niets te sluiten.
+Is SimHub open? Turn off the lights of this wheel in it. You do not need to close SimHub itself.	Is SimHub open? Zet daarin de lichtjes van dit stuur uit. SimHub zelf hoef je niet te sluiten.
+Update the driver and the firmware in the Fanatec app. Not every Fanatec wheel has lights.	Werk het stuurprogramma en de firmware bij in de Fanatec-app. Niet elk Fanatec-stuur heeft lichtjes.
+While Pit House is open, it lights the wheel: check in it that the lights show revs (RPM). If it is closed, wait a minute. Wheel not recognised? Choose it at the bottom of this tab.	Zolang Pit House open is, bestuurt het de lichtjes: controleer daar of ze het toerental (RPM) tonen. Is het gesloten, wacht dan een minuut. Stuur niet herkend? Kies het onderaan dit tabblad.
+The wheel must be on an Alpha EVO or Alpha U base. Other bases and a wheel on a USB cable are not supported yet.	Het stuur moet op een Alpha EVO- of Alpha U-base zitten. Andere bases en sturen aan een USB-kabel worden nog niet ondersteund.
+Update Simucube Tuner to version 3.2 or later. After changing the wheel, wait half a minute.	Werk Simucube Tuner bij naar versie 3.2 of nieuwer. Wacht na het wisselen van stuur een halve minuut.
+Only the Forte Formula Pro is supported so far.	Voorlopig wordt alleen de Forte Formula Pro ondersteund.
+The G29 and the G923 for PlayStation are supported. If the program does not see them, move the PlayStation switch on the wheel to its other position.	De G29 en de G923 voor PlayStation worden ondersteund. Ziet het programma ze niet, zet dan de PlayStation-schakelaar op het stuur in de andere stand.
+Other Thrustmaster rims are not supported yet, even those with lights.	Andere Thrustmaster-sturen worden nog niet ondersteund, ook niet die met lichtjes.
+The device must speak SimHub's “Standard HID” protocol.	Het apparaat moet het SimHub-protocol “Standard HID” gebruiken.
+Plug the USB straight into the PC, without a hub, and restart SlipStream.	Steek de USB-kabel rechtstreeks in de pc, zonder hub, en start SlipStream opnieuw.
+No luck? Copy the report and send it to us on Discord: it shows what the program has found. There is no personal data in it.	Helpt niets? Kopieer het rapport en stuur het ons via Discord: het laat zien wat het programma heeft gevonden. Er staan geen persoonlijke gegevens in.
+Copy the report	Rapport kopiëren
+The picture shows the {0} as an example.	De afbeelding toont {0} als voorbeeld.
+Wheel lights step by step	Stuurverlichting stap voor stap
+Lights, under Devices, now has steps with pictures for your own wheel: what to plug in and where to click. Pit House and SimPro Manager can stay open, so active pedals keep working. One button lights up the whole row, and if the wheel stays dark, the program tells you what to check. Lights are experimental and may not work. They appear once you turn on the experimental features: Settings, Experimental.	Verlichting, onder Apparaten, heeft nu stappen met plaatjes voor jouw stuur: wat je aansluit en waar je klikt. Pit House en SimPro Manager mogen open blijven, dus actieve pedalen blijven werken. Eén knop laat de hele rij branden, en blijft het stuur donker, dan zegt het programma wat je moet nakijken. De verlichting is experimenteel en werkt mogelijk niet. Ze verschijnt zodra je de experimentele functies aanzet: Instellingen, deel ‘Experimenteel’.
 ES	ES
 Not yet tested on a real wheel.	Nog niet getest op een echt stuur.
 Wheel on the Moza base	Stuur op de Moza-basis
 Another	Een ander
-With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. Close Pit House first. The colours are the ones you set there.	Met ‘Auto’ vraagt SlipStream de basis welk stuur erop zit. Kies je zelf, kies het juiste: opdrachten voor een ander stuur kunnen de basis laten vastlopen tot je hem herstart. Sluit eerst Pit House. De kleuren zijn die je daar hebt ingesteld.
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. While Pit House is open, it has the lights. The colours are the ones you set there.	Met ‘Auto’ vraagt SlipStream de basis welk stuur erop zit. Kies je zelf, kies het juiste: opdrachten voor een ander stuur kunnen de basis laten vastlopen tot je hem herstart. Zolang Pit House open is, bestuurt het de lichtjes. De kleuren zijn die je daar hebt ingesteld.
 Rev lights on the Moza wheel	Toerentallampjes op het Moza-stuur
-Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. For Asetek, close RaceHub. Simagic wheels light up through the Alpha base with the colours set in SimPro Manager, but close the program itself. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Ondersteund: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 en G923 voor PlayStation, Thrustmaster 488 Challenge en zelfgemaakte apparaten met het USB-protocol van SimHub. Niets hiervan is al op echte sturen getest. Voor Simucube moet Simucube Tuner draaien, de lampjes gaan na ongeveer 20 seconden aan. Sluit RaceHub voor Asetek. Simagic-sturen lichten op via de Alpha-basis met de kleuren uit SimPro Manager, maar sluit het programma zelf. Conspit wordt nog niet ondersteund. Het model wordt vanzelf herkend bij Fanatec, Simucube, Asetek, Logitech, Simagic op een Alpha EVO-basis en de meeste Moza-sturen. Is er nog geen tekening van jouw stuur, dan zie je in plaats daarvan een rij lampjes.
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. While the wheel's own program is open (Pit House, SimPro Manager, RaceHub, FanaLab), it has the lights. Simagic wheels light up through the Alpha base. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Ondersteund: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 en G923 voor PlayStation, Thrustmaster 488 Challenge en zelfgemaakte apparaten met het USB-protocol van SimHub. Niets hiervan is al op echte sturen getest. Voor Simucube moet Simucube Tuner draaien, de lampjes gaan na ongeveer 20 seconden aan. Zolang het programma van het stuur open is (Pit House, SimPro Manager, RaceHub, FanaLab), bestuurt dat de lichtjes. Simagic-sturen lichten op via de Alpha-basis. Conspit wordt nog niet ondersteund. Het model wordt vanzelf herkend bij Fanatec, Simucube, Asetek, Logitech, Simagic op een Alpha EVO-basis en de meeste Moza-sturen. Is er nog geen tekening van jouw stuur, dan zie je in plaats daarvan een rij lampjes.
 This wheel keeps its own colours, they cannot be changed from here.	Dit stuur bewaart zijn eigen kleuren, die kun je hier niet wijzigen.
 Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge en zelfgemaakte apparaten. Niets hiervan is al op echte sturen getest: brandt er iets verkeerd, schrijf ons dan. Zet het aan op het tabblad ‘Verlichting’, dat bij de experimentele functies hoort. De afbeelding toont je eigen stuur, de meeste modellen worden vanzelf herkend.
 Setups	Setups
@@ -1266,7 +1297,6 @@ The right one is loaded: {0}	De juiste is geladen: {0}
 {0} fits, but {1} is loaded	{0} past, maar {1} is geladen
 Which setup to load	Welke setup laden
 Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	Zet je setups op het tabblad Setups en label ze: kwalificatie, race of lange race, droog of regen. In de garage toont SlipStream de juiste en waarschuwt als er een andere in de auto zit. De laadknop in de garage druk je zelf in.
-Go back to version {0}	Terug naar versie {0}
 For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	Voor als de nieuwe versie slecht werkt. SlipStream downloadt de oudere en start meteen opnieuw. Er blijft een kopie van je instellingen bewaard en de verlaten versie wordt pas weer aangeboden als je zelf naar updates zoekt.
 SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} kon twee keer niet starten. Terug naar de vorige versie?
 You can go back to an earlier version	Je kunt terug naar een eerdere versie
@@ -1315,10 +1345,9 @@ A radio where every station plays	Een radio waarop elke zender speelt
 The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	De zenderlijst opent op de radio zelf. Kies een land, taal en genre en markeer wat je leuk vindt met het hartje. SlipStream test elke zender eerst, dus in de lijst staan alleen zenders die spelen. AAC- en HLS-zenders die eerst stil bleven, zijn nu ook te horen.
 Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	Sleep de labels om de volgorde van de kolommen te veranderen. Eén klik zet een kolom aan of uit. Het scherm ernaast verandert meteen.
 Not finished yet: they may be wrong or not work at all.	Nog niet af: ze kunnen fout zitten of helemaal niet werken.
-Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off.	Wijs een naam aan en de widget licht op het scherm op. Klik om de instellingen te openen. De schakelaar zet de widget aan en uit.
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off. What is off waits in the last row.	Wijs een naam aan en de widget licht op het scherm op. Klik om de instellingen te openen. De schakelaar zet de widget aan en uit. Wat uit staat, zit onder de laatste regel.
 Your screen	Je scherm
 This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	Zo staan de widgets in het spel. Klik er hier direct op één: hij komt dichterbij en de instellingen verschijnen ernaast.
-{0} of {1} on	{0} van {1} aan
 They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	Ze voegen de widgets Banden en Safety Rating toe, de bochtsnelheid bij Pedalen en vier tabbladen: Dash (telefoon of tablet), Verlichting (leds op het stuur), Stem (spotter en engineer) en Setups.
 Drag the widgets right on the screen	Sleep de widgets gewoon op het scherm
 Window	Venster
@@ -1330,7 +1359,6 @@ Paints folder	Map met liveries
 Address for the phone	Adres voor de telefoon
 How to connect	Zo maak je verbinding
 Wheel lights	Stuurverlichting
-You	Jij
 Car on your left	Auto links
 What is the gap behind?	Hoe groot is het gat achter me?
 Two point five	Twee komma vijf
@@ -1340,7 +1368,7 @@ A new settings window	Een nieuw instellingenvenster
 The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	Het menu is nu de titel: klik op een woord en de pagina schuift binnen. Het scherm toont al je widgets tegelijk: klik er op één en de camera vliegt ernaartoe. Alles beweegt soepel, en met het venster dicht draait er niets onnodigs.
 Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	Zoals een livery in iRacing: patronen, kleuren, afbeeldingen, vormen en een penseel, terwijl namen en tijden live worden ingevuld. Je kunt ook in Photoshop schilderen en het resultaat als bestand delen. Zoek “Eigen klassementen” op de pagina's van het klassement en Relative.
 Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	Klassement en relative kunnen nu grote posities met je eigen rij uitgelicht hebben, een glazen paneel, of balken die laten zien hoe dichtbij elke auto is. Kies onder het scherm op de widgetpagina.
-Turn on the switch here and the Voice tab appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Zet de schakelaar hier aan en het tabblad ‘Stem’ verschijnt in het menu. Voor de engineer download je daar één keer spraakherkenning (160 MB) en kies je de radioknop.
+Turn on the switch here and Spotter appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Zet de schakelaar hier aan en ‘Spotter’ verschijnt in het menu. Voor de engineer download je daar één keer spraakherkenning (160 MB) en kies je de radioknop.
 Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	Bij Instellingen staan knoppen voor maximaal drie eerdere versies. SlipStream downloadt de gekozen versie en start opnieuw, en een kopie van je instellingen blijft bewaard.
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	Het hele programma nu ook in het Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Pools, Roemeens, Chinees en Japans. Kies je taal bij Uiterlijk.
 Subscription	Met abonnement
@@ -1394,13 +1422,13 @@ To the car ahead of you and the one behind you on the road.	Tot de auto voor je 
 Show cars that vanished	Verdwenen auto's tonen
 A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	Een vage ring met ~ betekent “ongeveer hier”: de plek is berekend uit het tempo van de auto. Na iets meer dan een ronde zonder teken van leven verdwijnt hij.
 Mark cars that have stopped	Stilstaande auto's markeren
-iRacing does not give programs the outline of a track. SlipStream learns it on your first lap and shows the cars on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars.	iRacing geeft programma's geen omtrek van het circuit. SlipStream leert die in je eerste ronde en toont de auto's tot dan op een ring. Verdwijnen er vaak auto's, zet Max Cars in iRacing dan op 63: het spel stuurt programma's niet meer auto's dan dat.
+Most tracks are drawn from the first second. A track SlipStream has no outline for is learned on your first lap, and the cars are shown on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars. Track outlines: © OpenStreetMap contributors, ODbL.	De meeste circuits zijn vanaf de eerste seconde getekend. Ontbreekt een omtrek, dan leert SlipStream die in je eerste ronde en staan de auto's tot dan op een ring. Verdwijnen er vaak auto's, zet Max Cars in iRacing dan op 63: het spel stuurt programma's niet meer auto's dan dat. Omtrekken: © OpenStreetMap-bijdragers, ODbL.
 Learn this track again	Dit circuit opnieuw leren
 Edge of the track	Rand van de baan
 Pedals of your best lap	Pedalen van je beste ronde
 Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	Vage lijnen in de grafiek: hoe je op deze plek gas en rem gebruikte in je beste schone ronde. Ze verschijnen na de eerste volle ronde op dit circuit met deze auto. Experimenteel.
 A map that also shows vanished cars	Een kaart die ook verdwenen auto's toont
-Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. SlipStream learns the outline of the track on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Alle auto's glijden over de baan, de nummers bedekken elkaar nooit, en vlaggen en auto's in de pits zijn te zien. Als iRacing een auto niet meer doorgeeft, rijdt die verder als een vage ring met ~, ongeveer waar zijn tempo hem brengt. Bij je buren staat het verschil in seconden, stilstaande auto's zijn omcirkeld. SlipStream leert de omtrek van het circuit in je eerste ronde. Het is experimenteel: zet hier de schakelaar aan en daarna de widget “Kaart” onderaan de lijst.
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. Most iRacing tracks are drawn from the first second, the rest are learned on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Alle auto's glijden over de baan, de nummers bedekken elkaar nooit, en vlaggen en auto's in de pits zijn te zien. Als iRacing een auto niet meer doorgeeft, rijdt die verder als een vage ring met ~, ongeveer waar zijn tempo hem brengt. Bij je buren staat het verschil in seconden, stilstaande auto's zijn omcirkeld. De meeste circuits van iRacing zijn vanaf de eerste seconde getekend, de rest wordt in je eerste ronde geleerd. Het is experimenteel: zet hier de schakelaar aan en daarna de widget “Kaart” onderaan de lijst.
 Your best lap's pedals in Inputs	De pedalen van je beste ronde in Pedalen
 Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	Vage lijnen tonen hoe je op deze plek gas en rem gebruikte in je beste schone ronde. Je ziet meteen waar je nu eerder remt. Het is experimenteel: zet hier de schakelaar aan en daarna “Pedalen van je beste ronde” in de instellingen van Pedalen.
 Stint	Stint
@@ -1414,30 +1442,24 @@ The average of your latest clean laps, two to five of them. Shows whether you ke
 Big number	Groot getal
 Whole lap	Hele ronde
 This sector	Deze sector
-The other one goes to the right.	Het andere komt rechts te staan.
-Waiting for a clean lap	Wacht op een schone ronde
 Waiting for clean sectors	Wacht op schone sectoren
 Waiting for clean laps: {0} of {1}	Wacht op schone rondes: {0} van {1}
 Counting starts at the line	Telt vanaf de startlijn
 Pits: back on the next lap	Pits: verder in de volgende ronde
 Caution: back on the next lap	Neutralisatie: verder in de volgende ronde
-Switching while driving	Wisselen tijdens het rijden
 Wheel button: what to compare with	Stuurknop: waarmee vergelijken
 Wheel button: lap or sector	Stuurknop: ronde of sector
 Delta: what to compare with	Delta: waarmee vergelijken
 Delta: lap or sector	Delta: ronde of sector
-Time only	Alleen de tijd
-A bar like in iRacing: green to the right when you are faster, red to the left when slower. Or just one number with a plus or a minus.	Een balk zoals in iRacing: groen naar rechts als je sneller bent, rood naar links als je langzamer bent. Of alleen een getal met plus of min.
 Waiting for a lap	Wacht op ronde
 Pits	Pits
 Caution	Neutralisatie
 SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream meet de tijd zelf, aan de hand van de plek van de auto op de ronde. Die kan iets afwijken van de officiële. Een ronde met een uitstapje naast de baan, een incident of de pitstraat wordt geen record. Er is één record voor droog en nat: vergelijk in de regen met de stint. Een ronde door de pits of onder een neutralisatie wordt niet vergeleken.
-A bar like in iRacing, or just one number with a plus or a minus. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	Een balk zoals in iRacing, of alleen een getal met plus of min. Vergelijk met je record, de beste ronde van de sessie of de stint, de laatste ronde, je gemiddelde tempo of de optimale ronde, en verdeel de ronde in zoveel sectoren als je wilt, van 2 tot 12. Wissel tijdens het rijden met een toets of een stuurknop. Trek hem aan een rand en hij schikt zich naar de grootte. Zolang er geen ronde is om mee te vergelijken, zegt de widget dat. Het is experimenteel: zet hier de schakelaar aan en daarna de widget “Delta” onderaan de lijst.
+A bar like in iRacing, the number and the panel with the sectors stand apart: drag each one where you like, stretch it and switch off what you do not need. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	Een balk zoals in iRacing, het getal en het paneel met de sectoren staan los van elkaar: zet elk deel waar je wilt, rek het uit en schakel uit wat je niet nodig hebt. Vergelijk met je record, de beste ronde van de sessie of de stint, de laatste ronde, je gemiddelde tempo of de optimale ronde, en verdeel de ronde in zoveel sectoren als je wilt, van 2 tot 12. Wissel tijdens het rijden met een toets of een stuurknop. Trek hem aan een rand en hij schikt zich naar de grootte. Zolang er geen ronde is om mee te vergelijken, zegt de widget dat. Het is experimenteel: zet hier de schakelaar aan en daarna de widget “Delta” onderaan de lijst.
 Upright bars	Kolommen
 List	Lijst
 Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	Kolommen staan naast elkaar: groen omhoog als je sneller bent, rood omlaag als je langzamer bent. De lijst loopt van boven naar beneden.
 Size to fit the content	Grootte aan inhoud aanpassen
-Pull the widget by an edge or a corner: the bar, the number and the sectors rearrange themselves to fit the new size. When there is little room, the less important things are left out first.	Trek de widget aan een rand of hoek: de balk, het getal en de sectoren schikken zich naar de nieuwe grootte. Is er weinig ruimte, dan valt het minst belangrijke eerst weg.
 The flame is back	De vlam is terug
 The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	De reeks is weer eenvoudig: een vlam en je dagen op rij, geen auto. De vlam groeit mee met je reeks. Dagen en jokers tellen zoals voorheen.
 Soft lights	Zacht licht
@@ -1485,8 +1507,7 @@ Start and display	Starten en tonen
 Save the overlay colours under a name	Overlaykleuren onder een naam opslaan
 Use the common ones	Gewone kleuren terug
 Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	„Boven het spel verplaatsen” toont de widgets op je bureaublad en je kunt ze slepen. „Alles verbergen” haalt ze meteen weg.
-This is your screen. Drag the widgets, pull a corner to resize. The names under the screen turn them on and off.	Dit is je scherm. Sleep de widgets, trek aan een hoek voor de grootte. De namen onder het scherm zetten ze aan en uit.
-Widgets: Tyres, Delta, Map, Safety Rating. Tabs: Dash, Lights, Voice, Setups. Also the corner speed in Inputs.	Widgets: Banden, Delta, Kaart, Safety Rating. Tabbladen: Dash, Verlichting, Stem, Setups. En de bochtsnelheid bij Pedalen.
+This is your screen. Drag the widgets, pull a corner to resize. Click the name of a widget to turn it on or off.	Dit is je scherm. Sleep de widgets, trek aan een hoek voor de grootte. Klik op de naam van een widget om hem aan of uit te zetten.
 Click a name to turn the widget on or off. Drag it on the screen to move it.	Klik op een naam om de widget aan of uit te zetten. Sleep hem op het scherm om hem te verplaatsen.
 Colours of this window	Kleuren van dit venster
 Colours of the overlays	Kleuren van de overlays
@@ -1495,3 +1516,189 @@ Flags	Vlaggen
 The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	De vlag in een hoek van de kaart, een geel stuk voor een stilstaande auto en een vlag naast het nummer als die aan één auto wordt getoond.
 Text in the dot	Tekst in de stip
 sec	sec
+Sector panel	Sectorpaneel
+The bar, the number and the panel stand apart: drag, stretch and switch off each one by itself.	De balk, het getal en het paneel staan los van elkaar: versleep, rek uit en schakel elk deel apart uit.
+Size of the bar	Grootte van de balk
+Size of the number	Grootte van het getal
+Size of the panel	Grootte van het paneel
+Delta: bar	Delta: balk
+Delta: number	Delta: getal
+Delta: sectors	Delta: sectoren
+Like in iRacing: green to the right when you are faster, red to the left when slower.	Zoals in iRacing: groen naar rechts als je sneller bent, rood naar links als je langzamer bent.
+The other one is on the panel.	Het andere staat op het paneel.
+Pull the bar, the number or the panel by an edge or a corner and it rearranges itself to fit the new size. When there is little room, the less important things on the panel are left out first.	Trek de balk, het getal of het paneel aan een rand of hoek en het deelt zich opnieuw in naar het nieuwe formaat. Is er weinig ruimte, dan valt op het paneel eerst het minst belangrijke weg.
+The number	Het getal
+Pedals 1 to 1 in Inputs	Pedalen 1 op 1 in Inputs
+A pedal on the floor is now always 100% in the trace. Before, SlipStream showed what the car got, and in some cars that was less than your foot gave. The green of the throttle is brighter too.	Een pedaal tot op de bodem staat nu altijd op 100% in de grafiek. Eerst toonde SlipStream wat de auto kreeg, en bij sommige auto's is dat minder dan je voet geeft. Ook het groen van het gas is feller.
+from the start line	vanaf de startlijn
+Lap with an off	Ronde met uitstapje
+Best lap of iRacing	Beste ronde van iRacing
+The dash of your own car	Het dashboard van je eigen auto
+On a phone or tablet there are now two choices: our dash, or the one in the car you are driving. It is picked automatically. 68 dashes are drawn: GT3, GT4, GTP, LMP, open wheel, NASCAR, oval and dirt. Where we have no exact one yet, the closest is shown.	Op de telefoon of tablet zijn er nu maar twee keuzes: ons dashboard of dat van de auto waarin je rijdt. Het wordt automatisch gekozen. Er zijn 68 dashboards getekend: GT3, GT4, GTP, LMP, formule, NASCAR, ovaal en dirt. Waar we er nog geen exacte hebben, tonen we de dichtstbijzijnde.
+Go back	Terug
+Tabs	Tabbladen
+Other games	Andere spellen
+In LMU, switch on Enable Plugins in the game settings and restart it.	Zet in LMU Enable Plugins aan in de spelinstellingen en start het spel opnieuw.
+Radio hotkeys	Sneltoetsen voor de radio
+Delta hotkeys	Sneltoetsen voor de delta
+Dash buttons on the wheel	Stuurknoppen voor het dash
+You can change it in Settings, Main.	Je kunt dit veranderen bij Instellingen, Algemeen.
+Settings in order	Instellingen op orde
+The Settings tab now has five parts: Main, Appearance, Hotkeys, Experimental and More settings. Nothing is gone and your choices are kept.	Het tabblad ‘Instellingen’ heeft nu vijf delen: Algemeen, Uiterlijk, Sneltoetsen, Experimenteel en Meer instellingen. Er is niets weg en je keuzes blijven.
+Your streak is in the flame	Je reeks zit in de vlam
+The flame and your days in a row always stand at the top of the window. Click it to open the streak page.	De vlam en je dagen op rij staan altijd boven in het venster. Klik erop om de pagina van je reeks te openen.
+Found where you look for it	Waar je het zoekt
+Inputs: Pedals of your best lap moved to Readouts.	Pedalen: ‘Pedalen van je beste ronde’ staat nu bij ‘Meters’.
+Delta: Compare with moved to Main, the hotkeys have a part of their own.	Delta: ‘Vergelijken met’ staat nu bij ‘Algemeen’ en de sneltoetsen hebben een eigen deel.
+The back button of the mouse returns to the part of the settings you came from.	De terugknop van de muis brengt je naar het deel van de instellingen waar je vandaan kwam.
+Ask in English in your own words, for example:	Vraag in het Engels in je eigen woorden, bijvoorbeeld:
+Question language	Taal van de vragen
+Tells you himself when fuel is short and it is time to box	Zegt uit zichzelf wanneer de brandstof niet genoeg is en je naar de pits moet
+The voice “{0}” has no words for: {1}	De stem “{0}” mist de woorden voor: {1}
+gaps	gaten
+fuel	brandstof
+when to box	pitstop
+position, laps and times	positie, ronden en tijden
+numbers	getallen
+short replies	korte antwoorden
+The engineer cannot answer: no voice is chosen	De engineer kan niet antwoorden: geen stem gekozen
+The engineer cannot hear you: speech recognition is not downloaded	De engineer hoort je niet: spraakherkenning is niet gedownload
+The engineer cannot hear you: speech recognition did not start	De engineer hoort je niet: spraakherkenning is niet gestart
+You cannot ask the engineer: no radio button is set	Je kunt de engineer niets vragen: geen radioknop ingesteld
+One second, speech recognition is still starting	Momentje, spraakherkenning start nog op
+Hold the button while you talk	Houd de knop ingedrukt terwijl je praat
+Did not catch that, say it again	Niet verstaan, zeg het nog eens
+The engineer’s voice has no words for this	De stem van de engineer heeft hier geen woorden voor
+SlipStream, Spotter, the Engineer page	SlipStream, Spotter, pagina Engineer
+Box now, no fuel for another lap	Nu naar de pits, geen brandstof voor nog een ronde
+Box next lap	Volgende ronde naar de pits
+Save fuel, it falls just short of the finish	Spaar brandstof, je komt net tekort tot de finish
+Fuel is short, box soon	Te weinig brandstof, binnenkort naar de pits
+The engineer answers and warns you himself	De engineer antwoordt en waarschuwt je uit zichzelf
+Ask in your own words, in English or Russian: the gap behind, what lap to box, am I catching him. When fuel is short he tells you himself: three laps before, one lap before and right at the pit entry. The Engineer page in Spotter shows step by step what he needs to answer.	Vraag in je eigen woorden, in het Engels of Russisch: het gat naar achteren, in welke ronde naar de pits, haal ik hem in. Als de brandstof niet genoeg is, zegt hij het zelf: drie ronden ervoor, één ronde ervoor en vlak voor de pitingang. De pagina Engineer onder Spotter laat stap voor stap zien wat hij nodig heeft om te antwoorden.
+Community	Community
+My things	Van mij
+From others	Van anderen
+Overlay	Overlay
+Leaderboard	Klassement
+My screen now	Mijn scherm nu
+My colours now	Mijn kleuren nu
+{0} by {1}	{0} van {1}
+Share it	Delen
+Use it	Gebruiken
+How to share	Zo deel je
+Pick a card and save it as a file.	Kies een kaart en bewaar die als bestand.
+Send the file to a friend or post it in our Discord.	Stuur het bestand naar een vriend of plaats het in onze Discord.
+They drop the file on this tab, see the picture and use it.	Je vriend sleept het bestand naar dit tabblad, ziet het plaatje en gebruikt het.
+Your chat channels and wheel buttons are never put into the file.	Je chatkanalen en stuurknoppen komen nooit in het bestand.
+A file from a friend	Bestand van een vriend
+Find files in our Discord	Bestanden zoeken in onze Discord
+Only places, colours, pictures and the setup are taken from a file. It cannot run a program, and your own profiles stay as they are.	Uit een bestand worden alleen plaatsen, kleuren, afbeeldingen en de setup overgenomen. Het kan geen programma starten en je eigen profielen blijven zoals ze zijn.
+Drop a friend’s file here	Sleep hier een bestand van een vriend naartoe
+You see what it looks like first, and use it only if you like it.	Je ziet eerst hoe het eruitziet en gebruikt het alleen als het je bevalt.
+Let go of the file here	Laat het bestand hier los
+SlipStream community files	SlipStream-communitybestanden
+Title	Titel
+Your nickname	Je nickname
+A few words, if you like	Een paar woorden, als je wilt
+I made this setup myself. Bought setups and those of others must not be shared.	Ik heb deze setup zelf gemaakt. Gekochte setups en die van anderen mag je niet delen.
+Save the file	Bestand bewaren
+The file is ready	Het bestand is klaar
+You can send {0} to a friend or post it in our Discord.	Je kunt {0} naar een vriend sturen of in onze Discord plaatsen.
+Show in folder	In map tonen
+Open Discord	Discord openen
+Could not save the file	Kon het bestand niet bewaren
+This file cannot be used	Dit bestand is niet bruikbaar
+SlipStream needs a .slipshare or .leaderboard file. This one is damaged or is something else.	SlipStream heeft een .slipshare- of .leaderboard-bestand nodig. Dit is beschadigd of iets anders.
+It is too large for a SlipStream file.	Het is te groot voor een SlipStream-bestand.
+It was made in a newer version. Update SlipStream and try again.	Het is gemaakt met een nieuwere versie. Werk SlipStream bij en probeer het opnieuw.
+This is a full copy of the settings of a PC. You can bring back your own copy on the Profiles tab.	Dit is een volledige kopie van de instellingen van een pc. Je eigen kopie zet je terug op het tabblad Profielen.
+Windows did not allow reading it.	Windows stond niet toe om het te lezen.
+Which colours do you want?	Welke kleuren wil je?
+You get a new profile. Your own profiles and colours are kept.	Je krijgt een nieuw profiel. Je eigen profielen en kleuren blijven bewaard.
+The author’s	Die van de maker
+Where do you want it?	Waar wil je het hebben?
+In both	In allebei
+Done, it is the profile “{0}”.	Klaar, het is het profiel ‘{0}’.
+Done, the colours “{0}” are in Settings, Appearance too.	Klaar, de kleuren ‘{0}’ staan ook in Instellingen, Uiterlijk.
+Done, the leaderboard “{0}” is in place.	Klaar, het klassement ‘{0}’ is ingesteld.
+Done. Load it in iRacing: {0}.	Klaar. Laad het in iRacing: {0}.
+Could not put it in place	Dat is niet gelukt
+Remove “{0}” from the list?	‘{0}’ uit de lijst verwijderen?
+What you already use stays.	Wat je al gebruikt, blijft.
+Community: share your overlay	Community: deel je overlay
+A new tab. Overlays, leaderboards and colours of other drivers stand in a feed, one button puts them on your screen. Yours is published just as easily. Nothing to download, and the server takes only what SlipStream itself makes. Setups can be shared as a file.	Een nieuw tabblad. Overlays, klassementen en kleuren van andere rijders staan in een overzicht, één knop zet ze op je scherm. De jouwe publiceer je net zo makkelijk. Niets te downloaden, en de server neemt alleen aan wat SlipStream zelf maakt. Setups deel je als bestand.
+Without a voice he stays silent. Add your own on the page “Sound and voices”.	Zonder stem blijft hij stil. Je eigen stem voeg je toe op de pagina ‘Geluid en stemmen’.
+Download a ready voice, {0} MB	Kant-en-klare stem downloaden, {0} MB
+Download failed, try again	Downloaden mislukt, opnieuw proberen
+This voice is generated. Heard a mistake or a bad phrase? Write to us on Discord and we will fix it.	Deze stem is door de computer gemaakt. Een fout of een rare zin gehoord? Schrijf ons op Discord, dan passen we het aan.
+Last phrase: {0}	Laatste zin: {0}
+Ready voices for the spotter and the engineer	Kant-en-klare stemmen voor de spotter en de engineer
+Do not want to record your own? Press Download a ready voice in Spotter: you get a spotter and an engineer, two different voices, in Russian and English for now. Common phrases come in several versions. The voices are generated, so if you hear a mistake, write to us on Discord. Packs recorded by people work as before.	Wil je niet zelf opnemen? Druk onder Spotter op ‘Kant-en-klare stem downloaden’: je krijgt een spotter en een engineer, twee verschillende stemmen voorlopig in het Russisch en Engels. Veelgebruikte zinnen hebben meerdere versies. De stemmen zijn door de computer gemaakt, dus hoor je een fout, schrijf ons op Discord. Pakketten die door mensen zijn opgenomen werken zoals voorheen.
+Devices	Apparaten
+Garage	Garage
+{0} more	Nog {0}
+Show fewer	Minder tonen
+See it in the browser	Bekijk in de browser
+A shorter menu	Een korter menu
+Eight words in the menu instead of eleven. Dash and Lights are in Devices, Voice is now called Spotter, Setups and Paints are in Garage, Appearance is in Settings.	Acht woorden in het menu in plaats van elf. Dash en Verlichting staan onder Apparaten, Stem heet nu Spotter, Setups en Lakken staan onder Garage, Uiterlijk in Instellingen.
+Less in the way	Minder in de weg
+Widgets that are off wait behind one line: in the list, in the profiles and among the links for OBS. The settings of Lights, Spotter, Setups and Paints appear once you switch them on.	Widgets die uit staan wachten achter één regel: in de lijst, in de profielen en bij de links voor OBS. De instellingen van Verlichting, Spotter, Setups en Lakken verschijnen zodra je ze aanzet.
+Says who is on your left and right, warns about crashes, flags and fuel.	Zegt wie er links en rechts van je rijdt en waarschuwt voor crashes, vlaggen en brandstof.
+Answers your questions aloud: gaps, fuel, which lap to box.	Beantwoordt je vragen hardop: gaten, brandstof, in welke ronde je naar binnen gaat.
+Feed	Overzicht
+Leaderboards	Klassementen
+Publish	Publiceren
+Save as a file	Opslaan als bestand
+Published	Gepubliceerd
+Take down	Weghalen
+Used by {0}	Gebruikt door {0}
+Waiting for a check	Wacht op controle
+Hidden after reports	Verborgen na meldingen
+Show more	Meer tonen
+Try again	Opnieuw proberen
+Loading…	Laden…
+No connection	Geen verbinding
+The server does not answer. Check your internet and try again.	De server antwoordt niet. Controleer je internet en probeer het opnieuw.
+Nothing here yet	Nog niets hier
+Publish your overlay and be the first.	Publiceer je overlay en wees de eerste.
+This has been taken down.	Dit is weggehaald.
+Everybody will see this. Links are not allowed.	Iedereen kan dit zien. Links zijn niet toegestaan.
+The drawing has pictures in it, so a person looks at it first.	In de tekening zitten afbeeldingen, dus eerst kijkt iemand ernaar.
+Sending…	Versturen…
+Published, everybody can see it now.	Gepubliceerd, iedereen kan het nu zien.
+Sent. It appears in the feed after a check.	Verstuurd. Het verschijnt na controle.
+Not published	Niet gepubliceerd
+The server did not accept it. Update SlipStream and try again.	De server heeft het niet geaccepteerd. Werk SlipStream bij en probeer het opnieuw.
+Links are not allowed in the title, the nickname and the texts.	Links zijn niet toegestaan in de titel, de bijnaam en de teksten.
+Exactly the same is published already.	Precies hetzelfde is al gepubliceerd.
+That is enough for today. You can go on tomorrow.	Genoeg voor vandaag. Morgen kun je verder.
+This was removed from the feed before and cannot be published again.	Dit is eerder weggehaald en kan niet opnieuw worden gepubliceerd.
+You can no longer publish. Write to us in Discord.	Je kunt niet meer publiceren. Schrijf ons op Discord.
+The pictures in the drawing are too large.	De afbeeldingen in de tekening zijn te groot.
+Take “{0}” out of the feed?	“{0}” weghalen?
+Whoever already uses it keeps it.	Wie het al gebruikt, houdt het.
+Report	Melden
+Report this?	Dit melden?
+After several reports it leaves the feed until it is checked.	Na meerdere meldingen verdwijnt het tot het is gecontroleerd.
+Thank you, we will look at it.	Bedankt, we kijken ernaar.
+The spotter speaks	De spotter praat
+The engineer answers	De engineer antwoordt
+What to talk about	Waarover hij praat
+Hazards	Gevaar
+Your race	Jouw race
+The rest of the race	De rest van de race
+The spotter on the screen	De spotter op het scherm
+The voice of the spotter	De stem van de spotter
+Click a phrase to hear it.	Klik op een zin om hem te horen.
+How to set it up	Zo stel je hem in
+Try it	Proberen
+Clear on your left	Links vrij
+Stopped car ahead	Stilstaande auto voor je
+Ready voice	Kant-en-klare stem
+Voices	Stemmen
+Sound	Geluid
+experimental, may not work	experimenteel, werkt mogelijk niet
+The spotter in clear order	De spotter overzichtelijk
+Spotter now has three pages: Spotter, Engineer, Sound and voices. The main things stand first, the engineer is set up in four steps, and what they say can be clicked and heard. No Spotter in the menu? Turn on the experimental features: Settings, Experimental.	Spotter heeft nu drie pagina’s: Spotter, Engineer, Geluid en stemmen. Het belangrijkste staat vooraan, de engineer stel je in vier stappen in, en op de zinnen kun je klikken om ze te horen. Geen Spotter in het menu? Zet de experimentele functies aan: Instellingen, deel ‘Experimenteel’.
+Final lap	Laatste ronde

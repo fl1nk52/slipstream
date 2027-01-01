@@ -55,7 +55,6 @@ Your paints show up after your first session with SlipStream: that's how it lear
 Set up	Ustaw
 Paints	Malowania
 Turn on only what you need on screen. Widgets can be moved while the overlays are unlocked.	Włącz tylko to, czego potrzebujesz na ekranie. Widżety można przesuwać, gdy nakładki są odblokowane.
-Colours of this window, font and language. To make the text in this window bigger, just make the window bigger.	Kolory tego okna, czcionka i język. Aby powiększyć tekst, powiększ okno.
 The overlay palette and every one of its colours.	Paleta nakładek i każdy jej kolor.
 Click a combination and press a new one. If it is taken, you will be told.	Kliknij skrót i naciśnij nowy. Jeśli jest zajęty, dowiesz się o tym.
 When the overlays show and how the program runs.	Kiedy widać nakładki i jak działa program.
@@ -669,7 +668,6 @@ Profiles only	Tylko profile
 Profiles loaded: {0}	Wczytane profile: {0}
 Settings and profiles loaded	Wczytano ustawienia i profile
 For the overlays. This window has its own font.	Dla nakładek. To okno ma własną czcionkę.
-You can change it in Settings, Hotkeys.	Zmienisz to w Ustawienia, Skróty.
 New window	Nowe okno
 Widgets on the left, the live widget and its settings on the right. The dot next to a name turns the widget on and off.	Po lewej widżety, po prawej widżet na żywo i jego ustawienia. Kropka przy nazwie włącza go i wyłącza.
 The radar is rewritten: cars beside you sit closer, like on the track, and no longer drive through you. The spotter is quiet in qualifying and on the pace lap.	Radar napisany od nowa: auta obok ciebie są bliżej, tak jak na torze, i już przez ciebie nie przenikają. Spotter milczy w kwalifikacjach i na okrążeniu formującym.
@@ -695,13 +693,12 @@ Your old settings and widget positions are kept.	Twoje dawne ustawienia i miejsc
 #i.sm.1	Lekkie
 12 languages	12 języków
 Main colour	Kolor główny
-The theme of this window, presets for the overlays, font and language. Each widget also has its own colours on its page.	Motyw tego okna, gotowe zestawy kolorów nakładek, czcionka i język. Każdy widżet ma też własne kolory na swojej stronie.
-Theme of this window, overlay presets, font and language. To make everything in the window bigger, just stretch it.	Motyw tego okna, zestawy kolorów nakładek, czcionka i język. Aby powiększyć wszystko w oknie, po prostu je rozciągnij.
+The theme of this window, colours for the overlays and the font. The language stands in the part before, Main. Each widget also has its own colours on its page.	Motyw tego okna, kolory nakładek i czcionka. Język jest w poprzedniej części, „Główne”. Każdy widżet ma też własne kolory na swojej stronie.
 Widgets with their own colours	Widżety z własnymi kolorami
 Back to the preset colours	Wróć do kolorów zestawu
 Same for all widgets	Tak samo we wszystkich
 The colours you changed here go to the other widgets too.	Kolory zmienione tutaj dostaną też pozostałe widżety.
-Only this widget changes. The rest comes from the preset on the Appearance page.	Zmienia się tylko ten widżet. Reszta pochodzi z zestawu na stronie Wygląd.
+Only this widget changes. The rest comes from the preset in Settings, Appearance.	Zmienia się tylko ten widżet. Reszta pochodzi z zestawu w Ustawieniach, część Wygląd.
 Undo this colour	Cofnij ten kolor
 Bar background	Tło paska
 Dial	Tarcza
@@ -876,7 +873,6 @@ My incidents	Moje incydenty
 Your incident points and how many are left to a drive-through (DT) and to disqualification (DQ), if the race has such limits. In a team race the limits count the whole team. A number turns red at 4 or less.	Twoje punkty incydentów i ile zostało do przejazdu przez boksy (DT) i do dyskwalifikacji (DQ), jeśli wyścig ma takie limity. W wyścigu zespołowym liczy się cały zespół. Liczba robi się czerwona przy 4 lub mniej.
 Incidents in the relative	Incydenty w relative
 One line shows your incidents and how many are left to a drive-through and to disqualification. In a team race the team total is there too. Switch it on in the relative's settings: My incidents, top or bottom.	Jeden wiersz pokazuje twoje incydenty i ile zostało do przejazdu przez boksy i do dyskwalifikacji. W wyścigu zespołowym widać też sumę zespołu. Włączysz to w ustawieniach relative: Moje incydenty, na górze lub na dole.
-With this switch on, SlipStream also connects to Le Mans Ultimate and ACC. In LMU, switch on Enable Plugins in the game settings and restart it.	Z tym przełącznikiem SlipStream łączy się też z Le Mans Ultimate i ACC. W LMU włącz Enable Plugins w ustawieniach gry i uruchom ją ponownie.
 {0} connected	{0} połączony
 ACC: rival data switched on, restart ACC once	ACC: dane rywali włączone, uruchom ACC ponownie jeden raz
 Le Mans Ultimate and ACC	Le Mans Ultimate i ACC
@@ -917,10 +913,12 @@ The phone has to be in the same home Wi-Fi network as the PC or on a USB cable. 
 Point the phone camera at the code or open the address in its browser.	Skieruj aparat telefonu na kod lub otwórz adres w przeglądarce.
 Running. Devices connected: {0}.	Działa. Połączone urządzenia: {0}.
 The PC is not connected to a home network.	Komputer nie jest połączony z siecią domową.
-To change the style, tap the dash on the phone. Swipe sideways to turn the pages. Every device keeps its own style.	Aby zmienić styl, dotknij dasha na telefonie. Przesuń w bok, aby zmienić stronę. Każde urządzenie ma własny styl.
+To change the look on one device only, tap the dash on it. Swipe sideways to turn the pages.	Aby zmienić wygląd tylko na jednym urządzeniu, dotknij na nim dasha. Przesuń w bok, aby zmienić stronę.
+What to show	Co pokazywać
+Like in the car: the dash of the car you are driving right now, picked by itself.	Jak w aucie: dash auta, którym właśnie jedziesz. Wybiera się sam.
 New address	Nowy adres
 The old code stops working and connected phones are dropped.	Stary kod przestanie działać, a połączone telefony zostaną rozłączone.
-Open the address with the code from SlipStream: the Dash tab.	Otwórz adres z kodem ze SlipStream: karta Dash.
+Open the address with the code from SlipStream: Devices, then Dash.	Otwórz adres z kodem ze SlipStream: Urządzenia, potem Dash.
 #dash.w.kmh	km/h
 L	l
 #dash.w.gal	gal
@@ -957,8 +955,6 @@ Red flag	Czerwona flaga
 Black flag	Czarna flaga
 Repairs required	Wymagana naprawa
 Finish	Meta
-Big numbers	Duże cyfry
-Needle	Wskazówka
 Like in the car	Jak w aucie
 Full screen	Pełny ekran
 Start	Start
@@ -973,7 +969,7 @@ Put your phone next to the wheel to see gear, revs, speed, fuel and the gap to y
 The dashes of real GT3 cars	Deski prawdziwych aut GT3
 The displays of 11 cars: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin and Acura. The style Like in the car picks the display of your car by itself. Swipe sideways for the other pages: race, qualifying, night, day. You can also set two buttons on your wheel for that. The pit limiter screen comes on by itself.	Ekrany 11 aut: Mercedes, Lamborghini, BMW, Ferrari, Porsche, McLaren, Audi, Corvette, Mustang, Aston Martin i Acura. Styl „Jak w aucie” sam wybiera ekran twojego auta. Przesuń palcem w bok, aby zobaczyć inne strony: wyścig, kwalifikacje, noc, dzień. Możesz też przypisać dwa przyciski na kierownicy. Ekran ogranicznika w alei włącza się sam.
 How to turn the dash on	Jak włączyć deskę
-Turn on the switch here and the Dash tab appears in the menu on the left of the settings. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Włącz przełącznik tutaj, a w menu po lewej pojawi się karta deski. Włącz ją tam i skieruj aparat telefonu na kod. Komputer i telefon muszą być w tej samej sieci Wi-Fi.
+Turn on the switch here and Dash appears under Devices in the menu. Turn it on there and point the phone camera at the code. The PC and the phone have to be in the same Wi-Fi network.	Włącz przełącznik tutaj, a w menu, w Urządzeniach, pojawi się Dash. Włącz ją tam i skieruj aparat telefonu na kod. Komputer i telefon muszą być w tej samej sieci Wi-Fi.
 This is an experimental feature. iRacing gives no gearbox and brake temperatures, so those cells stay empty. Tyre pressures and temperatures are only known from the last pit stop.	To funkcja eksperymentalna. iRacing nie podaje temperatury skrzyni biegów i hamulców, więc te pola zostają puste. Ciśnienie i temperatura opon są znane tylko z ostatniego pit stopu.
 Voice	Głos
 The spotter talks by himself: who is beside you, flags, hazards. The engineer answers on the radio when you hold a button and ask.	Spotter mówi sam: kto jest obok, flagi, zagrożenia. Inżynier odpowiada przez radio, gdy trzymasz przycisk i pytasz.
@@ -982,21 +978,17 @@ Cars on the left and right	Auta z lewej i z prawej
 Repeat “still left”, seconds	Powtarzaj „nadal z lewej”, sekundy
 While the car is beside you. 0: do not repeat.	Dopóki auto jest obok. 0: nie powtarzaj.
 Stopped cars, crashes and slow cars ahead, a faster class behind	Stojące auta, wypadki i wolne auta z przodu, szybsza klasa z tyłu
-Works without the warning on the screen too.	Działa też bez ostrzeżenia na ekranie.
 Flags, start and finish	Flagi, start i meta
 Positions, laps, incidents and who is catching whom	Pozycje, okrążenia, incydenty i kto kogo dogania
 Fuel and pit stop	Paliwo i pit stop
 The leader, rivals in the pits, weather and how much is left	Lider, rywale w boksach, pogoda i ile zostało
-Like the iRacing spotter. Only phrases recorded in your pack are said.	Jak spotter w iRacing. Usłyszysz tylko te frazy, które są nagrane w twoim pakiecie.
 Gaps ahead and behind, every how many laps	Odstępy z przodu i z tyłu, co ile okrążeń
 0: only when you ask the engineer.	0: tylko gdy zapytasz inżyniera.
 Engineer	Inżynier
-Hold the button, speak Russian, let go. The microphone is on only while the button is held.	Przytrzymaj przycisk, mów po rosyjsku, puść. Mikrofon działa tylko, gdy przycisk jest wciśnięty.
 Speech recognition	Rozpoznawanie mowy
-Runs on your PC, the recording is not sent anywhere. One download: 160 MB, 230 MB on disk.	Działa na twoim komputerze, nagranie nigdzie nie jest wysyłane. Jedno pobranie: 160 MB, 230 MB na dysku.
+Runs on your PC, the recording is not sent anywhere. One download: {0} MB, {1} MB on disk.	Działa na twoim komputerze, nagranie nie jest nigdzie wysyłane. Jedno pobranie: {0} MB, {1} MB na dysku.
 Download	Pobierz
 Delete speech recognition from the disk?	Usunąć rozpoznawanie mowy z dysku?
-Not downloaded, the engineer cannot hear you	Nie pobrano, inżynier cię nie słyszy
 Downloading: {0}%	Pobieranie: {0}%
 Unpacking: {0}%	Rozpakowywanie: {0}%
 Starting	Uruchamianie
@@ -1013,10 +1005,10 @@ Try it right here: hold the button and ask.	Sprawdź od razu tutaj: przytrzymaj 
 Listening	Słucham
 The microphone is silent. Check that the right one is selected and allowed in Windows.	Mikrofon milczy. Sprawdź, czy wybrano właściwy i czy jest dozwolony w Windows.
 Heard: “{0}”	Usłyszano: „{0}”
-What to ask, in Russian: how much fuel to add, how long the fuel lasts, the gap behind, best lap of car number 44, average lap of the car in third, my position.	O co pytać po rosyjsku: ile paliwa dolać, na ile starczy paliwa, odstęp z tyłu, najlepsze okrążenie auta numer 44, średnie okrążenie auta na trzeciej pozycji, moja pozycja.
+Ask in Russian in your own words, for example:	Pytaj po rosyjsku własnymi słowami, na przykład:
 Sound and voices	Dźwięk i głosy
 Radio sound	Dźwięk radia
-A light radio colour and a soft click of the button. Turn it off to hear the clean recording.	Lekka barwa radia i miękkie kliknięcie przycisku. Wyłącz, aby słyszeć czyste nagranie.
+A generated voice sounds like a real pit radio, a voice recorded by a person gets a light radio colour. Turn it off to hear the clean recording.	Wygenerowany głos brzmi jak prawdziwe radio z boksów, a nagrany przez człowieka dostaje lekką barwę radia. Wyłącz, aby słyszeć czyste nagranie.
 Your own voices	Własne głosy
 Record the phrases on the site and add the downloaded zip here. What the pack lacks is not said.	Nagraj frazy na stronie i dodaj tu pobrany plik zip. Czego brakuje w paczce, tego głos nie powie.
 Add a pack	Dodaj paczkę
@@ -1026,14 +1018,13 @@ The voice “{0}” was added, phrases: {1}	Dodano głos „{0}”, fraz: {1}
 Who should speak with this voice?	Kto ma mówić tym głosem?
 This is not a voice pack	To nie jest paczka głosu
 It has to be the zip downloaded from the voice recording site.	To musi być zip pobrany ze strony nagrywania głosu.
-Voices can be in any language, questions to the engineer are understood in Russian only for now. Fuel is given in litres.	Głosy mogą być w każdym języku, inżynier na razie rozumie pytania tylko po rosyjsku. Paliwo podawane jest w litrach.
+Voices can be in any language, questions to the engineer are understood in Russian and English. Fuel is given in litres.	Głos może być w dowolnym języku, a inżynier rozumie pytania po rosyjsku i angielsku. Paliwo podawane jest w litrach.
 A spotter who talks	Spotter, który mówi
 He tells you who is on your left and right, that a car has stopped ahead, which flag is out and when to pit. You choose what he talks about. The voice is a real recorded one: yours or a friend’s.	Powie, kto jest z lewej i z prawej, że z przodu stoi auto, jaka jest flaga i kiedy zjechać do boksu. Wybierasz, o czym mówi. Głos to prawdziwe nagranie: twoje albo znajomego.
 The engineer answers questions	Inżynier odpowiada na pytania
 Hold a button on your wheel and ask in Russian: how much fuel to add, the gap behind, the best lap of car number 44. Speech is recognised on your PC and the recording never leaves it.	Przytrzymaj przycisk na kierownicy i zapytaj po rosyjsku: ile paliwa dolać, jaki odstęp z tyłu, najlepsze okrążenie auta numer 44. Mowa jest rozpoznawana na twoim komputerze, nagranie go nie opuszcza.
 How to turn the voices on	Jak włączyć głosy
 There is no built-in voice: record yours on the site or take a friend’s pack and load the zip on the same tab. You can record in 12 languages.	Nie ma wbudowanego głosu: nagraj swój na stronie albo weź paczkę od znajomego i wczytaj zip w tej samej karcie. Nagrywać można w 12 językach.
-No voice yet. Record your own or add a ready pack.	Nie ma jeszcze głosu. Nagraj własny albo dodaj gotową paczkę.
 Wheel buttons	Przyciski na kierownicy
 Next page	Następna strona
 Previous page	Poprzednia strona
@@ -1175,7 +1166,7 @@ Circle	Koło
 Slanted block	Skośny blok
 Block	Blok
 In the Relative the number shows the car class by its colour, so that colour is used.	W Relative kolor numeru oznacza klasę auta, dlatego używany jest właśnie on.
-Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is on the Appearance page.	Kolumny i ich kolejność ustawisz na stronie widżetu. Czcionka liczb jest wspólna, znajdziesz ją na stronie Wygląd.
+Which columns are shown and in what order is set on the page of the widget. The font of the numbers is shared, it is in Settings, Appearance.	Kolumny i ich kolejność ustawisz na stronie widżetu. Czcionka liczb jest wspólna, znajdziesz ją w Ustawieniach, część Wygląd.
 Rectangle	Prostokąt
 Ellipse	Elipsa
 Triangle	Trójkąt
@@ -1200,14 +1191,54 @@ Paint your own leaderboard	Zaprojektuj własną tabelę
 Auto	Auto
 Leave alone	Nie ruszać
 If your wheel was not recognised	Jeśli kierownica nie została rozpoznana
-The picture shows a Simagic GT Neo as an example.	Na obrazku jako przykład widać Simagic GT Neo.
+How to turn the lights on	Jak włączyć światła
+Who made your base or wheel?	Jakiej marki jest twoja baza lub kierownica?
+Self-made	Własnej roboty
+Connect the base to the PC by USB and switch it on.	Podłącz bazę do komputera przez USB i włącz ją.
+Its power button must glow red: that is the PC mode.	Jej przycisk zasilania musi świecić na czerwono: to tryb PC.
+Connect the wheel to the PC by USB.	Podłącz kierownicę do komputera przez USB.
+Connect the device to the PC by USB.	Podłącz urządzenie do komputera przez USB.
+You do not need to close {0}, active pedals work as usual. While it is open, it shows the revs on the wheel itself, and the waves and flags of SlipStream are off.	Nie musisz zamykać {0}, aktywne pedały działają jak zwykle. Gdy jest otwarty, sam pokazuje obroty na kierownicy, a fale i flagi SlipStream są wyłączone.
+There is no need to close the Fanatec app.	Nie musisz zamykać aplikacji Fanatec.
+Choose the colours of the lights in SimPro Manager.	Wybierz kolory świateł w SimPro Manager.
+Open Simucube Tuner and keep it open: the lights go through it. They come on after about 20 seconds.	Otwórz Simucube Tuner i nie zamykaj go: światła działają przez niego. Zapalą się po około 20 sekundach.
+Tell the program which rim you have: the base does not say. Only the 488 Challenge lights up.	Powiedz programowi, jaką masz kierownicę: baza tego nie podaje. Świeci tylko 488 Challenge.
+Enter how many lights the device has.	Podaj, ile świateł ma urządzenie.
+There is no need to close SimHub, but turn off the lights of this wheel in it.	Nie musisz zamykać SimHub, ale wyłącz w nim światła tej kierownicy.
+SimHub is open. If the lights flicker, turn off the lights of this wheel in it.	SimHub jest otwarty. Jeśli światła migoczą, wyłącz w nim światła tej kierownicy.
+Turn on “{0}” at the top of this tab.	Włącz „{0}” na górze tej karty.
+SlipStream sees: {0}	SlipStream widzi: {0}
+Looking for the wheel, this takes up to 30 seconds.	Szukam kierownicy, to trwa do 30 sekund.
+Press the button and watch the wheel: the whole row lights up for 5 seconds.	Naciśnij przycisk i patrz na kierownicę: cały rząd zaświeci się na 5 sekund.
+Light them up	Zapal światła
+Yes, they are on	Tak, świecą
+No, still dark	Nie, nadal ciemno
+The lights stay dark	Światła nie świecą
+Hide these steps	Ukryj instrukcję
+Still dark? Check one by one	Nadal ciemno? Sprawdź po kolei
+{0} has the lights now. There is nothing to close.	Światłami steruje teraz {0}. Nic nie trzeba zamykać.
+Is SimHub open? Turn off the lights of this wheel in it. You do not need to close SimHub itself.	SimHub jest otwarty? Wyłącz w nim światła tej kierownicy. Samego SimHub nie trzeba zamykać.
+Update the driver and the firmware in the Fanatec app. Not every Fanatec wheel has lights.	Zaktualizuj sterownik i firmware w aplikacji Fanatec. Nie każda kierownica Fanatec ma światła.
+While Pit House is open, it lights the wheel: check in it that the lights show revs (RPM). If it is closed, wait a minute. Wheel not recognised? Choose it at the bottom of this tab.	Gdy Pit House jest otwarty, to on steruje światłami: sprawdź w nim, czy pokazują obroty (RPM). Jeśli jest zamknięty, poczekaj minutę. Kierownica nie została rozpoznana? Wybierz ją na dole tej karty.
+The wheel must be on an Alpha EVO or Alpha U base. Other bases and a wheel on a USB cable are not supported yet.	Kierownica musi być na bazie Alpha EVO lub Alpha U. Inne bazy i kierownice na kablu USB nie są jeszcze obsługiwane.
+Update Simucube Tuner to version 3.2 or later. After changing the wheel, wait half a minute.	Zaktualizuj Simucube Tuner do wersji 3.2 lub nowszej. Po zmianie kierownicy poczekaj pół minuty.
+Only the Forte Formula Pro is supported so far.	Na razie obsługiwana jest tylko Forte Formula Pro.
+The G29 and the G923 for PlayStation are supported. If the program does not see them, move the PlayStation switch on the wheel to its other position.	Obsługiwane są G29 i G923 dla PlayStation. Jeśli program ich nie widzi, przestaw przełącznik PlayStation na kierownicy w drugie położenie.
+Other Thrustmaster rims are not supported yet, even those with lights.	Inne kierownice Thrustmaster nie są jeszcze obsługiwane, nawet te ze światłami.
+The device must speak SimHub's “Standard HID” protocol.	Urządzenie musi używać protokołu SimHub „Standard HID”.
+Plug the USB straight into the PC, without a hub, and restart SlipStream.	Podłącz USB bezpośrednio do komputera, bez huba, i uruchom ponownie SlipStream.
+No luck? Copy the report and send it to us on Discord: it shows what the program has found. There is no personal data in it.	Nie pomogło? Skopiuj raport i wyślij go nam na Discordzie: pokazuje, co program znalazł. Nie ma w nim danych osobowych.
+Copy the report	Skopiuj raport
+The picture shows the {0} as an example.	Na obrazku jako przykład widać {0}.
+Wheel lights step by step	Światła kierownicy krok po kroku
+Lights, under Devices, now has steps with pictures for your own wheel: what to plug in and where to click. Pit House and SimPro Manager can stay open, so active pedals keep working. One button lights up the whole row, and if the wheel stays dark, the program tells you what to check. Lights are experimental and may not work. They appear once you turn on the experimental features: Settings, Experimental.	Strona Światła w Urządzeniach ma teraz kroki z obrazkami dla twojej kierownicy: co podłączyć i gdzie kliknąć. Pit House i SimPro Manager mogą zostać otwarte, więc aktywne pedały dalej działają. Jeden przycisk zapala cały rząd, a jeśli kierownica nadal jest ciemna, program powie, co sprawdzić. Światła są eksperymentalne i mogą nie działać. Pojawią się, gdy włączysz funkcje eksperymentalne: Ustawienia, część „Eksperymentalne”.
 ES	ES
 Not yet tested on a real wheel.	Jeszcze nie sprawdzono na prawdziwej kierownicy.
 Wheel on the Moza base	Kierownica na bazie Moza
 Another	Inna
-With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. Close Pit House first. The colours are the ones you set there.	W trybie „Auto” SlipStream pyta bazę, jaka kierownica jest na niej. Jeśli wybierasz ręcznie, wybierz właściwą: polecenia dla innej kierownicy mogą zawiesić bazę do czasu jej ponownego uruchomienia. Najpierw zamknij Pit House. Kolory są takie, jakie tam ustawiono.
+With Auto, SlipStream asks the base which wheel it has. If you choose by hand, choose the right one: commands for another wheel can hang the base until you restart it. While Pit House is open, it has the lights. The colours are the ones you set there.	W trybie „Auto” SlipStream pyta bazę, jaka kierownica jest na niej. Jeśli wybierasz ręcznie, wybierz właściwą: polecenia dla innej kierownicy mogą zawiesić bazę do czasu jej ponownego uruchomienia. Gdy Pit House jest otwarty, to on steruje światłami. Kolory są takie, jakie tam ustawiono.
 Rev lights on the Moza wheel	Diody obrotów na kierownicy Moza
-Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. For Asetek, close RaceHub. Simagic wheels light up through the Alpha base with the colours set in SimPro Manager, but close the program itself. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Obsługiwane: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 i G923 dla PlayStation, Thrustmaster 488 Challenge oraz urządzenia własnej roboty z protokołem USB SimHuba. Niczego z tego nie sprawdzono jeszcze na prawdziwych kierownicach. Simucube wymaga włączonego Simucube Tuner, diody zapalą się po około 20 sekundach. Przy Asetek zamknij RaceHub. Kierownice Simagic świecą przez bazę Alpha w kolorach ustawionych w SimPro Manager, ale sam program trzeba zamknąć. Conspit nie jest jeszcze obsługiwany. Model rozpoznaje się sam w przypadku Fanatec, Simucube, Asetek, Logitech, Simagic na bazie Alpha EVO i większości kierownic Moza. Jeśli nie ma jeszcze rysunku twojej kierownicy, zamiast niego widać rząd diod.
+Supported: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 and G923 for PlayStation, Thrustmaster 488 Challenge and self-made devices with SimHub's USB protocol. None of it has been tested on real wheels yet. Simucube needs Simucube Tuner running, the lights come on after about 20 seconds. While the wheel's own program is open (Pit House, SimPro Manager, RaceHub, FanaLab), it has the lights. Simagic wheels light up through the Alpha base. Conspit is not supported yet. The model is recognised by itself with Fanatec, Simucube, Asetek, Logitech, Simagic on an Alpha EVO base and most Moza wheels. If there is no drawing of your wheel yet, you see a row of lights instead.	Obsługiwane: Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech G29 i G923 dla PlayStation, Thrustmaster 488 Challenge oraz urządzenia własnej roboty z protokołem USB SimHuba. Niczego z tego nie sprawdzono jeszcze na prawdziwych kierownicach. Simucube wymaga włączonego Simucube Tuner, diody zapalą się po około 20 sekundach. Gdy program kierownicy jest otwarty (Pit House, SimPro Manager, RaceHub, FanaLab), to on steruje światłami. Kierownice Simagic świecą przez bazę Alpha. Conspit nie jest jeszcze obsługiwany. Model rozpoznaje się sam w przypadku Fanatec, Simucube, Asetek, Logitech, Simagic na bazie Alpha EVO i większości kierownic Moza. Jeśli nie ma jeszcze rysunku twojej kierownicy, zamiast niego widać rząd diod.
 This wheel keeps its own colours, they cannot be changed from here.	Ta kierownica sama przechowuje swoje kolory, stąd nie można ich zmienić.
 Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge and self-made devices. None of it has been tested on real wheels yet: if something lights up wrong, write to us. Turn it on in the Lights tab, which is part of the experimental features. The picture shows your own wheel, most models are recognised by themselves.	Fanatec, Moza, Simucube, Simagic, Asetek Forte Formula Pro, Logitech, Thrustmaster 488 Challenge i urządzenia własnej roboty. Niczego z tego nie sprawdzono jeszcze na prawdziwych kierownicach: jeśli coś świeci źle, napisz do nas. Włączysz to w zakładce „Światła”, która należy do funkcji eksperymentalnych. Obrazek pokazuje twoją kierownicę, większość modeli rozpoznaje się sama.
 Setups	Setupy
@@ -1266,7 +1297,6 @@ The right one is loaded: {0}	Wczytany jest właściwy: {0}
 {0} fits, but {1} is loaded	Pasuje {0}, a wczytany jest {1}
 Which setup to load	Który setup wczytać
 Put your setups on the Setups tab and mark them: qualifying, race or long race, dry or rain. In the garage SlipStream shows the right one and warns you if another is in the car. You press the load button in the garage yourself.	Dodaj setupy na karcie Setupy i oznacz je: kwalifikacje, wyścig lub długi wyścig, sucho lub deszcz. W garażu SlipStream pokaże właściwy i ostrzeże, gdy w aucie jest inny. Przycisk wczytania w garażu naciskasz samodzielnie.
-Go back to version {0}	Wróć do wersji {0}
 For when the new version works badly. SlipStream downloads the older one and restarts right away. A copy of your settings is kept, and the version you left is not offered again until you press “Check for updates”.	Gdy nowa wersja działa źle. SlipStream pobierze starszą i od razu uruchomi się ponownie. Kopia ustawień zostanie zachowana, a porzucona wersja nie będzie proponowana, dopóki sam nie sprawdzisz aktualizacji.
 SlipStream {0} failed to start twice. Go back to the previous version?	SlipStream {0} dwa razy nie zdołał się uruchomić. Wrócić do poprzedniej wersji?
 You can go back to an earlier version	Możesz wrócić do wcześniejszej wersji
@@ -1315,10 +1345,9 @@ A radio where every station plays	Radio, w którym każda stacja gra
 The station list opens right on the radio. Pick a country, a language and a genre, and mark what you like with the heart. SlipStream checks every station first, so the list has only those that play. AAC and HLS stations that used to be silent can be heard now too.	Lista stacji otwiera się wprost na radiu. Wybierz kraj, język i gatunek, a ulubione oznacz sercem. SlipStream najpierw sprawdza każdą stację, więc na liście są tylko te, które grają. Stacje AAC i HLS, które wcześniej milczały, teraz też słychać.
 Drag the chips to change the column order. A click turns a column on or off. The screen beside them changes at once.	Przeciągaj etykiety, aby zmienić kolejność kolumn. Kliknięcie włącza lub wyłącza kolumnę. Ekran obok zmienia się od razu.
 Not finished yet: they may be wrong or not work at all.	Jeszcze nieskończone: mogą się mylić albo wcale nie działać.
-Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off.	Najedź na nazwę, a jej widżet podświetli się na ekranie. Kliknij, aby otworzyć ustawienia. Przełącznik włącza i wyłącza widżet.
+Point at a name and its widget lights up on the screen. Click it to open the settings. The switch turns the widget on and off. What is off waits in the last row.	Najedź na nazwę, a jej widżet podświetli się na ekranie. Kliknij, aby otworzyć ustawienia. Przełącznik włącza i wyłącza widżet. Wyłączone są pod ostatnim wierszem.
 Your screen	Twój ekran
 This is how the widgets stand in the game. Click one right here: it comes closer and its settings appear beside it.	Tak widżety stoją w grze. Kliknij któryś tutaj: przybliży się, a obok pojawią się jego ustawienia.
-{0} of {1} on	{0} z {1} włączone
 They add the Tyres and Safety Rating widgets, the corner speed in Inputs and four tabs: Dash (phone or tablet), Lights (the wheel's LEDs), Voice (spotter and engineer) and Setups.	Dodają widżety Opony i Safety Rating, prędkość w zakręcie w Pedałach oraz cztery karty: Dash (telefon lub tablet), Światła (diody kierownicy), Głos (spotter i inżynier) i Setupy.
 Drag the widgets right on the screen	Przeciągaj widżety prosto na ekranie
 Window	Okno
@@ -1330,7 +1359,6 @@ Paints folder	Folder malowań
 Address for the phone	Adres dla telefonu
 How to connect	Jak się połączyć
 Wheel lights	Światła kierownicy
-You	Ty
 Car on your left	Auto po lewej
 What is the gap behind?	Jaka różnica z tyłu?
 Two point five	Dwa i pół
@@ -1340,7 +1368,7 @@ A new settings window	Nowe okno ustawień
 The menu is the title now: click a word and its page slides in. The screen shows all your widgets at once: click one and the camera flies up to it. Everything moves smoothly, and nothing extra runs while the window is closed.	Menu jest teraz tytułem: kliknij słowo, a jego strona płynnie wjedzie. Ekran pokazuje wszystkie twoje widżety naraz: kliknij któryś, a kamera do niego podleci. Wszystko porusza się płynnie, a przy zamkniętym oknie nic zbędnego nie działa.
 Like a car livery in iRacing: patterns, colours, pictures, shapes and a brush, while names and times are filled in live. You can paint in Photoshop too and share the result as a file. Look for “Your own leaderboards” on the Standings and Relative pages.	Jak malowanie w iRacing: wzory, kolory, obrazy, kształty i pędzel, a nazwiska i czasy uzupełniają się na żywo. Możesz też malować w Photoshopie i udostępnić wynik jako plik. Szukaj „Własne tabele” na stronach tabeli i Relative.
 Standings and Relative can now have big positions with your own row highlighted, a glass panel, or bars that show how close each car is. Choose one under the screen on the page of the widget.	Klasyfikacja i relative mogą teraz mieć duże pozycje z wyróżnionym twoim wierszem, szklany panel albo paski pokazujące, jak blisko jest każde auto. Wybierz pod ekranem na stronie widżetu.
-Turn on the switch here and the Voice tab appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Włącz przełącznik tutaj, a w menu pojawi się karta „Głos”. Dla inżyniera pobierz tam raz rozpoznawanie mowy (160 MB) i ustaw przycisk radia.
+Turn on the switch here and Spotter appears in the menu. For the engineer, download speech recognition there once (160 MB) and set the radio button.	Włącz przełącznik tutaj, a w menu pojawi się „Spotter”. Dla inżyniera pobierz tam raz rozpoznawanie mowy (160 MB) i ustaw przycisk radia.
 Settings has buttons for up to three earlier versions. SlipStream downloads the one you pick and restarts, and a copy of your settings is kept.	W Ustawieniach są przyciski dla maksymalnie trzech wcześniejszych wersji. SlipStream pobierze wybraną i uruchomi się ponownie, a kopia ustawień zostanie zachowana.
 The whole program, also in German, French, Spanish, Italian, Portuguese, Dutch, Polish, Romanian, Chinese and Japanese. Pick yours in Appearance.	Cały program także po niemiecku, francusku, hiszpańsku, włosku, portugalsku, niderlandzku, polsku, rumuńsku, chińsku i japońsku. Język wybierzesz w Wyglądzie.
 Subscription	W subskrypcji
@@ -1394,13 +1422,13 @@ To the car ahead of you and the one behind you on the road.	Do auta przed tobą 
 Show cars that vanished	Pokazuj auta, które zniknęły
 A pale ring with ~ means “roughly here”: the place is worked out from the car's pace. After a little more than a lap without a sign of life it goes away.	Blady pierścień ze znakiem ~ znaczy „mniej więcej tutaj”: miejsce jest wyliczone z tempa auta. Po nieco więcej niż okrążeniu bez oznak życia znika.
 Mark cars that have stopped	Wyróżniaj stojące auta
-iRacing does not give programs the outline of a track. SlipStream learns it on your first lap and shows the cars on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars.	iRacing nie podaje programom zarysu toru. SlipStream uczy się go na twoim pierwszym okrążeniu, a do tego czasu pokazuje auta na pierścieniu. Jeśli auta często znikają, ustaw w iRacing Max Cars na 63: gra przesyła programom tylko tyle aut.
+Most tracks are drawn from the first second. A track SlipStream has no outline for is learned on your first lap, and the cars are shown on a ring until then. If cars vanish often, set Max Cars to 63 in iRacing: the game sends programs only that many cars. Track outlines: © OpenStreetMap contributors, ODbL.	Większość torów jest narysowana od pierwszej sekundy. Jeśli zarysu brakuje, SlipStream uczy się go na twoim pierwszym okrążeniu, a do tego czasu pokazuje auta na pierścieniu. Jeśli auta często znikają, ustaw w iRacing Max Cars na 63: gra przesyła programom tylko tyle aut. Zarysy torów: © autorzy OpenStreetMap, ODbL.
 Learn this track again	Naucz się tego toru od nowa
 Edge of the track	Krawędź toru
 Pedals of your best lap	Pedały z najlepszego okrążenia
 Pale lines in the trace: how you used the throttle and the brake at this same spot on your best clean lap. They appear after the first full lap on this track in this car. Experimental.	Blade linie na wykresie: jak używałeś gazu i hamulca w tym samym miejscu na swoim najlepszym czystym okrążeniu. Pojawią się po pierwszym pełnym okrążeniu na tym torze tym autem. Funkcja eksperymentalna.
 A map that also shows vanished cars	Mapa, która pokazuje też auta, które zniknęły
-Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. SlipStream learns the outline of the track on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Wszystkie samochody płynnie suną po torze, numery nigdy się nie zasłaniają, widać też flagi i samochody w boksach. Gdy iRacing przestaje przesyłać auto, jedzie ono dalej jako blady pierścień ze znakiem ~ mniej więcej tam, gdzie wynika z jego tempa. Sąsiedzi mają podaną różnicę w sekundach, a stojące auta są obwiedzione. SlipStream uczy się zarysu toru na twoim pierwszym okrążeniu. To funkcja eksperymentalna: włącz przełącznik tutaj, a potem widżet „Mapa” na dole listy.
+Every car glides along the track, the numbers never cover each other, and flags and cars in the pits are shown. When iRacing stops sending a car, it drives on as a pale ring with ~ roughly where its pace puts it. The cars next to you carry the gap in seconds, stopped cars are ringed. Most iRacing tracks are drawn from the first second, the rest are learned on your first lap. It is experimental: turn on the switch here, then the Map widget at the bottom of the list.	Wszystkie samochody płynnie suną po torze, numery nigdy się nie zasłaniają, widać też flagi i samochody w boksach. Gdy iRacing przestaje przesyłać auto, jedzie ono dalej jako blady pierścień ze znakiem ~ mniej więcej tam, gdzie wynika z jego tempa. Sąsiedzi mają podaną różnicę w sekundach, a stojące auta są obwiedzione. Większość torów iRacing jest narysowana od pierwszej sekundy, reszty SlipStream uczy się na twoim pierwszym okrążeniu. To funkcja eksperymentalna: włącz przełącznik tutaj, a potem widżet „Mapa” na dole listy.
 Your best lap's pedals in Inputs	Pedały z najlepszego okrążenia w widżecie Pedały
 Pale lines show how you used the throttle and the brake at this same spot on your best clean lap. You see at once where you now brake earlier. It is experimental: turn on the switch here, then “Pedals of your best lap” in the Inputs settings.	Blade linie pokazują, jak używałeś gazu i hamulca w tym samym miejscu na swoim najlepszym czystym okrążeniu. Od razu widać, gdzie teraz hamujesz wcześniej. To funkcja eksperymentalna: włącz przełącznik tutaj, a potem „Pedały z najlepszego okrążenia” w ustawieniach widżetu Pedały.
 Stint	Stint
@@ -1414,30 +1442,24 @@ The average of your latest clean laps, two to five of them. Shows whether you ke
 Big number	Duża liczba
 Whole lap	Całe okrążenie
 This sector	Ten sektor
-The other one goes to the right.	Druga stanie po prawej.
-Waiting for a clean lap	Czekam na czyste okrążenie
 Waiting for clean sectors	Czekam na czyste sektory
 Waiting for clean laps: {0} of {1}	Czekam na czyste okrążenia: {0} z {1}
 Counting starts at the line	Liczenie zacznie się od linii
 Pits: back on the next lap	Boksy: wznowienie na następnym okrążeniu
 Caution: back on the next lap	Neutralizacja: wznowienie na następnym okrążeniu
-Switching while driving	Przełączanie w czasie jazdy
 Wheel button: what to compare with	Przycisk na kierownicy: z czym porównywać
 Wheel button: lap or sector	Przycisk na kierownicy: okrążenie czy sektor
 Delta: what to compare with	Delta: z czym porównywać
 Delta: lap or sector	Delta: okrążenie czy sektor
-Time only	Tylko czas
-A bar like in iRacing: green to the right when you are faster, red to the left when slower. Or just one number with a plus or a minus.	Pasek jak w iRacing: zielony w prawo, gdy jedziesz szybciej, czerwony w lewo, gdy wolniej. Albo sama liczba z plusem lub minusem.
 Waiting for a lap	Czekam na okrążenie
 Pits	Boksy
 Caution	Neutralizacja
 SlipStream takes the time itself, from the place of the car on the lap. It can differ a little from the official one. A lap with an off-track, an incident or the pit lane does not become a record. There is one record for dry and wet: in the rain, compare with the stint. A lap through the pits or under a full-course caution is not compared.	SlipStream mierzy czas sam, na podstawie miejsca auta na okrążeniu. Może się trochę różnić od oficjalnego. Okrążenie z wyjazdem poza tor, incydentem lub aleją serwisową nie zostaje rekordem. Rekord jest jeden na sucho i mokro: w deszczu porównuj ze stintem. Okrążenie przez boksy lub podczas neutralizacji nie jest porównywane.
-A bar like in iRacing, or just one number with a plus or a minus. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	Pasek jak w iRacing albo sama liczba z plusem lub minusem. Porównuj z rekordem, najlepszym okrążeniem sesji lub stintu, ostatnim okrążeniem, swoim średnim tempem albo okrążeniem optymalnym i dziel okrążenie na tyle sektorów, ile chcesz: od 2 do 12. Przełączaj w czasie jazdy klawiszem lub przyciskiem na kierownicy. Pociągnij za krawędź, a widżet ułoży się na nowo do rozmiaru. Dopóki nie ma okrążenia do porównania, widżet o tym mówi. To funkcja eksperymentalna: włącz przełącznik tutaj, a potem widżet „Delta” na dole listy.
+A bar like in iRacing, the number and the panel with the sectors stand apart: drag each one where you like, stretch it and switch off what you do not need. Compare with your record, the best lap of the session or the stint, the last lap, your average pace or the optimal lap, and split the lap into as many sectors as you like, from 2 to 12. Switch while driving with a key or a wheel button. Pull it by an edge and it rearranges itself to fit the size. While there is no lap to compare with, the widget says so. It is experimental: turn on the switch here, then the Delta widget at the bottom of the list.	Pasek jak w iRacing, liczba i panel z sektorami stoją osobno: ustaw każdy, gdzie chcesz, rozciągnij go i wyłącz to, czego nie potrzebujesz. Porównuj z rekordem, najlepszym okrążeniem sesji lub stintu, ostatnim okrążeniem, swoim średnim tempem albo okrążeniem optymalnym i dziel okrążenie na tyle sektorów, ile chcesz: od 2 do 12. Przełączaj w czasie jazdy klawiszem lub przyciskiem na kierownicy. Pociągnij za krawędź, a widżet ułoży się na nowo do rozmiaru. Dopóki nie ma okrążenia do porównania, widżet o tym mówi. To funkcja eksperymentalna: włącz przełącznik tutaj, a potem widżet „Delta” na dole listy.
 Upright bars	Słupki
 List	Lista
 Upright bars stand side by side: green upwards when you are faster, red downwards when slower. The list goes from top to bottom.	Słupki stoją obok siebie: zielony w górę, gdy jedziesz szybciej, czerwony w dół, gdy wolniej. Lista idzie z góry na dół.
 Size to fit the content	Dopasuj do zawartości
-Pull the widget by an edge or a corner: the bar, the number and the sectors rearrange themselves to fit the new size. When there is little room, the less important things are left out first.	Pociągnij widżet za krawędź lub róg: pasek, liczba i sektory ułożą się na nowo do rozmiaru. Gdy miejsca jest mało, najpierw znika to, co mniej ważne.
 The flame is back	Płomień wraca
 The streak is simple again: a flame and your days in a row, no car. The flame grows as the streak gets longer. Days and freezes count as before.	Seria znów jest prosta: płomień i dni z rzędu, bez auta. Płomień rośnie razem z serią. Dni i jokery liczą się jak dotąd.
 Soft lights	Miękkie światło
@@ -1485,8 +1507,7 @@ Start and display	Uruchamianie i wyświetlanie
 Save the overlay colours under a name	Zapisz kolory nakładek pod nazwą
 Use the common ones	Przywróć wspólne
 Move over the game shows the widgets on your desktop, and you can drag them. Hide all takes them away at once.	„Przesuwaj nad grą” pokazuje widżety na pulpicie i można je przeciągać. „Ukryj wszystko” od razu je chowa.
-This is your screen. Drag the widgets, pull a corner to resize. The names under the screen turn them on and off.	To twój ekran. Przeciągaj widżety, róg zmienia rozmiar. Nazwy pod ekranem włączają je i wyłączają.
-Widgets: Tyres, Delta, Map, Safety Rating. Tabs: Dash, Lights, Voice, Setups. Also the corner speed in Inputs.	Widżety: Opony, Delta, Mapa, Safety Rating. Karty: Dash, Światła, Głos, Setupy. Oraz prędkość w zakręcie w Pedałach.
+This is your screen. Drag the widgets, pull a corner to resize. Click the name of a widget to turn it on or off.	To twój ekran. Przeciągaj widżety, róg zmienia rozmiar. Kliknij nazwę widżetu, aby go włączyć lub wyłączyć.
 Click a name to turn the widget on or off. Drag it on the screen to move it.	Kliknij nazwę, aby włączyć lub wyłączyć widżet. Na ekranie przesuwaj go myszą.
 Colours of this window	Kolory tego okna
 Colours of the overlays	Kolory nakładek
@@ -1495,3 +1516,189 @@ Flags	Flagi
 The flag in a corner of the map, a yellow stretch before a stopped car, and a flag next to the number when it is shown to one car.	Flaga w rogu mapy, żółty odcinek przed stojącym samochodem i flaga obok numeru, gdy pokazano ją jednemu samochodowi.
 Text in the dot	Napis w kropce
 sec	s
+Sector panel	Panel sektorów
+The bar, the number and the panel stand apart: drag, stretch and switch off each one by itself.	Pasek, liczba i panel stoją osobno: każdy z nich można osobno przesunąć, rozciągnąć i wyłączyć.
+Size of the bar	Rozmiar paska
+Size of the number	Rozmiar liczby
+Size of the panel	Rozmiar panelu
+Delta: bar	Delta: pasek
+Delta: number	Delta: liczba
+Delta: sectors	Delta: sektory
+Like in iRacing: green to the right when you are faster, red to the left when slower.	Jak w iRacing: zielony w prawo, gdy jedziesz szybciej, czerwony w lewo, gdy wolniej.
+The other one is on the panel.	Druga jest na panelu.
+Pull the bar, the number or the panel by an edge or a corner and it rearranges itself to fit the new size. When there is little room, the less important things on the panel are left out first.	Pociągnij pasek, liczbę lub panel za krawędź albo róg, a ułoży się od nowa do nowego rozmiaru. Gdy brakuje miejsca, z panelu najpierw znika to, co mniej ważne.
+The number	Liczba
+Pedals 1 to 1 in Inputs	Pedały 1 do 1 w Inputs
+A pedal on the floor is now always 100% in the trace. Before, SlipStream showed what the car got, and in some cars that was less than your foot gave. The green of the throttle is brighter too.	Pedał wciśnięty do końca to teraz zawsze 100% na wykresie. Wcześniej SlipStream pokazywał to, co dostał samochód, a w niektórych autach to mniej, niż wciska stopa. Zieleń gazu jest też jaśniejsza.
+from the start line	od linii startu
+Lap with an off	Okrążenie z wyjazdem
+Best lap of iRacing	Najlepsze okrążenie iRacing
+The dash of your own car	Deska rozdzielcza twojego auta
+On a phone or tablet there are now two choices: our dash, or the one in the car you are driving. It is picked automatically. 68 dashes are drawn: GT3, GT4, GTP, LMP, open wheel, NASCAR, oval and dirt. Where we have no exact one yet, the closest is shown.	Na telefonie lub tablecie są teraz tylko dwie opcje: nasza deska rozdzielcza albo ta z auta, którym jedziesz. Wybierana jest automatycznie. Narysowano 68 desek: GT3, GT4, GTP, LMP, formuły, NASCAR, owal i dirt. Gdy nie mamy jeszcze dokładnej, pokazujemy najbliższą.
+Go back	Wróć
+Tabs	Karty
+Other games	Inne gry
+In LMU, switch on Enable Plugins in the game settings and restart it.	W LMU włącz Enable Plugins w ustawieniach gry i uruchom ją ponownie.
+Radio hotkeys	Skróty radia
+Delta hotkeys	Skróty delty
+Dash buttons on the wheel	Przyciski na kierownicy do dasha
+You can change it in Settings, Main.	Zmienisz to w Ustawienia, Główne.
+Settings in order	Ustawienia uporządkowane
+The Settings tab now has five parts: Main, Appearance, Hotkeys, Experimental and More settings. Nothing is gone and your choices are kept.	Karta „Ustawienia” ma teraz pięć części: Główne, Wygląd, Skróty, Eksperymentalne i Więcej ustawień. Nic nie zniknęło, a twoje wybory zostały.
+Your streak is in the flame	Twoja seria jest przy płomieniu
+The flame and your days in a row always stand at the top of the window. Click it to open the streak page.	Płomień i dni z rzędu są zawsze u góry okna. Kliknij go, aby otworzyć stronę serii.
+Found where you look for it	Tam, gdzie tego szukasz
+Inputs: Pedals of your best lap moved to Readouts.	Pedały: „Pedały z najlepszego okrążenia” są teraz w części „Wskaźniki”.
+Delta: Compare with moved to Main, the hotkeys have a part of their own.	Delta: „Porównuj z” jest teraz w części „Główne”, a skróty mają własną część.
+The back button of the mouse returns to the part of the settings you came from.	Przycisk wstecz na myszy wraca do tej części ustawień, z której przyszedłeś.
+Ask in English in your own words, for example:	Pytaj po angielsku własnymi słowami, na przykład:
+Question language	Język pytań
+Tells you himself when fuel is short and it is time to box	Sam powie, gdy brakuje paliwa i czas zjechać do boksu
+The voice “{0}” has no words for: {1}	Głos „{0}” nie ma słów na tematy: {1}
+gaps	odstępy
+fuel	paliwo
+when to box	kiedy do boksu
+position, laps and times	pozycja, okrążenia i czasy
+numbers	liczby
+short replies	krótkie odpowiedzi
+The engineer cannot answer: no voice is chosen	Inżynier nie może odpowiedzieć: nie wybrano głosu
+The engineer cannot hear you: speech recognition is not downloaded	Inżynier cię nie słyszy: rozpoznawanie mowy nie jest pobrane
+The engineer cannot hear you: speech recognition did not start	Inżynier cię nie słyszy: rozpoznawanie mowy nie uruchomiło się
+You cannot ask the engineer: no radio button is set	Nie można zapytać inżyniera: nie ustawiono przycisku radia
+One second, speech recognition is still starting	Chwila, rozpoznawanie mowy jeszcze się uruchamia
+Hold the button while you talk	Trzymaj przycisk, gdy mówisz
+Did not catch that, say it again	Nie zrozumiałem, powtórz
+The engineer’s voice has no words for this	Głos inżyniera nie ma na to słów
+SlipStream, Spotter, the Engineer page	SlipStream, Spotter, strona Inżynier
+Box now, no fuel for another lap	Zjedź teraz, paliwa nie starczy na kolejne okrążenie
+Box next lap	Zjedź na następnym okrążeniu
+Save fuel, it falls just short of the finish	Oszczędzaj paliwo, do mety trochę brakuje
+Fuel is short, box soon	Brakuje paliwa, wkrótce do boksu
+The engineer answers and warns you himself	Inżynier odpowiada i sam ostrzega
+Ask in your own words, in English or Russian: the gap behind, what lap to box, am I catching him. When fuel is short he tells you himself: three laps before, one lap before and right at the pit entry. The Engineer page in Spotter shows step by step what he needs to answer.	Pytaj własnymi słowami, po angielsku lub rosyjsku: jaki odstęp z tyłu, na którym okrążeniu do boksu, czy go doganiam. Gdy brakuje paliwa, powie to sam: trzy okrążenia wcześniej, okrążenie wcześniej i tuż przed wjazdem. Strona Inżynier w Spotterze pokazuje krok po kroku, czego potrzebuje, żeby odpowiadać.
+Community	Społeczność
+My things	Moje
+From others	Od innych
+Overlay	Nakładka
+Leaderboard	Tabela
+My screen now	Mój ekran teraz
+My colours now	Moje kolory teraz
+{0} by {1}	{0}, autor: {1}
+Share it	Udostępnij
+Use it	Użyj
+How to share	Jak udostępnić
+Pick a card and save it as a file.	Wybierz kartę i zapisz ją do pliku.
+Send the file to a friend or post it in our Discord.	Wyślij plik znajomemu albo wrzuć go na nasz Discord.
+They drop the file on this tab, see the picture and use it.	Znajomy przeciąga plik na tę kartę, widzi obraz i go używa.
+Your chat channels and wheel buttons are never put into the file.	Kanały twojego czatu i przyciski kierownicy nigdy nie trafiają do pliku.
+A file from a friend	Plik od znajomego
+Find files in our Discord	Znajdź pliki na naszym Discordzie
+Only places, colours, pictures and the setup are taken from a file. It cannot run a program, and your own profiles stay as they are.	Z pliku brane są tylko położenia, kolory, obrazy i setup. Nie uruchomi on żadnego programu, a twoje profile zostaną bez zmian.
+Drop a friend’s file here	Przeciągnij tu plik od znajomego
+You see what it looks like first, and use it only if you like it.	Najpierw zobaczysz, jak to wygląda. Użyjesz tylko, jeśli ci się spodoba.
+Let go of the file here	Upuść plik tutaj
+SlipStream community files	Pliki społeczności SlipStream
+Title	Tytuł
+Your nickname	Twój nick
+A few words, if you like	Kilka słów, jeśli chcesz
+I made this setup myself. Bought setups and those of others must not be shared.	To mój własny setup. Nie wolno udostępniać setupów kupionych ani cudzych.
+Save the file	Zapisz plik
+The file is ready	Plik jest gotowy
+You can send {0} to a friend or post it in our Discord.	Możesz wysłać {0} znajomemu albo wrzucić na nasz Discord.
+Show in folder	Pokaż w folderze
+Open Discord	Otwórz Discord
+Could not save the file	Nie udało się zapisać pliku
+This file cannot be used	Ten plik się nie nadaje
+SlipStream needs a .slipshare or .leaderboard file. This one is damaged or is something else.	SlipStream potrzebuje pliku .slipshare lub .leaderboard. Ten jest uszkodzony albo to coś innego.
+It is too large for a SlipStream file.	Jest za duży jak na plik SlipStream.
+It was made in a newer version. Update SlipStream and try again.	Powstał w nowszej wersji. Zaktualizuj SlipStream i spróbuj ponownie.
+This is a full copy of the settings of a PC. You can bring back your own copy on the Profiles tab.	To pełna kopia ustawień czyjegoś komputera. Własną kopię przywrócisz na karcie Profile.
+Windows did not allow reading it.	Windows nie pozwolił go odczytać.
+Which colours do you want?	Które kolory wybierasz?
+You get a new profile. Your own profiles and colours are kept.	Powstanie nowy profil. Twoje profile i kolory zostaną zachowane.
+The author’s	Autora
+Where do you want it?	Gdzie to ustawić?
+In both	W obu
+Done, it is the profile “{0}”.	Gotowe, to profil „{0}”.
+Done, the colours “{0}” are in Settings, Appearance too.	Gotowe, kolory „{0}” są też w Ustawieniach, część Wygląd.
+Done, the leaderboard “{0}” is in place.	Gotowe, tabela „{0}” jest ustawiona.
+Done. Load it in iRacing: {0}.	Gotowe. Wczytaj go w iRacing: {0}.
+Could not put it in place	Nie udało się tego ustawić
+Remove “{0}” from the list?	Usunąć „{0}” z listy?
+What you already use stays.	To, czego już używasz, zostanie.
+Community: share your overlay	Społeczność: podziel się nakładką
+A new tab. Overlays, leaderboards and colours of other drivers stand in a feed, one button puts them on your screen. Yours is published just as easily. Nothing to download, and the server takes only what SlipStream itself makes. Setups can be shared as a file.	Nowa karta. Nakładki, tabele wyników i kolory innych kierowców są na jednej liście, jeden przycisk ustawia je u ciebie. Swoje publikujesz równie łatwo. Nic nie trzeba pobierać, a serwer przyjmuje tylko to, co tworzy sam SlipStream. Setupy można udostępnić jako plik.
+Without a voice he stays silent. Add your own on the page “Sound and voices”.	Bez głosu milczy. Własny dodasz na stronie „Dźwięk i głosy”.
+Download a ready voice, {0} MB	Pobierz gotowy głos, {0} MB
+Download failed, try again	Nie udało się pobrać, spróbuj ponownie
+This voice is generated. Heard a mistake or a bad phrase? Write to us on Discord and we will fix it.	Ten głos jest wygenerowany. Słyszysz błąd albo nieudane zdanie? Napisz do nas na Discordzie, poprawimy.
+Last phrase: {0}	Ostatnie zdanie: {0}
+Ready voices for the spotter and the engineer	Gotowe głosy spottera i inżyniera
+Do not want to record your own? Press Download a ready voice in Spotter: you get a spotter and an engineer, two different voices, in Russian and English for now. Common phrases come in several versions. The voices are generated, so if you hear a mistake, write to us on Discord. Packs recorded by people work as before.	Nie chcesz nagrywać własnego? W Spotterze naciśnij „Pobierz gotowy głos”: dostaniesz spottera i inżyniera, dwa różne głosy na razie po rosyjsku i angielsku. Częste zdania mają kilka wersji. Głosy są wygenerowane, więc jeśli usłyszysz błąd, napisz do nas na Discordzie. Paczki nagrane przez ludzi działają jak dawniej.
+Devices	Urządzenia
+Garage	Garaż
+{0} more	Jeszcze {0}
+Show fewer	Zwiń
+See it in the browser	Zobacz w przeglądarce
+A shorter menu	Krótsze menu
+Eight words in the menu instead of eleven. Dash and Lights are in Devices, Voice is now called Spotter, Setups and Paints are in Garage, Appearance is in Settings.	Osiem słów w menu zamiast jedenastu. Dash i Światła są w Urządzeniach, Głos nazywa się teraz Spotter, Setupy i Malowania są w Garażu, a Wygląd w Ustawieniach.
+Less in the way	Mniej zbędnych rzeczy
+Widgets that are off wait behind one line: in the list, in the profiles and among the links for OBS. The settings of Lights, Spotter, Setups and Paints appear once you switch them on.	Wyłączone widżety czekają za jedną linią: na liście, w profilach i wśród linków do OBS. Ustawienia Świateł, Spottera, Setupów i Malowań pojawiają się, gdy je włączysz.
+Says who is on your left and right, warns about crashes, flags and fuel.	Mówi, kto jest po lewej i po prawej, ostrzega o wypadkach, flagach i paliwie.
+Answers your questions aloud: gaps, fuel, which lap to box.	Odpowiada na głos na twoje pytania: odstępy, paliwo, na którym okrążeniu zjechać do boksu.
+Feed	Nowości
+Leaderboards	Tabele wyników
+Publish	Opublikuj
+Save as a file	Zapisz do pliku
+Published	Opublikowane
+Take down	Usuń
+Used by {0}	Używa: {0}
+Waiting for a check	Czeka na sprawdzenie
+Hidden after reports	Ukryte po zgłoszeniach
+Show more	Pokaż więcej
+Try again	Spróbuj ponownie
+Loading…	Ładowanie…
+No connection	Brak połączenia
+The server does not answer. Check your internet and try again.	Serwer nie odpowiada. Sprawdź internet i spróbuj ponownie.
+Nothing here yet	Na razie pusto
+Publish your overlay and be the first.	Opublikuj swoją nakładkę, będzie pierwsza.
+This has been taken down.	To zostało usunięte.
+Everybody will see this. Links are not allowed.	Zobaczą to wszyscy. Linki są niedozwolone.
+The drawing has pictures in it, so a person looks at it first.	W rysunku są obrazy, więc najpierw obejrzy go człowiek.
+Sending…	Wysyłanie…
+Published, everybody can see it now.	Opublikowano, teraz widzą to wszyscy.
+Sent. It appears in the feed after a check.	Wysłano. Pojawi się po sprawdzeniu.
+Not published	Nie opublikowano
+The server did not accept it. Update SlipStream and try again.	Serwer tego nie przyjął. Zaktualizuj SlipStream i spróbuj ponownie.
+Links are not allowed in the title, the nickname and the texts.	Linki są niedozwolone w tytule, nicku i napisach.
+Exactly the same is published already.	Dokładnie to samo jest już opublikowane.
+That is enough for today. You can go on tomorrow.	Na dziś wystarczy. Jutro można dalej.
+This was removed from the feed before and cannot be published again.	To już kiedyś usunięto i nie można opublikować tego ponownie.
+You can no longer publish. Write to us in Discord.	Nie możesz już publikować. Napisz do nas na Discordzie.
+The pictures in the drawing are too large.	Obrazy w rysunku są za duże.
+Take “{0}” out of the feed?	Usunąć „{0}”?
+Whoever already uses it keeps it.	Kto już tego używa, ten to zachowa.
+Report	Zgłoś
+Report this?	Zgłosić to?
+After several reports it leaves the feed until it is checked.	Po kilku zgłoszeniach zniknie do czasu sprawdzenia.
+Thank you, we will look at it.	Dziękujemy, sprawdzimy.
+The spotter speaks	Spotter mówi
+The engineer answers	Inżynier odpowiada
+What to talk about	O czym mówi
+Hazards	Zagrożenia
+Your race	Twój wyścig
+The rest of the race	Reszta wyścigu
+The spotter on the screen	Spotter na ekranie
+The voice of the spotter	Głos spottera
+Click a phrase to hear it.	Kliknij zdanie, aby je usłyszeć.
+How to set it up	Jak go ustawić
+Try it	Próba
+Clear on your left	Lewa wolna
+Stopped car ahead	Z przodu stoi auto
+Ready voice	Gotowy głos
+Voices	Głosy
+Sound	Dźwięk
+experimental, may not work	eksperymentalne, może nie działać
+The spotter in clear order	Spotter bez zamieszania
+Spotter now has three pages: Spotter, Engineer, Sound and voices. The main things stand first, the engineer is set up in four steps, and what they say can be clicked and heard. No Spotter in the menu? Turn on the experimental features: Settings, Experimental.	Spotter ma teraz trzy strony: Spotter, Inżynier, Dźwięk i głosy. Najważniejsze jest na początku, inżyniera ustawisz w czterech krokach, a zdania można kliknąć i posłuchać. Nie ma Spottera w menu? Włącz funkcje eksperymentalne: Ustawienia, część „Eksperymentalne”.
+Final lap	Ostatnie okrążenie

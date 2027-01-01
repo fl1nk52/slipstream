@@ -110,13 +110,14 @@
   const sameC = (a, b) => String(a || '').toUpperCase() === String(b || '').toUpperCase();
   const wGet = (w, k) => w.Own && w.Own[k] ? w.Own[k] : S.Colors[SLOT[k]];
   function wSet(w, k, v) { const o = Object.assign({}, w.Own || {}); if (v == null || sameC(v, S.Colors[SLOT[k]])) delete o[k]; else o[k] = v; w.Own = Object.keys(o).length ? o : null; }
-  const TABS = ['widgets', 'profiles', 'look', 'paints', 'obs', 'behaviour'];
+  /* 3.0.1: eight words, of them these six without the experimental switch (talk and devices are experimental, the garage holds only paints) */
+  const TABS = ['widgets', 'profiles', 'obs', 'paints', 'community', 'behaviour'];
   const WPAGES = ['standings', 'relative', 'fuel', 'inputs', 'spotter', 'wind', 'pace', 'chat', 'radio', 'pit', 'p2p', 'stopped'];
   const FLAME = 'M8,1.5 C8.6,4 11.5,5.2 11.5,9 A3.5,3.5 0 0 1 4.5,9 C4.5,7.2 5.6,6.1 6.2,4.9 C6.4,6.1 7,6.8 7.6,6.8 C7.6,5 7,3.6 8,1.5 Z';
   const SNOW = 'M8,1.5 V14.5 M2.4,4.75 L13.6,11.25 M2.4,11.25 L13.6,4.75 M6,2.6 L8,4.4 L10,2.6 M6,13.4 L8,11.6 L10,13.4';
 
   function mount(host, hooks = {}) {
-    const B = window.SS_BASE || '', V = '?v=403';
+    const B = window.SS_BASE || '', V = '?v=405';
     const root = E('div', 'ssapp w3'); host.appendChild(root);
     const head = E('div', 'w3-head'), menu = E('div', 'w3-menu'), body = E('div', 'w3-body'), bar = E('div');
     root.append(head, menu, body);
@@ -362,8 +363,6 @@
         const keep = page; page = A;
         const t = group(null), fonts = ['Bahnschrift', 'Segoe UI', 'Roboto', 'Arial', 'Consolas'];
         t.appendChild(Row(L('g.font'), Segment(fonts, Math.max(0, fonts.indexOf(S.Font)), i => { S.Font = fonts[i]; }), L('lkd.font')));
-        const lw = E('div', 'sa-langs'); LANGS.forEach(([c, n]) => { const b = Btn(n, () => setLang(c), S.Language === c); lw.appendChild(b); });
-        t.appendChild(Row(L('g.language'), lw, L('pg.look')));
         page = Bh;
         const r = group(null);
         r.appendChild(Check(L('lk.icon'), () => S.ThemeIcon, v => S.ThemeIcon = v, L('lk.icond')));
@@ -422,13 +421,14 @@
         const m = E('div', 'w3-master'); m.append(E('span', null, L('obs.server')), sw(() => o.Enabled, v => { o.Enabled = v; fillPage(); })); page.appendChild(m);
         page.appendChild(E('div', 'w3-note', o.Enabled ? L('obs.running').replace('{0}', o.Port).replace('{1}', 0) : L('obs.off')));
         page.appendChild(E('div', 'w3-h2', L('obs.urls')));
-        const u = group(null);
-        WPAGES.forEach(k => {
+        const u = group(null), ofold = folds();
+        (ofold ? WPAGES.filter(k => S[k].Enabled).concat(unfolded.has('obs') ? offOnes() : []) : WPAGES).forEach(k => {
           const url = 'http://localhost:' + o.Port + '/w/' + k, sp = E('div', 'sa-wrap');
           const cp = Btn(L('obs.copy'), () => { navigator.clipboard && navigator.clipboard.writeText(url); o.Enabled = true; cp.textContent = '✓ ' + L('obs.copy'); });
           const op = Btn(L('obs.open')); op.disabled = !o.Enabled;
           sp.append(cp, op); u.appendChild(Row(L('w.' + k), sp));
         });
+        if (ofold) u.appendChild(moreLine('obs', 'w3-more small', fillPage));
         page = keep;
       },
       hotkeys() {
@@ -444,37 +444,84 @@
         c.appendChild(Row(L('close.row'), Segment([L('close.ask'), L('close.tray'), L('close.quit')], cl(S.CloseAction, 0, 2), i => S.CloseAction = i), L('close.help').replace('{0}', S.Hotkeys[2])));
       },
       behaviour() {
-        /* 2.10 SettingsPages.PageBehaviour: two halves */
-        const halves = E('div', 'w3-halves'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
-        const keep = page; page = A;
-        const st = group(L('bh.start'));
-        st.appendChild(Check(L('g.autostart'), () => S.AutoStart, v => S.AutoStart = v, L('bhd.autostart')));
-        st.appendChild(Check(L('g.incar'), () => S.OnlyWhenInCar, v => S.OnlyWhenInCar = v, L('bhd.incar')));
-        st.appendChild(Row(L('close.row'), Segment([L('close.ask'), L('close.tray'), L('close.quit')], cl(S.CloseAction, 0, 2), i => S.CloseAction = i), L('close.help').replace('{0}', S.Hotkeys[2])));
-        const pf = group(L('bh.perf'));
-        pf.appendChild(Row(L('g.refresh'), Number_(() => S.RefreshHz, v => S.RefreshHz = v, 2, 60, 1), L('bhd.refresh')));
-        pf.appendChild(Check(L('g.hw'), () => S.HardwareRendering, v => S.HardwareRendering = v, L('bhd.hw')));
-        const mg = group(L('mon.title')), sw_ = window.screen.width, sh = window.screen.height;
-        mg.appendChild(E('div', 'sa-val sa-txt', ru() ? `Один монитор ${sw_}×${sh}` : `One display ${sw_}×${sh}`));
-        mg.appendChild(Row(L('mon.redetect'), Btn(L('mon.redetect')))); mg.appendChild(note(L('mon.help')));
-        page = Bh;
-        const hk = group(L('hk.title'));
-        for (let i = 0; i < 3; i++) {
-          const b = Btn(S.Hotkeys[i] || '—'); b.classList.add('sa-hk');
-          b.onclick = () => { b.textContent = ru() ? 'Нажми сочетание…' : 'Press the keys…'; const f = e => { e.preventDefault(); if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return; removeEventListener('keydown', f, true); if (e.key === 'Escape') { b.textContent = S.Hotkeys[i]; return; } const k = [e.ctrlKey && 'Ctrl', e.shiftKey && 'Shift', e.altKey && 'Alt', e.key.length === 1 ? e.key.toUpperCase() : e.key].filter(Boolean).join('+'); S.Hotkeys[i] = k; b.textContent = k; }; addEventListener('keydown', f, true); };
-          hk.appendChild(Row(L('hk.a' + i), b));
+        /* 3.0.1 SettingsParts: Главное, Вид, Горячие клавиши, Эксперименты, Дополнительно */
+        const keep = page;
+        const part = (key, fill) => { const w = E('div', 'sa-card w3-part'); w.dataset.t = L(key); keep.appendChild(w); page = w; fill(); page = keep; };
+        const halves = (a, b) => { const h = E('div', 'w3-halves'), A = E('div'), Bh = E('div'); h.append(A, Bh); page.appendChild(h); const k = page; page = A; a(); page = Bh; b(); page = k; };
+        const hotkey = i => { const b = Btn(S.Hotkeys[i] || '—'); b.classList.add('sa-hk');
+          b.onclick = () => { b.textContent = ru() ? 'Нажми сочетание…' : 'Press the keys…'; const f = e => { e.preventDefault(); if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) return; removeEventListener('keydown', f, true); S.Hotkeys[i] = [e.ctrlKey && 'Ctrl', e.shiftKey && 'Shift', e.altKey && 'Alt', e.key.length === 1 ? e.key.toUpperCase() : e.key].filter(Boolean).join('+'); b.textContent = S.Hotkeys[i]; }; addEventListener('keydown', f, true); };
+          return b; };
+        part('one.main', () => halves(() => {
+          const g = group(null), sel = E('select', 'sa-sel');
+          LANGS.forEach(([c, n]) => { const o = E('option', null, n); o.value = c; if (c === S.Language) o.selected = true; sel.appendChild(o); });
+          sel.onchange = () => setLang(sel.value);
+          g.appendChild(Row(L('g.language'), sel));
+          const st = group(L('bh.start'));
+          st.appendChild(Check(L('g.autostart'), () => S.AutoStart, v => S.AutoStart = v, L('bhd.autostart')));
+          st.appendChild(Check(L('g.incar'), () => S.OnlyWhenInCar, v => S.OnlyWhenInCar = v, L('bhd.incar')));
+          st.appendChild(Row(L('close.row'), Segment([L('close.ask'), L('close.tray'), L('close.quit')], cl(S.CloseAction, 0, 2), i => S.CloseAction = i), L('close.help').replace('{0}', S.Hotkeys[2])));
+        }, () => {
+          const u = group(L('u.title')), t = E('span', 'sa-d');
+          u.appendChild(Row(L('u.version').replace('{0}', D.ver || ''), Btn(L('u.check'), () => { t.textContent = ru() ? 'У тебя последняя версия' : 'You have the latest version'; u.appendChild(t); })));
+          u.appendChild(Check(L('u.auto'), () => S.AutoUpdate, v => S.AutoUpdate = v, L('ud.auto')));
+          u.appendChild(Row(L('news.title'), Btn(L('bt.show'), () => say(ru() ? 'В программе откроется окно «Что нового»' : 'In the app the What\'s new window opens'))));
+        }));
+        part('tab.look', () => P.look());
+        part('hk.title', () => halves(() => {
+          const g = group('SlipStream');
+          for (let i = 0; i < 3; i++) g.appendChild(Row(L('hk.a' + i), hotkey(i), L('hk.help')));
+          g.appendChild(Row(L('hk.reset'), Btn(L('bt.reset'), () => { S.Hotkeys = ['Ctrl+Shift+L', 'Ctrl+Shift+H', 'Ctrl+Shift+S']; fillPage(); })));
+        }, () => {
+          const g = group(L('tab.widgets'));
+          const r = Row(L('hk.radio'), svg('M6,3 L11,8 L6,13', 'chev')); r.classList.add('sa-nav'); r.onclick = () => go('radio'); g.appendChild(r);
+        }));
+        part('more', () => halves(() => {
+          const pf = group(L('bh.perf'));
+          pf.appendChild(Row(L('g.refresh'), Number_(() => S.RefreshHz, v => S.RefreshHz = v, 2, 60, 1), L('bhd.refresh')));
+          pf.appendChild(Check(L('g.hw'), () => S.HardwareRendering, v => S.HardwareRendering = v, L('bhd.hw')));
+          const mg = group(L('mon.title')), sw_ = window.screen.width, sh = window.screen.height;
+          mg.appendChild(E('div', 'sa-val sa-txt', ru() ? `Один монитор ${sw_}×${sh}` : `One display ${sw_}×${sh}`));
+          mg.appendChild(Row(L('mon.redetect'), Btn(L('mon.redetect')))); mg.appendChild(note(L('mon.help')));
+        }, () => {
+          const f = group(L('bh.files'));
+          f.appendChild(Row(L('bt.folder'), Btn(L('obs.open')), L('g.openfolder')));
+          f.appendChild(Row(L('g.shortcut'), Btn(L('bt.make'))));
+          f.appendChild(Row(L('tour.again'), Btn(L('bt.show'))));
+          f.appendChild(Row(L('g.reset'), Btn(L('bt.reset'), () => say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to the defaults'))));
+          if (ru() && S.meme) { const r = Row(L('tab.meme'), svg('M6,3 L11,8 L6,13', 'chev')); r.classList.add('sa-nav'); r.onclick = () => go('meme'); f.appendChild(r); }
+        }));
+      },
+      community() {
+        /* 3.0.1 SettingsCommunity without a server: my cards or a friend's file */
+        const th = S.AppPalette === 6 ? 'light' : 'dark', en = ru() ? '' : '-en', got = cmTab === 1;
+        const halves = E('div', 'w3-halves w3-cm'), A = E('div'), Bh = E('div'); halves.append(A, Bh); page.appendChild(halves);
+        const on = WPAGES.filter(k => S[k].Enabled), n = on.length;
+        const count = ru() ? n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'виджет' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'виджета' : 'виджетов') : n + (n === 1 ? ' widget' : ' widgets');
+        const cards = [['now', L('cm.now'), 'overlay'], ['col', L('cm.nowcol'), 'colors']];
+        const pick = cards.find(c => c[0] === cmPick) || cards[0];
+        if (got) {
+          const d = E('div', 'w3-drop'); d.append(E('div', 'w3-h1', L('cm.empty')), E('div', 'w3-note', L('cm.emptyd'))); A.appendChild(d);
+        } else {
+          if (pick[0] === 'now') A.appendChild(makeScreen('cm', 'cm'));
+          else { const im = E('img', 'w3-cmbig'); im.src = B + 'assets/w3/cm-colors-' + th + en + '.webp' + V; im.alt = ''; A.appendChild(im); }
+          A.appendChild(E('div', 'w3-h1', pick[1]));
+          A.appendChild(E('div', 'w3-note', pick[0] === 'now' ? L('cm.k.overlay') + '. ' + count + (n ? ': ' + on.map(k => L('w.' + k).toLowerCase()).join(', ') : '') : L('cm.k.palette')));
+          const sh = Btn(L('cm.share'), () => say(ru() ? 'В программе карточка сохранится в файл .slipshare: его можно отправить другу или выложить в наш Discord' : 'In the app the card is saved as a .slipshare file to send to a friend or post in our Discord'), true); sh.classList.add('w3-big'); A.appendChild(sh);
         }
-        hk.appendChild(Row(L('hk.reset'), Btn(L('bt.reset'), () => { S.Hotkeys = ['Ctrl+Shift+L', 'Ctrl+Shift+H', 'Ctrl+Shift+S']; fillPage(); })));
-        const u = group(L('u.title')), t = E('span', 'sa-d');
-        u.appendChild(Row(L('u.version').replace('{0}', D.ver || ''), Btn(L('u.check'), () => { t.textContent = ru() ? 'У тебя последняя версия' : 'You have the latest version'; u.appendChild(t); })));
-        u.appendChild(Check(L('u.auto'), () => S.AutoUpdate, v => S.AutoUpdate = v, L('ud.auto')));
-        u.appendChild(Row(L('news.title'), Btn(L('bt.show'), () => say(ru() ? 'В программе откроется окно «Что нового»' : 'In the app the What\'s new window opens'))));
-        const f = group(L('bh.files'));
-        f.appendChild(Row(L('bt.folder'), Btn(L('obs.open')), L('g.openfolder')));
-        f.appendChild(Row(L('g.shortcut'), Btn(L('bt.make'))));
-        f.appendChild(Row(L('tour.again'), Btn(L('bt.show'))));
-        f.appendChild(Row(L('g.reset'), Btn(L('bt.reset'), () => say(ru() ? 'В программе всё вернётся к стандартным настройкам' : 'In the app everything goes back to defaults'))));
-        if (ru() && S.meme) f.appendChild(Row(L('tab.meme'), Btn(L('obs.open'), () => go('meme'))));
+        const keep = page; page = Bh;
+        page.appendChild(Segment([L('cm.mine'), L('cm.got')], cmTab, i => { cmTab = i; fillPage(); }));
+        if (!got) {
+          const grid = E('div', 'w3-cards');
+          cards.forEach(([k, name, pic]) => { const b = E('button', 'w3-card' + (k === pick[0] ? ' on' : '')); b.type = 'button'; const im = E('img'); im.src = B + 'assets/w3/cm-' + pic + '-' + th + en + '.webp' + V; im.alt = ''; b.append(im, E('span', null, name)); b.onclick = () => { cmPick = k; fillPage(); }; grid.appendChild(b); });
+          page.appendChild(grid);
+          page.appendChild(E('div', 'w3-h2', L('cm.how')));
+          const steps = E('ol', 'w3-steps'); [1, 2, 3].forEach(i => steps.appendChild(E('li', null, L('cm.step' + i)))); page.appendChild(steps);
+          page.appendChild(E('div', 'w3-note', L('cm.private')));
+        }
+        const g = group(null);
+        g.appendChild(Row(L('cm.file'), Btn(L('su.pick'), () => say(ru() ? 'В программе здесь выбирается файл .slipshare' : 'In the app you pick a .slipshare file here'))));
+        g.appendChild(Row(L('cm.find'), Btn(L('obs.open'), () => window.open('https://discord.gg/cHj5M7EyY', '_blank', 'noopener'))));
+        g.appendChild(note(L('cm.safe')));
         page = keep;
       },
       updates() {
@@ -486,7 +533,7 @@
       },
       meme() {
         const s = S.meme, g = group(L('tab.meme'));
-        g.appendChild(Check(L('mm.on'), () => s.Enabled, v => s.Enabled = v, L('mm.ondesc')));
+        g.appendChild(Check(L('tab.meme'), () => s.Enabled, v => s.Enabled = v, L('mm.ondesc')));
         g.appendChild(Row(L('mm.preview'), Btn('▶ ' + L('mm.show'), () => say('В программе здесь выскочит картинка'), true), L('mm.previewdesc')));
         g.appendChild(Row(L('mm.zone'), Slider(() => s.Zone, v => s.Zone = v, 0, 400, '0'), L('mm.zonedesc')));
         g.appendChild(Row(L('mm.speed'), Slider(() => s.Speed, v => s.Speed = v, .25, 3, '0.00x'), L('mm.speeddesc')));
@@ -612,7 +659,7 @@
         const tg = group(L('i.tachgroup'));
         tg.appendChild(tachPrev());
         tg.appendChild(Check(L('i.tach'), () => s.ShowTach, v => s.ShowTach = v, L('i.tachd')));
-        tg.appendChild(Row(L('i.tachstyle'), Segment([L('i.ts.squares'), L('i.ts.strip'), L('i.ts.dots')], cl(s.TachStyle, 0, 2), i => s.TachStyle = i)));
+        tg.appendChild(Row(L('chat.look'), Segment([L('i.ts.squares'), L('i.ts.strip'), L('i.ts.dots')], cl(s.TachStyle, 0, 2), i => s.TachStyle = i)));
         tg.appendChild(Row(L('i.tachsize'), Slider(() => s.TachSize, v => s.TachSize = v, 0.4, 2.5, '0%', true), L('i.tachsized')));
         tg.appendChild(Check(L('i.tachcustom'), () => s.TachCustom, v => s.TachCustom = v, L('i.tachcustomd')));
         [['low', 'TachLowColor'], ['green', 'TachGreenColor'], ['amber', 'TachAmberColor'], ['red', 'TachRedColor'], ['blink', 'TachBlinkColor'], ['off', 'TachOffColor']]
@@ -696,8 +743,8 @@
 
     /* ---------- the 2.10 shell (UI/SettingsShell.cs, TitleStrip.cs, ScreenView.cs) ---------- */
     function svg(d, cls) { const s = glyph(d); if (cls) s.classList.add(cls); return s; }
-    const MENU = ['widgets', 'profiles', 'look', 'paints', 'obs', 'streak', 'behaviour'];
-    const tabOf = p => WPAGES.includes(p) ? 'widgets' : p === 'meme' ? 'behaviour' : p;
+    const MENU = TABS;
+    const tabOf = p => WPAGES.includes(p) ? 'widgets' : p === 'meme' || p === 'look' ? 'behaviour' : p;
     function buildHead() {
       head.innerHTML = '';
       const logo = E('div', 'w3-logo');
@@ -705,6 +752,8 @@
       logo.append(E('span', null, 'SlipStream'), E('i', 'w3-dot'));
       logo.lastChild.title = L('g.demoon');
       const wb = E('div', 'w3-win');
+      /* 3.0.1: the streak lives in the flame at the top, a click opens its page */
+      const fl = E('button', 'w3-flame'); fl.type = 'button'; fl.title = L('tab.streak'); fl.append(svg(FLAME), E('b', null, '9')); fl.onclick = () => go('streak'); wb.appendChild(fl);
       const sn = E('button', 'w3-ib' + (S.Snow ? '' : ' dim')); sn.type = 'button'; sn.title = ru() ? 'Снег' : 'Snow';
       sn.appendChild(svg(SNOW)); sn.onclick = () => { S.Snow = !S.Snow; sn.classList.toggle('dim', !S.Snow); flakes.style.display = S.Snow ? '' : 'none'; }; wb.appendChild(sn);
       [['M3,8 H13', 'min'], ['M3,3 H13 V13 H3 Z', 'max'], ['M3,3 L13,13 M13,3 L3,13', 'close']].forEach(([d, h]) => { const b = E('button', 'w3-ib'); b.type = 'button'; b.appendChild(svg(d)); b.onclick = () => hooks[h] && hooks[h](); wb.appendChild(b); });
@@ -745,7 +794,7 @@
         WPAGES.forEach(k => { const b = E('button', 'w3-t' + (k === cur ? ' on' : '') + (S[k].Enabled ? '' : ' off'), L('w.' + k)); b.type = 'button'; b.onclick = () => go(k); strip.appendChild(b); });
       } else {
         const on = tabOf(cur);
-        MENU.forEach(t => { const b = E('button', 'w3-t' + (t === on ? ' on' : ''), L('tab.' + t)); b.type = 'button'; b.onclick = () => go(t); strip.appendChild(b); });
+        MENU.concat(on === 'streak' ? ['streak'] : []).forEach(t => { const b = E('button', 'w3-t' + (t === on ? ' on' : ''), L('tab.' + t)); b.type = 'button'; b.onclick = () => go(t); strip.appendChild(b); });
       }
       menu.appendChild(strip);
       requestAnimationFrame(() => { const o = strip.querySelector('.on'); if (o && o.offsetLeft + o.offsetWidth > strip.clientWidth) strip.scrollLeft = o.offsetLeft - 60; });
@@ -793,8 +842,19 @@
       stopped: [[MAIN, [null]], PL, ['section.alerts', ['w.stopped']], COL],
       chat: [[MAIN, [null]], PL, ['chat.channels', ['chat.channels']], ['chat.look', ['chat.look']], COL],
       radio: [[MAIN, [null]], PL, ['rd.stations', ['rd.mine']], ['section.player', ['w.radio']], COL],
+      behaviour: [['one.main', ['one.main']], ['tab.look', ['tab.look']], ['hk.title', ['hk.title']], ['more', ['more']]],
     };
-    const tabSel = {};
+    const tabSel = {}; let cmTab = 0, cmPick = 'now';
+    /* 3.0.1: widgets that are off wait behind one "Ещё N" line, when some are on and at least two are off (SettingsWidgets.FoldFrom) */
+    const unfolded = new Set();
+    const offOnes = () => WPAGES.filter(k => !S[k].Enabled);
+    const folds = () => { const n = offOnes().length; return n >= 2 && n < WPAGES.length; };
+    function moreLine(where, cls, redraw) {
+      const open = unfolded.has(where), b = E('button', cls); b.type = 'button';
+      b.append(E('span', null, open ? L('wl.less') : L('wl.more').replace('{0}', offOnes().length)), svg(open ? 'M3,10.5 L8,5.5 L13,10.5' : 'M3,5.5 L8,10.5 L13,5.5', 'chev'));
+      b.onclick = () => { if (open) unfolded.delete(where); else unfolded.add(where); redraw(); };
+      return b;
+    }
     function tabify() {
       const spec = WTABS[cur]; if (!spec) return;
       const cards = [...page.children].filter(c => c.classList.contains('sa-card'));
@@ -802,7 +862,7 @@
       const used = spec.map((_, i) => cards.some(c => of(c) === i)), idx = spec.map((_, i) => i).filter(i => used[i]);
       let sel = tabSel[cur] || 0; if (!idx.includes(sel)) sel = idx[0];
       /* the title of the first card is said already by the chosen part */
-      cards.forEach(c => { c.style.display = of(c) === sel ? '' : 'none'; const h = c.querySelector('.sa-gh'); if (h) h.style.display = c.dataset.t === L(spec[sel][0]) || (sel === 1 && c.dataset.t === L('one.place')) ? 'none' : ''; });
+      cards.forEach(c => { c.style.display = of(c) === sel ? '' : 'none'; const h = c.querySelector(':scope > .sa-gh'); if (h) h.style.display = c.dataset.t === L(spec[sel][0]) || (sel === 1 && c.dataset.t === L('one.place')) ? 'none' : ''; });
       const t = E('div', 'w3-seg');
       idx.forEach(i => { const b = E('button', i === sel ? 'on' : '', L(spec[i][0])); b.type = 'button'; b.onclick = () => { window.SSW && SSW.hold(420); tabSel[cur] = i; const was = near; fillPage(); if ((i === 1) !== (sel === 1) && !was) buildLeft(); }; t.appendChild(b); });
       page.insertBefore(t, cards[0]);
@@ -841,7 +901,7 @@
         cv._pos = pos; pos(); layer.appendChild(cv); layer._had.add(key);
         if (had && !had.has(key)) play(cv, { transform: 'scale(.86)', opacity: 0 }, null, 460, SPRING);
         if (window.SSW) SSW.scaled(cv, key, () => k * Math.max(0.4, Math.min(3, w.Scale)));
-        if (one && key !== cur) return;
+        if ((one && key !== cur) || mode === 'cm') return;
         cv.addEventListener('pointerdown', e => {
           e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, X0 = w.X, Y0 = w.Y; let moved = false;
           if (mode === 'edit') select(layer, key, cv);
@@ -914,16 +974,19 @@
     function buildList() {
       const left = E('div', 'w3-left'); body.appendChild(left);
       left.appendChild(makeScreen('list'));
-      const u = E('div', 'w3-under'); u.append(E('span', null, L('hint.list')), E('span', null, L('wl.count').replace('{0}', WPAGES.filter(k => S[k].Enabled).length).replace('{1}', WPAGES.length)));
+      const u = E('div', 'w3-under'); u.append(E('span', null, L('hint.list')), E('span')); /* 3.0.1 shows no count under the picture */
       left.append(u, acts());
       const l = E('div', 'w3-wl'); body.appendChild(l);
-      WPAGES.forEach(k => {
+      const fold = folds(), shown = fold ? WPAGES.filter(k => S[k].Enabled).concat(unfolded.has('list') ? offOnes() : []) : WPAGES;
+      const again = () => { const sc = body.querySelector('.w3-wl').scrollTop; rebuildView(); const x = body.querySelector('.w3-wl'); if (x) x.scrollTop = sc; };
+      shown.forEach(k => {
         const r = E('div', 'w3-wr' + (S[k].Enabled ? '' : ' off')); r.appendChild(E('span', null, L('w.' + k)));
         r.appendChild(svg('M6,3 L11,8 L6,13', 'chev'));
-        const t = sw(() => S[k].Enabled, v => { S[k].Enabled = v; r.classList.toggle('off', !v); widgetChanged(k); drawScreen(); u.lastChild.textContent = L('wl.count').replace('{0}', WPAGES.filter(x => S[x].Enabled).length).replace('{1}', WPAGES.length); });
+        const t = sw(() => S[k].Enabled, v => { S[k].Enabled = v; r.classList.toggle('off', !v); widgetChanged(k); drawScreen();  });
         r.appendChild(t); r.onclick = e => { if (!t.contains(e.target)) go(k); };
         l.appendChild(r);
       });
+      if (fold) l.insertBefore(moreLine('list', 'w3-wr w3-more', again), unfolded.has('list') ? l.children[WPAGES.filter(k => S[k].Enabled).length] : null);
     }
     /* the left side of a widget page: its picture, or the scrn while «Место и размер» is open or zoomed out */
     function buildLeft() {
@@ -986,7 +1049,9 @@
       left.appendChild(makeScreen('edit', 'big'));
       const u = E('div', 'w3-under'); u.appendChild(E('span', null, L('pf.hint'))); left.appendChild(u);
       const chips = E('div', 'w3-chips');
-      WPAGES.forEach(k => { const b = E('button', 'w3-chip' + (S[k].Enabled ? ' on' : '')); b.type = 'button'; b.append(E('i'), E('span', null, L('w.' + k))); b.onclick = () => { S[k].Enabled = !S[k].Enabled; b.classList.toggle('on', S[k].Enabled); widgetChanged(k); drawScreen(); }; chips.appendChild(b); });
+      const pfold = folds(), pshown = pfold ? WPAGES.filter(k => S[k].Enabled).concat(unfolded.has('prof') ? offOnes() : []) : WPAGES;
+      pshown.forEach(k => { const b = E('button', 'w3-chip' + (S[k].Enabled ? ' on' : '')); b.type = 'button'; b.append(E('i'), E('span', null, L('w.' + k))); b.onclick = () => { S[k].Enabled = !S[k].Enabled; b.classList.toggle('on', S[k].Enabled); widgetChanged(k); drawScreen(); }; chips.appendChild(b); });
+      if (pfold) chips.appendChild(moreLine('prof', 'w3-chip w3-more', rebuildView));
       left.appendChild(chips);
       const right = E('div', 'w3-pside'); body.appendChild(right);
       const sv = Btn(L('pf.save'), () => saveProfile(false), true); sv.classList.add('w3-save'); right.appendChild(sv);
